@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress Analytics (js\dx-querybuilder.js)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -2543,7 +2543,7 @@ const parameterTypes = [
 
 class JsonSource extends external_DevExpress_Analytics_Utils_namespaceObject.Disposable {
     static from(model, serializer) {
-        return new JsonSource(model || {}, serializer);
+        return new JsonSource(typeof model === 'string' ? { '#text': model } : model || {}, serializer);
     }
     static toJson(value, serializer, refs) {
         return serializer.serialize(value, jsonSourceSerializationInfo, refs);
@@ -2564,6 +2564,7 @@ class JsonSource extends external_DevExpress_Analytics_Utils_namespaceObject.Dis
         this._disposables.push(this.json.subscribe((newJsonString) => {
             newJsonString && this.sourceType(JsonSource._CUSTOMJSONSOURCE_TYPE);
         }));
+        this.addDisposable(this.sourceType.subscribe(() => this._dropEncryptedSource()));
         function _getJsonParametersModelDeserialized(parameterModels, itemType) {
             if (parameterModels && Array.isArray(parameterModels[JsonParameterType[itemType]]) && parameterModels[JsonParameterType[itemType]])
                 parameterModels = parameterModels[JsonParameterType[itemType]];
@@ -2584,6 +2585,10 @@ class JsonSource extends external_DevExpress_Analytics_Utils_namespaceObject.Dis
         this.sourceType('');
         this.json('');
         this.uri('');
+        this._dropEncryptedSource();
+    }
+    _dropEncryptedSource() {
+        delete this._model?.['#text'];
     }
 }
 JsonSource._URIJSONSOURCE_TYPE = 'DevExpress.DataAccess.Json.UriJsonSource';
@@ -3105,7 +3110,10 @@ class DataSourceParameterTypeValue {
     }
 }
 
+;// external "DevExpress.Analytics.Criteria.Utils"
+const external_DevExpress_Analytics_Criteria_Utils_namespaceObject = DevExpress.Analytics.Criteria.Utils;
 ;// ./dist/query-builder/dataSource/dataSourceParameter.js
+
 
 
 
@@ -3161,6 +3169,15 @@ const dateDefaultValue = () => {
 };
 const stringValueConverter = (val, defaultVal) => {
     return val?.toString() ?? defaultVal;
+};
+const isExpressionValid = (expression) => {
+    try {
+        expression && external_DevExpress_Analytics_Criteria_Utils_namespaceObject.CriteriaOperatorStateMachine.parse(expression);
+        return true;
+    }
+    catch {
+        return false;
+    }
 };
 const defaultGuidValue = '00000000-0000-0000-0000-000000000000';
 const defaultParameterTypes = [
@@ -3238,9 +3255,12 @@ class DataSourceParameter extends external_DevExpress_Analytics_Utils_namespaceO
             write: (value) => { if (validateName(value))
                 this._name(value); }
         }));
+        const expressionValid = external_ko_namespaceObject.pureComputed(() => !(0,external_DevExpress_Analytics_Internal_namespaceObject.IsDataAccessExpression)(this.type()) || isExpressionValid(this._value()));
+        this._disposables.push(expressionValid);
         this._expressionValue = external_ko_namespaceObject.observable({
             value: this._value,
-            functions: this._parametersFunctions
+            functions: this._parametersFunctions,
+            isValid: expressionValid
         });
         this._disposables.push(this._value.subscribe(val => this._isNull(val === null || val === undefined ? true : undefined)));
         this._disposables.push(this.type.subscribe((val) => {
@@ -3773,8 +3793,6 @@ class FederationSource extends external_DevExpress_Analytics_Utils_namespaceObje
 
 ;// external "DevExpress.Analytics.Criteria"
 const external_DevExpress_Analytics_Criteria_namespaceObject = DevExpress.Analytics.Criteria;
-;// external "DevExpress.Analytics.Criteria.Utils"
-const external_DevExpress_Analytics_Criteria_Utils_namespaceObject = DevExpress.Analytics.Criteria.Utils;
 ;// ./dist/query-builder/utils/controlsFactory.js
 
 const controlsFactory = new external_DevExpress_Analytics_Utils_namespaceObject.ControlsFactory();
@@ -9524,6 +9542,7 @@ class MultiQueryConfigurePage extends WizardPageBase {
         this._queryEditIndex = external_ko_namespaceObject.observable(-1);
         this.disableCustomSql = true;
         this._scrollViewHeight = 'calc(100% - 37px)';
+        this._connectionName = external_ko_namespaceObject.observable(null);
         this._customizeDBSchemaTreeListActions = null;
         this._isDataLoadingInProcess = external_ko_namespaceObject.observable(false);
         this._callbacks = this._options.callbacks;
@@ -9624,6 +9643,7 @@ class MultiQueryConfigurePage extends WizardPageBase {
                 treeListController: new DBSchemaTreeListController(this._customizeDBSchemaTreeListActions, searchOptions),
                 templateName: 'dxrd-treelist-with-checkbox'
             });
+            this._connectionName(this._dataConnection()?.name() ?? null);
             this._popupQueryBuilder.isVisible(false);
             deferred.resolve();
         })
@@ -15237,6 +15257,7 @@ registerEditorTemplates();
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxSelectBox: { dataSource: _availableQueries, value: _selectedQueryName, disabled: _isLoading, useItemTextAsTitle: true, dropDownOptions: { container: $root.getPopupContainer($element) } }', function ($context, $element) { return { 'dxSelectBox': function () { return { 'dataSource': $context.$data._availableQueries, 'value': $context.$data._selectedQueryName, 'disabled': $context.$data._isLoading, 'useItemTextAsTitle': true, 'dropDownOptions': { 'container': $context.$root.getPopupContainer($element) } }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: _isLoading', function ($context, $element) { return { 'if': function () { return $context.$data._isLoading; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('ifnot: _isLoading', function ($context, $element) { return { 'ifnot': function () { return $context.$data._isLoading; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { \'data-connection-name\': _connectionName }', function ($context, $element) { return { 'attr': function () { return { 'data-connection-name': $context.$data._connectionName }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: padding, click: toggleSelected, css: { \'dx-treelist-item-selected dxd-state-selected dxd-back-secondary\': isSelected }', function ($context, $element) { return { 'styleunit': function () { return $context.$data.padding; }, 'click': function () { return $context.$data.toggleSelected; }, 'css': function () { return { 'dx-treelist-item-selected dxd-state-selected dxd-back-secondary': $context.$data.isSelected }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: nodeImageClass', function ($context, $element) { return { 'css': function () { return $context.$data.nodeImageClass; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxButtonWithTemplate: { onClick: function() { clickAction($parent); }, icon: imageTemplateName, iconClass: imageClassName, disabled: ko.unwrap(disabled) }, attr: { title: text }', function ($context, $element) { return { 'dxButtonWithTemplate': function () { return { 'onClick': function () { $context.$data.clickAction($context.$parent); }, 'icon': $context.$data.imageTemplateName, 'iconClass': $context.$data.imageClassName, 'disabled': $context.ko.unwrap($context.$data.disabled) }; }, 'attr': function () { return { 'title': $context.$data.text }; } }; });
@@ -15405,7 +15426,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-wizard-mongoDB-collections': '<div class="dxrd-wizard-page"> <div class="dxrd-wizard-mongoDB-collections dx-default-border-style dxd-border-secondary"> <div class="dxrd-mongoDB-action-add dxrd-collectioneditor-action" data-bind="dxButton: { icon: \'add\', onClick: _addCollection, disabled: _addQueryDisabled }"></div> <div class="dxrd-wizard-list dxd-border-primary" data-bind="dxDataGrid: _collectionsGrid"></div> <!-- ko if: _filterEditorVisible --> <div data-bind="dxFilterEditor: { options: _filterEditorOptions, template: \'dx-filtereditor-popup\', popupVisible: _filterEditorVisible, fieldListProvider: _filedListProvider, getDisplayNameByPath: $root.getDisplayNameByPath, displayNameProvider: $root.displayNameProvider && $root.displayNameProvider(), aiExpressionGenerator: $root.aiExpressionGenerator }"></div> <!-- /ko --> </div> </div>',
     'dxrd-wizard-mongoDB-filterstring': '<div data-bind="dxEllipsisEditor: { value: value, buttonAction: buttonAction, disabled: disabled }"></div>',
     'dxrd-mongoDBdatasource-fields-page': '<div class="dxrd-wizard-page dx-mongodbschema-page dx-frameless-style"> <div class="dx-default-border-style dxd-border-secondary dxrd-wizard-dataMember dx-fieldset dxrd-height-100" > <div class="dx-field"> <div class="dx-field-label" data-bind="text: _querySelectBoxTitle"></div> <div class="dx-field-value" data-bind="dxSelectBox: { dataSource: _availableQueries, value: _selectedQueryName, disabled: _isLoading, useItemTextAsTitle: true, dropDownOptions: { container: $root.getPopupContainer($element) } }"></div> </div> <div class="dxrd-wizard-add-queries-page dxrd-wizard-page-treelist-accordion-style dxd-border-secondary" data-bind="dxScrollView: { showScrollbar: \'onHover\' }"> <!-- ko if: _isLoading --> <div class="dxrd-text-align-center dxrd-padding-top-25"> <div data-bind="dxLoadIndicator: { visible: true }"></div> </div> <!-- /ko --> <!-- ko ifnot: _isLoading --> <div data-bind="treelist: _fieldListModel" class="dxrd-width-100 dxrd-height-100"></div> <!-- /ko --> </div> </div> </div>',
-    'dxrd-wizard-add-queries-page': '<div class="dxrd-wizard-page dxrd-wizard-add-queries-page dxrd-wizard-page-treelist-accordion-style"> <div data-bind="treeListSearchPanel: {controllers: ko.unwrap(_fieldListModel).treeListController}"></div> <div class="dxrd-wizard-dataMember dxd-border-secondary" data-bind="dxScrollView: { showScrollbar: \'onHover\', height: _scrollViewHeight }"> <div data-bind="treelist: _fieldListModel" class="dxrd-width-100 dxrd-height-100"></div> </div> <!-- ko ifnot: $data.disableCustomSql --> <!-- ko template: { name: \'dxqb-popup-selectStatment\', data: _popupSelectStatement } --> <!-- /ko --> <!-- /ko --> <!-- ko template: { name: \'dxrd-querybuilder-popup\', data: _popupQueryBuilder } --> <!-- /ko --> <div class="dxrd-wizard-load-panel dxd-text-primary" data-bind="dxLoadPanel: _loadPanelViewModel($element)"> </div> </div>',
+    'dxrd-wizard-add-queries-page': '<div class="dxrd-wizard-page dxrd-wizard-add-queries-page dxrd-wizard-page-treelist-accordion-style" data-bind="attr: { \'data-connection-name\': _connectionName }"> <div data-bind="treeListSearchPanel: {controllers: ko.unwrap(_fieldListModel).treeListController}"></div> <div class="dxrd-wizard-dataMember dxd-border-secondary" data-bind="dxScrollView: { showScrollbar: \'onHover\', height: _scrollViewHeight }"> <div data-bind="treelist: _fieldListModel" class="dxrd-width-100 dxrd-height-100"></div> </div> <!-- ko ifnot: $data.disableCustomSql --> <!-- ko template: { name: \'dxqb-popup-selectStatment\', data: _popupSelectStatement } --> <!-- /ko --> <!-- /ko --> <!-- ko template: { name: \'dxrd-querybuilder-popup\', data: _popupQueryBuilder } --> <!-- /ko --> <div class="dxrd-wizard-load-panel dxd-text-primary" data-bind="dxLoadPanel: _loadPanelViewModel($element)"> </div> </div>',
     'dxd-custom-query-treelisitem': '<div data-bind="visible: visible"> <div class="dx-background-inheritor dxd-back-highlighted dxd-state-selected"> <div class="dx-treelist-item dx-fontsize-reestablished dxd-list-item-back-color" data-bind=" styleunit: padding, click: toggleSelected, css: { \'dx-treelist-item-selected dxd-state-selected dxd-back-secondary\': isSelected }"> <div class="dx-treelist-collapsedbutton" data-bind="css: nodeImageClass"></div> <div class="dx-treelist-caption"> <!-- ko if: actions && actions.length > 0 --> <div class="dx-treelist-action-container" data-bind="visible: isSelected || isHovered, click: function(s, e) { e.stopPropagation(); }"> <!-- ko foreach: actions --> <!-- ko if: templateName --> <!-- ko template: templateName  --> <!-- /ko --> <!-- /ko --> <!-- ko if: !templateName --> <div class="dx-treelist-action" data-bind="dxButtonWithTemplate: { onClick: function() { clickAction($parent); }, icon: imageTemplateName, iconClass: imageClassName, disabled: ko.unwrap(disabled) }, attr: { title: text }"></div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko  --> <div class="dx-treelist-selectedcontent"> <div class="dx-treelist-text-wrapper"> <div class="dx-add-queries-page-checkbox" data-bind="dxCheckBox: { value: data.checked }, click: function(treeNode, e) { treeNode.data.toggleChecked(); e.stopPropagation(); return true; }"></div> <div class="dx-treelist-text dx-treelist-text-with-checkbox"> <div class="dx-queryname-textbox" data-bind="dxTextBox: { value: queryName, onValueChanged: queryNameHasChanged }"></div> </div> </div> </div> </div> </div> </div> </div>',
     'dxrd-configure-query-parameters-page': '<div class="dxrd-wizard-page dxrd-configure-query-parameters-page dxrd-wizard-page-treelist-accordion-style"> <div class="dxrd-wizard-dataMember dxd-border-secondary" data-bind="dxScrollView: { showScrollbar: \'onHover\', height: _scrollViewHeight }"> <!-- ko if: !!$data._fieldListModel() --> <div data-bind="treelist: _fieldListModel" class="dxrd-width-100 dxrd-height-100"></div> <!-- /ko --> </div> </div>',
     'dxrd-wizard-configure-relations-page': '<div class="dxrd-wizard-page dxrd-wizard-configure-relations-page"> <!-- ko if: $data._relationsEditor() --> <!-- ko template: { name: \'dxrd-masterDetail-editor-complete-wizard\', data: $data._relationsEditor }--> <!-- /ko --> <!-- /ko --> </div>',

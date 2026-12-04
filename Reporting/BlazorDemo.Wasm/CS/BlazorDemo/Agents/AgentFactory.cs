@@ -1,10 +1,10 @@
 ﻿using System.Net.Http;
+using AGUI.Client;
 using BlazorDemo.Agents.Shakespearean;
 using BlazorDemo.Agents.TextProcessing;
 using DevExpress.AIIntegration.Agents;
 using DevExpress.AIIntegration.Chat;
 using Microsoft.Agents.AI;
-using Microsoft.Agents.AI.AGUI;
 using Microsoft.Agents.AI.Workflows;
 using Microsoft.Extensions.AI;
 
@@ -93,24 +93,31 @@ namespace BlazorDemo.Agents {
                 tools: [ShakespeareanTools.GetDictionaryTool()]);
         }
 
-        public AIAgent CreateWeatherAgent(AIFunction weatherTool, string name) {
-            return chatClient.AsAIAgent(
-                name: name,
-                instructions: WeatherAgentInstructions,
-                tools: [weatherTool]);
+        public IChatClient CreateWeatherAgent(AIFunction weatherTool, string name) {
+            return chatClient.AsBuilder()
+                             .ConfigureOptions(opts => {
+                                 opts.Tools = [weatherTool];
+                                 opts.Instructions = WeatherAgentInstructions;
+                             })
+                             .UseFunctionInvocation(configure: opts => opts.TerminateOnUnknownCalls = true)
+                             .Build();
         }
 
-#pragma warning disable DX0006 // AGUIChatClient requires an HttpClient instance; AsyncDownloader is not applicable
+        /*BeginHide*/
+        #pragma warning disable DX0006 // AGUIChatClient requires an HttpClient instance; AsyncDownloader is not applicable
+        /*EndHide*/
         public static IChatResponseProvider CreateAGUIWeatherResponseProvider(
             HttpClient httpClient,
             string agUiEndpoint
         ) {
-            var aguiChatClient = new AGUIChatClient(httpClient, agUiEndpoint);
+            var aguiChatClient = new AGUIChatClient(new(httpClient, agUiEndpoint));
             var agent = aguiChatClient.AsAIAgent(name: "weather-client", description: "AG-UI Weather Client Agent",
                 instructions: null, tools: []);
 
             return agent.AsIChatResponseProvider();
         }
-#pragma warning restore DX0006
+        /*BeginHide*/
+        #pragma warning restore DX0006
+        /*EndHide*/
     }
 }

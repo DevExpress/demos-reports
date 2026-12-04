@@ -18,40 +18,34 @@ ShowSizeMode="true">
                 <AIChatSettings>
                     <DxAIChatFileUploadSettings MaxFileSize="10000000" MaxFileCount="3" AllowedFileExtensions="@Extensions[SelectedFileType]" FileTypeFilter="@Types[SelectedFileType]" />
                 </AIChatSettings>
-                <MessageTemplate>
-                    <div class="@GetMessageClasses(context)" tabindex="0">
-                        @if (context.Typing) {
-                            <span>Loading...</span>
-                        } else {
-                            <div class="demo-chat-content">
-                                @if (context.Files != null && context.Files.Count > 0) {
-                                    <div class="demo-chat-file-list">
-                                        @foreach (var file in context.Files) {
-                                            var isImage = Extensions[FileTypes.Images].Contains(Path.GetExtension(file.Name));
+                <MessageContentTemplate>
+                    <div class="demo-chat-content">
+                        @if (context.Role == ChatMessageRole.Assistant) {
+                            <AIGeneratedLabel />
+                        }
+                        @if (context.Files != null && context.Files.Count > 0) {
+                            <div class="demo-chat-file-list">
+                                @foreach (var file in context.Files) {
+                                    var isImage = Extensions[FileTypes.Images].Contains(Path.GetExtension(file.Name));
 
-                                            @if (isImage) {
-                                                <div class="demo-chat-file-base custom-preview">
-                                                    <img src="@GetImageSrc(file)" class="demo-chat-file-preview" alt="@file.Name" />
-                                                    <div class="demo-chat-file-preview-title demo-chat-file-name">
-                                                        <span>@file.Name</span>
-                                                    </div>
-                                                </div>
-                                            } else {
-                                                <div class="demo-chat-file-base default-preview">
-                                                    <div class="demo-chat-file-icon-container">
-                                                        <img src="@StaticAssetUtils.GetImagePath("icons/file.svg")" class="demo-chat-file-icon" />
-                                                    </div>
-                                                    <span class="demo-chat-file-name">@file.Name</span>
-                                                </div>
-                                            }
-                                        }
-                                    </div>
+                                    @if (isImage) {
+                                        <div class="demo-chat-file-base custom-preview">
+                                            <img src="@GetImageSrc(file)" class="demo-chat-file-preview" alt="@file.Name" />
+                                        </div>
+                                    } else {
+                                        <div class="demo-chat-file-base default-preview">
+                                            <div class="demo-chat-file-icon-container">
+                                                <span class="demo-chat-file-icon"></span>
+                                            </div>
+                                            <span class="demo-chat-file-name">@file.Name</span>
+                                        </div>
+                                    }
                                 }
-                                @context.Text
                             </div>
                         }
+                        @context.Text
                     </div>
-                </MessageTemplate>
+                </MessageContentTemplate>
             </DxAIChat>
             <div class="chat-demo-alert" role="alert">
                 AI services used in this demo are powered by GPT-4o-mini. This service currently supports image files only. The demo cannot process other file types (such as PDFs, text documents, or spreadsheets). To unlock support for additional file formats, connect the application to a compatible AI model or service.
@@ -101,17 +95,6 @@ ShowSizeMode="true">
             private string GetImageSrc(AIChatUploadFileInfo file) {
                 var base64 = Convert.ToBase64String(file.Data.ToArray());
                 return $"data:{file.Type};base64,{base64}";
-            }
-
-            string GetMessageClasses(BlazorChatMessage message) {
-                if (message.Role == ChatMessageRole.Assistant) {
-                    return "demo-chat-message demo-assistant-message";
-                } else if (message.Role == ChatMessageRole.User) {
-                    return "demo-chat-message demo-user-message";
-                } else if (message.Role == ChatMessageRole.Error) {
-                    return "demo-chat-message demo-error-message";
-                }
-                return "demo-chat-message";
             }
         }
     </ChildContentWithParameters>

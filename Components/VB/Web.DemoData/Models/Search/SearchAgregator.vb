@@ -76,12 +76,17 @@ Namespace DevExpress.Web.Demos
         Friend Shared Function HighlightOccurences(ByVal text As String, ByVal requests As List(Of String())) As String
             Return HighlightOccurences(text, requests, False)
         End Function
+        Private Shared ReadOnly matchTimeout As TimeSpan = TimeSpan.FromMilliseconds(100)
         Friend Shared Function HighlightOccurences(ByVal text As String, ByVal requests As List(Of String()), ByVal combineMatches As Boolean) As String
             Dim validRequest = New Regex("[0-9a-zA-Z]{2,}", RegexOptions.IgnoreCase)
             For Each request In requests.SelectMany(Function(r) r)
                 If validRequest.IsMatch(request) Then
-                    Dim re As New Regex("([a-zA-Z0-9]*" & request & "[a-zA-Z0-9]*)", RegexOptions.IgnoreCase)
-                    text = re.Replace(text, "<b>$0</b>")
+                    Dim safeRequest = Regex.Escape(request)
+                    Dim re As New Regex("([a-zA-Z0-9]*" & safeRequest & "[a-zA-Z0-9]*)", RegexOptions.IgnoreCase, matchTimeout)
+                    Try
+                        text = re.Replace(text, "<b>$0</b>")
+                    Catch e1 As RegexMatchTimeoutException
+                    End Try
                 End If
             Next request
             If combineMatches Then

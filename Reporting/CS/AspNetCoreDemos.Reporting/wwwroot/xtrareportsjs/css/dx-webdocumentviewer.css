@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress HTML/JS Reporting (css\dx-webdocumentviewer.css)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -2640,7 +2640,7 @@
   right:0.5rem;
 }
 .dx-report-viewer.dx-accessibility .dx-collapsing-image{
-  padding:4.0.3125rem;
+  padding:0.28125rem;
 }
 .dx-report-viewer.dx-accessibility .dx-collapsing-image svg{
   width:0.5625rem;
@@ -3335,7 +3335,7 @@
   top:0.3125rem !important;
 }
 .dx-report-viewer.dx-accessibility .dxrd-stroke-width-05px{
-  stroke-width:0.0.3125rem !important;
+  stroke-width:0.03125rem !important;
 }
 .dx-report-viewer.dx-accessibility .dxrd-stroke-dasharray-5px{
   stroke-dasharray:0.3125rem, 0.3125rem !important;
@@ -3447,7 +3447,7 @@
   font-size:0.6875rem;
 }
 .dx-report-viewer.dx-accessibility .ui-resizable-handle{
-  font-size:0.0.0625rem;
+  font-size:0.00625rem;
 }
 .dx-report-viewer.dx-accessibility .ui-resizable-n{
   height:0.4375rem;
@@ -4642,8 +4642,8 @@
   margin-left:0.625rem;
 }
 .dx-report-viewer.dx-accessibility .dxrd-preview.dxrd-designer-wrapper .dxrd-right-panel .dxrd-preview-ai-panel .dxrd-preview-ai-panel-wrapper .dxrd-right-panel-header.dxrd-ai-result-text{
-  border-top-width:0.0.5rem;
-  border-bottom-width:0.0.5rem;
+  border-top-width:0.05rem;
+  border-bottom-width:0.05rem;
   margin-top:0.5rem;
   height:2.5rem;
   padding-top:0rem;

@@ -12,6 +12,9 @@
                             <span>Loading...</span>
                         } else {
                             <div class="demo-chat-content">
+                                @if(context.Role == ChatMessageRole.Assistant) {
+                                    <AIGeneratedLabel />
+                                }
                                 @context.Text
                             </div>
                         }

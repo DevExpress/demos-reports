@@ -25,19 +25,20 @@
     <PackageReference Include="System.Numerics.Tensors" />
     <PackageReference Include="Azure.AI.OpenAI" />
 	  <PackageReference Include="Microsoft.Agents.AI.Workflows" />
-    <PackageReference Include="Microsoft.Agents.AI.AGUI" />
+    <PackageReference Include="AGUI.Abstractions" />
+    <PackageReference Include="AGUI.Client" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls.WebAssembly" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Images.Blazor" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls.WebAssembly" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Images.Blazor" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.7" />
 	  
     
     
@@ -74,6 +75,7 @@
     <Compile Include="Pages\Layout\Drawer\*.cs" />
     <Compile Include="Pages\Editors\ColorPalette\Models\*.cs" />
     <Compile Include="Pages\PivotTable\Filtering\CustomFilters\MPGCustomFilterItem.cs" />
+    <Compile Include="Pages\AI\Chat\MarkdownRenderHelper.cs" />
     <Compile Include="Pages\TreeList\TreeListRenderHelper.cs" />
     <Compile Include="Pages\FilterBuilder\FilterBuilder-OperatorCustomization.razor.cs" />
     <Compile Include="Services\BarGaugeTemperatureMeasurerService.cs" />
@@ -185,7 +187,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Pages\CodeSnippets\*.cs" />
+    <EmbeddedResource Include="Pages\CodeSnippets\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="DataSources\GlobalTemperatureIndex.csv">

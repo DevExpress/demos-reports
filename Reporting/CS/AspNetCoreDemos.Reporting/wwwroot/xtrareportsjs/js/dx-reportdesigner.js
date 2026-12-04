@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress HTML/JS Reporting (js\dx-reportdesigner.js)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -444,6 +444,7 @@ __webpack_require__.d(reporting_designer_controls_namespaceObject, {
   _getCustomGlyphsInfo: () => (_getCustomGlyphsInfo),
   barCodesTypes: () => (barCodesTypes),
   circularValues: () => (circularValues),
+  distribute: () => (distribute),
   getDefaultCheckSize: () => (getDefaultCheckSize),
   getNearestBand: () => (getNearestBand),
   getRichEditSurface: () => (getRichEditSurface),
@@ -2411,24 +2412,10 @@ class SecondaryAxisViewModel extends AxisXYViewModel {
 SecondaryAxisViewModel.xPrefix = 'Secondary Axis X';
 SecondaryAxisViewModel.yPrefix = 'Secondary Axis Y';
 
-;// external "DevExpress.ui.dxSelectBox"
-const external_DevExpress_ui_dxSelectBox_namespaceObject = DevExpress.ui.dxSelectBox;
-var external_DevExpress_ui_dxSelectBox_default = /*#__PURE__*/__webpack_require__.n(external_DevExpress_ui_dxSelectBox_namespaceObject);
 ;// ./dist/designer/internal/_settings.js
-
-
 
 const reportStorageWebIsRegister = (0,external_DevExpress_Analytics_Internal_namespaceObject.createGlobalModuleVariableFunc)(false);
 const limitation = (0,external_DevExpress_Analytics_Internal_namespaceObject.createGlobalModuleVariableFunc)(false);
-const orig_optionValuesEqual = (external_DevExpress_ui_dxSelectBox_default()).prototype['_optionValuesEqual'];
-external_DevExpress_ui_dxSelectBox_default().redefine({
-    _optionValuesEqual: function (optionName, oldValue, newValue) {
-        if (optionName === 'value' && (oldValue instanceof external_DevExpress_Analytics_Elements_namespaceObject.ElementViewModel) && (newValue instanceof external_DevExpress_Analytics_Elements_namespaceObject.ElementViewModel)) {
-            return oldValue === newValue;
-        }
-        return orig_optionValuesEqual.apply(this, arguments);
-    }
-});
 
 ;// external "DevExpress.Analytics.Serializer.Native"
 const external_DevExpress_Analytics_Serializer_Native_namespaceObject = DevExpress.Analytics.Serializer.Native;
@@ -6928,8 +6915,8 @@ class ReportParameterHelper extends external_DevExpress_Reporting_Viewer_Paramet
             .map(item => item.parameter())
             .filter(Boolean);
         const parameters = this.parameters;
-        const unlistedParams = parameters().filter(p => !orderedParameters.includes(p));
-        parameters.removeAll();
+        const currentParameters = parameters();
+        const unlistedParams = currentParameters.filter(p => !orderedParameters.includes(p));
         parameters([...orderedParameters, ...unlistedParams]);
     }
     updateParameterLayoutItems() {
@@ -20268,6 +20255,13 @@ const crossTabLayoutOptions = { propertyName: 'layoutOptions', modelName: 'Layou
 
 
 
+function distribute(own, total, newTotal, count) {
+    if (!isFinite(own) || !isFinite(newTotal))
+        return 0;
+    if (!total || !isFinite(total))
+        return newTotal / Math.max(count, 1);
+    return own + (newTotal - total) * (own / total);
+}
 function kindToString(kind) {
     switch (kind) {
         case CellKind.None:
@@ -20454,7 +20448,7 @@ class XRCrossTabCellViewModel extends XRControlViewModel {
                 const currentHeight = this._height;
                 const rows = parent._rowDefinitions();
                 for (let i = this._rowIndex(); i < this._rowIndex() + this._rowSpan(); i++) {
-                    rows[i].height(rows[i].height() + (newHeight - currentHeight) * (rows[i].height() / currentHeight));
+                    rows[i].height(distribute(rows[i].height(), currentHeight, newHeight, this._rowSpan()));
                 }
             }
         }));
@@ -20463,7 +20457,7 @@ class XRCrossTabCellViewModel extends XRControlViewModel {
                 const currentWidth = this._width;
                 const columns = parent._columnDefinitions();
                 for (let i = this._columnIndex(); i < this._columnIndex() + this._columnSpan(); i++) {
-                    columns[i].width(columns[i].width() + (newWidth - currentWidth) * (columns[i].width() / currentWidth));
+                    columns[i].width(distribute(columns[i].width(), currentWidth, newWidth, this._columnSpan()));
                 }
             }
         }));
@@ -20929,7 +20923,7 @@ class XRCrossTabViewModel extends XRControlViewModel {
             const columnDefinitions = this._columnDefinitions.peek();
             const currentWidth = this._calcSize(columnDefinitions);
             columnDefinitions.forEach(element => {
-                element.width(element.width() + (newWidth - currentWidth) * (element.width() / currentWidth));
+                element.width(distribute(element.width(), currentWidth, newWidth, columnDefinitions.length));
             });
             this._columnDefinitions.valueHasMutated();
         }));
@@ -20940,7 +20934,7 @@ class XRCrossTabViewModel extends XRControlViewModel {
             const rowDefinitions = this._rowDefinitions.peek();
             const currentHeight = this._calcSize(rowDefinitions);
             rowDefinitions.forEach(element => {
-                element.height(element.height() + (newHeight - currentHeight) * (element.height() / currentHeight));
+                element.height(distribute(element.height(), currentHeight, newHeight, rowDefinitions.length));
             });
             this._rowDefinitions.valueHasMutated();
         }));
@@ -28076,6 +28070,15 @@ class ReportControlsDragDropHelper extends ObjectExplorerDragDropHelper {
         }
         return this._insertTableChildren(targetModel.parentModel(), draggableInfoClone, siblings.indexOf(targetModel) + isDragToBottom, weightsCells);
     }
+    _detachDraggable(insertsCopy) {
+        const parent = this._draggableParent;
+        if (!insertsCopy && parent['controls']?.().indexOf(this._draggableModel) > -1) {
+            parent.removeChilds([this._draggableModel]);
+        }
+        else {
+            parent.removeChild(this._draggableModel);
+        }
+    }
     _changeControlParent(targetModel) {
         const targetRect = targetModel.surface.rect();
         const draggableRect = this._draggableModel.surface.rect();
@@ -28113,22 +28116,22 @@ class ReportControlsDragDropHelper extends ObjectExplorerDragDropHelper {
         if (!this._target || !this._targetModel || !this._canDrop(this._target, this._targetModel)) {
             return this._draggableModel.surface;
         }
-        const canReorder = this._canReorder(this._target, this._draggable.data), isReorderingBand = BandViewModel.isReorderingBand(this._draggableModel), isDragToBottom = this.isDragToBottom(), isBandReordering = isReorderingBand && !this._isTargetContainer;
+        const canReorder = this._canReorder(this._target, this._draggable.data), isReorderingBand = BandViewModel.isReorderingBand(this._draggableModel), isTableControl = this._tableControlTypes.indexOf(this._draggableModel.controlType) !== -1, isTableTarget = this._targetModel instanceof XRTableControlViewModel || this._targetModel instanceof XRTableRowViewModel, insertsCopy = canReorder ? !isReorderingBand && isTableControl : isTableTarget, isDragToBottom = this.isDragToBottom(), isBandReordering = isReorderingBand && !this._isTargetContainer;
         if (!isBandReordering) {
-            this._draggableParent.removeChild(this._draggableModel);
+            this._detachDraggable(insertsCopy);
         }
         if (canReorder) {
             if (isReorderingBand) {
                 this._reorderBands(this._targetModel);
             }
-            else if (this._tableControlTypes.indexOf(this._draggableModel.controlType) !== -1) {
+            else if (isTableControl) {
                 this._reorderTableControls(this._targetModel, this.getSiblings(), isDragToBottom);
             }
             else {
                 this.reorderSiblings(isDragToBottom);
             }
         }
-        else if (this._targetModel instanceof XRTableControlViewModel || this._targetModel instanceof XRTableRowViewModel) {
+        else if (isTableTarget) {
             const draggableInfoClone = this._serializer.serialize(this._draggableModel);
             return this._insertTableChildren(this._targetModel, draggableInfoClone, 0);
         }
@@ -41967,7 +41970,8 @@ class ReportDesignerInitializer extends external_DevExpress_Analytics_Internal_n
             return isDesignMode && !isWizardVisible && !isDataSourceWizardVisible && !isMultiQueryDataSourceWizardVisible && !isLocalizationModeVisible && !isExpressionEditorVisible;
         });
         this._addDisposable(designerShortcutsEnabled);
-        const actions = new external_DevExpress_Analytics_Internal_namespaceObject.ActionLists(this.buildingModel.surface, this.buildingModel.selection, this.buildingModel.undoEngine, this._customizeDesignerActions(this.buildingModel, this._designerCallbacks.customizeActions, this._designerCallbacks.exitDesigner, () => this._reportcontext() && this._reportcontext().state() || this.buildingModel.state, this._designerCallbacks), designerShortcutsEnabled, reportCopyPasteStrategy(this._designerCallbacks.componentAdded), this.buildingModel.zoomStep, _ => !this.buildingModel.canAddItems());
+        const isDragOrResizeInProgress = () => external_DevExpress_Analytics_Internal_namespaceObject.DragDropHandler.started() || external_DevExpress_Analytics_Internal_namespaceObject.Resizable.inProcess;
+        const actions = new external_DevExpress_Analytics_Internal_namespaceObject.ActionLists(this.buildingModel.surface, this.buildingModel.selection, this.buildingModel.undoEngine, this._customizeDesignerActions(this.buildingModel, this._designerCallbacks.customizeActions, this._designerCallbacks.exitDesigner, () => this._reportcontext() && this._reportcontext().state() || this.buildingModel.state, this._designerCallbacks), () => designerShortcutsEnabled() && !isDragOrResizeInProgress(), reportCopyPasteStrategy(this._designerCallbacks.componentAdded), this.buildingModel.zoomStep, _ => !this.buildingModel.canAddItems());
         this.addElement('actionStorage', () => (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)({}, this._createActionsStorage(actions.menuItems), this._createActionsStorage(actions.toolbarItems)));
         return actions;
     }) {
@@ -42859,6 +42863,8 @@ class JSReportDesignerBinding extends external_DevExpress_Analytics_Internal_nam
     applyBindings(element) {
         const _$element = (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(element);
         _$element.addClass('dx-designer');
+        if (!element.hasAttribute('tabindex'))
+            _$element.attr('tabindex', '-1');
         this._createDisposeFunction(element);
         if (this._options.undoEngine) {
             this._applyBindings(this._options, _$element);
@@ -43406,6 +43412,9 @@ var external_DevExpress_registerComponent_default = /*#__PURE__*/__webpack_requi
 ;// external "DevExpress.ui.dxButton"
 const external_DevExpress_ui_dxButton_namespaceObject = DevExpress.ui.dxButton;
 var external_DevExpress_ui_dxButton_default = /*#__PURE__*/__webpack_require__.n(external_DevExpress_ui_dxButton_namespaceObject);
+;// external "DevExpress.ui.dxSelectBox"
+const external_DevExpress_ui_dxSelectBox_namespaceObject = DevExpress.ui.dxSelectBox;
+var external_DevExpress_ui_dxSelectBox_default = /*#__PURE__*/__webpack_require__.n(external_DevExpress_ui_dxSelectBox_namespaceObject);
 ;// ./dist/designer/internal/scripting/_eventdropdowneditor.js
 
 

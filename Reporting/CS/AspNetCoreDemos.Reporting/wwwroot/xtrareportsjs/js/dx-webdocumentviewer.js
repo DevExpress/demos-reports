@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress HTML/JS Reporting (js\dx-webdocumentviewer.js)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -235,6 +235,7 @@ __webpack_require__.d(reporting_viewer_namespaceObject, {
   PreviewBricksKeyboardHelper: () => (PreviewBricksKeyboardHelper),
   PreviewEditingFieldsKeyboardHelper: () => (PreviewEditingFieldsKeyboardHelper),
   PreviewElements: () => (PreviewElements),
+  ProgressBarKeyboardHelper: () => (ProgressBarKeyboardHelper),
   ReportHolder: () => (ReportHolder),
   ReportPreview: () => (ReportPreview),
   SearchKeyboardHelper: () => (SearchKeyboardHelper),
@@ -1011,7 +1012,7 @@ class EventGenerator {
 ;// external "DevExpress.Analytics.Internal.dxversions"
 const external_DevExpress_Analytics_Internal_dxversions_namespaceObject = DevExpress.Analytics.Internal.dxversions;
 ;// ./dist/dx-reporting-version.js
-const version = '26.1.6';
+const version = '26.1.7';
 
 ;// ./dist/common/versions.js
 
@@ -1410,6 +1411,7 @@ const docxExportDocumentOptionsSerializationInfo = [
 
 
 
+
 const pageBorderColor = { propertyName: 'pageBorderColor', modelName: '@PageBorderColor', from: external_DevExpress_Analytics_Utils_namespaceObject.colorFromString, toJsonObject: external_DevExpress_Analytics_Utils_namespaceObject.colorToString, displayName: 'Page Border Color', localizationId: 'DevExpress.XtraPrinting.HtmlExportOptionsBase.PageBorderColor', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('customColorEditor'), defaultVal: 'Black' };
 const pageBorderWidth = { propertyName: 'pageBorderWidth', modelName: '@PageBorderWidth', displayName: 'Page Border Width', localizationId: 'DevExpress.XtraPrinting.HtmlExportOptionsBase.PageBorderWidth', from: external_DevExpress_Analytics_Utils_namespaceObject.floatFromModel, editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('numeric'), defaultVal: 1 };
 const pageRange = { propertyName: 'pageRange', modelName: '@PageRange', displayName: 'Page Range', localizationId: 'DevExpress.XtraPrinting.HtmlExportOptionsBase.PageRange', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('text'), defaultVal: '' };
@@ -1441,7 +1443,7 @@ const docxDocumentOptions = {
 const removeSecondarySymbols = { propertyName: 'removeSecondarySymbols', modelName: '@RemoveSecondarySymbols', displayName: 'Remove Secondary Symbols', localizationId: 'DevExpress.XtraPrinting.HtmlExportOptionsBase.RemoveSecondarySymbols', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('bool'), from: external_DevExpress_Analytics_Utils_namespaceObject.parseBool, defaultVal: false };
 const characterSet = {
     propertyName: 'characterSet', modelName: '@CharacterSet', displayName: 'Character Set', localizationId: 'DevExpress.XtraPrinting.HtmlExportOptionsBase.CharacterSet', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('combobox'), defaultVal: 'utf-8',
-    valuesArray: [{ value: 'windows-1256', displayValue: 'Arabic (Windows)' }, { value: 'iso-8859-4', displayValue: 'Baltic (ISO)' }, { value: 'windows-1257', displayValue: 'Baltic (Windows)' }, { value: 'iso-8859-2', displayValue: 'Central European (ISO)' }, { value: 'windows-1250', displayValue: 'Central European (Windows)' }, { value: 'iso-8859-5', displayValue: 'Cyrillic (ISO)' }, { value: 'koi8-r', displayValue: 'Cyrillic (KOI8-r)' }, { value: 'windows-1251', displayValue: 'Cyrillic (Windows)' }, { value: 'iso-8859-15', displayValue: 'Latin 9 (ISO)' }, { value: 'utf-7', displayValue: 'Unicode (UTF-7)' }, { value: 'utf-8', displayValue: 'Unicode (UTF-8)' }, { value: 'iso-8859-1', displayValue: 'Western European (ISO)' }, { value: 'windows-1252', displayValue: 'Western European (Windows)' }]
+    valuesArray: [{ value: 'windows-1256', displayValue: 'Arabic (Windows)' }, { value: 'iso-8859-4', displayValue: 'Baltic (ISO)' }, { value: 'windows-1257', displayValue: 'Baltic (Windows)' }, { value: 'iso-8859-2', displayValue: 'Central European (ISO)' }, { value: 'windows-1250', displayValue: 'Central European (Windows)' }, { value: 'iso-8859-5', displayValue: 'Cyrillic (ISO)' }, { value: 'koi8-r', displayValue: 'Cyrillic (KOI8-R)' }, { value: 'windows-1251', displayValue: 'Cyrillic (Windows)' }, { value: 'iso-8859-15', displayValue: 'Latin 9 (ISO)' }, { value: 'utf-7', displayValue: 'Unicode (UTF-7)' }, { value: 'utf-8', displayValue: 'Unicode (UTF-8)' }, { value: 'iso-8859-1', displayValue: 'Western European (ISO)' }, { value: 'windows-1252', displayValue: 'Western European (Windows)' }]
 };
 function getExportModeValues(format = 'Html', preview, merged) {
     const singleFile = { value: 'SingleFile', displayValue: 'Single File', localizationId: (0,external_DevExpress_Analytics_Internal_namespaceObject.formatUnicorn)('DevExpress.XtraPrinting.{0}ExportMode.SingleFile', format) };
@@ -1508,16 +1510,21 @@ const xlsTextExportMode = {
 };
 const csvTextSeparator = { propertyName: 'separator', modelName: '@Separator', defaultVal: '', displayName: 'Separator', localizationId: 'DevExpress.XtraPrinting.TextExportOptionsBase.Separator', descriptionLocalizationId: 'DevExpress.XtraPrinting.CsvExportOptions.Separator.Description', editor: editorTemplates.csvSeparator };
 const useCustomSeparator = { propertyName: 'useCustomSeparator', displayName: 'Use Custom Separator', localizationId: 'DevExpress.XtraPrinting.CsvExportOptions.UseCustomSeparator', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('bool') };
+const defaultEncodingTypeValue = {
+    value: 'Default',
+    get displayValue() { return cultureInfo['defaultEncodingName'] || 'Default'; },
+    get localizationId() { return cultureInfo['defaultEncodingName'] ? cultureInfo['defaultEncodingLocalizationId'] : 'DevExpress.XtraPrinting.EncodingType.Default'; }
+};
 const textEncodingType = {
     propertyName: 'encodingType', modelName: '@EncodingType', displayName: 'Encoding', localizationId: 'DevExpress.XtraPrinting.TextExportOptionsBase.Encoding', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('combobox'), defaultVal: 'Default', from: external_DevExpress_Analytics_Utils_namespaceObject.fromEnum,
     valuesArray: [
-        { value: 'Default', displayValue: 'Windows-1252', localizationId: 'DevExpress.XtraPrinting.EncodingType.Default' },
-        { value: 'ASCII', displayValue: 'us-ascii', localizationId: 'DevExpress.XtraPrinting.EncodingType.ASCII' },
-        { value: 'Unicode', displayValue: 'utf-16', localizationId: 'DevExpress.XtraPrinting.EncodingType.Unicode' },
-        { value: 'BigEndianUnicode', displayValue: 'utf-16BE', localizationId: 'DevExpress.XtraPrinting.EncodingType.BigEndianUnicode' },
-        { value: 'UTF7', displayValue: 'utf-7', localizationId: 'DevExpress.XtraPrinting.EncodingType.UTF7' },
-        { value: 'UTF8', displayValue: 'utf-8', localizationId: 'DevExpress.XtraPrinting.EncodingType.UTF8' },
-        { value: 'UTF32', displayValue: 'utf-32', localizationId: 'DevExpress.XtraPrinting.EncodingType.UTF32' }
+        defaultEncodingTypeValue,
+        { value: 'ASCII', displayValue: 'US-ASCII', localizationId: 'DevExpress.XtraPrinting.EncodingType.ASCII' },
+        { value: 'Unicode', displayValue: 'Unicode', localizationId: 'DevExpress.XtraPrinting.EncodingType.Unicode' },
+        { value: 'BigEndianUnicode', displayValue: 'Unicode (Big-Endian)', localizationId: 'DevExpress.XtraPrinting.EncodingType.BigEndianUnicode' },
+        { value: 'UTF7', displayValue: 'Unicode (UTF-7)', localizationId: 'DevExpress.XtraPrinting.EncodingType.UTF7' },
+        { value: 'UTF8', displayValue: 'Unicode (UTF-8 with BOM)', localizationId: 'DevExpress.XtraPrinting.EncodingType.UTF8' },
+        { value: 'UTF32', displayValue: 'Unicode (UTF-32)', localizationId: 'DevExpress.XtraPrinting.EncodingType.UTF32' }
     ]
 };
 const xlsExportHyperlinks = {
@@ -4301,6 +4308,7 @@ const imageAlignment = {
     ]
 };
 class EditingField extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
+    deferredUpdateViewModel() { return false; }
     constructor(model, index, htmlProvider) {
         super();
         this._needToUseHtml = false;
@@ -6574,6 +6582,18 @@ class PreviewHandlersHelper {
     }
 }
 
+;// ./dist/viewer/accessibility/_progressBarKeyboardHelper.js
+
+class ProgressBarKeyboardHelper extends external_DevExpress_Analytics_Internal_namespaceObject.ListKeyboardHelper {
+    itemHandleEnterKey(e, index) {
+        this.controlElements[index].element.click();
+        return true;
+    }
+    itemHandleSpaceKey(e, index) {
+        return this.itemHandleEnterKey(e, index);
+    }
+}
+
 ;// ./dist/viewer/internal/_progressViewModel.js
 var _progressViewModel_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -6584,13 +6604,14 @@ var _progressViewModel_decorate = (undefined && undefined.__decorate) || functio
 
 
 
+
 class ProgressViewModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     deferredUpdateViewModel() { return false; }
     constructor(enableKeyboardSupport) {
         super();
         this._cancelExportRequests = {};
         if (enableKeyboardSupport) {
-            this.progressBarAccessibility = new external_DevExpress_Analytics_Internal_namespaceObject.ListKeyboardHelper();
+            this.progressBarAccessibility = new ProgressBarKeyboardHelper();
             this._disposables.push(this.progressBarAccessibility);
         }
     }
@@ -6633,10 +6654,6 @@ class ProgressViewModel extends external_DevExpress_Analytics_Serializer_Native_
         this._lastOperationDeferred && this._lastOperationDeferred.reject();
     }
     startProgress(startOperationId, onStop, operationIdPromise) {
-        if (this.progressBarAccessibility) {
-            this.progressBarAccessibility.dispose();
-            this.progressBarAccessibility = new external_DevExpress_Analytics_Internal_namespaceObject.ListKeyboardHelper();
-        }
         if (this.inProgress) {
             this.cancelAction();
             this._rejectLastOperationDeferred();
@@ -7947,6 +7964,8 @@ class ReportPreview extends ReportHolder {
             if (!response) {
                 return;
             }
+            if (response.cultureInfoList)
+                (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)(true, cultureInfo, response.cultureInfoList);
             this.signatures = (response.signatures || []).map(x => {
                 const fields = [];
                 let image = null;
@@ -13430,7 +13449,7 @@ class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_n
             hideSubmenuOnMouseLeave: false,
             onItemClick(e) {
                 e.event?.stopPropagation();
-                if (!e.itemData || !e.itemData['key'] || that.loading)
+                if (!e.itemData || !e.itemData['key'] || that.loading || getDisabled())
                     return;
                 const itemKey = e.itemData['key'];
                 that.selectedTarget = TextSourceTarget.Selection;
@@ -13538,6 +13557,7 @@ class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_n
                     e.itemElement?.setAttribute?.('aria-label', 'AI Menu');
                 }
             },
+            disabled: reportPreview.documentBuilding,
             visible: AIServicesEnabled()
         };
         window.addEventListener('resize', that.resizeResultArea);
@@ -13546,6 +13566,9 @@ class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_n
             this.dispose();
         }), reportPreview.events.on('documentBuildingChanged', (args) => {
             this.tabInfo.visible = tabInfoVisible();
+            this.smartTagAIMenu = { ...this.smartTagAIMenu, disabled: reportPreview.documentBuilding };
+            if (this._currentPage)
+                this._currentPage.smartTagAIMenu = this.smartTagAIMenu;
             this.pagesListDataSource = [];
             if (!args.newValue && args.oldValue && this.reportPreview.pageIndex !== -1) {
                 this.reportPreview.pages.forEach(page => {
@@ -13793,6 +13816,8 @@ class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_n
         this.progressBar.startProgress(this.reportPreview.documentId, (documentId) => this.cancelDocumentTranslation());
     }
     async translateDocument(language) {
+        if (this.reportPreview.documentBuilding)
+            return;
         this.clearTranslatePagesDeffereds();
         this.startProgressBar();
         const documentId = this.reportPreview.documentId;
@@ -13840,7 +13865,7 @@ class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_n
     }
     async translateDocumentPage(brickIndexes, pageIndex, language, aiCustomDocumentStorageId, prevResponse, currentChunkPosition) {
         const page = this.reportPreview.pages[pageIndex];
-        if (!page)
+        if (!page || this.reportPreview.documentBuilding)
             return;
         const documentId = this.reportPreview.documentId;
         const translatePageDeferred = new external_DevExpress_Analytics_Internal_namespaceObject.DxDeferred();
@@ -14758,6 +14783,8 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 ];
 
 ;// ./dist/scopes/reporting-viewer.js
+
+
 
 
 

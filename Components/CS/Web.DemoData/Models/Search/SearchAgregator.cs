@@ -108,12 +108,16 @@ namespace DevExpress.Web.Demos {
 		internal static string HighlightOccurences(string text, List<string[]> requests) {
 			return HighlightOccurences(text, requests, false);
 		}
+		static readonly TimeSpan matchTimeout = TimeSpan.FromMilliseconds(100);
 		internal static string HighlightOccurences(string text, List<string[]> requests, bool combineMatches) {
 			var validRequest = new Regex("[0-9a-zA-Z]{2,}", RegexOptions.IgnoreCase);
 			foreach(var request in requests.SelectMany(r => r)) {
 				if(validRequest.IsMatch(request)) {
-					Regex re = new Regex("([a-zA-Z0-9]*" + request + "[a-zA-Z0-9]*)", RegexOptions.IgnoreCase);
-					text = re.Replace(text, "<b>$0</b>");
+					var safeRequest = Regex.Escape(request);
+					Regex re = new Regex("([a-zA-Z0-9]*" + safeRequest + "[a-zA-Z0-9]*)", RegexOptions.IgnoreCase, matchTimeout);
+					try {
+						text = re.Replace(text, "<b>$0</b>");
+					} catch(RegexMatchTimeoutException) { }
 				}
 			}
 			if(combineMatches) {

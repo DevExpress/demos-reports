@@ -19,7 +19,7 @@
             }
         </div>
         <DxFileInput Visible="@false"
-                     MaxFileSize="15000000"
+                     MaxFileSize="@MaxFileSize"
                      FilesUploading="@OnFilesUploading"
                      CssClass="dropZone-owner"
                      ExternalSelectButtonCssSelector="#dropzone-external"
@@ -34,6 +34,7 @@
     </div>
 
     @code {
+        const int MaxFileSize = 15000000;
         bool UploadComplete { get; set; } = false;
         byte[] FileBytes { get; set; }
         string FileType { get; set; }
@@ -44,11 +45,10 @@
         async Task OnFilesUploading(FilesUploadingEventArgs args) {
             UploadComplete = false;
             var file = args.Files[0];
+            var stream = file.OpenReadStream(MaxFileSize);
             FileSize = (int)file.Size;
             FileBytes = new byte[FileSize];
             FileType = file.Type;
-
-            var stream = file.OpenReadStream(file.Size);
             TotalBytesRead = 0;
             try {
                 int bytesReadAsyncCount;

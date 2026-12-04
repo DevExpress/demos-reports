@@ -2,11 +2,18 @@
     width: 100%
 }
 
-/*BeginHide*/ ::deep /*EndHide*/ .demo-chat {
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat {
     width: 100%;
     height: 400px;
 }
 
-    /*BeginHide*/ ::deep /*EndHide*/ .demo-chat .demo-chat-content > p:last-child {
+    /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-content > p:last-child {
         margin-bottom: 0;
+    }
+
+    /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-ai-label {
+        display: block;
+        width: 103px;
+        height: 20px;
+        margin-bottom: 8px;
     }

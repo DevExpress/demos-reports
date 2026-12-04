@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress HTML/JS Reporting (js\dx-reporting.d.ts)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -2839,6 +2839,7 @@ declare module DevExpress.Reporting.Designer.Internal {
         updateLevels(targetModel: DevExpress.Analytics.Elements.ElementViewModel): void;
         private _reorderBands;
         private _reorderTableControls;
+        private _detachDraggable;
         private _changeControlParent;
         constructor(_dragHelperContent?: DevExpress.Analytics.Internal.DragHelperContent, _undoEngine?: DevExpress.Analytics.Utils.UndoEngine);
         start(draggable: DevExpress.Analytics.Widgets.Internal.ITreeListItemViewModel): void;
@@ -5743,6 +5744,7 @@ declare module DevExpress.Reporting.Designer.Controls {
         displayValue: string;
         localizationId: string;
     }[];
+    export function distribute(own: number, total: number, newTotal: number, count: number): number;
     export function kindToString(kind: DevExpress.Reporting.Designer.Controls.CrossTab.CellKind): string;
     export class XRCrossTabCellViewModel extends XRControlViewModel implements ICrossTabCell {
         private parent;
@@ -8374,13 +8376,13 @@ declare module DevExpress.Reporting.Viewer.Internal {
     import PreviewPage = DevExpress.Reporting.Viewer.Internal.PreviewPage;
     import ISignatureField = DevExpress.Reporting.Viewer.Internal.ISignatureField;
     import DxPromise = DevExpress.Analytics.Internal.DxPromise;
-    import ListKeyboardHelper = DevExpress.Analytics.Internal.ListKeyboardHelper;
     import ArrayPropertyChangedEventArgs = DevExpress.Analytics.Serializer.Native.ArrayPropertyChangedEventArgs;
     import BaseRenderingModel = DevExpress.Analytics.Serializer.Native.BaseRenderingModel;
     import IViewModel = DevExpress.Analytics.Serializer.Native.IViewModel;
     import PropertyChangedEventArgs = DevExpress.Analytics.Serializer.Native.PropertyChangedEventArgs;
     import IRenderingModel = DevExpress.Analytics.Serializer.Native.IRenderingModel;
     import IDisposable = DevExpress.Analytics.Utils.IDisposable;
+    import ProgressBarKeyboardHelper = DevExpress.Reporting.Viewer.ProgressBarKeyboardHelper;
     import IElementPosition = DevExpress.Reporting.Viewer.Internal.IElementPosition;
     import ZoomAutoBy = DevExpress.Reporting.Viewer.ZoomAutoBy;
     import IJQueryWrapper = DevExpress.Analytics.Internal.IJQueryWrapper;
@@ -8555,7 +8557,7 @@ declare module DevExpress.Reporting.Viewer.Internal {
         onPropertyChanged(args: DevExpress.Analytics.Serializer.Native.PropertyChangedEventArgs<any> | DevExpress.Analytics.Serializer.Native.ArrayPropertyChangedEventArgs<any>): void;
         private _rejectLastOperationIdDeferred;
         private _rejectLastOperationDeferred;
-        progressBarAccessibility: DevExpress.Analytics.Internal.ListKeyboardHelper;
+        progressBarAccessibility: DevExpress.Reporting.Viewer.ProgressBarKeyboardHelper;
         visible: boolean;
         text: string;
         progress: number;
@@ -9440,6 +9442,9 @@ declare module DevExpress.Reporting.Viewer.Internal {
         drillDownKeys?: Array<DevExpress.Reporting.IKeyValuePair<boolean>>;
         sortingState?: Array<DevExpress.Reporting.IKeyValuePair<Array<ISortingFieldInfo>>>;
         exportOptions?: string;
+        cultureInfoList?: {
+            [key: string]: string;
+        };
         canPerformContinuousExport?: boolean;
         editingFields?: Array<DevExpress.Reporting.Viewer.Editing.IEditingFieldSerializedModel>;
         displayName?: string;
@@ -9934,6 +9939,7 @@ declare module DevExpress.Reporting.Viewer.Editing {
         htmlValue: string;
     }
     export class EditingField<T = unknown> extends BaseRenderingModel<DevExpress.Reporting.Viewer.Editing.IEditValueContainerViewModel<T>> {
+        deferredUpdateViewModel(): boolean;
         protected _fieldModel: IEditingFieldSerializedModel;
         private _needToUseHtml;
         private _index;
@@ -10009,6 +10015,7 @@ declare module DevExpress.Reporting.Viewer {
     import AccessibilityKeyboardHelperBase = DevExpress.Analytics.Internal.AccessibilityKeyboardHelperBase;
     import EditingFieldBase = DevExpress.Reporting.Viewer.Editing.EditingFieldBase;
     import PreviewPage = DevExpress.Reporting.Viewer.Internal.PreviewPage;
+    import ListKeyboardHelper = DevExpress.Analytics.Internal.ListKeyboardHelper;
     import ArrayPropertyChangedEventArgs = DevExpress.Analytics.Serializer.Native.ArrayPropertyChangedEventArgs;
     import IViewModel = DevExpress.Analytics.Serializer.Native.IViewModel;
     import PropertyChangedEventArgs = DevExpress.Analytics.Serializer.Native.PropertyChangedEventArgs;
@@ -10044,7 +10051,6 @@ declare module DevExpress.Reporting.Viewer {
     import IDocumentOperationResult = DevExpress.Reporting.Viewer.Utils.IDocumentOperationResult;
     import PreviewParametersPanelModel = DevExpress.Reporting.Viewer.Parameters.PreviewParametersPanelModel;
     import ReportHolder = DevExpress.Reporting.Viewer.ReportHolder;
-    import ListKeyboardHelper = DevExpress.Analytics.Internal.ListKeyboardHelper;
     import SearchViewModel = DevExpress.Reporting.Viewer.Internal.SearchViewModel;
     import DxDeferred = DevExpress.Analytics.Internal.DxDeferred;
     import DxXHR = DevExpress.Analytics.Internal.DxXHR;
@@ -10201,6 +10207,10 @@ declare module DevExpress.Reporting.Viewer {
         None = 1,
         WholePage = 0,
         PageWidth = -1
+    }
+    export class ProgressBarKeyboardHelper extends ListKeyboardHelper {
+        itemHandleEnterKey(e: any, index: any): boolean;
+        itemHandleSpaceKey(e: any, index: any): boolean;
     }
     export interface IReportPreviewViewModel extends IViewModel {
         rtlReport: boolean;
@@ -12371,7 +12381,9 @@ declare module DevExpress.Reporting.Designer.Utils {
         dataSerializer?: string;
     }
     export interface ICultureInfoList {
-        csvSeparator?: string;
+        csvTextSeparator?: string;
+        defaultEncodingName?: string;
+        defaultEncodingLocalizationId?: string;
         fontSet?: Array<string>;
     }
     export enum SearchBoxVisibilityMode {

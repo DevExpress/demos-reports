@@ -22,11 +22,12 @@
                  ExternalDropZoneDragOverCssClass="custom-drop-zone-hover"
                  ExternalSelectButtonCssSelector="#overviewDemoSelectButton"
                  FilesUploading="OnFilesUploading"
-                 MaxFileSize="2000000">
+                 MaxFileSize="@MaxFileSize">
     </DxFileInput>
     <DxPdfViewer CssClass="w-100 pdf-viewer" DocumentContent="DocumentContent" />
 
     @code {
+        const int MaxFileSize = 2000000;
         readonly List<string> ALLOWED_FILE_TYPES = new List<string>{ ".pdf" };
 
         DxFileInput fileInput;
@@ -43,7 +44,7 @@
         protected async Task OnFilesUploading(FilesUploadingEventArgs args) {
             using(MemoryStream stream = new MemoryStream()) {
                 IFileInputSelectedFile file = args.Files[0];
-                await file.OpenReadStream(file.Size).CopyToAsync(stream);
+                await file.OpenReadStream(MaxFileSize).CopyToAsync(stream);
 
                 DocumentContent = stream.ToArray();
                 await InvokeAsync(StateHasChanged);

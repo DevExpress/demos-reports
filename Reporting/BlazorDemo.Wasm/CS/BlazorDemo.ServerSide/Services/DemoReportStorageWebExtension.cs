@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace BlazorDemo.Services {
     public class DemoReportStorageWebExtension : DevExpress.XtraReports.Web.Extensions.ReportStorageWebExtension, IReportProviderAsync {
-        const string SessionIdCookieKey = "xrSessionId";
+        const string SessionIdCookieKey = "__Host-xrSessionId";
         static readonly object SessionIdItemKey = new object();
         public static string TempReportsFolderName => Path.Join("obj", "UserReports");
         string TempReportsFolderPath => Path.Join(webHostEnvironment.ContentRootPath, TempReportsFolderName);
@@ -36,7 +36,7 @@ namespace BlazorDemo.Services {
             context.Items[SessionIdItemKey] = newSessionId;
             context.Response.Cookies.Append(SessionIdCookieKey, newSessionId, new CookieOptions {
                 HttpOnly = true,
-                Secure = context.Request.IsHttps,
+                Secure = true,
                 SameSite = SameSiteMode.Lax,
                 IsEssential = true,
                 Path = "/"

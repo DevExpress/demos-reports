@@ -28,7 +28,8 @@
     <PackageReference Include="DevExtreme.AspNet.Data" />
     <PackageReference Include="System.Reactive" />
 	<PackageReference Include="Microsoft.Agents.AI.Workflows" />
-    <PackageReference Include="Microsoft.Agents.AI.AGUI" />
+    <PackageReference Include="AGUI.Client" />
+    <PackageReference Include="AGUI.Server" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Azure.AI.OpenAI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
@@ -39,16 +40,16 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Images.Blazor" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls" VersionOverride="26.1.6" />
-	  <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Images.Blazor" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls" VersionOverride="26.1.7" />
+	  <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.7" />
     
     
     
@@ -92,7 +93,7 @@
     <Content Remove="**" />
     <EmbeddedResource Remove="**" />
     <None Remove="**" />
-    <Compile Include="**\*.cs" Exclude="obj\**\*.cs;obj.WASM\**\*.cs;Pages\**\CodeSnippets\*.cs;DocumentMetadata\**\*.cs;wwwroot\_code\**\*.*;Controllers\**\*.cs;Utils\**\*.cs" />
+    <Compile Include="**\*.cs" Exclude="obj\**\*.cs;obj.WASM\**\*.cs;Pages\**\CodeSnippets\**\*.cs;DocumentMetadata\**\*.cs;wwwroot\_code\**\*.*;Controllers\**\*.cs;Utils\**\*.cs" />
     <Compile Include="DocumentMetadata\Components\MetadataManager.cs" />
     <Compile Include="DocumentMetadata\Components\MetadataStaticRenderer.cs" />
     <Compile Include="DocumentMetadata\DocumentMetadata.AspNetCore.cs" />
@@ -187,7 +188,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Pages\CodeSnippets\*.cs" />
+    <EmbeddedResource Include="Pages\CodeSnippets\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="DataSources\GlobalTemperatureIndex.csv">

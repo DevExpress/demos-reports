@@ -15,7 +15,6 @@ using DevExpress.AIIntegration;
 using DevExpress.AIIntegration.Chat;
 using DevExpress.Blazor.DocumentMetadata;
 using DevExpress.Blazor.RichEdit.SpellCheck;
-using Microsoft.Agents.AI;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -49,7 +48,9 @@ namespace BlazorDemo {
             });
             services.AddScoped<IChatClient>((provder) => {
                 var client = provder.GetService<AzureOpenAIClient>();
-                return client.GetChatClient(deploymentName).AsIChatClient();
+#pragma warning disable OPENAI001
+                return client.GetResponsesClient().AsIChatClient(deploymentName);
+#pragma warning restore OPENAI001
             });
 
             services.AddKeyedScoped<IChatResponseProvider>(ChatClientKeys.FunctionCallingWithGrid, (provider, key) => {
@@ -131,14 +132,6 @@ namespace BlazorDemo {
                     GetLastUserText);
             });
 
-            services.AddKeyedSingleton<AIAgent>(ChatClientKeys.WeatherAgent, (provider, key) => {
-                var chatClient = provider.GetRequiredService<IChatClient>();
-                var weatherTools = provider.GetRequiredService<WeatherAgentTools>();
-                var agentFactory = new AgentFactory(chatClient);
-
-                return agentFactory.CreateWeatherAgent(weatherTools.GetWeatherTool(), (string)key);
-            });
-
 #pragma warning disable DX0006 // AGUIChatClient requires an HttpClient instance; AsyncDownloader is not applicable
             services.AddKeyedScoped<IChatResponseProvider>(ChatClientKeys.AGUIWeather, (provider, key) => {
                 var httpClient = provider.GetRequiredService<HttpClient>();
@@ -151,7 +144,7 @@ namespace BlazorDemo {
 
             services.AddScoped<IAIExceptionHandler, AIExceptionHandler>();
             services.AddDevExpressAI();
-            services.AddSingleton<SmartFilterProvider>();
+            services.AddScoped<SmartFilterProvider>();
             services.AddDevExpressBlazor()
                     .AddSpellCheck(opts => {
                         opts.FileProvider = new EmbeddedFileProvider(Assembly.GetExecutingAssembly(), "BlazorDemo");

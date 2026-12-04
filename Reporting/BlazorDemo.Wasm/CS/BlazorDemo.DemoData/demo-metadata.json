@@ -51,6 +51,10 @@
                 {
                   "Title": "Startup.cs",
                   "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
+                },
+                {
+                  "Title": "AIGeneratedLabel.razor",
+                  "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
                 }
               ]
             },
@@ -106,8 +110,16 @@
                   "Path": "Pages\\AI\\Chat\\AI-Chat-ContentTemplate.razor.css"
                 },
                 {
+                  "Title": "MarkdownRenderHelper.cs",
+                  "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                },
+                {
                   "Title": "Startup.cs",
                   "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
+                },
+                {
+                  "Title": "AIGeneratedLabel.razor",
+                  "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
                 }
               ]
             },
@@ -154,6 +166,10 @@
                 {
                   "Title": "CSS",
                   "Path": "Pages\\AI\\Chat\\AI-Chat-FileAttachments.razor.css"
+                },
+                {
+                  "Title": "AIGeneratedLabel.razor",
+                  "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
                 }
               ]
             },
@@ -249,6 +265,10 @@
                   "Path": "Services\\ToolApprovalAIFunctions.cs"
                 },
                 {
+                  "Title": "ToolApprovalRequestBatch.cs",
+                  "Path": "Services\\ToolApprovalRequestBatch.cs"
+                },
+                {
                   "Title": "Startup.cs",
                   "Path": "Pages\\CodeSnippets\\AIIntegrationWithToolApproval.Startup.cs"
                 }
@@ -267,6 +287,10 @@
                 {
                   "Title": "CSS",
                   "Path": "Pages\\AI\\Chat\\AI-Chat-Reasoning.razor.css"
+                },
+                {
+                  "Title": "MarkdownRenderHelper.cs",
+                  "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
                 },
                 {
                   "Title": "Startup.cs",
@@ -407,6 +431,18 @@
                 {
                   "Title": "AgentFactory.cs",
                   "Path": "Agents\\AgentFactory.cs"
+                },
+                {
+                  "Title": "AGUIExtensions.cs",
+                  "Path": "Pages\\CodeSnippets\\AGUI\\AGUIExtensions.cs"
+                },
+                {
+                  "Title": "AGUIEventStreamResult.cs",
+                  "Path": "Pages\\CodeSnippets\\AGUI\\AGUIEventStreamResult.cs"
+                },
+                {
+                  "Title": "AGUIResults.cs",
+                  "Path": "Pages\\CodeSnippets\\AGUI\\AGUIResults.cs"
                 },
                 {
                   "Title": "Startup.cs",

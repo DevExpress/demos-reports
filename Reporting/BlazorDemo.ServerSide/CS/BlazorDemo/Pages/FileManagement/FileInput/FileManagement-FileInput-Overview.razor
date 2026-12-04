@@ -13,7 +13,7 @@
               ExternalSelectButtonCssSelector="#overviewDemoSelectButton"
               ExternalDropZoneCssSelector="#overviewDemoDropZone"
               ExternalDropZoneDragOverCssClass="custom-drop-zone-hover"
-              MaxFileSize="15000000"
+              MaxFileSize="@MaxFileSize"
               FilesUploading="OnFilesUploading"
               SelectedFilesChanged="@SelectedFilesChanged">
     </DxFileInput>
@@ -22,6 +22,7 @@
     </div>
 
     @code {
+        const int MaxFileSize = 15000000;
         bool UploadVisible { get; set; } = false;
 
         protected void SelectedFilesChanged(IEnumerable<UploadFileInfo> files) {
@@ -32,7 +33,7 @@
         protected async Task OnFilesUploading(FilesUploadingEventArgs args) {
             var file = args.Files[0];
             using var stream = new System.IO.MemoryStream();
-            await file.OpenReadStream(file.Size).CopyToAsync(stream);
+            await file.OpenReadStream(MaxFileSize).CopyToAsync(stream);
         }
     }
 </DemoPageSectionComponent>

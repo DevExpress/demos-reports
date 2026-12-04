@@ -38,7 +38,6 @@ namespace BlazorDemo.ServerSide {
 
             services.AddScoped<IAIExceptionHandler, AIExceptionHandler>();
             services.AddDevExpressAI();
-            services.AddAGUI();
             services.AddSingleton<IDemoVersion, DemoVersion>(x => {
                 string customVersion = Configuration.GetValue<string>("dxversion");
                 if(!string.IsNullOrEmpty(customVersion))
@@ -47,7 +46,6 @@ namespace BlazorDemo.ServerSide {
                 return new DemoVersion(new Version(dxVersion.Major, dxVersion.Minor, dxVersion.Build) + customVersion);
             });
             //services.AddSingleton(openAIClient);
-            services.AddSingleton<SmartFilterProvider>();
 
             services.AddScoped<HttpClient>(serviceProvider => serviceProvider.GetService<IHttpClientFactory>().CreateClient());
 

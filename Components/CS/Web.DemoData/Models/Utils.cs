@@ -899,7 +899,7 @@ namespace DevExpress.Web.Demos {
 			return String.Format("{0:#,0} {1}", Math.Round(amount, MidpointRounding.AwayFromZero), unit);
 		}
 		public static void PrepareSecurityProtocol() {
-			System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
+			System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.SystemDefault;
 		}
 		private static bool IsErrorPage(string demoKey) {
 			return demoKey.Equals("Error404", StringComparison.OrdinalIgnoreCase) ||

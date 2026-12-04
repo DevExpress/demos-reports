@@ -99,7 +99,7 @@ namespace BlazorDemo.Wasm {
             services.AddNotSupportedDemoServices();
 #pragma warning disable DX0006
             var client = new HttpClient() { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) };
-            builder.Services.AddScoped(sp => client);
+            builder.Services.AddSingleton(sp => client);
 #pragma warning restore DX0006
             services.AddSingleton<IDemoVersion, DemoVersion>(x => {
                 var dxVersion = new Version(AssemblyInfo.Version);

@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress Analytics (js\dx-analytics-core.js)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -907,11 +907,15 @@ const findClosestElement = (element, selector) => {
     }
     return element?.parentElement?.closest(selector);
 };
+const runningSlides = new WeakMap();
 const slideToggle = (el, duration, callback, isDown) => {
     if (typeof duration === 'undefined')
         duration = 400;
     if (typeof isDown === 'undefined')
         isDown = false;
+    const slideId = (runningSlides.get(el) || 0) + 1;
+    runningSlides.set(el, slideId);
+    el.classList.add('dxd-sliding');
     el.style.overflow = 'hidden';
     if (isDown)
         el.style.display = 'block';
@@ -926,17 +930,30 @@ const slideToggle = (el, duration, callback, isDown) => {
     const stepPaddingBottom = elPaddingBottom / duration;
     const stepMarginTop = elMarginTop / duration;
     const stepMarginBottom = elMarginBottom / duration;
-    let start;
+    if (isDown) {
+        el.style.height = '0px';
+        el.style.paddingTop = '0px';
+        el.style.paddingBottom = '0px';
+        el.style.marginTop = '0px';
+        el.style.marginBottom = '0px';
+    }
+    const maxFrameAdvance = 34;
+    let elapsed = 0;
+    let lastTimestamp;
     function step(timestamp) {
-        if (start === undefined)
-            start = timestamp;
-        const elapsed = timestamp - start;
+        if (runningSlides.get(el) !== slideId)
+            return;
+        if (lastTimestamp !== undefined)
+            elapsed += Math.min(timestamp - lastTimestamp, maxFrameAdvance);
+        lastTimestamp = timestamp;
         if (isDown) {
-            el.style.height = (stepHeight * elapsed) + 'px';
-            el.style.paddingTop = (stepPaddingTop * elapsed) + 'px';
-            el.style.paddingBottom = (stepPaddingBottom * elapsed) + 'px';
-            el.style.marginTop = (stepMarginTop * elapsed) + 'px';
-            el.style.marginBottom = (stepMarginBottom * elapsed) + 'px';
+            const progress = Math.min(elapsed / duration, 1);
+            el.style.paddingTop = (elPaddingTop * progress) + 'px';
+            el.style.paddingBottom = (elPaddingBottom * progress) + 'px';
+            el.style.marginTop = (elMarginTop * progress) + 'px';
+            el.style.marginBottom = (elMarginBottom * progress) + 'px';
+            const contentHeight = el.scrollHeight - parseFloat(el.style.paddingTop) - parseFloat(el.style.paddingBottom);
+            el.style.height = (contentHeight * progress) + 'px';
         }
         else {
             el.style.height = elHeight - (stepHeight * elapsed) + 'px';
@@ -952,6 +969,7 @@ const slideToggle = (el, duration, callback, isDown) => {
             el.style.marginTop = '';
             el.style.marginBottom = '';
             el.style.overflow = '';
+            el.classList.remove('dxd-sliding');
             if (!isDown)
                 el.style.display = 'none';
             if (typeof callback === 'function')
@@ -1296,6 +1314,16 @@ const $dx = (_element) => {
             else {
                 slideToggle(element, duration, callback, false);
             }
+        },
+        slideDown: (duration = 400, callback = () => void (0)) => {
+            if (!element)
+                return;
+            slideToggle(element, duration, callback, true);
+        },
+        slideUp: (duration = 400, callback = () => void (0)) => {
+            if (!element)
+                return;
+            slideToggle(element, duration, callback, false);
         },
         isInput: () => {
             return element?.matches('input, select, textarea, button, object');
@@ -2022,7 +2050,7 @@ var KeyboardCodesEnum;
 ;// ./dist/core/tools/_keyboardHelper.js
 
 
-
+const DESIGNER_ROOT_SELECTOR = '.dx-designer';
 class KeyboardHelperBase extends Disposable {
     _processShortcut(map, e, index) {
         const method = map[KeyboardCodesEnum[e.keyCode]];
@@ -2110,6 +2138,16 @@ class KeyDownHandlersManager extends Disposable {
     get _activeHandler() {
         return this._handlers.length > 0 ? this._handlers[this._handlers.length - 1] : null;
     }
+    _getRoot(element) {
+        return element instanceof Element ? element.closest(DESIGNER_ROOT_SELECTOR) : null;
+    }
+    _getTargetRoot(target) {
+        const root = this._getRoot(target);
+        if (root || !(target instanceof Element) || target === document.body || target === document.documentElement)
+            return root;
+        const nestedRoots = target.querySelectorAll(DESIGNER_ROOT_SELECTOR);
+        return nestedRoots.length === 1 ? nestedRoots[0] : null;
+    }
     _removeHandler(handler, eventName) {
         const index = this._handlers.indexOf(handler);
         if (index < 0)
@@ -2136,8 +2174,8 @@ class KeyDownHandlersManager extends Disposable {
         if (this._activeHandler)
             this._targetElement.removeEventListener(eventName, this._activeHandler);
         const _handler = (e) => {
-            if ($dx(this._targetElement).closest('.dx-designer').length > 0 ||
-                $dx(e.target).closest('.dx-designer').length > 0 ||
+            if (!!this._getRoot(this._targetElement) ||
+                !!this._getTargetRoot(e.target) ||
                 e.target === document.body)
                 handler(e);
         };
@@ -4714,6 +4752,7 @@ class DragDropHandler extends Disposable {
             controlSurface.rect({ left, top, width, height });
             control.normalizePaddings?.();
             this.selection.initialize(controlSurface);
+            this.selection.resetTabPanelFocus?.();
         }
     }
     recalculateSize(size) {
@@ -5043,7 +5082,7 @@ class WizardDragDropHandler extends DragDropHandler {
 ;// external "DevExpress.VERSION"
 const external_DevExpress_VERSION_namespaceObject = DevExpress.VERSION;
 ;// ./dist/analytics-version.js
-const version = '26.1.6';
+const version = '26.1.7';
 
 ;// ./dist/core/internal/dxtTemplate.js
 function dxtTemplate() {
@@ -7039,10 +7078,10 @@ external_ko_namespaceObject.bindingHandlers['resizable'] = {
     init: function (element, valueAccessor, allBindings, viewModel, bindingContext) {
         const values = valueAccessor();
         const $element = $dx(element), $parent = $element.closest('.dx-designer'), resizableDirections = { 'north': 'n', 'east': 'e', 'south': 's', 'west': 'w' };
-        let currentDirection = null, selectedNodes = null, calculateSizes = [], absolutePosition = null;
+        let currentDirection = null, selectedNodes = null, absolutePosition = null;
         const options = extend(initializeBaseResizableOptions(valueAccessor()), {
             stop: function (event) {
-                selectedNodes.forEach((el) => {
+                const resized = selectedNodes.map((el) => {
                     const context = external_ko_namespaceObject.contextFor(el), control = context.$data, surface = context.$root.surface(), $el = $dx(el);
                     const rect = control.rect();
                     let newRect = getControlRect($el, control, surface);
@@ -7052,36 +7091,39 @@ external_ko_namespaceObject.bindingHandlers['resizable'] = {
                         width: currentDirection.indexOf(resizableDirections.east) !== -1 || currentDirection.indexOf(resizableDirections.west) !== -1 ? newRect.width : rect.width,
                         height: currentDirection.indexOf(resizableDirections.south) !== -1 || currentDirection.indexOf(resizableDirections.north) !== -1 ? newRect.height : rect.height,
                     };
-                    calculateSizes.push(() => {
-                        if (control.canSetRect && !control.canSetRect(newRect)) {
-                            if (el.dataset.originalLeftPosition && el.dataset.originalTopPosition) {
-                                $el.css('top', el.dataset.originalTopPosition);
-                                $el.css('left', el.dataset.originalLeftPosition);
-                            }
-                            if (el.dataset.originalWidth && el.dataset.originalHeight) {
-                                $el.css('width', el.dataset.originalWidth);
-                                $el.css('height', el.dataset.originalHeight);
-                            }
-                        }
-                        else {
-                            control.rect(newRect);
-                            if (JSON.stringify(rect) === JSON.stringify(newRect)) {
-                                $el.css({
-                                    left: rect.left,
-                                    top: rect.top,
-                                    width: rect.width,
-                                    height: rect.height
-                                });
-                            }
-                        }
-                        el.dataset.originalLeftPosition = void 0;
-                        el.dataset.originalTopPosition = void 0;
-                        el.dataset.originalWidth = void 0;
-                        el.dataset.originalHeight = void 0;
-                    });
+                    return { el, $el, control, rect, newRect };
                 });
-                calculateSizes.forEach(c => c());
-                calculateSizes = [];
+                const accepted = resized.filter(({ el, $el, control, newRect }) => {
+                    if (!control.canSetRect || control.canSetRect(newRect))
+                        return true;
+                    if (el.dataset.originalLeftPosition && el.dataset.originalTopPosition) {
+                        $el.css('top', el.dataset.originalTopPosition);
+                        $el.css('left', el.dataset.originalLeftPosition);
+                    }
+                    if (el.dataset.originalWidth && el.dataset.originalHeight) {
+                        $el.css('width', el.dataset.originalWidth);
+                        $el.css('height', el.dataset.originalHeight);
+                    }
+                    return false;
+                });
+                accepted.forEach(({ control, newRect }) => control.rect({ top: newRect.top, left: newRect.left }));
+                accepted.forEach(({ control, newRect }) => control.rect({ width: newRect.width, height: newRect.height }));
+                accepted.forEach(({ $el, rect, newRect }) => {
+                    if (JSON.stringify(rect) === JSON.stringify(newRect)) {
+                        $el.css({
+                            left: rect.left,
+                            top: rect.top,
+                            width: rect.width,
+                            height: rect.height
+                        });
+                    }
+                });
+                resized.forEach(({ el }) => {
+                    el.dataset.originalLeftPosition = void 0;
+                    el.dataset.originalTopPosition = void 0;
+                    el.dataset.originalWidth = void 0;
+                    el.dataset.originalHeight = void 0;
+                });
                 currentDirection = null;
                 values.stopped();
                 values.started = false;
@@ -8027,7 +8069,6 @@ class TreeListItemViewModel extends BaseRenderingModel {
                 }
                 this.visibleItemsCount = this.visibleItemsCount - splicedItems;
                 let itemsObj = this._createItemsObj(items);
-                let resorted = false;
                 const showIconsForChildItems = !this._treeListController.showIconsForChildItems || this._treeListController.showIconsForChildItems(this);
                 const showIconTemplate = this._treeListController.showIconsForChildItems && this._treeListController.showIconsForChildItems(this);
                 let _visibleItemsCount = this.visibleItemsCount;
@@ -8056,27 +8097,21 @@ class TreeListItemViewModel extends BaseRenderingModel {
                         else {
                             currentItem.item._updateVisualProperties();
                         }
-                        if (!resorted)
-                            resorted = currentItem.index !== index;
                     }
                 });
                 this.visibleItemsCount = _visibleItemsCount;
                 this._walkCallback = null;
-                if (resorted) {
-                    const index = items.reduce((acc, x, index) => {
-                        const max = Math.abs(index - (dataObj[x.data.name] ? dataObj[x.data.name].index : -1));
-                        if (!acc || acc.max < max) {
-                            return { max, index };
-                        }
-                        return acc;
-                    }, null).index;
-                    const curItem = items[index];
-                    const targetIndex = dataObj[curItem.data.name] ? dataObj[curItem.data.name].index : -1;
-                    if (index !== targetIndex) {
-                        items.splice(index, 1);
-                        items.splice(dataObj[curItem.data.name] ? dataObj[curItem.data.name].index : -1, 0, curItem);
-                        isMutated = true;
+                let isReordered = false;
+                _data.forEach((dataItem, index) => {
+                    const item = itemsObj[dataItem.name].item;
+                    if (items[index] !== item) {
+                        items[index] = item;
+                        isReordered = true;
                     }
+                });
+                if (isReordered) {
+                    this.itemsCollectionHasMutated();
+                    isMutated = true;
                 }
                 dataObj = null;
                 itemsObj = null;
@@ -8893,6 +8928,7 @@ class CombinedObject {
 
 
 
+const _selection_DESIGNER_ROOT_SELECTOR = '.dx-designer';
 class SurfaceSelection extends Disposable {
     dispose() {
         this.reset();
@@ -8918,10 +8954,21 @@ class SurfaceSelection extends Disposable {
             control.selected(true);
         }
     }
-    _resetTabPanelFocus() {
-        const isTabPanelFocused = document.activeElement && $dx(document.activeElement).closest('.dxrd-surface').length === 0;
-        if (isTabPanelFocused) {
-            _utils_blur(document.activeElement);
+    resetTabPanelFocus() {
+        const activeElement = document.activeElement;
+        const isTabPanelFocused = activeElement && $dx(activeElement).closest('.dxrd-surface').length === 0;
+        if (!isTabPanelFocused)
+            return;
+        const designerRoot = activeElement.closest?.(_selection_DESIGNER_ROOT_SELECTOR);
+        if (designerRoot) {
+            if (designerRoot !== activeElement) {
+                if (!designerRoot.hasAttribute('tabindex'))
+                    designerRoot.tabIndex = -1;
+                designerRoot.focus({ preventScroll: true });
+            }
+        }
+        else if (!activeElement.querySelector?.(_selection_DESIGNER_ROOT_SELECTOR)) {
+            _utils_blur(activeElement);
         }
     }
     constructor(ignoreMultiSelectProperties = ['name']) {
@@ -9014,7 +9061,7 @@ class SurfaceSelection extends Disposable {
             this.selectionWithCtrl(control);
             this.applySelection();
         }
-        this._resetTabPanelFocus();
+        this.resetTabPanelFocus();
     }
     selecting(event) {
         if (!this._focused()) {
@@ -9100,6 +9147,29 @@ function propertiesVisitor(target, visitor, visited = [], skip = ['surface']) {
 
 
 
+class NetArrayChanges {
+    constructor(records, takenOut) {
+        this.balance = new Map();
+        records.forEach(record => record.arrayChanges?.forEach(change => {
+            const delta = change.status === takenOut ? -1 : 1;
+            this.balance.set(change.value, (this.balance.get(change.value) ?? 0) + delta);
+        }));
+    }
+    takeAdded(items) {
+        return this.take(items, 1);
+    }
+    takeDeleted(items) {
+        return this.take(items, -1);
+    }
+    take(items, sign) {
+        return items.filter(item => {
+            if (Math.sign(this.balance.get(item) ?? 0) !== sign)
+                return false;
+            this.balance.delete(item);
+            return true;
+        });
+    }
+}
 class _LatestChangeSet {
     static Empty() {
         return new _LatestChangeSet(null, null);
@@ -9204,54 +9274,57 @@ class UndoEngine extends Disposable {
     _triggerOnDelete(items) {
         items?.forEach(item => item?.onDelete?.());
     }
-    undoChangeSet(changeSet) {
-        if (changeSet.propertyChanged) {
-            changeSet.observable(changeSet.propertyChanged.oldVal);
+    applyStep(enabled, position, direction, removeNode = false) {
+        try {
+            this._inUndoRedo = true;
+            if (!enabled)
+                return;
+            const changeSet = this._observers[position];
+            if (!changeSet)
+                return;
+            const records = Array.isArray(changeSet) ? changeSet.reverse() : [changeSet];
+            const takenOut = direction === 'undo' ? 'added' : 'deleted';
+            const netChanges = new NetArrayChanges(records, takenOut);
+            records.forEach(record => {
+                if (record.propertyChanged) {
+                    record.observable(direction === 'undo' ? record.propertyChanged.oldVal : record.propertyChanged.val);
+                }
+                else {
+                    this.applyArrayChanges(record, takenOut, netChanges);
+                }
+            });
+            if (removeNode) {
+                this._observers.splice(position, 1);
+            }
+            this._position(direction === 'undo' ? position - 1 : position);
+            this.undoEnabled(this._observers.length !== 0 && this._position() >= 0);
+            this.redoEnabled(this._position() < this._observers.length - 1);
         }
-        else {
-            const array = changeSet.observable();
-            for (let i = 0; i < changeSet.arrayChanges.length; i++) {
-                if (changeSet.arrayChanges[i].status === 'added') {
-                    const addedIndex = array.indexOf(changeSet.arrayChanges[i].value);
-                    if (addedIndex != -1) {
-                        this._triggerOnDelete(array.splice(addedIndex, 1));
-                    }
-                }
-            }
-            for (let i = 0; i < changeSet.arrayChanges.length; i++) {
-                if (changeSet.arrayChanges[i].status === 'deleted') {
-                    array.splice(changeSet.arrayChanges[i].index, 0, changeSet.arrayChanges[i].value);
-                    this._triggerOnAdd([changeSet.arrayChanges[i].value]);
-                }
-            }
-            if (external_ko_namespaceObject.isObservable(changeSet.observable)) {
-                changeSet.observable.valueHasMutated();
-            }
+        finally {
+            this._inUndoRedo = false;
         }
     }
-    redoChangeSet(changeSet) {
-        if (changeSet.propertyChanged) {
-            changeSet.observable(changeSet.propertyChanged.val);
-        }
-        else {
-            const array = changeSet.observable();
-            for (let i = 0; i < changeSet.arrayChanges.length; i++) {
-                if (changeSet.arrayChanges[i].status === 'deleted') {
-                    const index = array.indexOf(changeSet.arrayChanges[i].value);
-                    if (index === -1)
-                        continue;
-                    this._triggerOnDelete(array.splice(index, 1));
-                }
-            }
-            for (let i = 0; i < changeSet.arrayChanges.length; i++) {
-                if (changeSet.arrayChanges[i].status === 'added') {
-                    array.splice(changeSet.arrayChanges[i].index, 0, changeSet.arrayChanges[i].value);
-                    this._triggerOnAdd([changeSet.arrayChanges[i].value]);
-                }
-            }
-            if (external_ko_namespaceObject.isObservable(changeSet.observable)) {
-                changeSet.observable.valueHasMutated();
-            }
+    applyArrayChanges(changeSet, takenOut, netChanges) {
+        const array = changeSet.observable();
+        const removed = [];
+        const inserted = [];
+        changeSet.arrayChanges.forEach(change => {
+            if (change.status !== takenOut)
+                return;
+            const index = array.indexOf(change.value);
+            if (index !== -1)
+                removed.push(...array.splice(index, 1));
+        });
+        changeSet.arrayChanges.forEach(change => {
+            if (change.status === takenOut)
+                return;
+            array.splice(change.index, 0, change.value);
+            inserted.push(change.value);
+        });
+        this._triggerOnDelete(netChanges.takeDeleted(removed));
+        this._triggerOnAdd(netChanges.takeAdded(inserted));
+        if (external_ko_namespaceObject.isObservable(changeSet.observable)) {
+            changeSet.observable.valueHasMutated();
         }
     }
     _disposeChilds(target, info) {
@@ -9513,51 +9586,10 @@ class UndoEngine extends Disposable {
         this._lockedPosition(this._position());
     }
     undo(removeNode = false) {
-        try {
-            this._inUndoRedo = true;
-            if (this.undoEnabled()) {
-                const changeSet = this._observers[this._position()];
-                if (changeSet) {
-                    if (Array.isArray(changeSet)) {
-                        changeSet.reverse().forEach(item => this.undoChangeSet(item));
-                    }
-                    else {
-                        this.undoChangeSet(changeSet);
-                    }
-                    if (removeNode) {
-                        this._observers.splice(this._position(), 1);
-                    }
-                    this._position(this._position() - 1);
-                    this.undoEnabled(this._observers.length !== 0 && this._position() >= 0);
-                    this.redoEnabled(this._position() < this._observers.length - 1);
-                }
-            }
-        }
-        finally {
-            this._inUndoRedo = false;
-        }
+        this.applyStep(this.undoEnabled(), this._position(), 'undo', removeNode);
     }
     redo() {
-        try {
-            this._inUndoRedo = true;
-            if (this.redoEnabled()) {
-                const changeSet = this._observers[this._position() + 1];
-                if (changeSet) {
-                    if (Array.isArray(changeSet)) {
-                        changeSet.reverse().forEach(item => this.redoChangeSet(item));
-                    }
-                    else {
-                        this.redoChangeSet(changeSet);
-                    }
-                    this._position(this._position() + 1);
-                    this.undoEnabled(this._observers.length !== 0 && this._position() >= 0);
-                    this.redoEnabled(this._position() + 1 < this._observers.length);
-                }
-            }
-        }
-        finally {
-            this._inUndoRedo = false;
-        }
+        this.applyStep(this.redoEnabled(), this._position() + 1, 'redo');
     }
     _hasSessionChanges() {
         return this.isIngroup === 0 && this._observers.length > 0;
@@ -14045,6 +14077,12 @@ class PopupService {
         this.actions = external_ko_namespaceObject.observableArray([]);
         this.target = external_ko_namespaceObject.observable();
     }
+    onItemClick(e) {
+        const item = e?.itemData;
+        if (!item || item.itemTemplate)
+            return;
+        item.action?.(undefined);
+    }
 }
 
 ;// external "DevExpress.ui.dxTextBox"
@@ -15376,6 +15414,71 @@ function createDesigner(model, surface, controlsFactory, groups = {}, editors = 
         .addActionList()
         .addParts()
         .getModel();
+}
+
+;// ./dist/core/utils/_fieldListProvider.js
+
+class FieldListProvider {
+    _patchRequest(request, dataSources) {
+        if (!dataSources) {
+            return;
+        }
+        const dss = dataSources.peek();
+        for (let i = 0; i < dss.length; i++) {
+            if (dss[i].id === request.id && !!request.id) {
+                request.ref = undefined;
+                return;
+            }
+            if (dss[i].ref === request.ref && !!request.ref) {
+                request.id = undefined;
+                return;
+            }
+        }
+    }
+    _beforeFieldListCallback(request, items) {
+        return !!this._extenders && this._extenders.some((extender) => { return extender.beforeItemsFilled(request, items); });
+    }
+    _afterFieldListCallBack(request, items) {
+        this._extenders && this._extenders.forEach((extender) => { extender.afterItemsFilled && extender.afterItemsFilled(request, items); });
+    }
+    constructor(fieldListCallback, rootItems, extenders, rootItemsNoDragable = false) {
+        this.deferreds = [];
+        this._extenders = extenders;
+        this.getItems = (pathRequest) => {
+            const result = new DxDeferred();
+            const items = [];
+            if (this._beforeFieldListCallback(pathRequest, items)) {
+                result.resolve(items);
+            }
+            else if (rootItems && !pathRequest.fullPath) {
+                items.push.apply(items, rootItems()?.map((item) => {
+                    const _el = { name: item.id || item.ref, displayName: item.name, isList: true, specifics: item.specifics || 'ListSource', dragData: { noDragable: false } };
+                    if (rootItemsNoDragable)
+                        delete _el.dragData;
+                    return _el;
+                }) || []);
+                this._afterFieldListCallBack(pathRequest, items);
+                result.resolve(items);
+            }
+            else {
+                this._patchRequest(pathRequest, rootItems);
+                this.deferreds.push(result);
+                fieldListCallback(pathRequest).done((fields) => {
+                    items.push.apply(items, fields);
+                    this._afterFieldListCallBack(pathRequest, items);
+                    result.resolve(items);
+                })
+                    .fail((error) => result.reject(error))
+                    .always(() => this.deferreds.splice(this.deferreds.indexOf(result), 1));
+            }
+            return result.promise();
+        };
+        this.dispose = () => {
+            this.getItems = null;
+            fieldListCallback = null;
+            this.deferreds.forEach(result => result.reject());
+        };
+    }
 }
 
 ;// ./dist/core/utils/_testHelpers.js
@@ -17666,71 +17769,6 @@ function compareArrays(array1, array2) {
     return true;
 }
 
-;// ./dist/core/utils/_fieldListProvider.js
-
-class FieldListProvider {
-    _patchRequest(request, dataSources) {
-        if (!dataSources) {
-            return;
-        }
-        const dss = dataSources.peek();
-        for (let i = 0; i < dss.length; i++) {
-            if (dss[i].id === request.id && !!request.id) {
-                request.ref = undefined;
-                return;
-            }
-            if (dss[i].ref === request.ref && !!request.ref) {
-                request.id = undefined;
-                return;
-            }
-        }
-    }
-    _beforeFieldListCallback(request, items) {
-        return !!this._extenders && this._extenders.some((extender) => { return extender.beforeItemsFilled(request, items); });
-    }
-    _afterFieldListCallBack(request, items) {
-        this._extenders && this._extenders.forEach((extender) => { extender.afterItemsFilled && extender.afterItemsFilled(request, items); });
-    }
-    constructor(fieldListCallback, rootItems, extenders, rootItemsNoDragable = false) {
-        this.deferreds = [];
-        this._extenders = extenders;
-        this.getItems = (pathRequest) => {
-            const result = new DxDeferred();
-            const items = [];
-            if (this._beforeFieldListCallback(pathRequest, items)) {
-                result.resolve(items);
-            }
-            else if (rootItems && !pathRequest.fullPath) {
-                items.push.apply(items, rootItems()?.map((item) => {
-                    const _el = { name: item.id || item.ref, displayName: item.name, isList: true, specifics: item.specifics || 'ListSource', dragData: { noDragable: false } };
-                    if (rootItemsNoDragable)
-                        delete _el.dragData;
-                    return _el;
-                }) || []);
-                this._afterFieldListCallBack(pathRequest, items);
-                result.resolve(items);
-            }
-            else {
-                this._patchRequest(pathRequest, rootItems);
-                this.deferreds.push(result);
-                fieldListCallback(pathRequest).done((fields) => {
-                    items.push.apply(items, fields);
-                    this._afterFieldListCallBack(pathRequest, items);
-                    result.resolve(items);
-                })
-                    .fail((error) => result.reject(error))
-                    .always(() => this.deferreds.splice(this.deferreds.indexOf(result), 1));
-            }
-            return result.promise();
-        };
-        this.dispose = () => {
-            this.getItems = null;
-            fieldListCallback = null;
-            this.deferreds.forEach(result => result.reject());
-        };
-    }
-}
-
 ;// ./dist/core/utils/_utils.decode.js
 function base64DecodeUnicode(base64string) {
     const text = atob(base64string);
@@ -18176,8 +18214,7 @@ class ElementViewModel extends PropertyModificationModel {
                 const index = childs.indexOf(controls[i]);
                 if (index === -1)
                     continue;
-                const removedControl = childs.splice(index, 1);
-                removedControl?.[0]?.onDelete?.();
+                childs.splice(index, 1);
             }
             this['controls'].valueHasMutated();
         }
@@ -21152,12 +21189,16 @@ class OperandValueSurface extends OperandSurfaceBase {
             this.isUpdated = parent.isUpdated;
             this.dataType = parent.dataType;
         }
-        if (operator.specifics && external_ko_namespaceObject.isWritableObservable(this.specifics) && external_ko_namespaceObject.unwrap(this.specifics) !== 'enum')
+        const hasOwnSpecifics = !!operator.specifics && external_ko_namespaceObject.isWritableObservable(this.specifics);
+        if (hasOwnSpecifics && external_ko_namespaceObject.unwrap(this.specifics) !== 'enum')
             this.specifics(operator.specifics);
         this._disposables.push(this.specifics.subscribe((newVal) => {
             if (!this.isUpdated || !this.isUpdated()) {
                 operator.specifics = newVal;
                 this._updateDate(newVal);
+            }
+            else if (!hasOwnSpecifics || newVal === 'enum') {
+                operator.specifics = newVal;
             }
         }));
         this._value(operator.value);
@@ -22197,8 +22238,7 @@ addToBindingsCache('dxLoadIndicator: { visible: !allEditorsCreated() }', functio
 addToBindingsCache('visible: allEditorsCreated', function ($context, $element) { return { 'visible': function () { return $context.$data.allEditorsCreated; } }; });
 addToBindingsCache('dxPopup: { width: 250, height: \'auto\', position: $data.rtl ? { my: \'left top\', at: \'right top\', of: popupService.target, collision: \'flipfit\' } : { my: \'right top\', at: \'left top\', of: popupService.target, collision: \'flipfit\' }, container: $root.getPopupContainer($element), target: popupService.target, showTitle: false, showCloseButton: false, animation: {}, hideOnOutsideClick: true, shading: false, visible: popupService.visible }', function ($context, $element) { return { 'dxPopup': function () { return { 'width': 250, 'height': 'auto', 'position': $context.$data.rtl ? { 'my': 'left top', 'at': 'right top', 'of': $context.$data.popupService.target, 'collision': 'flipfit' } : { 'my': 'right top', 'at': 'left top', 'of': $context.$data.popupService.target, 'collision': 'flipfit' }, 'container': $context.$root.getPopupContainer($element), 'target': $context.$data.popupService.target, 'showTitle': false, 'showCloseButton': false, 'animation': {}, 'hideOnOutsideClick': true, 'shading': false, 'visible': $context.$data.popupService.visible }; } }; });
 addToBindingsCache('text: popupService.title, visible: popupService.title', function ($context, $element) { return { 'text': function () { return $context.$data.popupService.title; }, 'visible': function () { return $context.$data.popupService.title; } }; });
-addToBindingsCache('dxMenu: { wrapperAttr: { class: \'dxd-button-back-color\' }, disabled: popupService.disabled, dataSource: popupService.actions, displayExpr: \'title\', cssClass: \'dxrd-editor-menu\', orientation: \'vertical\', showFirstSubmenuMode: \'onHover\', onSubmenuShowing: function(e) { e.submenu._overlay.option(\'container\', $root.getPopupContainer($element)) } }', function ($context, $element) { return { 'dxMenu': function () { return { 'wrapperAttr': { 'class': 'dxd-button-back-color' }, 'disabled': $context.$data.popupService.disabled, 'dataSource': $context.$data.popupService.actions, 'displayExpr': 'title', 'cssClass': 'dxrd-editor-menu', 'orientation': 'vertical', 'showFirstSubmenuMode': 'onHover', 'onSubmenuShowing': function (e) { e.submenu._overlay.option('container', $context.$root.getPopupContainer($element)); } }; } }; });
-addToBindingsCache('dxclick: action', function ($context, $element) { return { 'dxclick': function () { return $context.$data.action; } }; });
+addToBindingsCache('dxMenu: { wrapperAttr: { class: \'dxd-button-back-color\' }, disabled: popupService.disabled, dataSource: popupService.actions, displayExpr: \'title\', cssClass: \'dxrd-editor-menu\', orientation: \'vertical\', showFirstSubmenuMode: \'onHover\', onItemClick: popupService.onItemClick, onSubmenuShowing: function(e) { e.submenu._overlay.option(\'container\', $root.getPopupContainer($element)) } }', function ($context, $element) { return { 'dxMenu': function () { return { 'wrapperAttr': { 'class': 'dxd-button-back-color' }, 'disabled': $context.$data.popupService.disabled, 'dataSource': $context.$data.popupService.actions, 'displayExpr': 'title', 'cssClass': 'dxrd-editor-menu', 'orientation': 'vertical', 'showFirstSubmenuMode': 'onHover', 'onItemClick': $context.$data.popupService.onItemClick, 'onSubmenuShowing': function (e) { e.submenu._overlay.option('container', $context.$root.getPopupContainer($element)); } }; } }; });
 addToBindingsCache('attr: { title: title }, text: title', function ($context, $element) { return { 'attr': function () { return { 'title': $context.$data.title }; }, 'text': function () { return $context.$data.title; } }; });
 addToBindingsCache('visible: $data.items && $data.items.length', function ($context, $element) { return { 'visible': function () { return $context.$data.items && $context.$data.items.length; } }; });
 addToBindingsCache('dxPopover: { container: getPopupContainer($element), target: target, position: \'bottom\', showCloseButton: false, onHiding: onHiding, hideOnOutsideClick: true, hideOnParentScroll: true, width: \'350px\', visible: visible }', function ($context, $element) { return { 'dxPopover': function () { return { 'container': $context.$data.getPopupContainer($element), 'target': $context.$data.target, 'position': 'bottom', 'showCloseButton': false, 'onHiding': $context.$data.onHiding, 'hideOnOutsideClick': true, 'hideOnParentScroll': true, 'width': '350px', 'visible': $context.$data.visible }; } }; });
@@ -22848,7 +22888,7 @@ SvgTemplatesEngine.addTemplates({
     'dxrd-group-actions': '<div class="dxd-back-primary2 dxrd-property-grid-actions-group"> <!-- ko if: groupActionsVisible --> <!-- ko foreach: (groupActions || []) --> <div class="dxd-border-primary dxrd-properties-grid-actions-group-content" data-bind="visible: items.some(x => !x.visible || ko.unwrap(x.visible))"> <div class="dxd-text-primary dxrd-properties-grid-action-name" data-bind="text: group"></div> <!-- ko foreach: (items || []) --> <!-- ko template: { name: $data.templateName, if: $data.templateName }  --> <!-- /ko --> <!-- ko if: !$data.templateName --> <div class="dxrd-properties-grid-action" data-bind="dxclick: function() { if($data.disabled && !$data.disabled() || !$data.disabled) { clickAction($root.editableObject()); } }, css: { \'dxrd-disabled-button\': $data.disabled && $data.disabled() }, visible: (ko.unwrap($data.visible) == undefined) || ko.unwrap($data.visible)"> <div class="dxrd-properties-grid-action-image dxd-button-back-color dxd-state-normal dxd-back-highlighted" data-bind="css: $data.imageClassName, template: {name: $data.imageTemplateName, if: !!ko.unwrap($data.imageTemplateName)}, attr: { title: $data.displayText && $data.displayText() || text }"> </div> </div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> <!-- /ko--> </div>',
     'dx-propertygrid-searchbox': '<div class="dx-property-grid-search-group dx-property-grid-search-collapsed" data-bind="css: { \'dx-property-grid-search-collapsed\': !isSearching() }"> <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-primary2 dx-button-has-text" data-bind="css: { \'dxd-state-active\': isSearching }, dxButtonWithTemplate: { onClick: switchSearchBox, icon: \'dxrd-svg-properties-search\', iconClass: \'image-search\' }, attr: { title: $root.getLocalization(\'Search\', \'ASPxReportsStringId.SearchDialog_Header\') }"> </div> <div class="dx-property-grid-search-box no-margin-right" data-bind="dxTextBox: { value: textToSearch, valueChangeEvent: \'keyup\', placeholder: searchPlaceholder(), showClearButton: true }, cacheElement: { action: function(element) { searchBox(element); } }"></div> </div>',
     'dxrd-propertiestab': '<div class="dxrd-properties-wrapper" data-bind="visible: active && visible"> <div class="dxd-text-primary dxrd-properties-sub-wrapper"> <div class="dxrd-right-panel-header"> <span data-bind="text: text"></span> </div> <!-- ko with: model --> <!-- ko if: $root.controlsStore.visible() --> <div class="dx-property-grid-header"> <div class="dx-property-grid-header-content"> <div class="dx-property-grid-sorting-actions-group" data-bind="css: { \'dx-property-grid-search-collapsed\': isSearching }"> <div class="dxrd-properties-focused-item" data-bind="dxSelectBox: { dataSource: $root.controlsStore.dataSource, value: focusedItem, displayExpr: displayExpr, dropDownOptions: { container: $root.getPopupContainer($element) }, useItemTextAsTitle: true }"></div> <div class="dx-property-grid-sorting-actions-container"> <div class="dx-property-grid-sorting-action dxd-state-normal dxd-back-highlighted dxd-back-primary2 dx-button-has-text" data-bind="css: { \'dxd-state-active dxd-state-no-hover\': !isSortingByGroups() }, dxButtonWithTemplate: { onClick: function() { $data.isSortingByGroups(false); }, icon: \'dxrd-svg-properties-sortingbyalphabet\', iconClass: \'image-sortingbyalphabet\' }"></div> <div class="dx-property-grid-sorting-action dxd-state-normal dxd-back-highlighted dxd-back-primary2 dx-button-has-text" data-bind="css: { \'dxd-state-active dxd-state-no-hover\': isSortingByGroups }, dxButtonWithTemplate: { onClick: function() { $data.isSortingByGroups(true); }, icon: \'dxrd-svg-properties-sortingbygroups\', iconClass: \'image-sortingbygroups\' }"></div> </div> </div> <!-- ko template: \'dx-propertygrid-searchbox\' --> <!-- /ko --> </div> </div> <!-- /ko --> <div class="dxrd-properties-grid dxd-border-primary" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true }"> <!-- ko template: { name: \'dxrd-group-actions\', data: { groupActions: $root.contextGroupActions, groupActionsVisible: $root.groupActionsVisible() } } --> <!-- /ko --> <!-- ko template: { name: \'dxrd-top-grid\', data: { contextActions: $root.contextActions, popularProperties: $root.popularProperties, collapsed: ko.observable(false), popularVisible: $root.popularVisible() && isSortingByGroups(), actionsGroupTitle: $root.actionsGroupTitle } } --> <!-- /ko --> <div data-bind="visible: isSortingByGroups"> <!-- ko foreach: groups --> <div class="dx-fieldset" data-bind="visible: visible"> <div class="dx-accordion" data-bind="dxdAccordion: { collapsed: collapsed }"> <div class="dxrd-group-header dx-accordion-header dxd-border-primary" data-bind="css: { \'dxrd-group-header-collapsed\': collapsed() }"> <div class="dx-collapsing-image dxrd-display-inline-block" data-bind="template: \'dxrd-svg-collapsed\', css: { \'dx-image-expanded\': !collapsed() }" ></div> <span class="dxrd-group-header-text" data-bind="text: displayName()"></span> </div> <div class="dx-accordion-content dxd-back-primary dxd-border-primary"> <!-- ko ifnot: editorsCreated --> <div class="dx-accordion-content-loading-panel"> <div data-bind="dxLoadIndicator: { visible: !editorsCreated() }"></div> </div> <!-- /ko --> <!-- ko if: $data.editorsRendered() --> <div data-bind="visible: editorsCreated"> <div class="dx-editors"> <!-- ko foreach: editors --> <!-- ko template: editorTemplate --> <!-- /ko --> <!-- ko if: ($index() === $parent.editors().length - 1 && $parent.editorsCreated(true)) --> <!-- /ko --> <!-- /ko --> </div> </div> <!-- /ko --> </div> </div> </div> <!-- /ko --> </div> <div class="dx-fieldset dxd-back-primary" data-bind="visible: !isSortingByGroups()"> <div data-bind="dxLoadIndicator: { visible: !allEditorsCreated() }"></div> <!-- ko if: $data.editorsRendered() --> <div data-bind="visible: allEditorsCreated"> <div class="dx-editors"> <!-- ko foreach: $data.getEditors() --> <!-- ko template: editorTemplate --> <!-- /ko --> <!-- ko if: ($index() === $parent._editors().length - 1 && $parent.allEditorsCreated(true)) --> <!-- /ko --> <!-- /ko --> </div> </div> <!-- /ko --> </div> <!-- ko template: \'dx-propertygrid-popupservice\' --> <!-- /ko --> <!-- ko template: { name: \'dx-propertygrid-popoverservice\', if: popover, data: popover.getViewModel() } --> <!-- /ko --> </div> <!-- /ko --> </div> </div>',
-    'dx-propertygrid-popupservice': '<div data-bind="dxPopup: { width: 250, height: \'auto\', position: $data.rtl ? { my: \'left top\', at: \'right top\', of: popupService.target, collision: \'flipfit\' } : { my: \'right top\', at: \'left top\', of: popupService.target, collision: \'flipfit\' }, container: $root.getPopupContainer($element), target: popupService.target, showTitle: false, showCloseButton: false, animation: {}, hideOnOutsideClick: true, shading: false, visible: popupService.visible }"> <div data-options="dxTemplate: { name: \'content\' }"> <div class="dxrd-editor-menu-caption dxd-text-primary" data-bind="text: popupService.title, visible: popupService.title"></div> <div class="dxd-button-back-color" data-bind="dxMenu: { wrapperAttr: { class: \'dxd-button-back-color\' }, disabled: popupService.disabled, dataSource: popupService.actions, displayExpr: \'title\', cssClass: \'dxrd-editor-menu\', orientation: \'vertical\', showFirstSubmenuMode: \'onHover\', onSubmenuShowing: function(e) { e.submenu._overlay.option(\'container\', $root.getPopupContainer($element)) } }"> <div class="dxrd-editor-menu-item dxd-back-highlighted dxd-state-normal" data-options="dxTemplate: { name: \'item\' }"> <!-- ko if: $data.itemTemplate --> <!-- ko template: $data.itemTemplate --> <!--/ko--> <!--/ko--> <!-- ko ifnot: $data.itemTemplate --> <div data-bind="dxclick: action"> <span class="dxd-text-primary dx-menu-item-text" data-bind="attr: { title: title }, text: title"></span> <div class="dx-menu-item-popout-container" data-bind="visible: $data.items && $data.items.length"> <div class="dx-menu-item-popout"></div> </div> <!--ko if: $data.innerTemplate--> <!--ko template: $data.innerTemplate--> <!--/ko--> <!--/ko--> </div> <!--/ko--> </div> </div> </div> </div>',
+    'dx-propertygrid-popupservice': '<div data-bind="dxPopup: { width: 250, height: \'auto\', position: $data.rtl ? { my: \'left top\', at: \'right top\', of: popupService.target, collision: \'flipfit\' } : { my: \'right top\', at: \'left top\', of: popupService.target, collision: \'flipfit\' }, container: $root.getPopupContainer($element), target: popupService.target, showTitle: false, showCloseButton: false, animation: {}, hideOnOutsideClick: true, shading: false, visible: popupService.visible }"> <div data-options="dxTemplate: { name: \'content\' }"> <div class="dxrd-editor-menu-caption dxd-text-primary" data-bind="text: popupService.title, visible: popupService.title"></div> <div class="dxd-button-back-color" data-bind="dxMenu: { wrapperAttr: { class: \'dxd-button-back-color\' }, disabled: popupService.disabled, dataSource: popupService.actions, displayExpr: \'title\', cssClass: \'dxrd-editor-menu\', orientation: \'vertical\', showFirstSubmenuMode: \'onHover\', onItemClick: popupService.onItemClick, onSubmenuShowing: function(e) { e.submenu._overlay.option(\'container\', $root.getPopupContainer($element)) } }"> <div class="dxrd-editor-menu-item dxd-back-highlighted dxd-state-normal" data-options="dxTemplate: { name: \'item\' }"> <!-- ko if: $data.itemTemplate --> <!-- ko template: $data.itemTemplate --> <!--/ko--> <!--/ko--> <!-- ko ifnot: $data.itemTemplate --> <div> <span class="dxd-text-primary dx-menu-item-text" data-bind="attr: { title: title }, text: title"></span> <div class="dx-menu-item-popout-container" data-bind="visible: $data.items && $data.items.length"> <div class="dx-menu-item-popout"></div> </div> <!--ko if: $data.innerTemplate--> <!--ko template: $data.innerTemplate--> <!--/ko--> <!--/ko--> </div> <!--/ko--> </div> </div> </div> </div>',
     'dx-propertygrid-popoverservice': '<div data-bind="dxPopover: { container: getPopupContainer($element), target: target, position: \'bottom\', showCloseButton: false, onHiding: onHiding, hideOnOutsideClick: true, hideOnParentScroll: true, width: \'350px\', visible: visible }"> <div class="propertygrid-editor-description-popover-content"> <span data-bind="text: data"></span> </div> </div>',
     'dx-right-panel-lightweight': '<!-- ko with: tabPanel.getViewModel() --> <div class="dxrd-right-panel dx-shadow dx-shadow-right dxd-border-secondary dxd-property-grid-group-header-back-color dxd-back-primary2" data-bind="styleunit: { width: contentElement.width }, css: class, resizable: getResizableOptions($element, 1, $root.calculateWithZoomFactor(325))"> <!-- ko foreach: tabs --> <!-- ko lazy: { template: $data.template } --> <!-- /ko --> <!-- /ko --> </div> <!-- /ko -->',
     'dxrd-right-panel-template-base': '<div class="dx-shadow dx-shadow-right dxd-border-secondary dxrd-tab-panel-wrapper" data-bind="styleunit: { width: width }, css: class, dxMutationObserver: keyboardHelper"> <div class="dxrd-right-tabs dxd-side-panel-tabs-back-color dxd-back-contrast" data-bind="css: tabsElement.class"> <!-- ko foreach: $data.tabs --> <div role="button" class="dxrd-tab-item dx-accessibility-rightpanel-button dxd-side-panel-tab-back-color dxd-back-highlighted dx-accessibility-focus-border-accented" data-bind="dxAction: { action: function(s) { $data.click(); }}, css: css.class, attr: { title: text, \'aria-label\': text, \'aria-expanded\': !collapsed && active ? \'true\' : \'false\' }, visible: visible"> <div class="dxrd-image-padding" data-bind="css: image.class, template: {name: image.templateName, if: !!ko.unwrap($data.image.templateName)}"> </div> </div> <!-- /ko --> </div> <div class="dxrd-right-panel dxd-property-grid-group-header-back-color dxd-back-primary2" data-bind="styleunit: { width: contentElement.width }, css: contentElement.class, resizable: getResizableOptions($element, 50, 396)"> <!-- ko foreach: $data.tabs --> <!-- ko lazy: { template: $data.template } --> <!-- /ko --> <!-- /ko --> </div> </div>',
@@ -22998,17 +23038,21 @@ function InitAccordion(element, options) {
     };
     external_DevExpress_events_namespaceObject.on(accordionButton, 'dxclick', onClickEvent);
     getCollapsed() ? $accordionContent.hide() : $accordionContent.show();
+    const applyCollapsedState = () => {
+        if (getCollapsed())
+            $accordionContent.slideUp(options.timeout, () => scrollUpdateCallback());
+        else
+            $accordionContent.slideDown(options.timeout, () => scrollUpdateCallback());
+    };
     if (koUtils.isSubscribable(options.collapsed)) {
-        const subscription = options.collapsed.subscribe((newVal) => {
-            $accordionContent.slideToggle(options.timeout, () => scrollUpdateCallback());
-        });
+        const subscription = options.collapsed.subscribe(() => applyCollapsedState());
         return () => {
             external_DevExpress_events_namespaceObject.off(accordionButton, 'dxclick', onClickEvent);
             subscription.dispose();
         };
     }
     else if (options['setCollapsedChangedEvent']) {
-        const dispose = options.setCollapsedChangedEvent(() => $accordionContent.slideToggle(options.timeout, () => scrollUpdateCallback()));
+        const dispose = options.setCollapsedChangedEvent(() => applyCollapsedState());
         return () => {
             external_DevExpress_events_namespaceObject.off(accordionButton, 'dxclick', onClickEvent);
             dispose();
@@ -23528,6 +23572,7 @@ class ExpressionEditor extends CriteriaEditorBase {
             }
             this.initDisplayValue();
         }));
+        this._disposables.push(this.editorContainer.subscribe((editor) => this._validateEditorValue(editor)));
         const fieldName = external_ko_namespaceObject.computed(() => { return this.koOptions() && this.koOptions().fieldName && this.koOptions().fieldName(); });
         this._disposables.push(this.fieldListProvider = createExpressionEditorFieldListProvider(fieldListProvider, fieldName));
         this.disabled = disabled;
@@ -23597,6 +23642,13 @@ class ExpressionEditor extends CriteriaEditorBase {
         if (!this.aceAvailable) {
             this.validate(this.value());
         }
+        else {
+            this._validateEditorValue();
+        }
+    }
+    _validateEditorValue(editor = this.editorContainer()) {
+        const session = editor?.getSession();
+        session && this.additionalOptions.onChange(session);
     }
     getEditorContext() {
         const context = {

@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress Analytics (js\dx-analytics-core.d.ts)
-* Version:  26.1.6
-* Build date: Oct 17, 2026
+* Version:  26.1.7
+* Build date: Dec 1, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -554,8 +554,8 @@ declare module DevExpress.Analytics.Utils {
         private visitProperties;
         private _triggerOnAdd;
         private _triggerOnDelete;
-        private undoChangeSet;
-        private redoChangeSet;
+        private applyStep;
+        private applyArrayChanges;
         private _disposeChilds;
         private _createDisposeFunction;
         private _callDisposeFunction;
@@ -1069,6 +1069,8 @@ declare module DevExpress.Analytics.Internal {
         children: (selector?: string) => DevExpress.Analytics.Internal.IJQueryWrapper;
         closest: (selector: string) => DevExpress.Analytics.Internal.IJQueryWrapper;
         slideToggle: (duration: number, callback: () => void) => void;
+        slideDown: (duration: number, callback: () => void) => void;
+        slideUp: (duration: number, callback: () => void) => void;
         removeClass: (className: string) => DevExpress.Analytics.Internal.IJQueryWrapper;
         addClass: (className: string) => DevExpress.Analytics.Internal.IJQueryWrapper;
         removeAttr: (attributeName: string) => DevExpress.Analytics.Internal.IJQueryWrapper;
@@ -1433,7 +1435,7 @@ declare module DevExpress.Analytics.Internal {
         private _selectedControlsInner;
         private _removeFromSelection;
         private _setFocused;
-        private _resetTabPanelFocus;
+        resetTabPanelFocus(): void;
         constructor(ignoreMultiSelectProperties?: string[]);
         focused: ko.PureComputed<DevExpress.Analytics.Internal.ISelectionTarget<string>>;
         get selectedItems(): DevExpress.Analytics.Internal.ISelectionTarget<string>[];
@@ -1720,6 +1722,8 @@ declare module DevExpress.Analytics.Internal {
         private _handlers;
         private _targetElement;
         private get _activeHandler();
+        private _getRoot;
+        private _getTargetRoot;
         _removeHandler(handler: (e: Event) => void, eventName: string): void;
         dispose(): void;
         constructor(targetElement: HTMLElement | Window);
@@ -2039,6 +2043,9 @@ declare module DevExpress.Analytics.Internal {
         disabled: ko.Observable<boolean>;
         actions: ko.ObservableArray<DevExpress.Analytics.Internal.IModelAction>;
         target: ko.Observable<any>;
+        onItemClick(e: {
+            itemData?: DevExpress.Analytics.Internal.IModelAction;
+        }): void;
     }
     export interface IEditorAddon {
         templateName: string;
@@ -2546,7 +2553,7 @@ declare module DevExpress.Analytics.Internal {
         createViewModel(): IActionListViewModel;
         _registerAction(container: Array<DevExpress.Analytics.Utils.IAction>, action: DevExpress.Analytics.Utils.IAction): void;
         private _keyboardHelper;
-        constructor(surfaceContext: ko.Observable<DevExpress.Analytics.Elements.ISurfaceContext> | ko.Computed<DevExpress.Analytics.Elements.ISurfaceContext>, selection: DevExpress.Analytics.Internal.ISelectionProvider, undoEngine: ko.Observable<DevExpress.Analytics.Utils.UndoEngine> | ko.Computed<DevExpress.Analytics.Utils.UndoEngine>, customizeActions?: (actions: DevExpress.Analytics.Utils.IAction[]) => void, enabled?: ko.Observable<boolean> | ko.Computed<boolean>, copyPasteStrategy?: DevExpress.Analytics.Internal.ICopyPasteStrategy, zoomStep?: ko.Observable<number> | ko.Computed<number>, isLocked?: (item: any) => boolean);
+        constructor(surfaceContext: ko.Observable<DevExpress.Analytics.Elements.ISurfaceContext> | ko.Computed<DevExpress.Analytics.Elements.ISurfaceContext>, selection: DevExpress.Analytics.Internal.ISelectionProvider, undoEngine: ko.Observable<DevExpress.Analytics.Utils.UndoEngine> | ko.Computed<DevExpress.Analytics.Utils.UndoEngine>, customizeActions?: (actions: DevExpress.Analytics.Utils.IAction[]) => void, enabled?: () => boolean, copyPasteStrategy?: DevExpress.Analytics.Internal.ICopyPasteStrategy, zoomStep?: ko.Observable<number> | ko.Computed<number>, isLocked?: (item: any) => boolean);
         processShortcut(e: KeyboardEvent): void;
         getActions(): DevExpress.Analytics.Utils.IAction[];
         menuItems: DevExpress.Analytics.Utils.IAction[];
@@ -5526,6 +5533,7 @@ declare module DevExpress.Analytics.Widgets {
         initDisplayValue(): void;
         getValue(): string;
         setCriteriaValue(value: string): void;
+        private _validateEditorValue;
         getEditorContext(): DevExpress.Analytics.Widgets.Internal.ICriteriaEditorContext;
         validate: (value: any, sender?: any) => boolean;
         getPopupContainer: typeof DevExpress.Analytics.Internal.getParentContainer;
@@ -7418,8 +7426,10 @@ declare module DevExpress.Analytics.Data {
         headers: ko.ObservableArray<DevExpress.Analytics.Data.JsonParameter>;
         queryParameters: ko.ObservableArray<DevExpress.Analytics.Data.JsonParameter>;
         pathParameters: ko.ObservableArray<DevExpress.Analytics.Data.JsonParameter>;
+        _model: any;
         serialize(includeRootTag?: boolean): any;
         resetSource(): void;
+        private _dropEncryptedSource;
     }
     export class JsonDataSource extends Disposable implements IDataSourceBase {
         getInfo(): DevExpress.Analytics.Utils.ISerializationInfoArray;
@@ -9862,6 +9872,7 @@ declare module DevExpress.Analytics.Wizard {
         _scrollViewHeight: string;
         _getItemsAfterCheck: (node: DevExpress.Analytics.Wizard.Internal.TreeNode) => any;
         _fieldListModel: ko.Observable<DevExpress.Analytics.Widgets.Internal.ITreeListOptions>;
+        _connectionName: ko.Observable<string>;
         _popupQueryBuilder: DevExpress.Analytics.Wizard.Internal.QueryBuilderPopup;
         _customizeDBSchemaTreeListActions: (item: DevExpress.Analytics.Utils.IDataMemberInfo, actions: DevExpress.Analytics.Utils.IAction[]) => void;
         _hasParametersToEdit: ko.Computed<boolean>;

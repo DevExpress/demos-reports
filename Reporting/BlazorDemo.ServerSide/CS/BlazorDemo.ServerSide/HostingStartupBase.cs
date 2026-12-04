@@ -3,13 +3,15 @@ using BlazorDemo.Data;
 using BlazorDemo.DataProviders;
 using BlazorDemo.DataProviders.Implementation;
 using BlazorDemo.Services;
-using Microsoft.Agents.AI;
-using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
+using BlazorDemo.Agents;
+using BlazorDemo.Agents.Weather;
+using BlazorDemo.AspNetCoreHost.AGUI;
 using BlazorDemo.Wasm.Server.DataProviders;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -59,7 +61,7 @@ namespace BlazorDemo.ServerSide {
                 app.UseAuthorization();
 
                 app.UseEndpoints(endpoints => {
-                    endpoints.MapAGUI($"api/{AIChatResourcesEndpoints.WeatherAgentEndpoint}", endpoints.ServiceProvider.GetRequiredKeyedService<AIAgent>(ChatClientKeys.WeatherAgent));
+                    endpoints.MapAGUI($"api/{AIChatResourcesEndpoints.WeatherAgentEndpoint}", ChatClientKeys.WeatherAgent);
                     endpoints.MapControllers();
 
                     endpoints.MapFallbackToPage("/_Host");
@@ -95,6 +97,15 @@ namespace BlazorDemo.ServerSide {
 
                 services.AddControllers().AddJsonOptions(ConfigureJsonOptions);
                 services.AddDemoServices(azureOpenAIEndpoint, azureOpenAIKey, deploymentName);
+
+                services.AddKeyedScoped<IChatClient>(ChatClientKeys.WeatherAgent, (provider, key) => {
+                    var chatClient = provider.GetRequiredService<IChatClient>();
+                    var weatherTools = provider.GetRequiredService<WeatherAgentTools>();
+                    var agentFactory = new AgentFactory(chatClient);
+
+                    return agentFactory.CreateWeatherAgent(weatherTools.GetWeatherTool(), (string)key);
+                });
+                services.AddAGUI();
 
                 services.AddSingleton<ISalesInfoDataProvider, SalesInfoDataProvider>();
                 services.AddSingleton<IExperimentResultDataProvider, ExperimentResultDataProvider>();

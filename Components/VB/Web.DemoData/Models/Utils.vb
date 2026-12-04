@@ -849,7 +849,7 @@ Namespace DevExpress.Web.Demos
             Return String.Format("{0:#,0} {1}", Math.Round(amount, MidpointRounding.AwayFromZero), unit)
         End Function
         Public Shared Sub PrepareSecurityProtocol()
-            System.Net.ServicePointManager.SecurityProtocol = System.Net.ServicePointManager.SecurityProtocol Or System.Net.SecurityProtocolType.Tls12
+            System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.SystemDefault
         End Sub
         Private Shared Function IsErrorPage(ByVal demoKey As String) As Boolean
             Return demoKey.Equals("Error404", StringComparison.OrdinalIgnoreCase) OrElse demoKey.Equals("Error500", StringComparison.OrdinalIgnoreCase)

@@ -82,6 +82,10 @@
     forced-color-adjust: none;
     outline-color: inherit !important;
   }
+  .dxreSpaceDecorator {
+    forced-color-adjust: none;
+    text-decoration-color: CanvasText !important;
+  }
   .dxreBoxSelected > .dxrePic {
     filter: invert(100%);
   }
@@ -100,6 +104,12 @@
 }
 .dxreBoxSpace img {
   vertical-align: top;
+}
+
+.dxreSpaceDecorator {
+  overflow: hidden;
+  color: transparent !important;
+  pointer-events: none;
 }
 
 .dxreHiddenBox {

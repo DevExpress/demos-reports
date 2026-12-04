@@ -58,7 +58,7 @@
                                             </div>
                                         </HeaderTextTemplate>
                                         <ContentTemplate Context="_">
-                                            <div class="reasoning-text">@(new MarkupString(Markdig.Markdown.ToHtml(reasoningText).Trim()))</div>
+                                            <div class="reasoning-text">@(new MarkupString(MarkdownRenderHelper.ToHtml(reasoningText)))</div>
                                         </ContentTemplate>
                                     </DxAccordionItem>
                                 </Items>
@@ -66,7 +66,7 @@
                         </div>
                     }
                     @if(!string.IsNullOrEmpty(context.Text)) {
-                        <div class="reasoning-answer-text">@(new MarkupString(Markdig.Markdown.ToHtml(context.Text).Trim()))</div>
+                        <div class="reasoning-answer-text">@(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))</div>
                     }
                 </MessageContentTemplate>
             </DxAIChat>

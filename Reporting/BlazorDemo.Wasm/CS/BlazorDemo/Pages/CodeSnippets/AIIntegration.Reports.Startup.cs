@@ -5,9 +5,11 @@ using Microsoft.Extensions.AI;
 public class Startup {
     public void ConfigureServices(IServiceCollection services) {
         // ...
+        #pragma warning disable OPENAI001
         IChatClient asChatClient = new Azure.AI.OpenAI.AzureOpenAIClient(new Uri(azureOpenAIEndpoint),
             new System.ClientModel.ApiKeyCredential(azureOpenAIKey))
-            .GetChatClient(deployment).AsIChatClient();
+            .GetResponsesClient().AsIChatClient(deployment);
+        #pragma warning restore OPENAI001
         services.AddSingleton(asChatClient);
         services.AddDevExpressAI(aiConfig =>
             aiConfig.AddBlazorReportingAIIntegration(reportingCfg => {

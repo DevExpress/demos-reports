@@ -8,7 +8,7 @@
         <DxFileInput
                   AllowMultiFileUpload="true"
                   SelectedFilesChanged="@SelectedFilesChanged"
-                  MaxFileSize="15000000"
+                  MaxFileSize="@MaxFileSize"
                   FilesUploading="OnFilesUploading">
         </DxFileInput>
     </div>
@@ -17,6 +17,7 @@
     </div>
 
     @code {
+        const int MaxFileSize = 15000000;
         int SelectedFilesCount { get; set; }
 
         protected void SelectedFilesChanged(IEnumerable<UploadFileInfo> files) {
@@ -27,7 +28,7 @@
         protected async Task OnFilesUploading(FilesUploadingEventArgs args) {
             foreach (var file in args.Files) {
                 using var stream = new System.IO.MemoryStream();
-                await file.OpenReadStream(file.Size).CopyToAsync(stream);
+                await file.OpenReadStream(MaxFileSize).CopyToAsync(stream);
             }
         }
     }

@@ -2,30 +2,52 @@
     width: 100%
 }
 
-/*BeginHide*/::deep /*EndHide*/ .demo-chat {
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat {
     width: 100%;
     height: 400px;
 }
 
-    /*BeginHide*/ ::deep /*EndHide*/ .demo-chat .demo-chat-message {
-        padding: 10px;
-        border-radius: 10px;
-        width: calc(100% - 60px);
-        box-shadow: 0px 2px 6px -2px;
-        color: black;
+    /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message {
+        padding: 9px 15px;
+        border: 1px solid;
+        border-radius: 8px;
+        font-family: monospace;
     }
 
-        /*BeginHide*/ ::deep /*EndHide*/ .demo-chat .demo-chat-message.demo-assistant-message {
-            background-color: rgb(219, 255, 204);
+    /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-ai-label {
+        display: block;
+        width: 103px;
+        height: 20px;
+        margin-bottom: 8px;
+    }
+
+        /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-assistant-message {
+            border-color: var(--dxds-color-surface-neutral-default-inverted-rest, black);
+            border-start-start-radius: 0;
+            width: 100%;
             align-self: self-start;
         }
 
-        /*BeginHide*/ ::deep /*EndHide*/ .demo-chat .demo-chat-message.demo-user-message {
-            background-color: #FFF;
+        .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-assistant-message {
+            border-color: var(--dxds-color-surface-neutral-default-inverted-rest, white);
+        }
+
+        /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-user-message {
+            border-color: transparent;
+            border-start-end-radius: 0;
+            background-color: var(--dxds-color-surface-neutral-default-inverted-rest, black);
+            color: var(--dxds-color-content-neutral-default-inverted-rest, white);
             align-self: self-end;
         }
 
-        /*BeginHide*/ ::deep /*EndHide*/ .demo-chat .demo-chat-message.demo-error-message {
+        .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-user-message {
+            background-color: var(--dxds-color-surface-neutral-default-inverted-rest, white);
+            color: var(--dxds-color-content-neutral-default-inverted-rest, black);
+        }
+
+        /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-error-message {
+            border-color: transparent;
             background-color: rgb(255, 183, 194);
+            color: black;
             align-self: center;
         }

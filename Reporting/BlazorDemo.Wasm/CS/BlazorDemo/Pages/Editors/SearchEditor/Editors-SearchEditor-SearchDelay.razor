@@ -14,7 +14,8 @@
                        @bind-SearchText="@SearchText"
                        SizeMode="Params.SizeMode"
                        ListRenderMode="ListRenderMode.Virtual"
-                       SelectionMode="ListBoxSelectionMode.Multiple">
+                       SelectionMode="ListBoxSelectionMode.Multiple"
+                       aria-label="Products">
                 <Columns>
                     <DxListEditorColumn FieldName="@nameof(Product.ProductName)" Caption="Product" Width="35%" />
                     <DxListEditorColumn FieldName="@nameof(Product.Country)" SearchEnabled="false" />
