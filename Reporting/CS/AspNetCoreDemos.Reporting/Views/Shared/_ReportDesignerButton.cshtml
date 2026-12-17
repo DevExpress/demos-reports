@@ -11,7 +11,7 @@
         var additionalQuery = new Dictionary<string, string>();
         additionalQuery.Add("fromDemo", currentDemoAction);
         additionalQuery.Add("reportID", Model);
-        return ToScript(DemoUtils.KeepQueryString(Url.Action(reportDesignerAction, "Demos"), Context.Request, additionalQuery, "theme", "onlyview"));
+        return ToScript(DemoUtils.KeepQueryString(Url.Action(reportDesignerAction, "Demos"), Context.Request, additionalQuery, "theme", "accentColor", "onlyview"));
     }
 }
 

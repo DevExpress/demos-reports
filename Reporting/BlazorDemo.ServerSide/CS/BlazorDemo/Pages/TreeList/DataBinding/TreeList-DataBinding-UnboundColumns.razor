@@ -21,12 +21,12 @@
                 <DxTreeListDataColumn FieldName="Q2Sales"
                                       Caption="Q2 Sales"
                                       DisplayFormat="c0"
-                                      UnboundType="TreeListUnboundColumnType.Decimal"
+                                      UnboundDataType="typeof(decimal)"
                                       UnboundExpression="[AprilSales] + [MaySales] + [JuneSales]" />
                 <DxTreeListDataColumn FieldName="Q2YoYChange"
                                       Caption="Q2 YoY Change (%)"
                                       DisplayFormat="p0"
-                                      UnboundType="TreeListUnboundColumnType.Decimal" />
+                                      UnboundDataType="typeof(decimal)" />
             </Columns>
         </DxTreeList>
 

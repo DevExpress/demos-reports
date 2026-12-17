@@ -120,7 +120,7 @@ namespace AspNetCoreDemos.DemoShell {
 
                 var active = Equals(d.Controller, currentController) && Equals(d.Action, currentAction);
 
-                url = DemoUtils.KeepQueryString(url, req, null, "theme");
+                url = DemoUtils.KeepQueryString(url, req, null, "theme", "accentColor");
 
                 nodeStack.Peek().Items.Add(new DemoTreeNode {
                     Text = d.Title,

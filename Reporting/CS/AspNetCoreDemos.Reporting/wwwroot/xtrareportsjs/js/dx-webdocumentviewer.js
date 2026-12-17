@@ -1,9 +1,9 @@
 ﻿/**
-* DevExpress HTML/JS Reporting (js\dx-webdocumentviewer.js)
-* Version:  26.1.7
-* Build date: Dec 1, 2026
+* DevExpress HTML/JS Reporting (js/dx-webdocumentviewer.js)
+* Version:  26.2.3
+* Build date: Dec 15, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
-* License: https://www.devexpress.com/Support/EULAs/universal.xml
+* License: https://www.devexpress.com/Support/EULAs/
 */
 /******/ (() => { // webpackBootstrap
 /******/ 	"use strict";
@@ -84,6 +84,7 @@ __webpack_require__.d(reporting_export_namespaceObject, {
   DocxExportDocumentOptions: () => (DocxExportDocumentOptions),
   DocxExportOptions: () => (DocxExportOptions),
   ExportOptions: () => (ExportOptions),
+  ExportOptionsBase: () => (ExportOptionsBase),
   HtmlExportOptions: () => (HtmlExportOptions),
   ImageExportOptions: () => (ImageExportOptions),
   MhtExportOptions: () => (MhtExportOptions),
@@ -189,6 +190,8 @@ __webpack_require__.d(reporting_internal_namespaceObject, {
   isMac: () => (isMac),
   isMobile: () => (isMobile),
   processZoomFactor: () => (processZoomFactor),
+  rejectFunctionOptions: () => (rejectFunctionOptions),
+  sameChartComponents: () => (sameChartComponents),
   transformNewLineCharacters: () => (transformNewLineCharacters)
 });
 
@@ -197,8 +200,10 @@ var reporting_metadata_namespaceObject = {};
 __webpack_require__.r(reporting_metadata_namespaceObject);
 __webpack_require__.d(reporting_metadata_namespaceObject, {
   availableCultures: () => (availableCultures),
+  availableTimeZones: () => (availableTimeZones),
   brickStyleSerializationsInfo: () => (brickStyleSerializationsInfo),
   defaultCulture: () => (defaultCulture),
+  defaultTimeZone: () => (defaultTimeZone),
   previewBackColor: () => (previewBackColor),
   previewBorderColor: () => (previewBorderColor),
   previewBorderDashStyle: () => (previewBorderDashStyle),
@@ -249,25 +254,26 @@ __webpack_require__.d(reporting_viewer_namespaceObject, {
 var reporting_viewer_editing_namespaceObject = {};
 __webpack_require__.r(reporting_viewer_editing_namespaceObject);
 __webpack_require__.d(reporting_viewer_editing_namespaceObject, {
-  CharacterCombEditingFieldViewModel: () => (CharacterCombEditingFieldViewModel),
-  CheckEditingFieldViewModel: () => (CheckEditingFieldViewModel),
+  CharacterCombEditingFieldModel: () => (CharacterCombEditingFieldModel),
+  CheckEditingFieldModel: () => (CheckEditingFieldModel),
   CheckState: () => (CheckState),
   DefaultImageEditingFieldViewModel: () => (DefaultImageEditingFieldViewModel),
   EditingField: () => (EditingField),
   EditingFieldBase: () => (EditingFieldBase),
   GlyphStyle: () => (GlyphStyle),
   ImageAlignment: () => (ImageAlignment),
-  ImageEditingFieldViewModel: () => (ImageEditingFieldViewModel),
+  ImageEditingFieldModel: () => (ImageEditingFieldModel),
   ImageSizeMode: () => (ImageSizeMode),
-  PopupImageEditingFieldViewModel: () => (PopupImageEditingFieldViewModel),
-  TextEditingFieldViewModel: () => (TextEditingFieldViewModel),
-  TextEditingFieldViewModelBase: () => (TextEditingFieldViewModelBase),
+  PopupImageEditingFieldModel: () => (PopupImageEditingFieldModel),
+  TextEditingFieldModel: () => (TextEditingFieldModel),
+  TextEditingFieldModelBase: () => (TextEditingFieldModelBase),
   createCustomGlyphStyleCss: () => (createCustomGlyphStyleCss),
   focusTextElement: () => (focusTextElement),
   getCheckBoxTemplate: () => (getCheckBoxTemplate),
   getEditingFieldAccessibleText: () => (getEditingFieldAccessibleText),
   getEditingFieldActivationText: () => (getEditingFieldActivationText),
   getEditingFieldEditorDisplayName: () => (getEditingFieldEditorDisplayName),
+  getEditingFieldEditorLabel: () => (getEditingFieldEditorLabel),
   getEditingFieldLabel: () => (getEditingFieldLabel),
   getEditingFieldValueAnnouncement: () => (getEditingFieldValueAnnouncement),
   getEditingFieldValueText: () => (getEditingFieldValueText),
@@ -346,7 +352,7 @@ __webpack_require__.d(reporting_viewer_export_metadata_namespaceObject, {
 var reporting_viewer_internal_namespaceObject = {};
 __webpack_require__.r(reporting_viewer_internal_namespaceObject);
 __webpack_require__.d(reporting_viewer_internal_namespaceObject, {
-  AIPanelViewModel: () => (AIPanelViewModel),
+  AIPanelModel: () => (AIPanelModel),
   AITabInfo: () => (AITabInfo),
   ActionLists: () => (ActionLists),
   BreadcrumbItem: () => (BreadcrumbItem),
@@ -361,6 +367,8 @@ __webpack_require__.d(reporting_viewer_internal_namespaceObject, {
   ExportOptionsPanelAction: () => (ExportOptionsPanelAction),
   ExportResultRequestData: () => (ExportResultRequestData),
   FullScreenActionBase: () => (FullScreenActionBase),
+  KeyboardShortcutsAction: () => (KeyboardShortcutsAction),
+  KeyboardShortcutsDialog: () => (KeyboardShortcutsDialog),
   OpenPreviewTabAction: () => (OpenPreviewTabAction),
   PageLoadSession: () => (PageLoadSession),
   PagePrefetchService: () => (PagePrefetchService),
@@ -374,13 +382,15 @@ __webpack_require__.d(reporting_viewer_internal_namespaceObject, {
   PreviewPage: () => (PreviewPage),
   PreviewRequestWrapper: () => (PreviewRequestWrapper),
   PreviewSelection: () => (PreviewSelection),
-  ProgressViewModel: () => (ProgressViewModel),
+  ProgressModel: () => (ProgressModel),
+  SearchModel: () => (SearchModel),
   SearchResultNavigator: () => (SearchResultNavigator),
-  SearchViewModel: () => (SearchViewModel),
   SortingProcessor: () => (SortingProcessor),
   TextSourceTarget: () => (TextSourceTarget),
   ViewerAction: () => (ViewerAction),
+  bindHotKeyToTabInfo: () => (bindHotKeyToTabInfo),
   brickText: () => (brickText),
+  collectShortcutEntries: () => (collectShortcutEntries),
   convertToPercent: () => (convertToPercent),
   createDesktopPreview: () => (createDesktopPreview),
   createExportHandlerViewModel: () => (createExportHandlerViewModel),
@@ -442,7 +452,7 @@ __webpack_require__.d(reporting_viewer_mobile_internal_namespaceObject, {
   MobilePreviewModel: () => (MobilePreviewModel),
   MobilePreviewPage: () => (MobilePreviewPage),
   MobilePreviewParameterHelper: () => (MobilePreviewParameterHelper),
-  MobileSearchViewModel: () => (MobileSearchViewModel),
+  MobileSearchModel: () => (MobileSearchModel),
   ParametersPopupModel: () => (ParametersPopupModel),
   ParametersPopupModelBase: () => (ParametersPopupModelBase),
   SearchBarModel: () => (SearchBarModel),
@@ -469,8 +479,10 @@ __webpack_require__.r(reporting_viewer_parameters_namespaceObject);
 __webpack_require__.d(reporting_viewer_parameters_namespaceObject, {
   MultiValueItem: () => (MultiValueItem),
   MultiValuesHelper: () => (MultiValuesHelper),
+  ParameterDescriptorModel: () => (ParameterDescriptorModel),
   ParameterHelper: () => (ParameterHelper),
   ParameterPanelItemBase: () => (ParameterPanelItemBase),
+  ParameterValueInfo: () => (ParameterValueInfo),
   ParametersPanelModelBase: () => (ParametersPanelModelBase),
   ParametersPanelStandalone: () => (ParametersPanelStandalone),
   PreviewParameter: () => (PreviewParameter),
@@ -538,7 +550,8 @@ __webpack_require__.d(reporting_viewer_widgets_internal_namespaceObject, {
   PictureEditorModel: () => (PictureEditorModel),
   PictureEditorToolbarItem: () => (PictureEditorToolbarItem),
   PictureEditorToolbarItemWithPopup: () => (PictureEditorToolbarItemWithPopup),
-  SignaturePainter: () => (SignaturePainter)
+  SignaturePainter: () => (SignaturePainter),
+  parameterValueEditorType: () => (parameterValueEditorType)
 });
 
 ;// external "DevExpress.Analytics.Internal"
@@ -589,7 +602,6 @@ const availableCultures = (0,external_DevExpress_Analytics_Internal_namespaceObj
 });
 
 ;// ./dist/common/binding/exportOptionsEventArgs.js
-
 class CustomizeExportOptionsEventArgs {
     constructor(options) {
         this._options = options;
@@ -613,6 +625,11 @@ class CustomizeExportOptionsEventArgs {
                 oldPredicate
                     ? ((x) => oldPredicate.apply(obj, [x]) && x !== propName)
                     : ((x) => x !== propName);
+            const oldDependencies = obj.getVisiblePropertyDependencies;
+            obj.getVisiblePropertyDependencies =
+                oldDependencies
+                    ? ((x) => oldDependencies.apply(obj, [x]))
+                    : ((x) => []);
         };
         if (paths.length == 0) {
             addPredicate(this._options.exportOptions, format.format);
@@ -624,7 +641,7 @@ class CustomizeExportOptionsEventArgs {
                     : property.split('.');
                 let obj = this._options.exportOptions[format.format];
                 while (path.length > 1) {
-                    obj = external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(obj[patchPropName(path[0], obj)]);
+                    obj = obj[patchPropName(path[0], obj)];
                     path.splice(0, 1);
                 }
                 addPredicate(obj, path[0]);
@@ -689,11 +706,11 @@ class EventGenerator {
         const onInitializingEvent = { publicName: 'OnInitializing', privateName: 'onInitializing' };
         const beforeRenderEvent = { publicName: 'BeforeRender', privateName: 'beforeRender' };
         const customizeWizardEvent = { publicName: 'CustomizeWizard', privateName: 'customizeWizard' };
-        onInitializingEvent['callback'] = function onInitializing() {
+        onInitializingEvent.callback = function onInitializing() {
             fireEvent(onInitializingEvent.publicName);
         };
-        customizeLocalizationEvent['callback'] = EventGenerator.generateCustomizeLocalizationCallback(fireEvent);
-        customizeActionsEvent['callback'] = function customizeActions(actions) {
+        customizeLocalizationEvent.callback = EventGenerator.generateCustomizeLocalizationCallback(fireEvent);
+        customizeActionsEvent.callback = function customizeActions(actions) {
             fireEvent(customizeActionsEvent.publicName, {
                 Actions: actions,
                 GetById: (actionId) => {
@@ -701,10 +718,10 @@ class EventGenerator {
                 }
             });
         };
-        beforeRenderEvent['callback'] = function beforeRender(designerModel) {
+        beforeRenderEvent.callback = function beforeRender(designerModel) {
             fireEvent(beforeRenderEvent.publicName, designerModel);
         };
-        customizeParameterPropertiesEvent['callback'] = function customizeParameterProperties(parameter, parameterPanelLayoutItem, editors, getEditor, editOptions) {
+        customizeParameterPropertiesEvent.callback = function customizeParameterProperties(parameter, parameterPanelLayoutItem, editors, getEditor, editOptions) {
             fireEvent(customizeParameterPropertiesEvent.publicName, {
                 parameter,
                 parameterPanelLayoutItem,
@@ -713,13 +730,13 @@ class EventGenerator {
                 editOptions
             });
         };
-        customizeParameterEditorsEvent['callback'] = function customizeParameterEditors(parameter, info) {
+        customizeParameterEditorsEvent.callback = function customizeParameterEditors(parameter, info) {
             fireEvent(customizeParameterEditorsEvent.publicName, {
                 parameter: parameter,
                 info: info
             });
         };
-        customizeParameterLookUpSourceEvent['callback'] = function customizeParameterLookUpSource(parameter, items) {
+        customizeParameterLookUpSourceEvent.callback = function customizeParameterLookUpSource(parameter, items) {
             const arg = {
                 parameter,
                 items,
@@ -728,10 +745,10 @@ class EventGenerator {
             fireEvent(customizeParameterLookUpSourceEvent.publicName, arg);
             return arg.dataSource;
         };
-        exitDesignerEvent['callback'] = function exitDesigner() {
+        exitDesignerEvent.callback = function exitDesigner() {
             fireEvent(exitDesignerEvent.publicName);
         };
-        reportSavingEvent['callback'] = function reportSaving(args) {
+        reportSavingEvent.callback = function reportSaving(args) {
             const arg = {
                 Url: args.url,
                 Report: args.report,
@@ -740,21 +757,21 @@ class EventGenerator {
             fireEvent(reportSavingEvent.publicName, arg);
             args.cancel = arg.Cancel;
         };
-        reportSavedEvent['callback'] = function reportSaved(args) {
+        reportSavedEvent.callback = function reportSaved(args) {
             const arg = {
                 Url: args.url,
                 Report: args.report
             };
             fireEvent(reportSavedEvent.publicName, arg);
         };
-        reportOpenedEvent['callback'] = function reportOpened(args) {
+        reportOpenedEvent.callback = function reportOpened(args) {
             const arg = {
                 Url: args.url,
                 Report: args.report
             };
             fireEvent(reportOpenedEvent.publicName, arg);
         };
-        reportOpeningEvent['callback'] = function reportOpening(args) {
+        reportOpeningEvent.callback = function reportOpening(args) {
             const arg = {
                 Url: args.url,
                 Report: args.report,
@@ -762,19 +779,20 @@ class EventGenerator {
             };
             fireEvent(reportOpeningEvent.publicName, arg);
             args.cancel = arg.Cancel;
+            args.url = arg.Url;
         };
-        tabChangedEvent['callback'] = function tabChanged(tab) {
+        tabChangedEvent.callback = function tabChanged(tab) {
             fireEvent(tabChangedEvent.publicName, {
                 Tab: tab
             });
         };
-        onServerErrorEvent['callback'] = function onServerError(args) {
+        onServerErrorEvent.callback = function onServerError(args) {
             fireEvent(onServerErrorEvent.publicName, { Error: args });
         };
-        componentAddedEvent['callback'] = function componentAdded(args) {
+        componentAddedEvent.callback = function componentAdded(args) {
             fireEvent(componentAddedEvent.publicName, { Model: args.model, Parent: args.parent });
         };
-        customizePartsEvent['callback'] = function customizeParts(parts) {
+        customizePartsEvent.callback = function customizeParts(parts) {
             fireEvent(customizePartsEvent.publicName, {
                 Elements: parts,
                 GetById: id => {
@@ -784,7 +802,7 @@ class EventGenerator {
                 }
             });
         };
-        customizeSaveDialogEvent['callback'] = function customizeSaveDialog(popup) {
+        customizeSaveDialogEvent.callback = function customizeSaveDialog(popup) {
             fireEvent(customizeSaveDialogEvent.publicName, {
                 Popup: popup,
                 Customize: (template, model) => {
@@ -792,7 +810,7 @@ class EventGenerator {
                 }
             });
         };
-        customizeSaveAsDialogEvent['callback'] = function customizeSaveAsDialog(popup) {
+        customizeSaveAsDialogEvent.callback = function customizeSaveAsDialog(popup) {
             fireEvent(customizeSaveAsDialogEvent.publicName, {
                 Popup: popup,
                 Customize: (template, model) => {
@@ -800,7 +818,7 @@ class EventGenerator {
                 }
             });
         };
-        customizeOpenDialogEvent['callback'] = function customizeOpenDialog(popup) {
+        customizeOpenDialogEvent.callback = function customizeOpenDialog(popup) {
             fireEvent(customizeOpenDialogEvent.publicName, {
                 Popup: popup,
                 Customize: (template, model) => {
@@ -808,24 +826,24 @@ class EventGenerator {
                 }
             });
         };
-        customizeToolboxEvent['callback'] = function customizeToolbox(controlsFactory) {
+        customizeToolboxEvent.callback = function customizeToolbox(controlsFactory) {
             fireEvent(customizeToolboxEvent.publicName, {
                 ControlsFactory: controlsFactory
             });
         };
-        customizeFieldListActionsEvent['callback'] = function customizeFieldListActions(item, actions) {
+        customizeFieldListActionsEvent.callback = function customizeFieldListActions(item, actions) {
             fireEvent(customizeFieldListActionsEvent.publicName, {
                 Item: item,
                 Actions: actions
             });
         };
-        customizeWizardEvent['callback'] = function customizeWizard(type, wizard) {
+        customizeWizardEvent.callback = function customizeWizard(type, wizard) {
             fireEvent(customizeWizardEvent.publicName, {
                 Type: type,
                 Wizard: wizard
             });
         };
-        reportTabClosingEvent['callback'] = function reportTabClosing(tab, deffered) {
+        reportTabClosingEvent.callback = function reportTabClosing(tab, deffered) {
             const args = {
                 Tab: tab,
                 ReadyToClose: deffered,
@@ -834,7 +852,7 @@ class EventGenerator {
             fireEvent(reportTabClosingEvent.publicName, args);
             return args.Handled;
         };
-        reportTabClosedEvent['callback'] = function reportTabClosed(tab) {
+        reportTabClosedEvent.callback = function reportTabClosed(tab) {
             fireEvent(reportTabClosedEvent.publicName, {
                 Tab: tab
             });
@@ -889,10 +907,10 @@ class EventGenerator {
         const customizeExportOptionsEvent = { publicName: [prefix, 'CustomizeExportOptions'].join(''), privateName: 'customizeExportOptions' };
         const onServerErrorEvent = { publicName: 'OnServerError', privateName: 'onServerError' };
         const onExportEvent = { publicName: [prefix, 'OnExport'].join(''), privateName: 'onExport' };
-        customizeParameterEditorsEvent['callback'] = function customizeParameterEditors(parameter, info) {
+        customizeParameterEditorsEvent.callback = function customizeParameterEditors(parameter, info) {
             fireEvent(customizeParameterEditorsEvent.publicName, { parameter, info });
         };
-        customizePartsEvent['callback'] = function customizeParts(parts) {
+        customizePartsEvent.callback = function customizeParts(parts) {
             fireEvent(customizePartsEvent.publicName, {
                 Elements: parts,
                 GetById: (templateId) => {
@@ -900,7 +918,7 @@ class EventGenerator {
                 }
             });
         };
-        customizeActionsEvent['callback'] = function customizeActions(actions) {
+        customizeActionsEvent.callback = function customizeActions(actions) {
             fireEvent(customizeActionsEvent.publicName, {
                 Actions: actions,
                 GetById: (actionId) => {
@@ -908,7 +926,7 @@ class EventGenerator {
                 }
             });
         };
-        customizeParameterLookUpSourceEvent['callback'] = function customizeParameterLookUpSource(parameter, items) {
+        customizeParameterLookUpSourceEvent.callback = function customizeParameterLookUpSource(parameter, items) {
             const arg = {
                 parameter,
                 items,
@@ -917,7 +935,7 @@ class EventGenerator {
             fireEvent(customizeParameterLookUpSourceEvent.publicName, arg);
             return arg.dataSource;
         };
-        previewClickEvent['callback'] = function previewClick(pageIndex, brick, defaultHandler) {
+        previewClickEvent.callback = function previewClick(pageIndex, brick, defaultHandler) {
             const arg = {
                 PageIndex: pageIndex,
                 Brick: brick,
@@ -928,19 +946,19 @@ class EventGenerator {
             fireEvent(previewClickEvent.publicName, arg);
             return arg.Handled;
         };
-        parametersResetEvent['callback'] = function parametersReset(model, parameters) {
+        parametersResetEvent.callback = function parametersReset(model, parameters) {
             fireEvent(parametersResetEvent.publicName, {
                 ParametersViewModel: model,
                 Parameters: parameters
             });
         };
-        parametersSubmittedEvent['callback'] = function parametersSubmitted(model, parameters) {
+        parametersSubmittedEvent.callback = function parametersSubmitted(model, parameters) {
             fireEvent(parametersSubmittedEvent.publicName, {
                 ParametersViewModel: model,
                 Parameters: parameters
             });
         };
-        parametersInitializedEvent['callback'] = function parametersInitialized(model, info, submit, shouldRequestParameters) {
+        parametersInitializedEvent.callback = function parametersInitialized(model, info, submit, shouldRequestParameters) {
             fireEvent(parametersInitializedEvent.publicName, {
                 ParametersModel: model,
                 ActualParametersInfo: info,
@@ -948,7 +966,7 @@ class EventGenerator {
                 ShouldRequestParameters: shouldRequestParameters
             });
         };
-        editingFieldChangedEvent['callback'] = function editingFieldChanged(field, oldValue, newValue) {
+        editingFieldChangedEvent.callback = function editingFieldChanged(field, oldValue, newValue) {
             const arg = {
                 Field: field,
                 OldValue: oldValue,
@@ -958,20 +976,20 @@ class EventGenerator {
             fireEvent(editingFieldChangedEvent.publicName, arg);
             return arg.NewValue;
         };
-        documentReadyEvent['callback'] = function documentReady(documentId, reportId, pageCount) {
+        documentReadyEvent.callback = function documentReady(documentId, reportId, pageCount) {
             fireEvent(documentReadyEvent.publicName, {
                 ReportId: reportId,
                 DocumentId: documentId,
                 PageCount: pageCount
             });
         };
-        onServerErrorEvent['callback'] = function onServerError(args) {
+        onServerErrorEvent.callback = function onServerError(args) {
             fireEvent(onServerErrorEvent.publicName, { Error: args });
         };
-        onExportEvent['callback'] = function onExport(args) {
+        onExportEvent.callback = function onExport(args) {
             fireEvent(onExportEvent.publicName, args);
         };
-        customizeExportOptionsEvent['callback'] = function customizeExportOptions(options) {
+        customizeExportOptionsEvent.callback = function customizeExportOptions(options) {
             const arg = new CustomizeExportOptionsEventArgs(options);
             fireEvent(customizeExportOptionsEvent.publicName, arg);
         };
@@ -992,17 +1010,17 @@ class EventGenerator {
         ];
         if (!prefix) {
             const onInitializingEvent = { publicName: 'OnInitializing', privateName: 'onInitializing' };
-            onInitializingEvent['callback'] = function onInitializing() {
+            onInitializingEvent.callback = function onInitializing() {
                 fireEvent(onInitializingEvent.publicName);
             };
             result.push(onInitializingEvent);
             const beforeRenderEvent = { publicName: 'BeforeRender', privateName: 'beforeRender' };
-            beforeRenderEvent['callback'] = function beforeRender(designerModel) {
+            beforeRenderEvent.callback = function beforeRender(designerModel) {
                 fireEvent(beforeRenderEvent.publicName, designerModel);
             };
             result.push(beforeRenderEvent);
             const customizeLocalizationEvent = { publicName: 'CustomizeLocalization', privateName: 'customizeLocalization' };
-            customizeLocalizationEvent['callback'] = EventGenerator.generateCustomizeLocalizationCallback(fireEvent);
+            customizeLocalizationEvent.callback = EventGenerator.generateCustomizeLocalizationCallback(fireEvent);
             result.push(customizeLocalizationEvent);
         }
         return result;
@@ -1012,7 +1030,7 @@ class EventGenerator {
 ;// external "DevExpress.Analytics.Internal.dxversions"
 const external_DevExpress_Analytics_Internal_dxversions_namespaceObject = DevExpress.Analytics.Internal.dxversions;
 ;// ./dist/dx-reporting-version.js
-const version = '26.1.7';
+const version = '26.2.3';
 
 ;// ./dist/common/versions.js
 
@@ -1289,7 +1307,7 @@ function createFullscreenComputed(element, parent) {
         fullscreen.notifySubscribers(isFullscreen);
     };
     addFullscreenListener(document, func);
-    parent._disposables.push({
+    parent.addDisposable({
         dispose: () => {
             removeFullscreenListener(document, func);
             func = null;
@@ -1359,6 +1377,12 @@ const isMobile = isIOS || isAndroid;
 function transformNewLineCharacters(value) {
     return value.replace(/(\r\n|\n|\r)/g, '\r\n');
 }
+function rejectFunctionOptions(options, names) {
+    names.forEach(name => {
+        if (typeof options[name] === 'function')
+            throw new Error(`The '${name}' option does not accept a function. Pass a plain value instead.`);
+    });
+}
 
 ;// ./dist/common/widgets/_editorTemplates.js
 
@@ -1392,7 +1416,7 @@ class DocxExportDocumentOptions {
         return docxExportDocumentOptionsSerializationInfo;
     }
     constructor(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
     }
 }
@@ -1553,10 +1577,21 @@ const csvExportOptionsSerializationInfo = [
     { propertyName: 'skipEmptyColumns', modelName: '@SkipEmptyColumns', displayName: 'Skip Empty Columns', localizationId: 'DevExpress.XtraPrinting.CsvExportOptions.SkipEmptyColumns', defaultVal: true, editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('bool'), from: external_DevExpress_Analytics_Utils_namespaceObject.parseBool }
 ];
 
+;// ./dist/common/exportOptions/_exportOptionsBase.js
+
+class ExportOptionsBase extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
+    constructor(model, serializer) {
+        super();
+        this.deserialize(model || {}, (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer));
+    }
+}
+
 ;// ./dist/common/exportOptions/csvExportOptions.js
 
 
-class CsvExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+
+class CsvExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new CsvExportOptions(model || {}, serializer);
     }
@@ -1569,24 +1604,24 @@ class CsvExportOptions extends external_DevExpress_Analytics_Serializer_Native_n
     constructor(model, serializer) {
         super(model, serializer);
         this.defaultSeparatorValue = '';
-        this.assignProperty('useCustomSeparator', this._get('separator') !== this.defaultSeparatorValue);
-        this.assignProperty('_separatorValue', this._get('separator'));
-        this.addDisposable(this.subscribeProperty('useCustomSeparator', (newValue) => {
+        this.assignProperty('useCustomSeparator', this.separator !== this.defaultSeparatorValue);
+        this.assignProperty('_separatorValue', this.separator);
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this, 'useCustomSeparator', (newValue) => {
             if (!newValue)
-                this._set('_separatorValue', this.defaultSeparatorValue);
-        }), this.createComputedProperty('separator', {
-            read: () => { return this._get('_separatorValue'); },
-            write: (newValue) => {
-                this._set('_separatorValue', newValue);
-                if (this.useCustomSeparator)
-                    this._set('useCustomSeparator', newValue !== this.defaultSeparatorValue);
-            }
-        }, [
-            (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['_separatorValue'])
-        ]));
+                this._separatorValue = (this.defaultSeparatorValue);
+        }));
+        this.assignDerivedProperty('separator', () => this._separatorValue, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['_separatorValue'])], (newValue) => {
+            this._separatorValue = newValue;
+            this.useCustomSeparator = newValue !== this.defaultSeparatorValue;
+        });
     }
     isPropertyDisabled(name) {
-        return (name === 'separator') && !(this._get('useCustomSeparator'));
+        return (name === 'separator') && !(this.useCustomSeparator);
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'separator')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['useCustomSeparator'])];
+        return [];
     }
 }
 
@@ -1629,7 +1664,8 @@ const docxExportOptionsSerializationInfo = [
 
 
 
-class DocxExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class DocxExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new DocxExportOptions(model || {}, serializer);
     }
@@ -1640,15 +1676,26 @@ class DocxExportOptions extends external_DevExpress_Analytics_Serializer_Native_
         return docxExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        const exportMode = this.docxExportMode ? this._get('docxExportMode') : docxExportMode.defaultVal;
+        const exportMode = () => this.docxExportMode ? this.docxExportMode : docxExportMode.defaultVal;
         if (name === 'pageRange' || name === 'tableLayout')
-            return exportMode === 'SingleFile';
+            return exportMode() === 'SingleFile';
         else if (name === 'emptyFirstPageHeaderFooter' || name === 'exportPageBreaks') {
-            return exportMode === 'SingleFilePageByPage';
+            return exportMode() === 'SingleFilePageByPage';
         }
         else if (name === 'keepRowHeight') {
-            return exportMode === 'SingleFilePageByPage' && !this._get('tableLayout');
+            return exportMode() === 'SingleFilePageByPage' && !this.tableLayout;
         }
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange' || name === 'tableLayout')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['docxExportMode'])];
+        else if (name === 'emptyFirstPageHeaderFooter' || name === 'exportPageBreaks') {
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['docxExportMode'])];
+        }
+        else if (name === 'keepRowHeight') {
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['docxExportMode', 'tableLayout'])];
+        }
+        return [];
     }
 }
 
@@ -1661,7 +1708,7 @@ class AdditionalRecipientModel {
         return additionalRecipientSerializationsInfo;
     }
     constructor(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
     }
 }
@@ -1719,7 +1766,8 @@ const htmlExportOptionsSerializationInfo = [htmlExportMode, embedImagesInHTML, i
 
 
 
-class HtmlExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class HtmlExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new HtmlExportOptions(model || {}, serializer);
     }
@@ -1730,7 +1778,12 @@ class HtmlExportOptions extends external_DevExpress_Analytics_Serializer_Native_
         return htmlExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        return ((name === 'pageRange') || (name === 'pageBorderWidth') || (name === 'exportWatermarks')) && ((this.htmlExportMode ? this._get('htmlExportMode') : htmlExportMode.defaultVal) === 'SingleFile');
+        return ((name === 'pageRange') || (name === 'pageBorderWidth') || (name === 'exportWatermarks')) && ((this.htmlExportMode ? this.htmlExportMode : htmlExportMode.defaultVal) === 'SingleFile');
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange' || name === 'pageBorderWidth' || name === 'exportWatermarks')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['htmlExportMode'])];
+        return [];
     }
 }
 
@@ -1776,7 +1829,8 @@ const imageExportOptionsSerializationInfo = [imageExportMode,
 
 
 
-class ImageExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class ImageExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new ImageExportOptions(model || {}, serializer);
     }
@@ -1787,7 +1841,12 @@ class ImageExportOptions extends external_DevExpress_Analytics_Serializer_Native
         return imageExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        return ((name === 'pageRange') || (name === 'pageBorderWidth')) && ((this.imageExportMode ? this._get('imageExportMode') : imageExportMode.defaultVal) === 'SingleFile');
+        return ((name === 'pageRange') || (name === 'pageBorderWidth')) && ((this.imageExportMode ? this.imageExportMode : imageExportMode.defaultVal) === 'SingleFile');
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange' || name === 'pageBorderWidth')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['imageExportMode'])];
+        return [];
     }
 }
 
@@ -1810,7 +1869,8 @@ const mhtExportOptionsSerializationInfo = [htmlExportMode, inlineCss].concat(mht
 
 
 
-class MhtExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class MhtExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new MhtExportOptions(model || {}, serializer);
     }
@@ -1821,7 +1881,12 @@ class MhtExportOptions extends external_DevExpress_Analytics_Serializer_Native_n
         return mhtExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        return ((name === 'pageRange') || (name === 'pageBorderWidth')) && ((this.htmlExportMode ? this._get('htmlExportMode') : htmlExportMode.defaultVal) === 'SingleFile');
+        return ((name === 'pageRange') || (name === 'pageBorderWidth')) && ((this.htmlExportMode ? this.htmlExportMode : htmlExportMode.defaultVal) === 'SingleFile');
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange' || name === 'pageBorderWidth')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['htmlExportMode'])];
+        return [];
     }
 }
 
@@ -1839,7 +1904,7 @@ class PdfExportDocumentOptions {
         return pdfExportDocumentOptionsSerializationInfo;
     }
     constructor(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
     }
 }
@@ -1867,7 +1932,7 @@ class PdfPermissionsOptions {
         return pdfExportPermissionsOptionsSerializationInfo;
     }
     constructor(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
     }
 }
@@ -1899,7 +1964,8 @@ const pdfExportPermissionsOptionsSerializationInfo = [
 
 
 
-class PdfPasswordSecurityOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class PdfPasswordSecurityOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new PdfPasswordSecurityOptions(model || {}, serializer);
     }
@@ -1910,16 +1976,21 @@ class PdfPasswordSecurityOptions extends external_DevExpress_Analytics_Serialize
         return pdfExportPasswordSecurityOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        if (!(this.permissionsPassword && this._get('permissionsPassword'))) {
+        if (!(this.permissionsPassword && this.permissionsPassword)) {
             if (name === 'permissionsOptions')
                 return true;
             if (name === pdfEncryptionLevel.propertyName)
-                return !(this.openPassword && this._get('openPassword'));
+                return !(this.openPassword && this.openPassword);
             return false;
         }
     }
+    getDisabledPropertyDependencies(name) {
+        if (name === pdfEncryptionLevel.propertyName)
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['permissionsPassword', 'openPassword'])];
+        return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['permissionsPassword'])];
+    }
     hasSensitiveData() {
-        return !!(this.openPassword && this._get('openPassword') || this.permissionsPassword && this._get('permissionsPassword'));
+        return !!(this.openPassword && this.openPassword || this.permissionsPassword && this.permissionsPassword);
     }
 }
 const pdfEncryptionLevel = {
@@ -1995,7 +2066,8 @@ const pdfExportOptionsSerializationInfo = [
 ;// ./dist/common/exportOptions/pdfExportOptions.js
 
 
-class PdfExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class PdfExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new PdfExportOptions(model || {}, serializer);
     }
@@ -2003,17 +2075,28 @@ class PdfExportOptions extends external_DevExpress_Analytics_Serializer_Native_n
         return serializer.serialize(value, pdfExportOptionsSerializationInfo, refs);
     }
     isPropertyDisabled(propertyName) {
-        const _pdfACompatibility = this.pdfACompatibility ? this._get('pdfACompatibility') : pdfACompatibility.defaultVal;
-        const _pdfUACompatibility = this.pdfUACompatibility ? this._get('pdfUACompatibility') : pdfUACompatibility.defaultVal;
-        const _showDialogOnOpen = this.showPrintDialogOnOpen ? this._get('showPrintDialogOnOpen') : showPrintDialogOnOpen.defaultVal;
+        const _pdfACompatibility = () => this.pdfACompatibility ? this.pdfACompatibility : pdfACompatibility.defaultVal;
+        const _pdfUACompatibility = () => this.pdfUACompatibility ? this.pdfUACompatibility : pdfUACompatibility.defaultVal;
+        const _showDialogOnOpen = () => this.showPrintDialogOnOpen ? this.showPrintDialogOnOpen : showPrintDialogOnOpen.defaultVal;
         if (propertyName === 'exportEditingFieldsToAcroForms')
-            return _pdfACompatibility === pdfACompatibilityValues.PdfA1b || _pdfACompatibility === pdfACompatibilityValues.PdfA1a;
+            return _pdfACompatibility() === pdfACompatibilityValues.PdfA1b || _pdfACompatibility() === pdfACompatibilityValues.PdfA1a;
         else if (propertyName === 'neverEmbeddedFonts')
-            return _pdfACompatibility != pdfACompatibilityValues.None || _pdfUACompatibility != pdfUACompatibilityValues.None;
+            return _pdfACompatibility() != pdfACompatibilityValues.None || _pdfUACompatibility() != pdfUACompatibilityValues.None;
         else if (propertyName === 'pdfPasswordSecurityOptions' || propertyName === 'showPrintDialogOnOpen')
-            return _pdfACompatibility != pdfACompatibilityValues.None;
+            return _pdfACompatibility() != pdfACompatibilityValues.None;
         else if (propertyName === 'pdfACompatibility')
-            return _showDialogOnOpen;
+            return _showDialogOnOpen();
+    }
+    getDisabledPropertyDependencies(propertyName) {
+        if (propertyName === 'exportEditingFieldsToAcroForms')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['pdfACompatibility'])];
+        else if (propertyName === 'neverEmbeddedFonts')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['pdfACompatibility', 'pdfUACompatibility'])];
+        else if (propertyName === 'pdfPasswordSecurityOptions' || propertyName === 'showPrintDialogOnOpen')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['pdfACompatibility'])];
+        else if (propertyName === 'pdfACompatibility')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['showPrintDialogOnOpen'])];
+        return [];
     }
     getInfo() {
         return pdfExportOptionsSerializationInfo;
@@ -2043,7 +2126,7 @@ class PrintPreviewOptions {
         return printPreviewOptionsSerializationInfo;
     }
     constructor(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
     }
 }
@@ -2052,7 +2135,8 @@ class PrintPreviewOptions {
 
 
 
-class RtfExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class RtfExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new RtfExportOptions(model || {}, serializer);
     }
@@ -2063,12 +2147,17 @@ class RtfExportOptions extends external_DevExpress_Analytics_Serializer_Native_n
         return rtfExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        const exportMode = this.rtfExportMode ? this._get('rtfExportMode') : rtfExportMode.defaultVal;
+        const exportMode = () => this.rtfExportMode ? this.rtfExportMode : rtfExportMode.defaultVal;
         if (name === 'pageRange')
-            return exportMode === 'SingleFile';
+            return exportMode() === 'SingleFile';
         else if (name === 'emptyFirstPageHeaderFooter' || name === 'exportPageBreaks' || name === 'keepRowHeight') {
-            return exportMode === 'SingleFilePageByPage';
+            return exportMode() === 'SingleFilePageByPage';
         }
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange' || name === 'emptyFirstPageHeaderFooter' || name === 'exportPageBreaks' || name === 'keepRowHeight')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['rtfExportMode'])];
+        return [];
     }
 }
 
@@ -2100,7 +2189,7 @@ class TextExportOptions {
         return textExportOptionsSerializationInfo;
     }
     constructor(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
     }
 }
@@ -2174,7 +2263,8 @@ const xlsExportOptionsSerializationInfo = [xlsExportMode].concat(xlsExportOption
 
 
 
-class XlsExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class XlsExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new XlsExportOptions(model || {}, serializer);
     }
@@ -2185,10 +2275,15 @@ class XlsExportOptions extends external_DevExpress_Analytics_Serializer_Native_n
         return xlsExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        return name === 'pageRange' && (this.xlsExportMode ? this._get('xlsExportMode') : xlsExportMode.defaultVal) === 'SingleFile';
+        return name === 'pageRange' && (this.xlsExportMode ? this.xlsExportMode : xlsExportMode.defaultVal) === 'SingleFile';
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['xlsExportMode'])];
+        return [];
     }
     hasSensitiveData() {
-        return !!(this.encryptionOptions && this.unwrap(external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.getPropertyValue(this.encryptionOptions, 'password')));
+        return !!(this.encryptionOptions && this.encryptionOptions.password);
     }
 }
 
@@ -2201,7 +2296,8 @@ const xlsxExportOptionsSerializationInfo = [xlsxExportMode].concat(xlsExportOpti
 
 
 
-class XlsxExportOptions extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+
+class XlsxExportOptions extends ExportOptionsBase {
     static from(model, serializer) {
         return new XlsxExportOptions(model || {}, serializer);
     }
@@ -2212,10 +2308,15 @@ class XlsxExportOptions extends external_DevExpress_Analytics_Serializer_Native_
         return xlsxExportOptionsSerializationInfo;
     }
     isPropertyDisabled(name) {
-        return name === 'pageRange' && (this.xlsxExportMode ? this._get('xlsxExportMode') : xlsxExportMode.defaultVal) === 'SingleFile';
+        return name === 'pageRange' && (this.xlsxExportMode ? this.xlsxExportMode : xlsxExportMode.defaultVal) === 'SingleFile';
+    }
+    getDisabledPropertyDependencies(name) {
+        if (name === 'pageRange')
+            return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['xlsxExportMode'])];
+        return [];
     }
     hasSensitiveData() {
-        return !!(this.encryptionOptions && this.unwrap(external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.getPropertyValue(this.encryptionOptions, 'password')));
+        return !!(this.encryptionOptions && this.encryptionOptions.password);
     }
 }
 
@@ -2264,13 +2365,15 @@ class ExportOptions {
         return exportOptionsSerializationInfo;
     }
     deserialize(model, serializer) {
-        serializer = serializer || (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)();
+        serializer = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.resolveNativeSerializer)(serializer);
         serializer.deserialize(this, model);
         return this;
     }
 }
 
 ;// ./dist/scopes/reporting-export.js
+
+
 
 
 
@@ -2336,10 +2439,26 @@ class ExportOptions {
 
 
 
-;// external "ko"
-const external_ko_namespaceObject = ko;
-;// ./dist/common/utils/_chartUtils.js
+;// ./dist/common/utils/_locker.js
+class Locker {
+    constructor() {
+        this.lock = (action) => {
+            if (!this.isUpdate) {
+                this.isUpdate = true;
+                action();
+                this.isUpdate = false;
+            }
+        };
+        this.isUpdate = false;
+    }
+}
 
+;// ./dist/common/utils/_chartUtils.js
+function sameChartComponents(left, right) {
+    return left.length === right.length && left.every((item, index) => item.component === right[index].component &&
+        item.path === right[index].path &&
+        item.displayPath === right[index].displayPath);
+}
 function getChartChildComponents(chartComponent, path, displayPath = '') {
     const result = [];
     if (chartComponent?.getChildComponents) {
@@ -2358,7 +2477,7 @@ function _getChartSubComponents(component, path, displayPath) {
     const result = [];
     if (Array.isArray(component)) {
         component.forEach((element, index) => {
-            result.push(..._getChartSubComponents(element, `${path}.${index}`, `${displayPath}.${external_ko_namespaceObject.unwrap(element.name)}`));
+            result.push(..._getChartSubComponents(element, `${path}.${index}`, `${displayPath}.${element.name}`));
         });
     }
     else {
@@ -2366,20 +2485,6 @@ function _getChartSubComponents(component, path, displayPath) {
         result.push(...getChartChildComponents(component, path, displayPath));
     }
     return result;
-}
-
-;// ./dist/common/utils/_locker.js
-class Locker {
-    constructor() {
-        this.lock = (action) => {
-            if (!this.isUpdate) {
-                this.isUpdate = true;
-                action();
-                this.isUpdate = false;
-            }
-        };
-        this.isUpdate = false;
-    }
 }
 
 ;// ./dist/scopes/reporting-internal.js
@@ -2420,7 +2525,16 @@ const brickStyleSerializationsInfo = [
     previewTextAlignment
 ];
 
+;// ./dist/common/defaultTimeZone.js
+
+const defaultTimeZone = '';
+const availableTimeZones = (0,external_DevExpress_Analytics_Internal_namespaceObject.createGlobalModuleVariableFunc)({
+    [defaultTimeZone]: '(Default)'
+});
+
 ;// ./dist/scopes/reporting-metadata.js
+
+
 
 
 
@@ -2446,7 +2560,8 @@ const ActionId = {
     ParametersPanel: 'dxxrp-parameters-panel',
     DocumentMapPanel: 'dxxrp-document-map-panel',
     ExportOptionsPanel: 'dxxrp-export-options-panel',
-    FullScreen: 'dxrd-fullscreen'
+    FullScreen: 'dxrd-fullscreen',
+    KeyboardShortcuts: 'dxxrp-keyboard-shortcuts'
 };
 const ExportFormatID = {
     PDF: { text: 'PDF', textId: 'ASPxReportsStringId.ExportName_pdf', format: 'pdf' },
@@ -2821,10 +2936,10 @@ function getNavigationDescription(brick, state) {
 }
 function getSortOrderText(order) {
     if (order === ColumnSortOrder.Ascending)
-        return (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Sorted ascending', 'WebDocumentViewer_InteractiveSortng_Ascending_Announcement');
+        return (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Sorted ascending', 'ASPxReportsStringId.WebDocumentViewer_InteractiveSorting_Ascending_Announcement');
     if (order === ColumnSortOrder.Descending)
-        return (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Sorted descending', 'WebDocumentViewer_InteractiveSortng_Descending_Announcement');
-    return (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Not sorted', 'WebDocumentViewer_InteractiveSortng_None_Announcement');
+        return (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Sorted descending', 'ASPxReportsStringId.WebDocumentViewer_InteractiveSorting_Descending_Announcement');
+    return (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Not sorted', 'ASPxReportsStringId.WebDocumentViewer_InteractiveSorting_None_Announcement');
 }
 function getBrickFullDescription(brick, state) {
     const description = brick.navigation ? getNavigationDescription(brick, state) : null;
@@ -2889,9 +3004,12 @@ function getEditingFieldAccessibleText(field, includeValue = true) {
     return parts.join(', ');
 }
 function getEditingFieldActivationText(field) {
-    const editorName = getEditingFieldEditorDisplayName(field);
+    const editorName = getEditingFieldEditorLabel(field);
     const valueText = getEditingFieldValueText(field);
     return valueText ? editorName + ', ' + valueText : editorName;
+}
+function getEditingFieldEditorLabel(field) {
+    return getEditingFieldLabel(field) || getEditingFieldEditorDisplayName(field);
 }
 function getEditingFieldEditorDisplayName(field) {
     const editor = EditingFieldExtensions.instance().editor(field.editorName());
@@ -2986,6 +3104,7 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
         this._pages = () => viewModel.pages;
         this._goToPage = viewModel.goToPage.bind(viewModel);
         this._usePageKeyboardNavigation = () => viewModel.showMultipagePreview;
+        this._rtl = viewModel.rtlViewer;
         this._disposables.push({
             dispose: viewModel.events.on('currentPageChanged', (args) => {
                 const newPage = args.newValue;
@@ -3009,7 +3128,7 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
             if (editingFieldText)
                 return editingFieldText;
         }
-        return this._getSelectedContent(',');
+        return this._getSelectedContent(',', undefined, true);
     }
     _getEditingFieldLiveRegionText(brick) {
         const editingField = (this._currentPage?.editingFields || []).find(field => field.field && field.field.brick && field.field.brick.efIndex === brick.efIndex);
@@ -3031,8 +3150,12 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
         this._afterInitializeCallback && this._afterInitializeCallback();
         this._afterInitializeCallback = null;
         if (this._needFocusNext) {
-            this.controlElements[this.startIndex].element.focus();
-            this.lastFocusItem().setAttribute('tabindex', '-1');
+            const activeElement = document.activeElement;
+            const pageElement = this.controlElements[this.startIndex]?.element;
+            if (pageElement && (activeElement === document.body || this.controlElements.some(item => item.element === activeElement))) {
+                pageElement.focus();
+                this.lastFocusItem()?.setAttribute('tabindex', '-1');
+            }
             this._needFocusNext = false;
         }
         this._subscribeToBricksChanges();
@@ -3042,6 +3165,7 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
         if (!this.active)
             return false;
         this._pendingFocusBrickIndex = null;
+        this._needFocusNext = false;
         this.controlElements[index].element.classList.remove('dx-accessibility-active-state');
         this.active = false;
         this._resetBricks();
@@ -3084,16 +3208,18 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
             const efItem = efItems[editFieldIndex];
             if (efItem && editField.canActivateEditor) {
                 editField.activateEditor(editField, { target: efItem, currentTarget: efItem });
+                if (editField.active)
+                    this.itemHandleEscKey(e, this.getIndexByElement(e.target));
                 this._announce(getEditingFieldActivationText(editField.field));
                 const subscriptionDispose = editField.events.on('activeChanged', (args) => {
                     if (!args.newValue) {
                         const activeElement = document.activeElement;
                         if (activeElement === document.body || efItem.contains(activeElement)) {
                             e.target.focus();
+                            this._currentPage.activateBrick(brick);
+                            this.active = true;
+                            e.target.classList.add('dx-accessibility-active-state');
                         }
-                        this._currentPage.activateBrick(brick);
-                        this.active = true;
-                        e.target.classList.add('dx-accessibility-active-state');
                         subscriptionDispose();
                     }
                 });
@@ -3122,11 +3248,12 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
         return this._getNonEmptyBrick(nextIndex, reverse);
     }
     _pageChangeHandle(action, newIndex, reverse = false) {
-        this._needFocusNext = true;
         this.reset();
         if (!this.active) {
-            if (this._usePageKeyboardNavigation())
+            this._needFocusNext = true;
+            if (this._usePageKeyboardNavigation()) {
                 return action();
+            }
             else
                 return false;
         }
@@ -3156,13 +3283,17 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
     }
     itemHandleLeftArrowKey(e, index) {
         return this._pageChangeHandle(() => {
-            this._goToPage(index - 1);
+            this._goToPage(e.ctrlKey
+                ? (this._rtl ? this._pages().length - 1 : 0)
+                : index + (this._rtl ? 1 : -1));
             return true;
         }, this._firstSelectedBrickIndex, true);
     }
     itemHandleRightArrowKey(e, index) {
         return this._pageChangeHandle(() => {
-            this._goToPage(index + 1);
+            this._goToPage(e.ctrlKey
+                ? (this._rtl ? 0 : this._pages().length - 1)
+                : index + (this._rtl ? -1 : 1));
             return true;
         }, this._lastSelectedBrickIndex);
     }
@@ -3240,12 +3371,16 @@ class PreviewBricksKeyboardHelper extends external_DevExpress_Analytics_Internal
 class PreviewPageControlsElement extends external_DevExpress_Analytics_Internal_namespaceObject.AccessibilityControlElementBase {
     dispose() {
         this.element.removeEventListener('focus', this._focusHandler);
+        this.element.removeEventListener('blur', this._blurHandler);
         super.dispose();
     }
     constructor(element, _keyboardHelper) {
         super(element);
         this.element = element;
         this._keyboardHelper = _keyboardHelper;
+        this._blurHandler = (e) => {
+            this._keyboardHelper.itemHandleEscKey(e, this._keyboardHelper.getIndexByElement(this.element));
+        };
         this._focusHandler = () => {
             this._keyboardHelper.liveRegion().changeText((0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Press Enter or Space to switch to the document reading mode.', 'ASPxReportsStringId.WebDocumentViewer_AriaSwitchToDocumentReadingMode'));
             this.element.classList.remove('dx-accessibility-active-state');
@@ -3255,6 +3390,7 @@ class PreviewPageControlsElement extends external_DevExpress_Analytics_Internal_
             this._keyboardHelper.active = false;
         };
         element.addEventListener('focus', this._focusHandler);
+        element.addEventListener('blur', this._blurHandler);
     }
 }
 
@@ -3309,7 +3445,6 @@ class EditingFieldBase extends external_DevExpress_Analytics_Serializer_Native_n
         if (args.propertyName === 'ariaLabel')
             viewModel.ariaLabel = this.ariaLabel;
     }
-    onPropertyChanged(args) { }
     activateEditor(model, event) { }
     onClick(model, event) { }
 }
@@ -3333,7 +3468,8 @@ __decorate([
 
 
 
-class TextEditingFieldViewModelBase extends EditingFieldBase {
+
+class TextEditingFieldModelBase extends EditingFieldBase {
     constructor() {
         super(...arguments);
         this.canActivateEditor = true;
@@ -3366,7 +3502,7 @@ class TextEditingFieldViewModelBase extends EditingFieldBase {
         }
     }
 }
-class TextEditingFieldViewModel extends TextEditingFieldViewModelBase {
+class TextEditingFieldModel extends TextEditingFieldModelBase {
     constructor(field, pageWidth, pageHeight, page) {
         super(page);
         this.template = 'dxrp-editing-field-container';
@@ -3375,15 +3511,15 @@ class TextEditingFieldViewModel extends TextEditingFieldViewModelBase {
         const brickStyle = field.model().brickOptions;
         const bounds = field.model().bounds;
         const style = { rtl: () => brickStyle.rtl };
-        (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)().deserialize(style, JSON.parse(brickStyle.style), brickStyleSerializationsInfo);
+        (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeModelSerializer)().deserialize(style, JSON.parse(brickStyle.style), brickStyleSerializationsInfo);
         const cssCalculator = new external_DevExpress_Analytics_Internal_namespaceObject.CssCalculator(style, !!brickStyle.rtlLayout);
         const padding = cssCalculator.paddingsCss();
         let verticalPadding = parseInt(padding['paddingTop']) + parseInt(padding['paddingBottom']);
         if (cssCalculator.borderCss()['borderTop'] !== 'none') {
-            verticalPadding += external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borderWidth']);
+            verticalPadding += style['borderWidth'];
         }
         if (cssCalculator.borderCss()['borderBottom'] !== 'none') {
-            verticalPadding += external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borderWidth']);
+            verticalPadding += style['borderWidth'];
         }
         this.breakOffsetStyle = {
             top: bounds.offset.y * -100 / bounds.height + '%',
@@ -3418,7 +3554,7 @@ class TextEditingFieldViewModel extends TextEditingFieldViewModelBase {
         };
         const editor = EditingFieldExtensions.instance().editor(field.editorName());
         const editorOptions = (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)(true, {}, editor?.options || {});
-        const editorAriaLabel = getEditingFieldEditorDisplayName(field);
+        const editorAriaLabel = getEditingFieldEditorLabel(field);
         editorOptions.inputAttr = (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)({ 'aria-label': editorAriaLabel }, editorOptions.inputAttr);
         this.data = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)().createDefaultModel(this)
             .generateProperty('value', field._editorValue)
@@ -3466,8 +3602,8 @@ class TextEditingFieldViewModel extends TextEditingFieldViewModelBase {
                 cursor: this.field.readOnly ? 'auto' : 'text'
             }, this.active || !this.field.htmlValue ? cssCalculator.borderCss() : { border: 'none' }, isCustomEditor && this.active || (!!this.field.htmlValue && !this.active) ? { padding: 0 } : cssCalculator.paddingsCss(), { 'border-color': 'transparent' });
         };
-        const borderWidth = external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borderWidth']);
-        const borders = external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borders']);
+        const borderWidth = style['borderWidth'];
+        const borders = style['borders'];
         if (borderWidth && borderWidth > 0 && borders !== 'None') {
             this.borderStyle = {
                 left: '-' + borderWidth + 'px',
@@ -3476,11 +3612,11 @@ class TextEditingFieldViewModel extends TextEditingFieldViewModelBase {
                 paddingBottom: (borderWidth * 2 - 2) + 'px'
             };
         }
-        this.addDisposable(this.field.events.on('htmlValueChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, 'htmlValue', () => {
             this._updateContainerStyle();
-        }), this.field.events.on('readOnlyChanged', (args) => {
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, 'readOnly', () => {
             this._updateContainerStyle();
-        }), this.field.events.on('_editorValueChanged', (args) => {
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, '_editorValue', () => {
             this.data.value = this.field._editorValue;
         }));
         this._updateContainerStyle();
@@ -3531,7 +3667,8 @@ function focusTextElement(target) {
 
 
 
-class CharacterCombEditingFieldViewModel extends TextEditingFieldViewModelBase {
+
+class CharacterCombEditingFieldModel extends TextEditingFieldModelBase {
     constructor(field, pageWidth, pageHeight, page) {
         super(page);
         this.field = field;
@@ -3540,15 +3677,15 @@ class CharacterCombEditingFieldViewModel extends TextEditingFieldViewModelBase {
         const brickStyle = field.model().brickOptions;
         const bounds = this.field.model().bounds;
         const style = { rtl: () => brickStyle.rtl };
-        (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)().deserialize(style, JSON.parse(brickStyle.style), brickStyleSerializationsInfo);
+        (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeModelSerializer)().deserialize(style, JSON.parse(brickStyle.style), brickStyleSerializationsInfo);
         const cssCalculator = new external_DevExpress_Analytics_Internal_namespaceObject.CssCalculator(style, !!brickStyle.rtlLayout);
         let verticalPadding = parseInt(cssCalculator.paddingsCss()['paddingTop']) + parseInt(cssCalculator.paddingsCss()['paddingBottom']);
         const borderCss = cssCalculator.borderCss();
         if (borderCss['borderTop'] !== 'none') {
-            verticalPadding += external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borderWidth']);
+            verticalPadding += style['borderWidth'];
         }
         if (borderCss['borderBottom'] !== 'none') {
-            verticalPadding += external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borderWidth']);
+            verticalPadding += style['borderWidth'];
         }
         this.textStyle = (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)({}, cssCalculator.fontCss(), cssCalculator.foreColorCss(), cssCalculator.textAlignmentCss());
         this.hideEditor = (shouldCommit) => {
@@ -3574,7 +3711,7 @@ class CharacterCombEditingFieldViewModel extends TextEditingFieldViewModelBase {
         ['Left', 'Top', 'Right', 'Bottom'].forEach((item) => {
             if (borderCss['border' + item] !== 'none') {
                 borderCellStyle = borderCss['border' + item];
-                cellVerticalPadding = external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['borderWidth']) * 2;
+                cellVerticalPadding = style['borderWidth'] * 2;
             }
         });
         const cellStyle = {
@@ -3603,9 +3740,9 @@ class CharacterCombEditingFieldViewModel extends TextEditingFieldViewModelBase {
         const rowsCount = Object.keys(rowTops).length;
         const colsCount = cells.length / rowsCount;
         this.cells = this._createCellViewModels(cells);
-        CharacterCombEditingFieldViewModel.setText(this.cells, external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['textAlignment']), style.rtl(), field.getEditValue(), rowsCount, colsCount);
-        this.addDisposable(this.field.events.on('editValueChanged', (args) => {
-            CharacterCombEditingFieldViewModel.setText(this.cells, external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(style['textAlignment']), style.rtl(), args.newValue, rowsCount, colsCount);
+        CharacterCombEditingFieldModel.setText(this.cells, style['textAlignment'], style.rtl(), field.getEditValue(), rowsCount, colsCount);
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, 'editValue', (newValue) => {
+            CharacterCombEditingFieldModel.setText(this.cells, style['textAlignment'], style.rtl(), newValue, rowsCount, colsCount);
         }));
     }
     _createCellViewModels(cells) {
@@ -3621,7 +3758,7 @@ class CharacterCombEditingFieldViewModel extends TextEditingFieldViewModelBase {
             .generateProperty('hideEditor', (data) => this.hideEditor(!!data))
             .generateProperty('keypressAction', (data, event) => this.keypressAction(data, event))
             .generateProperty('onInput', (data, event) => this.onInput(data, event))
-            .generateProperty('editorAriaLabel', getEditingFieldEditorDisplayName(this.field))
+            .generateProperty('editorAriaLabel', getEditingFieldEditorLabel(this.field))
             .getViewModel();
     }
     activateEditor(viewModel, event) {
@@ -3683,6 +3820,7 @@ var checkEditingField_decorate = (undefined && undefined.__decorate) || function
 
 
 
+
 var GlyphStyle;
 (function (GlyphStyle) {
     GlyphStyle[GlyphStyle["StandardBox1"] = 0] = "StandardBox1";
@@ -3723,7 +3861,7 @@ function getCheckBoxTemplate(style, state, customGlyph) {
         return external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngine.getExistingTemplate('dxrd-svg-checkboxglyphs-' + style + '_' + state);
     }
 }
-class CheckEditingFieldViewModel extends EditingFieldBase {
+class CheckEditingFieldModel extends EditingFieldBase {
     _toggleCheckState() {
         if (this.field.getEditValue() === CheckState.Checked) {
             this.field.setEditValue(CheckState.Unchecked);
@@ -3780,11 +3918,11 @@ class CheckEditingFieldViewModel extends EditingFieldBase {
                 return;
             this.checkStateStyleIcon = getCheckBoxTemplate(GlyphStyle[checkBoxGlyphOptions.glyphStyle], CheckState[this.field.getEditValue()], this.customGlyphStyleCss);
         };
-        this.addDisposable(this.field.events.on('editValueChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, 'editValue', () => {
             this._updateCustomGlyphStyleCss();
             this._updateCheckStateStyleIcon();
             this._updateCheckedState();
-        }), this.field.events.on('readOnlyChanged', (args) => {
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, 'readOnly', () => {
             this._updateContainerStyle();
         }));
         this._updateCheckStyle();
@@ -3867,19 +4005,19 @@ class CheckEditingFieldViewModel extends EditingFieldBase {
 }
 checkEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(null)
-], CheckEditingFieldViewModel.prototype, "checkStateStyleIcon", void 0);
+], CheckEditingFieldModel.prototype, "checkStateStyleIcon", void 0);
 checkEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(null)
-], CheckEditingFieldViewModel.prototype, "customGlyphStyleCss", void 0);
+], CheckEditingFieldModel.prototype, "customGlyphStyleCss", void 0);
 checkEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], CheckEditingFieldViewModel.prototype, "focused", void 0);
+], CheckEditingFieldModel.prototype, "focused", void 0);
 checkEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], CheckEditingFieldViewModel.prototype, "checked", void 0);
+], CheckEditingFieldModel.prototype, "checked", void 0);
 checkEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('false')
-], CheckEditingFieldViewModel.prototype, "ariaChecked", void 0);
+], CheckEditingFieldModel.prototype, "ariaChecked", void 0);
 
 ;// external "DevExpress.ui.dxPopup"
 const external_DevExpress_ui_dxPopup_namespaceObject = DevExpress.ui.dxPopup;
@@ -4044,7 +4182,8 @@ var imageEditingField_decorate = (undefined && undefined.__decorate) || function
 
 
 
-class ImageEditingFieldViewModel extends EditingFieldBase {
+
+class ImageEditingFieldModel extends EditingFieldBase {
     constructor(field, pageWidth, pageHeight, page) {
         super(page);
         this.field = field;
@@ -4056,12 +4195,18 @@ class ImageEditingFieldViewModel extends EditingFieldBase {
         };
         this.template = 'dxrp-editing-field-image';
         this.shadingEnabled = true;
+        this._deactivateOtherEditors = () => page.reportPreview.pages.forEach(previewPage => (previewPage.editingFields || []).forEach(editingField => {
+            if (editingField !== this && editingField instanceof ImageEditingFieldModel && editingField.active) {
+                editingField.pictureEditor?._releaseFocus();
+                editingField.active = false;
+            }
+        }));
         const brickStyle = field.model().brickOptions;
         const bounds = this.field.model().bounds;
         const style = { rtl: () => brickStyle.rtl };
-        (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentModelSerializer)().deserialize(style, JSON.parse(brickStyle.style), brickStyleSerializationsInfo);
+        (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeModelSerializer)().deserialize(style, JSON.parse(brickStyle.style), brickStyleSerializationsInfo);
         const cssCalculator = new external_DevExpress_Analytics_Internal_namespaceObject.CssCalculator(style, !!brickStyle.rtlLayout);
-        this.addDisposable(this.field.events.on('editValueChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.field, 'editValue', () => {
             this.alignment = this.field.getEditValue().alignment;
             this.sizeMode = this.field.getEditValue().sizeMode;
         }));
@@ -4091,8 +4236,16 @@ class ImageEditingFieldViewModel extends EditingFieldBase {
     }
     onPropertyChanged(args) {
         super.onPropertyChanged(args);
+        if (args.propertyName === 'active') {
+            if (this.active)
+                this._deactivateOtherEditors();
+            PreviewSelection.disabled = this.active;
+        }
         if (args.propertyName === 'zoom' || args.propertyName === 'active')
             this._updateContainerStyle && this._updateContainerStyle();
+    }
+    _setPictureEditor(editor) {
+        this.pictureEditor = editor;
     }
     getImage() {
         return this.field.getEditValue().image;
@@ -4116,7 +4269,7 @@ class ImageEditingFieldViewModel extends EditingFieldBase {
         const options = s.getCurrentOptions();
         const result = (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)({}, this.field.getEditValue(), options);
         if (!!result.imageType) {
-            result.imageType = result.imageType === 'svg' ? 'svg' : ImageEditingFieldViewModel.__DefaultImageType;
+            result.imageType = result.imageType === 'svg' ? 'svg' : ImageEditingFieldModel.__DefaultImageType;
         }
         const currentVal = this.field.getEditValue();
         const isNotEqual = Object.keys(currentVal).some(x => {
@@ -4129,13 +4282,13 @@ class ImageEditingFieldViewModel extends EditingFieldBase {
         PreviewSelection.disabled = false;
     }
 }
-ImageEditingFieldViewModel.__DefaultImageType = 'img';
+ImageEditingFieldModel.__DefaultImageType = 'img';
 imageEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(null)
-], ImageEditingFieldViewModel.prototype, "alignment", void 0);
+], ImageEditingFieldModel.prototype, "alignment", void 0);
 imageEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(null)
-], ImageEditingFieldViewModel.prototype, "sizeMode", void 0);
+], ImageEditingFieldModel.prototype, "sizeMode", void 0);
 
 ;// ./dist/viewer/editing/models/popupImageEditingField.js
 var popupImageEditingField_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
@@ -4147,7 +4300,8 @@ var popupImageEditingField_decorate = (undefined && undefined.__decorate) || fun
 
 
 
-class PopupImageEditingFieldViewModel extends ImageEditingFieldViewModel {
+
+class PopupImageEditingFieldModel extends ImageEditingFieldModel {
     constructor() {
         super(...arguments);
         this._parentPopupClass = 'dxrp-editing-field-popup-container';
@@ -4192,16 +4346,28 @@ class PopupImageEditingFieldViewModel extends ImageEditingFieldViewModel {
             .generateProperty('showContent', this._showContent)
             .generateProperty('onShown', () => this._showContent = true)
             .generateProperty('onHiding', (event) => {
-            this.pictureEditor.painter.signaturePainter.resetLastPosition();
-            this._resetPainter(this.painter);
+            this.pictureEditor?._releaseFocus();
+            this.pictureEditor?.painter.signaturePainter.resetLastPosition();
+            if (this.painter)
+                this._resetPainter(this.painter);
             this.active = false;
             this._showContent = false;
         })
             .generateProperty('onContentReady', (event) => {
-            this._resetPainter(this.painter);
+            if (this.painter)
+                this._resetPainter(this.painter);
             if (!event.component)
                 return;
-            const leaveEditor = (_) => {
+            const content = (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(event.component.content()).element;
+            const dialog = content?.closest('.dx-overlay-content');
+            if (dialog) {
+                dialog.removeAttribute('aria-labelledby');
+                dialog.setAttribute('aria-label', (0,external_DevExpress_Analytics_Internal_namespaceObject.formatUnicorn)((0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('{0} editor', 'PreviewStringId.Accessibility_EditingFieldEditor_Name'), getEditingFieldEditorLabel(this.field)));
+                dialog.setAttribute('aria-modal', String(this.shadingEnabled));
+            }
+            const leaveEditor = (keyboardEvent) => {
+                if (keyboardEvent?.defaultPrevented)
+                    return;
                 if (this.pictureEditor)
                     this.pictureEditor._releaseFocus();
                 else
@@ -4218,9 +4384,6 @@ class PopupImageEditingFieldViewModel extends ImageEditingFieldViewModel {
     }
     _renderedHandler() {
         this._resetPictureEditor(this.pictureEditor);
-    }
-    _setPictureEditor(editor) {
-        this.pictureEditor = editor;
     }
     updateViewModel(args) {
         super.updateViewModel(args);
@@ -4242,8 +4405,8 @@ class PopupImageEditingFieldViewModel extends ImageEditingFieldViewModel {
 }
 popupImageEditingField_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], PopupImageEditingFieldViewModel.prototype, "_showContent", void 0);
-const DefaultImageEditingFieldViewModel = PopupImageEditingFieldViewModel;
+], PopupImageEditingFieldModel.prototype, "_showContent", void 0);
+const DefaultImageEditingFieldViewModel = PopupImageEditingFieldModel;
 
 ;// ./dist/viewer/editing/editingField.js
 var editingField_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
@@ -4349,7 +4512,6 @@ class EditingField extends external_DevExpress_Analytics_Serializer_Native_names
     getEditValue() {
         return this.editValue;
     }
-    onPropertyChanged(args) { }
     editingFieldChanged(field, oldVal, newVal) {
         return newVal;
     }
@@ -4391,17 +4553,17 @@ class EditingField extends external_DevExpress_Analytics_Serializer_Native_names
     }
     _createModel(page, pageWidth, pageHeight, editingFieldsProvider, bounds) {
         if (this._fieldModel.type === 'check') {
-            return new CheckEditingFieldViewModel(this, pageWidth, pageHeight, page, editingFieldsProvider);
+            return new CheckEditingFieldModel(this, pageWidth, pageHeight, page, editingFieldsProvider);
         }
         else if (this._fieldModel.type === 'text') {
             this._needToUseHtml = bounds.height !== this._fieldModel.bounds.height || !!this._fieldModel.brickOptions.formatString;
             if (!this._needToUseHtml) {
                 this.htmlValue = null;
             }
-            return new TextEditingFieldViewModel(this, pageWidth, pageHeight, page);
+            return new TextEditingFieldModel(this, pageWidth, pageHeight, page);
         }
         else if (this._fieldModel.type === 'charactercomb') {
-            return new CharacterCombEditingFieldViewModel(this, pageWidth, pageHeight, page);
+            return new CharacterCombEditingFieldModel(this, pageWidth, pageHeight, page);
         }
         else if (this._fieldModel.type === 'image') {
             return new DefaultImageEditingFieldViewModel(this, pageWidth, pageHeight, page);
@@ -4436,7 +4598,6 @@ class CsvExportOptionsPreview extends CsvExportOptions {
 ;// ./dist/viewer/exportOptions/metadata.js
 
 
-
 const rtfExportModeMergedPreview = (0,external_DevExpress_Analytics_Internal_namespaceObject.extend)({}, rtfExportMode, {
     valuesArray: getExportModeValues('Rtf', true, true)
 });
@@ -4445,9 +4606,8 @@ const docxExportModeMergedPreview = (0,external_DevExpress_Analytics_Internal_na
 });
 const excludeModesForMergedDocuments = 'SingleFilePageByPage';
 const exportModePreviewBase = {
-    from: (val, serializer) => {
-        const engine = serializer.engineType === 'multiplatform' ? external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine : external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine;
-        return engine.wrap(val === 'DifferentFiles' ? 'SingleFile' : val);
+    from: (val) => {
+        return val === 'DifferentFiles' ? 'SingleFile' : val;
     }
 };
 const htmlExportModePreviewBase = {
@@ -4515,9 +4675,12 @@ class HtmlExportOptionsMergedPreview extends HtmlExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === htmlExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('htmlExportMode', excludeModesForMergedDocuments);
+        this.htmlExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4545,9 +4708,12 @@ class ImageExportOptionsMergedPreview extends ImageExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === imageExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('imageExportMode', excludeModesForMergedDocuments);
+        this.imageExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4575,9 +4741,12 @@ class MhtExportOptionsMergedPreview extends MhtExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === htmlExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('htmlExportMode', excludeModesForMergedDocuments);
+        this.htmlExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4606,9 +4775,12 @@ class RtfExportOptionsMergedPreview extends RtfExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === rtfExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('rtfExportMode', excludeModesForMergedDocuments);
+        this.rtfExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4636,9 +4808,12 @@ class XlsExportOptionsMergedPreview extends XlsExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === xlsExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('xlsExportMode', excludeModesForMergedDocuments);
+        this.xlsExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4666,9 +4841,12 @@ class XlsxExportOptionsMergedPreview extends XlsxExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === xlsxExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('xlsxExportMode', excludeModesForMergedDocuments);
+        this.xlsxExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4708,9 +4886,12 @@ class DocxExportOptionsMergedPreview extends DocxExportOptionsPreview {
     isPropertyDisabled(name) {
         return super.isPropertyDisabled(name) || name === docxExportModeMergedPreview.propertyName;
     }
+    getDisabledPropertyDependencies(name) {
+        return super.getDisabledPropertyDependencies(name);
+    }
     constructor(model, serializer) {
         super(model, serializer);
-        this._set('docxExportMode', excludeModesForMergedDocuments);
+        this.docxExportMode = excludeModesForMergedDocuments;
     }
 }
 
@@ -4738,18 +4919,19 @@ class ParametersGroupEditor extends external_DevExpress_Analytics_Widgets_namesp
     }
     createObjectProperties() {
         const editorOptions = this.editorOptions;
-        this._set('collapsed', !editorOptions.expanded && editorOptions.titleVisible);
+        this.collapsed = !editorOptions.expanded && editorOptions.titleVisible;
         this.hideEditorHeader = !editorOptions.titleVisible;
-        this._set('alwaysShow', !editorOptions.showExpandButton);
+        this.alwaysShow = !editorOptions.showExpandButton;
         this.hideBorder = editorOptions.borderVisible === false;
         this.showHorizontally = editorOptions.orientation === 'Horizontal';
         this.level = -1;
-        this._set('editorCreated', true);
+        this.editorCreated = true;
         return super.createObjectProperties();
     }
     _checkVisibility() {
-        const viewmodel = this._get('viewmodel');
-        const groupVisible = viewmodel?._get('_editors').filter(editor => editor.editorTemplate !== 'dxrd-parameters-separator').some(editor => editor._get('visible')) ?? true;
+        const groupVisible = this.viewmodel?.editors
+            .filter(editor => editor.editorTemplate !== 'dxrd-parameters-separator')
+            .some(editor => editor.visible) ?? true;
         return groupVisible && super._checkVisibility();
     }
 }
@@ -4764,8 +4946,8 @@ class MultiValueEditor extends external_DevExpress_Analytics_Widgets_namespaceOb
         const viewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)()
             .createDefaultModel(currentValue)
             .generateProperty('value', currentValue.value)
-            .generateProperty('disabled', this._get('disabled'))
-            .generateProperty('displayName', this._get('displayName'))
+            .generateProperty('disabled', this.disabled)
+            .generateProperty('displayName', this.displayName)
             .generateProperty('dataSource', currentValue.dataSource)
             .generateProperty('items', currentValue.items)
             .generateProperty('displayExpr', 'displayValue')
@@ -4791,26 +4973,39 @@ class MultiValueEditor extends external_DevExpress_Analytics_Widgets_namespaceOb
             .generateProperty('searchExpr', ['displayValue'])
             .generateProperty('selectAllText', (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Select All', 'AnalyticsCoreStringId.SelectAll'))
             .generateProperty('getValidatorOptions', (options) => this.getValidatorOptions(options))
-            .generateProperty('validatorOptions', this.unwrap(this.validatorOptions))
+            .generateProperty('validatorOptions', this.validatorOptions)
             .generateProperty('validationRules', this.validationRules)
             .generateProperty('valueExpr', 'value')
             .getViewModel();
-        currentValue.addDisposable(this.subscribeProperty('disabled', (x) => viewModel && (viewModel.disabled = x)), this.subscribeProperty('displayName', (x) => viewModel && (viewModel.displayName = x)));
+        currentValue.addDisposable(this.events.on('disabledChanged', ({ newValue }) => viewModel && (viewModel.disabled = newValue)), this.events.on('displayNameChanged', ({ newValue }) => viewModel && (viewModel.displayName = newValue)));
         return viewModel;
     }
     createViewModel() {
-        const currentValue = this._get('value');
+        const currentValue = this.value;
         const viewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(super.createViewModel())
             .generateProperty('value', this._createMultiValueEditorValueViewModel(currentValue))
             .getViewModel();
-        this.destroyPropertySubscription('value');
-        this.addDisposable(this.subscribeProperty('value', (x) => {
-            const viewModel = this.getViewModel();
-            const currentValue = this._get('value');
-            if (viewModel && !currentValue.isDisposing)
-                viewModel.value = this._createMultiValueEditorValueViewModel(currentValue);
-        }));
         return viewModel;
+    }
+    shouldSyncViewModelValue() { return false; }
+    updateViewModel(args) {
+        if (args.propertyName === 'value') {
+            const currentViewModel = this.getViewModel();
+            if (currentViewModel && !this.value?.isDisposing) {
+                currentViewModel.value = this._createMultiValueEditorValueViewModel(this.value);
+            }
+            return;
+        }
+        super.updateViewModel(args);
+        const viewModel = this.getViewModel();
+        if (!viewModel || this.value?.isDisposing)
+            return;
+        if (args.propertyName === 'disabled' && viewModel.value) {
+            viewModel.value.disabled = this.disabled;
+        }
+        else if (args.propertyName === 'displayName' && viewModel.value) {
+            viewModel.value.displayName = this.displayName;
+        }
     }
     dispose() {
         super.dispose();
@@ -4831,6 +5026,13 @@ const viewerEditorTemplates = {
 };
 
 ;// ./dist/viewer/exportOptions/pdfSignatureOptionsPreview.js
+var pdfSignatureOptionsPreview_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+
 
 
 const pdfExportSignatureOptionsSerializationInfo = [
@@ -4839,14 +5041,7 @@ const pdfExportSignatureOptionsSerializationInfo = [
     { propertyName: 'accessibleDescription', modelName: 'AccessibleDescription', displayName: 'Accessible Description', localizationId: 'PreviewStringId.ExportOption_PdfSignatureOptions_AccessibleDescription', defaultVal: '', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('text') },
     { propertyName: 'contactInfo', modelName: 'ContactInfo', displayName: 'Contact Info', localizationId: 'PreviewStringId.ExportOption_PdfSignatureOptions_ContactInfo', defaultVal: '', editor: external_DevExpress_Analytics_Widgets_namespaceObject.editorTemplates.getEditor('text') }
 ];
-class PdfExportSignatureOptionsPreview extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
-    constructor() {
-        super(...arguments);
-        this.reason = '';
-        this.location = '';
-        this.accessibleDescription = '';
-        this.contactInfo = '';
-    }
+class PdfExportSignatureOptionsPreview extends ExportOptionsBase {
     static from(model, serializer) {
         return new PdfExportSignatureOptionsPreview(model || {}, serializer);
     }
@@ -4857,6 +5052,18 @@ class PdfExportSignatureOptionsPreview extends external_DevExpress_Analytics_Ser
         return pdfExportSignatureOptionsSerializationInfo;
     }
 }
+pdfSignatureOptionsPreview_decorate([
+    (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
+], PdfExportSignatureOptionsPreview.prototype, "reason", void 0);
+pdfSignatureOptionsPreview_decorate([
+    (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
+], PdfExportSignatureOptionsPreview.prototype, "location", void 0);
+pdfSignatureOptionsPreview_decorate([
+    (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
+], PdfExportSignatureOptionsPreview.prototype, "accessibleDescription", void 0);
+pdfSignatureOptionsPreview_decorate([
+    (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
+], PdfExportSignatureOptionsPreview.prototype, "contactInfo", void 0);
 const pdfSignatureOptionsInfo = {
     propertyName: 'signatureOptions',
     modelName: 'SignatureOptions',
@@ -5080,7 +5287,6 @@ class ExportResultRequestData {
     }
 }
 class ExportHandler extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
-    onPropertyChanged(args) { }
     createViewModel() {
         return createExportHandlerViewModel.call(this, super.createViewModel());
     }
@@ -5392,6 +5598,7 @@ class ExportHandler extends external_DevExpress_Analytics_Serializer_Native_name
                 else
                     this.preview.requestWrapper.cancelExportRequest(operationId, shouldIgnoreError(operationId));
             }, exportOperationIdDeferred.promise());
+            this.preview._onExportStarted(startExportOperationId);
             this.preview.requestWrapper.getStartExportOperation(args, shouldIgnoreError())
                 .then((response) => {
                 this.preview.previewHandlersHelper.doneStartExportHandler(deferred, inlineResult, response, exportOperationIdDeferred, startExportOperationId, useSameTabLocal, printable, abortController);
@@ -5606,11 +5813,13 @@ _exportHandler_decorate([
 
 ;// ./dist/viewer/accessibility/_previewEditingFieldsKeyboardHelper.js
 
+
+const editingFieldItemClassName = 'dx-accessibility-editing-field-item';
 class PreviewEditingFieldsKeyboardHelper extends external_DevExpress_Analytics_Internal_namespaceObject.AccessibilityKeyboardHelperBase {
     constructor(_page) {
         super();
         this._page = _page;
-        this.controlElementClassName = 'dx-accessibility-editing-field-item';
+        this.controlElementClassName = editingFieldItemClassName;
         this.accessibilityCompliantEnabled = true;
     }
     initialize() {
@@ -5643,15 +5852,33 @@ class PreviewEditingFieldsElement extends external_DevExpress_Analytics_Internal
         else if (this.model.onClick)
             this.model.onClick(this.model, e);
     }
+    _keepsFocusInAnotherEditor() {
+        const model = this.model;
+        if (!(model instanceof TextEditingFieldModelBase) || model.active || model.field.readOnly)
+            return false;
+        const focusedElement = document.activeElement;
+        return !!focusedElement
+            && !this.element.contains(focusedElement)
+            && focusedElement.matches('input, textarea')
+            && !!focusedElement.closest('.' + editingFieldItemClassName);
+    }
     constructor(element, model) {
         super(element);
         this.element = element;
         this.model = model;
         this._processFocus = true;
-        this._isClick = (e) => this._processFocus = false;
+        this._isClick = (e) => {
+            if (e.button === 0 && this._keepsFocusInAnotherEditor()) {
+                e.preventDefault();
+                return;
+            }
+            this._processFocus = false;
+        };
         this._activateHandler = (e) => {
             if (this.model.canActivateEditor && this._processFocus) {
                 this.model.activateEditor(this.model, { target: this.element, currentTarget: this.element });
+                if (!this.model.active)
+                    return;
                 this.element.setAttribute('tabindex', '-1');
                 const subscriptionDispose = this.model.events.on('activeChanged', (args) => {
                     if (!args.newValue) {
@@ -6182,6 +6409,8 @@ class PreviewPage extends external_DevExpress_Analytics_Serializer_Native_namesp
     _requestPage(preview) {
         if (this.isDisposing)
             return;
+        if (preview._tryPostponePageRequest(this))
+            return;
         this.brickLoading = true;
         const documentId = this.reportPreview.documentId;
         const currentGetPageDeferred = this.lastGetPageDeferred;
@@ -6420,6 +6649,7 @@ class PreviewHandlersHelper {
             if (!response) {
                 exportOperationIdDeferred.reject();
                 this._preview.progressBar.complete(startExportOperationId);
+                this._preview._onExportFinished(startExportOperationId);
                 return;
             }
             const exportOperationId = response;
@@ -6430,21 +6660,28 @@ class PreviewHandlersHelper {
                     return;
                 const promise = this._preview.exportHandler.getExportStatus(operationId);
                 promise.then((result) => {
-                    if (result && result.requestAgain) {
-                        if (progress < result.progress) {
-                            progress = result.progress;
-                            this._preview.exportHandler.updateExportStatus(result.progress, operationId);
+                    try {
+                        if (result && result.requestAgain) {
+                            if (progress < result.progress) {
+                                progress = result.progress;
+                                this._preview.exportHandler.updateExportStatus(result.progress, operationId);
+                            }
+                            const doStatusRequest = () => { doGetExportStatus(operationId); };
+                            PollingDelay() ? setTimeout(doStatusRequest, PollingDelay()) : doStatusRequest();
                         }
-                        const doStatusRequest = () => { doGetExportStatus(operationId); };
-                        PollingDelay() ? setTimeout(doStatusRequest, PollingDelay()) : doStatusRequest();
+                        else {
+                            this._preview._onExportFinished(startExportOperationId);
+                            if (!(0,external_DevExpress_Analytics_Utils_namespaceObject._isFetchConfigured)())
+                                this._preview.progressBar.complete(operationId);
+                            if (!result.requestAgain && result.completed && !this._preview._cancelExportRequests[operationId]) {
+                                this._preview.exportHandler.updateExportStatus(result.progress, operationId);
+                                this._preview.exportHandler.getExportResult(operationId, inlineResult, useSameTab, result.token, printable, result.uri, abortController);
+                            }
+                        }
                     }
-                    else {
-                        if (!(0,external_DevExpress_Analytics_Utils_namespaceObject._isFetchConfigured)())
-                            this._preview.progressBar.complete(operationId);
-                        if (!result.requestAgain && result.completed && !this._preview._cancelExportRequests[operationId]) {
-                            this._preview.exportHandler.updateExportStatus(result.progress, operationId);
-                            this._preview.exportHandler.getExportResult(operationId, inlineResult, useSameTab, result.token, printable, result.uri, abortController);
-                        }
+                    catch (error) {
+                        this._preview._onExportFinished(startExportOperationId);
+                        throw error;
                     }
                 });
             };
@@ -6457,6 +6694,7 @@ class PreviewHandlersHelper {
     }
     errorStartExportHandler(deferred, startExportOperationId) {
         this._preview.progressBar.complete(startExportOperationId);
+        this._preview._onExportFinished(startExportOperationId);
         deferred.reject();
     }
     doneExportStatusHandler(deferred, operationId, response) {
@@ -6594,8 +6832,8 @@ class ProgressBarKeyboardHelper extends external_DevExpress_Analytics_Internal_n
     }
 }
 
-;// ./dist/viewer/internal/_progressViewModel.js
-var _progressViewModel_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+;// ./dist/viewer/internal/_progressModel.js
+var _progressModel_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -6605,7 +6843,7 @@ var _progressViewModel_decorate = (undefined && undefined.__decorate) || functio
 
 
 
-class ProgressViewModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
+class ProgressModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     deferredUpdateViewModel() { return false; }
     constructor(enableKeyboardSupport) {
         super();
@@ -6624,7 +6862,7 @@ class ProgressViewModel extends external_DevExpress_Analytics_Serializer_Native_
         viewModel.cancelButton.visible = this._operationId && !this._isCancelling;
         viewModel.cancelButton.text = this.cancelText;
         viewModel.cancelButton.action = this.cancelAction;
-        if (args.propertyName === 'progressBarAccessibilityKeyboardHelper' || args.propertyName === 'progressBarAccessibility')
+        if (args.propertyName === 'progressBarAccessibility')
             viewModel.progressBarAccessibilityKeyboardHelper = this.progressBarAccessibility;
     }
     createViewModel() {
@@ -6736,36 +6974,36 @@ class ProgressViewModel extends external_DevExpress_Analytics_Serializer_Native_
         super.dispose();
     }
 }
-_progressViewModel_decorate([
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => false)
-], ProgressViewModel.prototype, "visible", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "visible", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => '')
-], ProgressViewModel.prototype, "text", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "text", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => 0)
-], ProgressViewModel.prototype, "progress", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "progress", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Cancel', 'AnalyticsCoreStringId.SearchDialog_Cancel'))
-], ProgressViewModel.prototype, "cancelText", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "cancelText", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => () => { })
-], ProgressViewModel.prototype, "cancelAction", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "cancelAction", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => false)
-], ProgressViewModel.prototype, "inProgress", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "inProgress", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => '')
-], ProgressViewModel.prototype, "_operationId", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "_operationId", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => false)
-], ProgressViewModel.prototype, "_isCancelling", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "_isCancelling", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => false)
-], ProgressViewModel.prototype, "_forceInvisible", void 0);
-_progressViewModel_decorate([
+], ProgressModel.prototype, "_forceInvisible", void 0);
+_progressModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => '')
-], ProgressViewModel.prototype, "_cssClasses", void 0);
+], ProgressModel.prototype, "_cssClasses", void 0);
 
 ;// ./dist/viewer/internal/_sortingProcessor.js
 
@@ -7035,8 +7273,8 @@ class BreadcrumbItem extends external_DevExpress_Analytics_Serializer_Native_nam
     getModel() {
         return this;
     }
-    onPropertyChanged(args) {
-        this.updateViewModel(args);
+    deferredUpdateViewModel() {
+        return false;
     }
     updateViewModel(args) {
         const viewModel = this.getViewModel();
@@ -7104,14 +7342,14 @@ class BreadcrumbModel extends external_DevExpress_Analytics_Serializer_Native_na
             parametersViewModel['_parameters'].forEach(parameter => {
                 if (!parameter.visible)
                     return;
-                const getValue = (parameter) => parameter.value ? [...parameter.value] : parameter;
+                const getValue = (parameter) => parameter?.value ? [...parameter.value] : parameter;
                 const searchForValue = (groupLayoutItem, parameterPath) => {
                     let parameterValue;
-                    if (groupLayoutItem[parameterPath])
+                    if (groupLayoutItem[parameterPath] !== undefined)
                         return getValue(groupLayoutItem[parameterPath]);
                     groupLayoutItem.groupLayoutItems?.forEach(groupLayoutItem => {
                         const valueFound = searchForValue(groupLayoutItem, parameterPath);
-                        if (valueFound)
+                        if (valueFound !== undefined)
                             parameterValue = valueFound;
                     });
                     return parameterValue;
@@ -7123,7 +7361,7 @@ class BreadcrumbModel extends external_DevExpress_Analytics_Serializer_Native_na
     }
     updateCurrentItem(previewInitData, itemClick, displayText) {
         const newItemData = new BreadcrumbItem(0, previewInitData, itemClick);
-        newItemData.setProperty('displayText', displayText);
+        newItemData.displayText = displayText;
         if (this._currentIndex() === -1) {
             this.listItems.push(newItemData);
         }
@@ -7188,6 +7426,8 @@ class BreadcrumbModel extends external_DevExpress_Analytics_Serializer_Native_na
     updateViewModel(args) {
         const viewModel = this.getViewModel();
         viewModel.listItems = this.listItems.map(item => (item.getViewModel && item.getViewModel())).filter(item => item);
+        if (args.propertyName === 'visible')
+            viewModel.visible = this.visible;
     }
     createViewModel() {
         const viewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(super.createViewModel())
@@ -7230,7 +7470,6 @@ class ReportHolder extends external_DevExpress_Analytics_Serializer_Native_names
         HandlerUri(handlerUri || HandlerUri());
         this.requestWrapper = previewRequestWrapper;
     }
-    onPropertyChanged(args) { }
     dispose() {
         super.dispose();
         (this._deferreds || []).forEach(deferred => deferred.reject());
@@ -7314,6 +7553,7 @@ var reportPreview_decorate = (undefined && undefined.__decorate) || function (de
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+
 
 
 
@@ -7490,6 +7730,9 @@ class ReportPreview extends ReportHolder {
         this._closeReportRequests = {};
         this._closeDocumentRequests = {};
         this._cancelExportRequests = {};
+        this._documentIdLockedDuringExport = null;
+        this._lockingExports = new Map();
+        this._postponedPages = new Map();
         this._startBuildOperationId = '';
         this._drillDownState = [];
         this._sortingState = [];
@@ -7499,7 +7742,7 @@ class ReportPreview extends ReportHolder {
         this._zoomLocker = new Locker();
         this._currentDrillThroughPromise = null;
         this._currentStartBuildPromise = null;
-        this.getSelectedContent = (punctuationMark = '', bricks) => {
+        this.getSelectedContent = (punctuationMark = '', bricks, forAccessibility = false) => {
             const currentPage = this.pages[this.pageIndex];
             if (!currentPage || !currentPage.brickColumnWidthArray) {
                 return '';
@@ -7534,7 +7777,7 @@ class ReportPreview extends ReportHolder {
                     row = [];
                     sortedActiveBricks[activeBrick.row] = row;
                 }
-                row[activeBrick.col] = activeBrick.navigation ? (activeBrick.accessibleDescription || activeBrick.text()) : `${activeBrick.accessibleDescription || ''} ${activeBrick.text() || ''}`;
+                row[activeBrick.col] = forAccessibility || activeBrick.navigation ? (activeBrick.accessibleDescription || activeBrick.text()) : `${activeBrick.accessibleDescription || ''} ${activeBrick.text() || ''}`;
                 if (activeBrick.type === 'CheckBoxTextBrick' && activeBrick.state)
                     row[activeBrick.col] = `${row[activeBrick.col] ? row[activeBrick.col] + ' ' : ''}${activeBrick.state}`;
                 if (firstUsedColumn > activeBrick.col) {
@@ -7573,7 +7816,7 @@ class ReportPreview extends ReportHolder {
         this.canSwitchToDesigner = true;
         this.zoomStep = 0.05;
         this._progressFirstTime = false;
-        this.progressBar = new ProgressViewModel(enableKeyboardSupport);
+        this.progressBar = new ProgressModel(enableKeyboardSupport);
         this.editingFieldChanged = callbacks && callbacks.editingFieldChanged;
         this.previewHandlersHelper = previewHandlersHelper || new PreviewHandlersHelper(this);
         this.requestWrapper = previewRequestWrapper || new PreviewRequestWrapper(null, callbacks);
@@ -7640,15 +7883,15 @@ class ReportPreview extends ReportHolder {
         };
         if (enableKeyboardSupport)
             this.previewBrickKeyboardHelper = new PreviewBricksKeyboardHelper(this);
-        this.addDisposable(this.progressBar.events.on('inProgressChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.progressBar, 'inProgress', () => {
             this._updateExportDisabled();
-        }), this.progressBar.events.on('progressChanged', (args) => {
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.progressBar, 'progress', () => {
             if (this.currentPage) {
                 this._updateEmptyDocumentCaption();
             }
-        }), this.exportHandler.events.on('reportDisplayNameChanged', (args) => {
-            this._breadcrumb.updateCurrentReportName(args.newValue);
-        }), this.events.on('documentIdChanged', (args) => {
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.exportHandler, 'reportDisplayName', (newValue) => {
+            this._breadcrumb.updateCurrentReportName(newValue);
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this, 'documentId', () => {
             this._breadcrumb.updateCurrentDocumentId(this.documentId);
         }));
         this._updateExportDisabled();
@@ -7770,7 +8013,7 @@ class ReportPreview extends ReportHolder {
                     this._breadcrumb.updatePreviewSize && this._breadcrumb.updatePreviewSize();
                     this.disposePagesChangedEvent && this.disposePagesChangedEvent();
                     if (pageIndex !== undefined) {
-                        this.disposePagesChangedEvent = this.events.on('pagesChanged', (args) => {
+                        this.disposePagesChangedEvent = (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this, 'pages', () => {
                             const pageInfo = this._breadcrumb.getCurrentPageInfo();
                             if (this.pages.length && this.pages.length > pageInfo.pageIndex) {
                                 const targetPage = this.pages[pageInfo.pageIndex];
@@ -8011,6 +8254,8 @@ class ReportPreview extends ReportHolder {
             this.previewHandlersHelper.processPages(response.pageCount, () => false);
             this._onGetDocumentDetails && this._onGetDocumentDetails(response);
             this.exportHandler.reportDisplayName = response.displayName;
+            if (documentId === this.documentId)
+                this._documentIdLockedDuringExport = response.documentLockedDuringExport ? documentId : null;
             this._drillDownState = response.drillDownKeys || [];
             this._sortingState = response.sortingState || [];
             const isMerged = this.reportId
@@ -8051,7 +8296,7 @@ class ReportPreview extends ReportHolder {
         let signature = null;
         let serializedSignatureOptions = null;
         if (format === 'pdf') {
-            signature = this.exportOptionsModel.pdf._get('signature');
+            signature = this.exportOptionsModel.pdf.signature;
             const signatureOptions = this.exportOptionsModel.pdf.signatureOptions;
             if (signatureOptions) {
                 serializedSignatureOptions = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeModelSerializer)().serialize(signatureOptions);
@@ -8081,20 +8326,20 @@ class ReportPreview extends ReportHolder {
             if (!this.documentId)
                 return;
             this.stopPagePreloading();
-            const signature = this.exportOptionsModel.pdf._get('signature');
+            const signature = this.exportOptionsModel.pdf.signature;
             let serializedSignatureOptions = null;
             const signatureOptions = this.exportOptionsModel.pdf.signatureOptions;
             if (signatureOptions) {
                 serializedSignatureOptions = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeModelSerializer)().serialize(signatureOptions);
             }
-            const previousShowPrintDialogOnOpen = this.exportOptionsModel.pdf._get('showPrintDialogOnOpen');
-            const previousPdfACompatibility = this.exportOptionsModel.pdf._get('pdfACompatibility');
-            const previousPageRange = this.exportOptionsModel.pdf._get('pageRange');
-            this.exportOptionsModel.pdf._set('showPrintDialogOnOpen', true);
-            this.exportOptionsModel.pdf._set('pdfACompatibility', 'None');
+            const previousShowPrintDialogOnOpen = this.exportOptionsModel.pdf.showPrintDialogOnOpen;
+            const previousPdfACompatibility = this.exportOptionsModel.pdf.pdfACompatibility;
+            const previousPageRange = this.exportOptionsModel.pdf.pageRange;
+            this.exportOptionsModel.pdf.showPrintDialogOnOpen = (true);
+            this.exportOptionsModel.pdf.pdfACompatibility = ('None');
             pageIndex = parseInt(pageIndex);
             if ((!!pageIndex && pageIndex > 0 || pageIndex === 0) && (this.pages.length > pageIndex)) {
-                this.exportOptionsModel.pdf._set('pageRange', pageIndex + 1);
+                this.exportOptionsModel.pdf.pageRange = pageIndex + 1;
             }
             const serializedExportOptions = JSON.stringify((0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeModelSerializer)().serialize(this.exportOptionsModel));
             const customBrickDataStorages = this.pages?.map(page => page.aiCustomDocumentStorageId).filter(Boolean);
@@ -8109,9 +8354,9 @@ class ReportPreview extends ReportHolder {
                 signatureOptions: serializedSignatureOptions
             });
             this.exportHandler.export(args, HandlerUri(), true, true);
-            this.exportOptionsModel.pdf._set('showPrintDialogOnOpen', previousShowPrintDialogOnOpen);
-            this.exportOptionsModel.pdf._set('pdfACompatibility', previousPdfACompatibility);
-            this.exportOptionsModel.pdf._set('pageRange', previousPageRange);
+            this.exportOptionsModel.pdf.showPrintDialogOnOpen = (previousShowPrintDialogOnOpen);
+            this.exportOptionsModel.pdf.pdfACompatibility = (previousPdfACompatibility);
+            this.exportOptionsModel.pdf.pageRange = (previousPageRange);
         };
         if (this._documentHasTranslation()) {
             this._exportTranslatedHandler = () => {
@@ -8172,9 +8417,37 @@ class ReportPreview extends ReportHolder {
     }
     setPageVisibility(page, visible) {
         page.isClientVisible = visible;
-        if (visible && !this.documentBuilding) {
+        if (visible && !this.documentBuilding && !this._isPageRequestsPostponed()) {
             this.preloadPages(page.pageIndex);
         }
+    }
+    _isDocumentLockedByExport(documentId) {
+        return Array.from(this._lockingExports.values()).includes(documentId);
+    }
+    _isPageRequestsPostponed() {
+        return this._isDocumentLockedByExport(this.documentId);
+    }
+    _onExportStarted(startExportOperationId) {
+        if (this.documentId && this._documentIdLockedDuringExport === this.documentId)
+            this._lockingExports.set(startExportOperationId, this.documentId);
+    }
+    _onExportFinished(startExportOperationId) {
+        const exportedDocumentId = this._lockingExports.get(startExportOperationId);
+        if (!this._lockingExports.delete(startExportOperationId) || this._isDocumentLockedByExport(exportedDocumentId))
+            return;
+        const postponedPages = Array.from(this._postponedPages.keys()).filter(page => this._postponedPages.get(page) === exportedDocumentId);
+        postponedPages.forEach(page => this._postponedPages.delete(page));
+        if (exportedDocumentId !== this.documentId)
+            return;
+        if (postponedPages.includes(this.currentPage))
+            this.currentPage._requestPage(this);
+        postponedPages.filter(page => page !== this.currentPage).forEach(page => page._requestPage(this));
+    }
+    _tryPostponePageRequest(page) {
+        if (!this._isPageRequestsPostponed())
+            return false;
+        this._postponedPages.set(page, this.documentId);
+        return true;
     }
     updatePage(page, zoom = this.originalZoom, forcePng = false) {
         page._setPageImgSrc(this.documentId, this._unifier, zoom, this.documentBuilding, forcePng);
@@ -8407,7 +8680,6 @@ var jsReportViewerBase_decorate = (undefined && undefined.__decorate) || functio
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 
-
 class JSReportViewerBase extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseModel {
     onPropertyChanged(args) {
         if (args.propertyName === 'previewModel') {
@@ -8419,29 +8691,15 @@ class JSReportViewerBase extends external_DevExpress_Analytics_Serializer_Native
         if (previewModel)
             previewModel.dispose();
     }
-    constructor(_previewModel) {
+    constructor(previewModel) {
         super();
-        this.previewModel = external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(_previewModel);
-        if (external_DevExpress_Analytics_Internal_namespaceObject.koUtils.isSubscribable(_previewModel)) {
-            let inUpdate = false;
-            const lock = (callback) => {
-                if (!inUpdate) {
-                    inUpdate = true;
-                    callback();
-                    inUpdate = false;
-                }
-            };
-            this.addDisposable(_previewModel.subscribe((newVal) => {
-                lock(() => this.previewModel = newVal);
-            }), this.events.on('propertyChanged', (args) => {
-                if (args.propertyName === 'previewModel') {
-                    lock(() => _previewModel(args.newValue));
-                }
-            }));
-        }
+        this.previewModel = previewModel;
     }
     previewExists() {
         return this.previewModel && this.previewModel.reportPreview;
+    }
+    SetPreviewModel(previewModel) {
+        this.previewModel = previewModel;
     }
     GetPreviewModel() {
         return this.previewModel;
@@ -8594,13 +8852,11 @@ var _documentMapModel_decorate = (undefined && undefined.__decorate) || function
 
 
 
+
 class DocumentMapModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     onPropertyChanged(args) {
         if (args.propertyName === 'isEmpty') {
             this.tabInfo.visible = !this.isEmpty;
-        }
-        else if (args.propertyName === 'selectedPath') {
-            this._selectedPathChangedEvent && this._selectedPathChangedEvent(this.selectedPath);
         }
         else if (args.propertyName === 'treeListOptions') {
             this._treeListChangedEvent && this._treeListChangedEvent(this.treeListOptions);
@@ -8610,19 +8866,13 @@ class DocumentMapModel extends external_DevExpress_Analytics_Serializer_Native_n
         return {
             itemsProvider: new DocumentMapItemsProvider(documentMap),
             expandRootItems: true,
-            selectedPath: this.selectedPath,
+            selectedPath: (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createValueAccessor)(this, 'selectedPath'),
             treeListController: this.treeListController,
             onItemsVisibilityChanged: () => this.tabInfo?.keyboardHelper?.initialize(),
-            setSelectedPathChangedEvent: (callback) => {
-                this._selectedPathChangedEvent = callback;
-                return () => this._selectedPathChangedEvent = undefined;
-            },
             setTreeListChangedEvent: (callback) => {
                 this._treeListChangedEvent = callback;
                 return () => this._treeListChangedEvent = undefined;
             },
-            getSelectedPath: () => this.selectedPath,
-            setSelectedPath: (newPath) => this.selectedPath = newPath
         };
     }
     updateViewModel(args) {
@@ -8697,6 +8947,164 @@ _documentMapModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(true)
 ], DocumentMapModel.prototype, "isEmpty", void 0);
 
+;// ./dist/viewer/internal/_keyboardShortcutsDialog.js
+
+
+
+
+const _shortcutLabelOverrides = {
+    [ActionId.FirstPage]: { text: 'Go to First Page', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_GoToFirstPage' },
+    [ActionId.PrevPage]: { text: 'Go to Previous Page', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_GoToPreviousPage' },
+    [ActionId.NextPage]: { text: 'Go to Next Page', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_GoToNextPage' },
+    [ActionId.LastPage]: { text: 'Go to Last Page', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_GoToLastPage' },
+    [ActionId.MultipageToggle]: { text: 'Toggle Multi-Page Mode', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_ToggleMultiPageMode' },
+    [ActionId.ZoomIn]: { text: 'Zoom In', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_ZoomIn' },
+    [ActionId.ZoomOut]: { text: 'Zoom Out', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_ZoomOut' },
+    [ActionId.ZoomSelector]: { text: 'Fit Whole Page', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_FitWholePage' },
+    [ActionId.HighlightEditingFields]: { text: 'Highlight Editing Fields', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_HighlightEditingFields' },
+    [ActionId.Print]: { text: 'Print', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_Print' },
+    [ActionId.Search]: { text: 'Open Search Panel', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_OpenSearchPanel' },
+    [ActionId.ExportOptionsPanel]: { text: 'Open Export Options', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_OpenExportOptions' },
+    [ActionId.ParametersPanel]: { text: 'Open Parameters Panel', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_OpenParametersPanel' },
+    [ActionId.DocumentMapPanel]: { text: 'Open Document Map', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_OpenDocumentMap' },
+    [ActionId.KeyboardShortcuts]: { text: 'Show Keyboard Shortcuts', localizationId: 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcut_ShowKeyboardShortcuts' },
+};
+function _getShortcutLabel(action) {
+    const override = action.id ? _shortcutLabelOverrides[action.id] : undefined;
+    if (override)
+        return (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)(override.text, override.localizationId);
+    return (action.displayText && action.displayText()) || action.text || '';
+}
+function collectShortcutEntries(actions) {
+    return (actions || [])
+        .filter(action => !!action.hotKey && action.visible !== false)
+        .map(action => ({
+        label: _getShortcutLabel(action),
+        bindings: (0,external_DevExpress_Analytics_Utils_namespaceObject.getHotKeyDisplayParts)(action.hotKey),
+        spokenText: (0,external_DevExpress_Analytics_Utils_namespaceObject.getHotKeySpokenText)(action.hotKey)
+    }))
+        .filter(entry => !!entry.label && entry.bindings.length > 0);
+}
+function _createElement(tag, options = {}) {
+    const element = document.createElement(tag);
+    if (options.className)
+        element.className = options.className;
+    if (options.text !== undefined)
+        element.textContent = options.text;
+    if (options.attrs)
+        Object.keys(options.attrs).forEach(name => element.setAttribute(name, options.attrs[name]));
+    return element;
+}
+function _createKeysCell(bindings) {
+    const cell = _createElement('span', { className: 'dxrd-shortcut-keys' });
+    bindings.forEach((keys, bindingIndex) => {
+        if (bindingIndex > 0)
+            cell.appendChild(_createElement('span', { className: 'dxrd-shortcut-alternative-separator dxd-text-primary', text: ',' }));
+        keys.forEach((key, keyIndex) => {
+            if (keyIndex > 0)
+                cell.appendChild(_createElement('span', { className: 'dxrd-shortcut-key-separator dxd-text-primary', text: '+' }));
+            cell.appendChild(_createElement('kbd', { className: 'dxrd-shortcut-key dxd-border-primary dxd-text-primary', text: key }));
+        });
+    });
+    return cell;
+}
+function _createShortcutRow(entry) {
+    const row = _createElement('li', {
+        className: 'dxrd-shortcut-row',
+        attrs: { 'aria-label': entry.label + ', ' + entry.spokenText }
+    });
+    row.appendChild(_createElement('span', { className: 'dxrd-shortcut-label dxd-text-primary', text: entry.label }));
+    row.appendChild(_createKeysCell(entry.bindings));
+    return row;
+}
+function _createShortcutList(entries) {
+    const list = _createElement('ul', { className: 'dxrd-shortcuts-list' });
+    entries.forEach(entry => list.appendChild(_createShortcutRow(entry)));
+    return list;
+}
+class KeyboardShortcutsDialog extends external_DevExpress_Analytics_Utils_namespaceObject.Disposable {
+    constructor(_getActions, _rtl, _getContainer) {
+        super();
+        this._getActions = _getActions;
+        this._rtl = _rtl;
+        this._getContainer = _getContainer;
+        this._popup = null;
+        this._container = null;
+        this._content = null;
+        this._invoker = null;
+    }
+    _resolveContainer() {
+        const container = this._getContainer && this._getContainer();
+        return container && container.appendChild ? container : document.body;
+    }
+    _getTitle() {
+        return (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Keyboard Shortcuts', 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcuts');
+    }
+    _render() {
+        if (!this._content)
+            return;
+        const entries = collectShortcutEntries(this._getActions());
+        this._content.textContent = '';
+        this._content.appendChild(entries.length
+            ? _createShortcutList(entries)
+            : _createElement('div', {
+                className: 'dxrd-shortcuts-empty dxd-text-primary',
+                text: (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('No keyboard shortcuts are available.', 'ASPxReportsStringId.WebDocumentViewer_NoKeyboardShortcuts')
+            }));
+    }
+    _restoreFocus() {
+        const invoker = this._invoker;
+        this._invoker = null;
+        if (invoker && document.body.contains(invoker) && typeof invoker.focus === 'function')
+            invoker.focus();
+    }
+    _createPopupOptions(container) {
+        return {
+            container: container,
+            position: { of: container === document.body ? window : container, collision: 'fit' },
+            title: this._getTitle(),
+            width: 440,
+            height: 'auto',
+            maxHeight: '80vh',
+            showTitle: true,
+            showCloseButton: true,
+            dragEnabled: false,
+            resizeEnabled: false,
+            shading: true,
+            hideOnOutsideClick: true,
+            rtlEnabled: this._rtl,
+            wrapperAttr: { class: 'dxrd-shortcuts-dialog-wrapper' },
+            contentTemplate: (contentElement) => {
+                this._content = _createElement('div', { className: 'dxrd-shortcuts-dialog', attrs: { tabindex: '0' } });
+                (0,external_DevExpress_Analytics_Internal_namespaceObject.$unwrap)(contentElement).appendChild(this._content);
+            },
+            onShowing: () => {
+                this._invoker = document.activeElement;
+                this._render();
+            },
+            onHidden: () => this._restoreFocus()
+        };
+    }
+    show() {
+        if (!this._popup) {
+            const container = this._resolveContainer();
+            this._container = document.createElement('div');
+            container.appendChild(this._container);
+            this._popup = new (external_DevExpress_ui_dxPopup_default())(this._container, this._createPopupOptions(container));
+        }
+        this._popup.show();
+    }
+    dispose() {
+        super.dispose();
+        this._popup && this._popup.dispose();
+        this._container && this._container.remove();
+        this._popup = null;
+        this._container = null;
+        this._content = null;
+        this._invoker = null;
+    }
+}
+
 ;// ./dist/viewer/internal/_actions.js
 var _actions_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -8704,6 +9112,8 @@ var _actions_decorate = (undefined && undefined.__decorate) || function (decorat
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+
+
 
 
 
@@ -8736,7 +9146,7 @@ class PreviewDesignerActions extends external_DevExpress_Analytics_Utils_namespa
                 { getDisplayText: () => (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Preview', 'ASPxReportsStringId.ToolBarItemText_Preview'), active: true }
             ]
         };
-        this.actions.push(designAction);
+        this.actions.push(new external_DevExpress_Analytics_Internal_namespaceObject.BaseAction(designAction));
         this.actions.push(new FullScreenViewerAction(reportPreview, fullscreen));
     }
     getActions(context) {
@@ -8750,10 +9160,9 @@ class ActionLists extends external_DevExpress_Analytics_Internal_namespaceObject
         this.updateToolbarItems = () => {
             const globalActions = [];
             this.globalActionProviders.forEach((actionProvider) => {
-                globalActions.push.apply(globalActions, actionProvider.getActions(reportPreview));
+                globalActions.push(...actionProvider.getActions(reportPreview));
             });
-            const allActions = globalActions.concat(this.panelShortcutActions);
-            customizeActions && customizeActions(allActions);
+            const allActions = this.customizeActions(globalActions.concat(this.panelShortcutActions), customizeActions);
             this.panelShortcutActions = this.panelShortcutActions.filter(action => allActions.indexOf(action) !== -1);
             this.toolbarItems = allActions.filter(action => this.panelShortcutActions.indexOf(action) === -1);
         };
@@ -8764,7 +9173,7 @@ class ActionLists extends external_DevExpress_Analytics_Internal_namespaceObject
             this.updateToolbarItems();
     }
     getActions() {
-        return external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(this.toolbarItems).concat(this.panelShortcutActions);
+        return this.toolbarItems.concat(this.panelShortcutActions);
     }
     processShortcut(e) {
         if (this.shouldIgnoreProcessing(e))
@@ -8780,7 +9189,10 @@ class ActionLists extends external_DevExpress_Analytics_Internal_namespaceObject
             case ActionId.PrevPage:
                 if (target.classList.contains('dx-accessibility-page-item'))
                     return true;
-                return false;
+                return (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(target).closest('.dx-designer')?.length > 0 &&
+                    (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(target).closest('.dxrd-right-panel')?.length === 0 &&
+                    (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(target).closest('.dxrd-toolbar')?.length === 0 &&
+                    (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(target).closest('.dx-overlay-content')?.length === 0;
             default:
                 return true;
         }
@@ -8832,18 +9244,14 @@ class ViewerAction extends external_DevExpress_Analytics_Internal_namespaceObjec
     constructor(reportPreview, visibilityDependencies = [], disabilityDependencies = [], model) {
         super(model);
         this.reportPreview = reportPreview;
-        this.visible = this.isVisible();
-        this.disabled = this.isDisabled();
-        visibilityDependencies.forEach(dependency => {
-            this.addDisposable(this.reportPreview.events.on(`${dependency}Changed`, () => {
-                this.visible = this.isVisible();
-            }));
-        });
-        disabilityDependencies.forEach(dependency => {
-            this.addDisposable(this.reportPreview.events.on(`${dependency}Changed`, () => {
-                this.disabled = this.isDisabled();
-            }));
-        });
+        this.visibilityDependencies = visibilityDependencies;
+        this.disabilityDependencies = disabilityDependencies;
+    }
+    disabledSources() {
+        return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this.reportPreview, this.disabilityDependencies)];
+    }
+    visibleSources() {
+        return [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this.reportPreview, this.visibilityDependencies)];
     }
 }
 class FullScreenActionBase extends external_DevExpress_Analytics_Internal_namespaceObject.BaseAction {
@@ -8853,7 +9261,7 @@ class FullScreenActionBase extends external_DevExpress_Analytics_Internal_namesp
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Full Screen', 'ASPxReportsStringId.ToolBarItemText_FullScreen');
         this.imageClassName = 'dxrd-image-fullscreen';
         this.imageTemplateName = this.getFullScreenImageTemplateName();
-        this.selected = external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(this.fullscreen);
+        this.selected = fullscreen?.();
         this.addDisposable(fullscreen?.subscribe(() => {
             this.selected = this.fullscreen();
             this.imageTemplateName = this.getFullScreenImageTemplateName();
@@ -8862,7 +9270,7 @@ class FullScreenActionBase extends external_DevExpress_Analytics_Internal_namesp
             fullscreen(!fullscreen());
         };
     }
-    getFullScreenImageTemplateName() { return external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(this.fullscreen) ? 'dxrd-svg-toolbar-fullscreen-exit' : 'dxrd-svg-toolbar-fullscreen'; }
+    getFullScreenImageTemplateName() { return this.fullscreen?.() ? 'dxrd-svg-toolbar-fullscreen-exit' : 'dxrd-svg-toolbar-fullscreen'; }
 }
 class FullScreenViewerAction extends FullScreenActionBase {
     constructor(reportPreview, fullscreen) {
@@ -8897,7 +9305,7 @@ class FirstPageAction extends GoBackwardsAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('First Page', 'ASPxReportsStringId.DocumentViewer_RibbonCommandText_FirstPage');
         this.imageClassName = 'dxrd-image-preview-first';
         this.imageTemplateName = 'dxrd-svg-preview-first_page';
-        this.hotKey = { ctrlKey: true, keyCode: 37 };
+        this.hotKey = { ctrlKey: true, keyCode: reportPreview.rtlViewer ? 39 : 37 };
         this.clickAction = () => {
             if (reportPreview.pageIndex > 0) {
                 reportPreview.goToPage(0);
@@ -8912,7 +9320,7 @@ class PreviousPageAction extends GoBackwardsAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Previous Page', 'ASPxReportsStringId.ToolBarItemText_PreviousPage');
         this.imageClassName = 'dxrd-image-preview-prev';
         this.imageTemplateName = 'dxrd-svg-preview-previous_page';
-        this.hotKey = { ctrlKey: false, keyCode: 37 };
+        this.hotKey = { ctrlKey: false, keyCode: reportPreview.rtlViewer ? 39 : 37 };
         this.clickAction = () => {
             if (reportPreview.pageIndex >= 1) {
                 reportPreview.goToPage(reportPreview.pageIndex - 1, false, 500);
@@ -8926,11 +9334,11 @@ class PaginationAction extends NavigationAction {
         this.id = ActionId.Pagination;
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Select Page', 'ASPxReportsStringId.ToolBarItemText_SelectPage');
         this.selectedItem = this.getSelectedItem();
-        this.addDisposable(reportPreview.events.on('pageIndexChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'pageIndex', (args) => {
             this.selectedItem = this.getSelectedItem();
         }));
         this.pageItems = this.getPageItems();
-        this.addDisposable(reportPreview.events.on('pagesChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'pages', (args) => {
             this.pageItems = this.getPageItems();
             this.selectedItem = this.getSelectedItem();
         }));
@@ -8968,11 +9376,15 @@ class PaginationAction extends NavigationAction {
             selectBoxViewModel.widget.dataSource = args.newValue;
         if (args.propertyName === 'selectedItem')
             selectBoxViewModel.widget.value = args.newValue;
+        if (args.propertyName === 'pageItems' || args.propertyName === 'selectedItem' || args.propertyName === 'text') {
+            selectBoxViewModel.displayText = `${selectBoxViewModel.block.attr['aria-label']}, ${this.displayExpr(this.selectedItem)}`;
+        }
     }
-    createViewModel(parent, index) {
-        const viewModel = super.createViewModel(parent, index);
+    createViewModel() {
+        const viewModel = super.createViewModel();
         const selectBoxViewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(viewModel)
             .generateProperty('templateName', this.templateName)
+            .generateProperty('displayText', `${viewModel.displayText}, ${this.displayExpr(this.selectedItem)}`)
             .generateProperty('getPopupContainer', external_DevExpress_Analytics_Internal_namespaceObject.getParentContainer)
             .generateProperty('widget', (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)()
             .generateProperty('dataSource', this.pageItems)
@@ -8992,7 +9404,8 @@ class PaginationAction extends NavigationAction {
             }
         })
             .generateProperty('inputAttr', {
-            'aria-label': (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Pager', 'ASPxReportsStringId.WebDocumentViewer_AriaLabelPagerCombobox')
+            'aria-label': this.text,
+            dir: 'auto'
         })
             .getViewModel())
             .getViewModel();
@@ -9047,7 +9460,7 @@ class NextPageAction extends GoForwardAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Next Page', 'ASPxReportsStringId.ToolBarItemText_NextPage');
         this.imageClassName = 'dxrd-image-preview-next';
         this.imageTemplateName = 'dxrd-svg-preview-next_page';
-        this.hotKey = { ctrlKey: false, keyCode: 39 };
+        this.hotKey = { ctrlKey: false, keyCode: reportPreview.rtlViewer ? 37 : 39 };
         this.clickAction = () => {
             if (reportPreview.pageIndex < reportPreview.pages.length - 1) {
                 reportPreview.goToPage(reportPreview.pageIndex + 1, false, 500);
@@ -9062,7 +9475,7 @@ class LastPageAction extends GoForwardAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Last Page', 'ASPxReportsStringId.DocumentViewer_RibbonCommandText_LastPage');
         this.imageClassName = 'dxrd-image-preview-last';
         this.imageTemplateName = 'dxrd-svg-preview-last_page';
-        this.hotKey = { ctrlKey: true, keyCode: 39 };
+        this.hotKey = { ctrlKey: true, keyCode: reportPreview.rtlViewer ? 37 : 39 };
         this.clickAction = () => {
             if (reportPreview.pageIndex < reportPreview.pages.length - 1) {
                 reportPreview.goToPage(reportPreview.pages.length - 1);
@@ -9083,7 +9496,7 @@ class MultipageModeAction extends ViewerAction {
             reportPreview.showMultipagePreview = !reportPreview.showMultipagePreview;
             reportPreview.zoom = zoom;
         };
-        this.addDisposable(reportPreview.events.on('showMultipagePreviewChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'showMultipagePreview', () => {
             this.imageClassName = this.getMultipageToggleImageClassName(reportPreview.showMultipagePreview);
             this.imageTemplateName = this.getMultipageToggleImageTemplateName(reportPreview.showMultipagePreview);
             this.text = this.getMultipageToggleTooltip(reportPreview.showMultipagePreview);
@@ -9125,11 +9538,7 @@ class ZoomOutAction extends ZoomButtonAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Zoom Out', 'DevExpress.XtraPrinting.PrintingSystemCommand.ZoomOut');
         this.imageClassName = 'dxrd-image-zoomout';
         this.imageTemplateName = 'dxrd-svg-toolbar-zoomout';
-        this.hotKey = { ctrlKey: false, keyCode: 109 };
-        this.hotKey = [
-            { ctrlKey: false, keyCode: 109 },
-            { ctrlKey: true, keyCode: 189 }
-        ];
+        this.hotKey = [189, 173].map(keyCode => ({ ctrlKey: true, keyCode }));
         this.clickAction = () => {
             const currentZoom = reportPreview.zoom;
             const zoomLevel = currentZoom > 0 ? currentZoom : reportPreview.originalZoom;
@@ -9161,11 +9570,11 @@ class ZoomAction extends ViewerAction {
         this.clickAction = () => {
             reportPreview.zoom = ZoomAutoBy.WholePage;
         },
-            this.addDisposable(reportPreview.events.on('zoomChanged', (args) => {
+            this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'zoom', () => {
                 this.zoom = reportPreview.zoom;
             }));
         this.zoomLevels = this.getZoomLevels();
-        this.addDisposable(reportPreview.events.on('showMultipagePreviewChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'showMultipagePreview', () => {
             this.zoomLevels = this.getZoomLevels();
         }));
     }
@@ -9174,12 +9583,13 @@ class ZoomAction extends ViewerAction {
             this.reportPreview.zoom = this.zoom;
         }
     }
-    createViewModel(parent, index) {
-        const viewModel = super.createViewModel(parent, index);
+    createViewModel() {
+        const viewModel = super.createViewModel();
         const selectBoxViewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(viewModel)
+            .generateProperty('displayText', `${viewModel.displayText}, ${this.displayExpr(this.zoom)}`)
             .configureProperty('widget', (property) => {
             property.inputAttr = {
-                'aria-label': (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Zoom', 'ASPxReportsStringId.WebDocumentViewer_AriaLabelZoomCombobox')
+                'aria-label': this.text
             };
         })
             .getViewModel();
@@ -9194,6 +9604,9 @@ class ZoomAction extends ViewerAction {
             selectBoxViewModel.widget.dataSource = args.newValue;
         if (args.propertyName === 'zoom')
             selectBoxViewModel.widget.value = args.newValue;
+        if (args.propertyName === 'zoom' || args.propertyName === 'text') {
+            selectBoxViewModel.displayText = `${selectBoxViewModel.block.attr['aria-label']}, ${this.displayExpr(this.zoom)}`;
+        }
     }
     getZoomLevels() {
         const items = this.reportPreview.predefinedZoomLevels.slice(0);
@@ -9217,10 +9630,7 @@ class ZoomInAction extends ZoomButtonAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Zoom In', 'DevExpress.XtraPrinting.PrintingSystemCommand.ZoomIn');
         this.imageClassName = 'dxrd-image-zoomin';
         this.imageTemplateName = 'dxrd-svg-toolbar-zoomin';
-        this.hotKey = [
-            { ctrlKey: false, keyCode: 107 },
-            { ctrlKey: true, keyCode: 187 }
-        ];
+        this.hotKey = [187, 61].map(keyCode => ({ ctrlKey: true, keyCode }));
         this.clickAction = () => {
             const currentZoom = reportPreview.zoom;
             const zoomLevel = currentZoom > 0 ? currentZoom : reportPreview.originalZoom;
@@ -9235,16 +9645,18 @@ class HighlightingAction extends ViewerAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Highlight Editing Fields', 'DevExpress.XtraPrinting.PrintingSystemCommand.HighlightEditingFields');
         this.imageClassName = 'dxrp-image-hightlight-editing-fields';
         this.imageTemplateName = 'dxrd-svg-toolbar-hightlightEditingFields';
-        this.addDisposable(EditablePreviewEnabled.subscribe(() => this.visible = this.isVisible()));
         this.selected = reportPreview.editingFieldsHighlighted;
-        this.addDisposable(reportPreview.events.on('editingFieldsHighlightedChanged', (args) => {
-            this.selected = args.newValue;
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'editingFieldsHighlighted', (newValue) => {
+            this.selected = newValue;
         }));
         this.hotKey = { ctrlKey: undefined, altKey: true, keyCode: 72 };
         this.clickAction = () => {
             reportPreview.editingFieldsHighlighted = !reportPreview.editingFieldsHighlighted;
         },
             this.hasSeparator = true;
+    }
+    visibleSources() {
+        return super.visibleSources().concat([EditablePreviewEnabled]);
     }
     isDisabled() {
         return this.reportPreview.editingFieldsProvider().length < 1;
@@ -9293,11 +9705,21 @@ class PrintPageAction extends ExportActionBase {
         };
     }
 }
+function bindHotKeyToTabInfo(action, tabInfo, hotKey) {
+    if (!hotKey)
+        return;
+    action.hotKey = hotKey;
+    tabInfo.hotKey = hotKey;
+    action.addDisposable(action.events.on('hotKeyChanged', () => {
+        tabInfo.hotKey = action.hotKey;
+    }));
+}
 class OpenPreviewTabAction extends ViewerAction {
-    constructor(reportPreview, tabInfo) {
+    constructor(reportPreview, tabInfo, hotKey) {
         super(reportPreview);
+        bindHotKeyToTabInfo(this, tabInfo, hotKey);
         this.visible = tabInfo.visible;
-        this.addDisposable(tabInfo.events.on('visibleChanged', () => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(tabInfo, 'visible', () => {
             this.visible = tabInfo.visible;
         }));
         this.clickAction = () => {
@@ -9314,32 +9736,55 @@ class OpenPreviewTabAction extends ViewerAction {
 }
 class ParametersPanelAction extends OpenPreviewTabAction {
     constructor(reportPreview, tabInfo) {
-        super(reportPreview, tabInfo);
+        super(reportPreview, tabInfo, { ctrlKey: true, shiftKey: true, keyCode: 89 });
         this.id = ActionId.ParametersPanel;
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Parameters', 'PreviewStringId.RibbonPreview_Parameters_Caption');
         this.imageClassName = 'dxrd-image-parameters';
         this.imageTemplateName = 'dxrd-svg-tabs-parameters';
-        this.hotKey = { ctrlKey: true, keyCode: 73 };
     }
 }
 class DocumentMapPanelAction extends OpenPreviewTabAction {
     constructor(reportPreview, tabInfo) {
-        super(reportPreview, tabInfo);
+        super(reportPreview, tabInfo, { ctrlKey: true, shiftKey: true, keyCode: 77 });
         this.id = ActionId.DocumentMapPanel;
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Document Map', 'DevExpress.XtraPrinting.PrintingSystemCommand.DocumentMap');
         this.imageClassName = 'dxrd-image-reportexplorer';
         this.imageTemplateName = 'dxrd-svg-tabs-reportexplorer';
-        this.hotKey = { ctrlKey: true, keyCode: 77 };
     }
 }
 class ExportOptionsPanelAction extends OpenPreviewTabAction {
     constructor(reportPreview, tabInfo) {
-        super(reportPreview, tabInfo);
+        super(reportPreview, tabInfo, { ctrlKey: true, shiftKey: true, keyCode: 69 });
         this.id = ActionId.ExportOptionsPanel;
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Export Options', 'DevExpress.XtraPrinting.ExportOptions');
         this.imageClassName = 'dxrd-image-properties';
         this.imageTemplateName = 'dxrd-svg-tabs-properties';
-        this.hotKey = { ctrlKey: true, keyCode: 69 };
+    }
+}
+class KeyboardShortcutsAction extends external_DevExpress_Analytics_Internal_namespaceObject.BaseAction {
+    constructor(getActions, rtl, enabled = () => true, getRootElement) {
+        super();
+        this.id = ActionId.KeyboardShortcuts;
+        this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Keyboard Shortcuts', 'ASPxReportsStringId.WebDocumentViewer_KeyboardShortcuts');
+        this.hotKey = { shiftKey: true, keyCode: 191, key: '?' };
+        const dialog = new KeyboardShortcutsDialog(getActions, rtl, getRootElement);
+        this.addDisposable(dialog);
+        this.clickAction = () => dialog.show();
+        const insideViewer = (target) => {
+            const root = getRootElement && getRootElement();
+            return root ? root.contains(target) : !!(0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(target).closest('.dx-designer').length;
+        };
+        const onKeyDown = (e) => {
+            const target = e.target;
+            if (!enabled() || !(0,external_DevExpress_Analytics_Utils_namespaceObject.matchesHotKey)(this.hotKey, e) || (0,external_DevExpress_Analytics_Internal_namespaceObject.isTextEditingElement)(target))
+                return;
+            if (target !== document.body && !insideViewer(target))
+                return;
+            e.preventDefault();
+            dialog.show();
+        };
+        document.addEventListener('keydown', onKeyDown, true);
+        this.addDisposable({ dispose: () => document.removeEventListener('keydown', onKeyDown, true) });
     }
 }
 
@@ -9350,6 +9795,7 @@ var exportOptionsModel_decorate = (undefined && undefined.__decorate) || functio
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+
 
 
 
@@ -9369,18 +9815,20 @@ class ExportOptionsModel extends external_DevExpress_Analytics_Utils_namespaceOb
             template: 'dxrd-preview-export-options',
             propertyGridModel: reportPreview.exportOptionsModel,
             model: undefined,
+            rootContext: null,
             keyboardHelper,
+            accessibilityMode: 'accordion',
             localizationId: 'DevExpress.XtraPrinting.ExportOptions',
             imageClassName: 'properties',
             imageTemplateName: 'dxrd-svg-tabs-properties',
             visible: getTabPanelVisible(),
             engineType: 'native'
         });
-        this.addDisposable(reportPreview.events.on('exportOptionsModelChanged', (args) => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'exportOptionsModel', () => {
             if (reportPreview.exportOptionsModel)
                 this.tabInfo.propertyGridModel = reportPreview.exportOptionsModel;
             this.tabInfo.visible = getTabPanelVisible();
-        }), reportPreview.events.on('exportOptionsTabVisibleChanged', (args) => {
+        }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'exportOptionsTabVisible', () => {
             this.tabInfo.visible = getTabPanelVisible();
         }));
         const actionExportTo = new ExportAction(reportPreview, this);
@@ -9451,13 +9899,17 @@ class ExportAction extends ExportActionBase {
         this.text = 'Export To';
         this.textId = 'ASPxReportsStringId.WebDocumentViewer_ExportToText';
         this.items = this.getExportItems();
-        this.addDisposable(reportPreview.events.on('exportOptionsModelChanged', () => {
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'exportOptionsModel', () => {
             this.items = this.getExportItems();
         }));
         this.clickAction = (model) => {
             if (reportPreview.exportDisabled)
                 return;
             this.model._exportDocumentByFormat(model.itemData.format);
+            if (model.itemData.format) {
+                const toolbarItem = (0,external_DevExpress_Analytics_Internal_namespaceObject.$unwrap)(model.element)?.closest('.dx-accessibility-toolbar-item');
+                setTimeout(() => toolbarItem?.focus());
+            }
         };
         this.templateName = 'dxrd-preview-export-to';
         this.imageTemplateName = 'dxrd-svg-preview-export-export-to';
@@ -9469,8 +9921,8 @@ class ExportAction extends ExportActionBase {
         if (args.propertyName === 'items')
             selectBoxViewModel.widget.items = args.newValue;
     }
-    createViewModel(parent, index) {
-        const viewModel = super.createViewModel(parent, index);
+    createViewModel() {
+        const viewModel = super.createViewModel();
         const getItems = (items) => {
             return items.map(x => ({
                 imageClassName: x.imageClassName,
@@ -9945,8 +10397,8 @@ var external_DevExpress_data_CustomStore_default = /*#__PURE__*/__webpack_requir
 
 const formatSearchResult = function (value) { return value && ((0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('page', 'ASPxReportsStringId.WebDocumentViewer_SearchPageNumberText') + ' ' + (value.pageIndex + 1)); };
 
-;// ./dist/viewer/search/_searchViewModel.js
-var _searchViewModel_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
+;// ./dist/viewer/search/_searchModel.js
+var _searchModel_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
@@ -9963,7 +10415,7 @@ var _searchViewModel_decorate = (undefined && undefined.__decorate) || function 
 
 
 
-class SearchViewModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
+class SearchModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     updateViewModel(args) {
         if (this.isDisposing)
             return;
@@ -10233,7 +10685,7 @@ class SearchViewModel extends external_DevExpress_Analytics_Serializer_Native_na
         if (!searchEnabled && SearchAvailable()) {
             SearchAvailable(false);
         }
-        this._resultNavigator = SearchViewModel.createResultNavigator(this, reportPreview);
+        this._resultNavigator = SearchModel.createResultNavigator(this, reportPreview);
         const getDisabled = () => reportPreview.documentBuilding || !reportPreview.documentId || reportPreview.pageIndex === -1;
         this.addDisposable(reportPreview.events.on('documentIdChanged', (args) => {
             this.resetSearchResult();
@@ -10367,27 +10819,27 @@ class SearchViewModel extends external_DevExpress_Analytics_Serializer_Native_na
         this.searchText = e.component.option('text');
     }
 }
-SearchViewModel.createResultNavigator = (seacrhModel, reportPreview) => {
+SearchModel.createResultNavigator = (seacrhModel, reportPreview) => {
     return new SearchResultNavigator(seacrhModel, reportPreview);
 };
-_searchViewModel_decorate([
+_searchModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], SearchViewModel.prototype, "matchWholeWord", void 0);
-_searchViewModel_decorate([
+], SearchModel.prototype, "matchWholeWord", void 0);
+_searchModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], SearchViewModel.prototype, "matchCase", void 0);
-_searchViewModel_decorate([
+], SearchModel.prototype, "matchCase", void 0);
+_searchModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
-], SearchViewModel.prototype, "searchText", void 0);
-_searchViewModel_decorate([
+], SearchModel.prototype, "searchText", void 0);
+_searchModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutableArray)(() => [])
-], SearchViewModel.prototype, "searchResult", void 0);
-_searchViewModel_decorate([
+], SearchModel.prototype, "searchResult", void 0);
+_searchModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], SearchViewModel.prototype, "loading", void 0);
-_searchViewModel_decorate([
+], SearchModel.prototype, "loading", void 0);
+_searchModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(() => new (external_DevExpress_data_DataSource_default())([]))
-], SearchViewModel.prototype, "searchResultDataSource", void 0);
+], SearchModel.prototype, "searchResultDataSource", void 0);
 class SearchAction extends ViewerAction {
     constructor(tabInfo, reportPreview) {
         super(reportPreview, undefined, ['documentId', 'pageIndex', 'documentBuilding']);
@@ -10395,9 +10847,8 @@ class SearchAction extends ViewerAction {
         this.text = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Search', 'ASPxReportsStringId.SearchDialog_Header');
         this.imageClassName = 'dxrd-image-search';
         this.imageTemplateName = 'dxrd-svg-preview-search';
-        this.addDisposable(SearchAvailable.subscribe(() => this.visible = this.isVisible()));
         this.hasSeparator = true;
-        this.hotKey = { ctrlKey: true, keyCode: 70 };
+        bindHotKeyToTabInfo(this, tabInfo, { ctrlKey: true, keyCode: 70 });
         this.clickAction = () => {
             if (tabInfo.active && !tabInfo.collapsed) {
                 tabInfo.active = false;
@@ -10408,6 +10859,9 @@ class SearchAction extends ViewerAction {
                 tabInfo.collapsed = false;
             }
         };
+    }
+    visibleSources() {
+        return super.visibleSources().concat([SearchAvailable]);
     }
     isVisible() {
         return SearchAvailable();
@@ -10433,7 +10887,7 @@ var _mobileSearch_decorate = (undefined && undefined.__decorate) || function (de
 
 
 
-class MobileSearchViewModel extends SearchViewModel {
+class MobileSearchModel extends SearchModel {
     focusEditor(event) {
         if (this.searchPanelVisible) {
             this.editorVisible = true;
@@ -10485,7 +10939,7 @@ class MobileSearchViewModel extends SearchViewModel {
                 this.stopSearching();
             }
             else {
-                this.height = MobileSearchViewModel.maxHeight;
+                this.height = MobileSearchModel.maxHeight;
             }
         }
     }
@@ -10561,19 +11015,19 @@ class MobileSearchViewModel extends SearchViewModel {
             this.findNext();
     }
 }
-MobileSearchViewModel.maxHeight = 80;
+MobileSearchModel.maxHeight = 80;
 _mobileSearch_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], MobileSearchViewModel.prototype, "editorVisible", void 0);
+], MobileSearchModel.prototype, "editorVisible", void 0);
 _mobileSearch_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(0)
-], MobileSearchViewModel.prototype, "height", void 0);
+], MobileSearchModel.prototype, "height", void 0);
 _mobileSearch_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], MobileSearchViewModel.prototype, "searchPanelVisible", void 0);
+], MobileSearchModel.prototype, "searchPanelVisible", void 0);
 _mobileSearch_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], MobileSearchViewModel.prototype, "enabled", void 0);
+], MobileSearchModel.prototype, "enabled", void 0);
 class SearchBarModel extends external_DevExpress_Analytics_Utils_namespaceObject.Disposable {
     constructor(viewModel, element, $searchText) {
         super();
@@ -10587,7 +11041,7 @@ class SearchBarModel extends external_DevExpress_Analytics_Utils_namespaceObject
                 element.style.display = 'block';
             }
             $searchText.css({
-                'opacity': Math.min((newValue / MobileSearchViewModel.maxHeight), 1).toString()
+                'opacity': Math.min((newValue / MobileSearchModel.maxHeight), 1).toString()
             });
         }));
     }
@@ -10607,7 +11061,6 @@ var _galleryItem_decorate = (undefined && undefined.__decorate) || function (dec
 
 class GalleryItemBlock extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     deferredUpdateViewModel() { return false; }
-    onPropertyChanged(args) { }
     createViewModel() {
         return (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(super.createViewModel())
             .generateProperty('repaint', this.repaint)
@@ -11176,25 +11629,15 @@ class MultiValuesHelper extends external_DevExpress_Analytics_Serializer_Native_
         super();
         const items = parameter.lookUpValues;
         this.items = items;
-        this.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(this, 'value', {
-            read: () => parameter._value,
-            write: (newVal) => parameter._value = newVal
-        }, [
-            (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['_value'])
-        ]));
+        this.assignDerivedProperty('value', () => parameter._value, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['_value'])], (newVal) => parameter._value = newVal);
         this.dataSource = items;
         let allValues;
         this.maxDisplayedTags = Math.min(((items && items.length) || 1) - 1, MultiValuesHelper.maxDisplayedTags);
-        this.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(this, 'isSelectedAll', {
-            read: () => this.value?.length == items.length,
-            write: (selectAll) => {
-                const newValue = selectAll ? (allValues || (allValues = items.map(x => x.value))) : [];
-                if (!(0,external_DevExpress_Analytics_Internal_namespaceObject.compareArrays)(this.value, newValue))
-                    this.value = newValue;
-            }
-        }, [
-            (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['value'])
-        ]));
+        this.assignDerivedProperty('isSelectedAll', () => this.value?.length == items.length, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['value'])], (selectAll) => {
+            const newValue = selectAll ? (allValues || (allValues = items.map(x => x.value))) : [];
+            if (!(0,external_DevExpress_Analytics_Internal_namespaceObject.compareArrays)(this.value, newValue))
+                this.value = newValue;
+        });
         if (parameter.selectAllValues)
             this.isSelectedAll = true;
     }
@@ -11211,6 +11654,40 @@ multiValuesHelper_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutableArray)(() => [])
 ], MultiValuesHelper.prototype, "value", void 0);
 
+;// ./dist/viewer/widgets/_parameterValueEditor.js
+
+
+const derivedTypes = new WeakMap();
+function parameterValueEditorType(Base) {
+    const cached = derivedTypes.get(Base);
+    if (cached)
+        return cached;
+    class ParameterValueEditor extends Base {
+        get parameter() {
+            return this.info?.parameter;
+        }
+        constructor(...args) {
+            super(...args);
+            this.assignDerivedProperty('editorOptions', () => this.readParameterEditorOptions(), () => [
+                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['info']),
+                this.parameter && (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this.parameter, ['allowNull', 'isMultiValue'])
+            ]);
+        }
+        readParameterEditorOptions() {
+            const infoOptions = this.info?.editorOptions;
+            const parameter = this.parameter;
+            if (!parameter)
+                return infoOptions;
+            const placeholder = parameter.allowNull
+                ? (this.info.getUnspecifiedDisplayText?.() ?? '')
+                : parameter.isMultiValue ? (0,external_DevExpress_Analytics_Internal_namespaceObject.selectPlaceholder)() : '';
+            return { ...(infoOptions || {}), showClearButton: parameter.allowNull, placeholder };
+        }
+    }
+    derivedTypes.set(Base, ParameterValueEditor);
+    return ParameterValueEditor;
+}
+
 ;// ./dist/viewer/parameters/parameterHelper.js
 var parameterHelper_decorate = (undefined && undefined.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
@@ -11225,6 +11702,10 @@ var parameterHelper_decorate = (undefined && undefined.__decorate) || function (
 
 
 
+
+
+class ParameterValueInfo extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseEmptyModel {
+}
 function getEditorType(typeString) {
     if (typeString === 'multiValueWithLookUp') {
         return viewerEditorTemplates.multiValue;
@@ -11237,18 +11718,19 @@ function getEditorType(typeString) {
     }
     return undefined;
 }
-class MultiValueItem extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
-    constructor(engine) {
-        super(undefined, undefined, engine);
+class MultiValueItem extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseEmptyModel {
+    constructor() {
+        super();
         this.key = (0,external_DevExpress_Analytics_Internal_namespaceObject.guid)();
     }
 }
 parameterHelper_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(undefined)
 ], MultiValueItem.prototype, "value", void 0);
-class ParameterHelper extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingMultiplatformModel {
+class ParameterHelper extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseModel {
+    onPropertyChanged() { }
     constructor() {
-        super(...arguments);
+        super();
         this.getUnspecifiedDisplayText = () => { return (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('(none)', 'PreviewStringId.NoneString'); };
     }
     _isKnownEnumType(type) {
@@ -11257,7 +11739,7 @@ class ParameterHelper extends external_DevExpress_Analytics_Serializer_Native_na
     static getSerializationValue(value, dateConverter) {
         if (value instanceof Array) {
             return value.map((item) => {
-                const itemValue = item?.value ? external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.unwrap(item.value) : item;
+                const itemValue = item && typeof item === 'object' && 'value' in item ? item.value : item;
                 return (itemValue instanceof Date) ? dateConverter(itemValue) : itemValue;
             });
         }
@@ -11274,72 +11756,70 @@ class ParameterHelper extends external_DevExpress_Analytics_Serializer_Native_na
         if (arguments.length > 0) {
             this._knownEnums = knownEnums;
             if (callbacks) {
-                callbacks.customizeParameterEditors && this._set('_customizeParameterEditors', callbacks.customizeParameterEditors);
+                callbacks.customizeParameterEditors && (this._customizeParameterEditors = callbacks.customizeParameterEditors);
                 callbacks.customizeParameterLookUpSource && (this.customizeParameterLookUpSource = callbacks.customizeParameterLookUpSource);
             }
         }
     }
     createInfo(parameter) {
-        const parameterDescriptor = parameter.getParameterDescriptor();
-        const typeString = this.isEnumType(parameter) ? 'Enum' : external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameterDescriptor.type);
+        const parameterDescriptor = ParameterHelper.descriptorOf(parameter);
+        const typeString = this.isEnumType(parameter) ? 'Enum' : parameterDescriptor.type;
         const editorType = Object.assign({}, getEditorType(typeString) || (0,external_DevExpress_Analytics_Internal_namespaceObject.getEditorType)(typeString));
-        const info = {
-            propertyName: 'value',
-            displayName: parameterDescriptor['displayName'],
-            localizationId: parameterDescriptor['localizationId'],
-            editor: editorType,
-            editorOptions: {}
-        };
+        const info = new ParameterValueInfo();
+        info.propertyName = 'value';
+        info.displayName = parameterDescriptor['displayName'];
+        info.localizationId = parameterDescriptor['localizationId'];
+        info.editor = editorType;
+        info.editorOptions = {};
         return info;
     }
     addShowCleanButton(info, parameter) {
         info.editorOptions.showClearButton = parameter.allowNull;
-        this.addDisposable(this._getEngine().createComputedProperty(info.editorOptions, 'placeholder', () => {
-            if (external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameter.allowNull))
-                return this.getUnspecifiedDisplayText();
-            return external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameter.isMultiValue) ? (0,external_DevExpress_Analytics_Internal_namespaceObject.selectPlaceholder)() : '';
-        }, [
-            (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['allowNull', 'isMultiValue'])
-        ]));
+        info.editorOptions.placeholder = parameter.allowNull
+            ? this.getUnspecifiedDisplayText()
+            : parameter.isMultiValue ? (0,external_DevExpress_Analytics_Internal_namespaceObject.selectPlaceholder)() : '';
     }
-    assignValueStore(info, parameter) {
+    assignValueStore(info, parameter, multiValueInfo = parameter.multiValueInfo) {
         const items = this.getEnumCollection(parameter);
-        info.valueStore = this.getItemsSource(parameter.getParameterDescriptor(), items, true);
-        const multiValueInfo = this._getEngine().getPropertyValue(parameter, 'multiValueInfo');
+        info.valueStore = this.getItemsSource(parameter, items, true);
         multiValueInfo.valueStore = info.valueStore;
     }
     createMultiValue(parameter, value) {
-        const model = new MultiValueItem(this._engineType);
+        const model = new MultiValueItem();
+        value = value ?? (parameter?.allowNull && parameter.type === external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemString ? value : this.getDefaultValue(parameter));
         if (value !== null && value !== void 0) {
-            model._set('value', value);
+            model.value = value;
         }
         model.getInfo = () => {
             return [
-                this._getEngine().unwrap(this._getEngine().getPropertyValue(parameter, 'multiValueInfo'))
+                parameter.multiValueInfo
             ];
         };
         return model;
     }
     createMultiValueArray(fromArray, parameter, convertSingleValue) {
-        const converter = convertSingleValue ? convertSingleValue : this.getValueConverter(external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameter.type));
+        const converter = convertSingleValue ? convertSingleValue : this.getValueConverter(parameter.type);
         return fromArray.map((item) => {
             return this.createMultiValue(parameter, converter(item));
         });
     }
-    isEnumType(parameter) {
-        return this._isKnownEnumType(external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameter.type));
+    static descriptorOf(parameter) {
+        return 'getParameterDescriptor' in parameter ? parameter.getParameterDescriptor() : parameter;
     }
-    getItemsSource(parameterDescriptor, items, sort) {
+    isEnumType(parameter) {
+        return this._isKnownEnumType(parameter.type);
+    }
+    getItemsSource(parameter, items, sort) {
         if (items) {
             let newItems;
             if (this.customizeParameterLookUpSource)
-                newItems = this.customizeParameterLookUpSource(parameterDescriptor, items.slice(0));
+                newItems = this.customizeParameterLookUpSource(ParameterHelper.descriptorOf(parameter), items.slice(0));
             return newItems ? newItems : ParameterHelper.createDefaultDataSource(sort ? new external_DevExpress_Analytics_Internal_namespaceObject.SortedArrayStore(items, 'displayValue') : new (external_DevExpress_data_ArrayStore_default())(items));
         }
         return items;
     }
     getEnumCollection(parameter) {
-        const type = external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameter.type);
+        const type = parameter.type;
         if (this._isKnownEnumType(type)) {
             const currentKnownEnumInfo = this._knownEnums.filter((knownEnumType) => { return knownEnumType.enumType === type; })[0];
             if (currentKnownEnumInfo && currentKnownEnumInfo.values && currentKnownEnumInfo.values.length !== 0) {
@@ -11349,24 +11829,31 @@ class ParameterHelper extends external_DevExpress_Analytics_Serializer_Native_na
     }
     getParameterInfo(parameter) {
         const valueInfo = this.createInfo(parameter);
-        this._getEngine().setPropertyValue(parameter, 'multiValueInfo', ((0,external_DevExpress_Analytics_Internal_namespaceObject.extend)(true, {}, valueInfo, { propertyName: 'value' })));
-        this.assignValueStore(valueInfo, parameter);
+        const multiValueInfo = this.createInfo(parameter);
+        multiValueInfo.propertyName = 'value';
+        parameter.multiValueInfo = multiValueInfo;
+        this.assignValueStore(valueInfo, parameter, multiValueInfo);
         if (parameter.allowNull !== undefined) {
             this.addShowCleanButton(valueInfo, parameter);
         }
-        if (external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(parameter.isMultiValue)) {
+        if (parameter.isMultiValue) {
             const editorType = Object.assign({}, getEditorType(parameter['isMultiValueWithLookUp'] ? 'multiValueWithLookUp' : 'multiValue'));
             valueInfo.editor = editorType;
             valueInfo['addHandler'] = () => { return this.createMultiValue(parameter); };
         }
         valueInfo.editor.custom = valueInfo.editor.custom || 'dxrd-parameters-property-editor';
-        if (this._get('_customizeParameterEditors')) {
-            this._get('_customizeParameterEditors')(parameter.getParameterDescriptor(), valueInfo);
-        }
+        valueInfo.editor.editorType = parameterValueEditorType(valueInfo.editor.editorType || external_DevExpress_Analytics_Widgets_namespaceObject.Editor);
+        valueInfo.parameter = parameter;
+        valueInfo.getUnspecifiedDisplayText = () => this.getUnspecifiedDisplayText();
+        this._customizeParameterEditors?.(ParameterHelper.descriptorOf(parameter), valueInfo);
         return valueInfo;
     }
     getValueConverter(type) {
         return (val => { return val; });
+    }
+    getDefaultValue(parameter) {
+        const enumValues = this.getEnumCollection(parameter);
+        return enumValues ? enumValues[0].value : (0,external_DevExpress_Analytics_Internal_namespaceObject.getParameterTypeDefaultValue)(parameter.type);
     }
 }
 parameterHelper_decorate([
@@ -11374,7 +11861,6 @@ parameterHelper_decorate([
 ], ParameterHelper.prototype, "_customizeParameterEditors", void 0);
 
 ;// ./dist/viewer/parameters/previewParameterHelper.js
-
 
 
 
@@ -11415,39 +11901,27 @@ class PreviewParameterHelper extends ParameterHelper {
     assignValueStore(info, parameter) {
         const _helper = this;
         if (!parameter.isMultiValueWithLookUp) {
-            parameter.multiValueInfo['events'] = new external_DevExpress_Analytics_Utils_namespaceObject.EventPropertyManager();
-            info.events = new external_DevExpress_Analytics_Utils_namespaceObject.EventPropertyManager();
-            this.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(info, 'valueStore', {
-                read: () => {
-                    let items = [];
-                    let needSorting = false;
-                    const lookupValues = parameter.lookUpValues;
-                    if (parameter.isFilteredLookUpSettings || lookupValues && lookupValues.length !== 0) {
-                        items = lookupValues;
-                    }
-                    else {
-                        items = _helper.getEnumCollection(parameter);
-                        needSorting = true;
-                    }
-                    if (parameter.valueStoreCache)
-                        return parameter.valueStoreCache;
-                    const itemsSource = _helper.getItemsSource(parameter.getParameterDescriptor(), items, needSorting);
-                    if (itemsSource)
-                        parameter.valueStoreCache = itemsSource;
-                    return itemsSource;
-                },
-                write: (values) => {
-                    parameter.lookUpValues = values;
+            info.assignDerivedProperty('valueStore', () => {
+                let items = [];
+                let needSorting = false;
+                const lookupValues = parameter.lookUpValues;
+                if (parameter.isFilteredLookUpSettings || lookupValues && lookupValues.length !== 0) {
+                    items = lookupValues;
                 }
-            }, [
-                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['lookUpValues'])
-            ]));
-            this.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(parameter.multiValueInfo, 'valueStore', {
-                read: () => info.valueStore,
-                write: (value) => info.valueStore = value
-            }, [
-                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(info, ['valueStore'])
-            ]));
+                else {
+                    items = _helper.getEnumCollection(parameter);
+                    needSorting = true;
+                }
+                if (parameter.valueStoreCache)
+                    return parameter.valueStoreCache;
+                const itemsSource = _helper.getItemsSource(parameter, items, needSorting);
+                if (itemsSource)
+                    parameter.valueStoreCache = itemsSource;
+                return itemsSource;
+            }, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['lookUpValues'])], (values) => { parameter.lookUpValues = values; });
+            parameter.multiValueInfo.assignDerivedProperty('valueStore', () => info.valueStore, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(info, ['valueStore'])], (value) => { info.valueStore = value; });
+            parameter.addDisposable(info);
+            parameter.addDisposable(parameter.multiValueInfo);
         }
     }
     isEnumType(parameter) {
@@ -11476,7 +11950,7 @@ class PreviewParameterHelper extends ParameterHelper {
         return { ...viewerEditorTemplates.rangeEditor, type: type };
     }
     constructor(knownEnums, callbacks) {
-        super(undefined, undefined, 'native');
+        super();
         this.callbacks = callbacks;
         this.initialize(knownEnums, callbacks);
     }
@@ -11550,6 +12024,7 @@ class PreviewParameter extends external_DevExpress_Analytics_Serializer_Native_n
     }
     constructor(parameterInfo, parameterHelper) {
         super();
+        this._valueInfoCreated = false;
         this.valueStoreCache = null;
         this.intTypes = [external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemInt16, external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemInt32, external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemInt64];
         this.floatTypes = [external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemSingle, external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemDouble, external_DevExpress_Analytics_Internal_namespaceObject.DotnetTypes.SystemDecimal];
@@ -11589,17 +12064,26 @@ class PreviewParameter extends external_DevExpress_Analytics_Serializer_Native_n
                 enabled: parameterInfo.Enabled
             };
         };
-        this.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(this, `___${(0,external_DevExpress_Analytics_Internal_namespaceObject.guid)()}`, () => {
-            const info = parameterHelper.getParameterInfo(this);
-            info.propertyName = PreviewParameterHelper.getPrivatePropertyName(parameterInfo.Path);
-            info.editor.editorType = info.editor.editorType || external_DevExpress_Analytics_Widgets_namespaceObject.Editor;
-            info.editorOptions.hasVerticalLabel = this.hasVerticalLabel;
-            this.valueInfo = info;
-        }, [
-            (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['type', 'hasVerticalLabel', 'lookUpValues']),
-            (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameterHelper, ['_customizeParameterEditors'])
-        ]));
+        this._createValueInfo = () => {
+            if (this._valueInfoCreated)
+                return;
+            this._valueInfoCreated = true;
+            const updateValueInfo = () => {
+                const info = parameterHelper.getParameterInfo(this);
+                info.propertyName = PreviewParameterHelper.getPrivatePropertyName(parameterInfo.Path);
+                info.editor.editorType = info.editor.editorType || external_DevExpress_Analytics_Widgets_namespaceObject.Editor;
+                info.editorOptions.hasVerticalLabel = this.hasVerticalLabel;
+                this.valueInfo = info;
+            };
+            this.addDisposable((0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.followSources)(() => [
+                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(this, ['type', 'hasVerticalLabel', 'lookUpValues']),
+                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameterHelper, ['_customizeParameterEditors'])
+            ], updateValueInfo));
+        };
         this.initialize(this._originalValue, parameterHelper);
+    }
+    createValueInfo() {
+        this._createValueInfo();
     }
     safeAssignObservable(name, value, forceUpdateValue = false) {
         if (name in this) {
@@ -11729,6 +12213,7 @@ var parameterPanelItemBase_decorate = (undefined && undefined.__decorate) || fun
 
 
 
+
 class ParameterPanelItemBase extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     deferredUpdateViewModel() { return false; }
     onPropertyChanged(args) {
@@ -11821,52 +12306,43 @@ class ParameterPanelItemBase extends external_DevExpress_Analytics_Serializer_Na
         parameter.addDisposable(this.events.on(`${privatePropertyName}Changed`, (e) => {
             locker.lock(() => parameter.value = this[privatePropertyName]);
         }));
-        parameter.addDisposable(parameter.events.on('valueChanged', () => {
+        parameter.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(parameter, 'value', () => {
             locker.lock(() => this[privatePropertyName] = parameter.value);
         }));
         const parameterPropertyName = PreviewParameterHelper.fixPropertyName(parameter.path);
         if (parameter.isMultiValue || !parameter.isTypesCurrentType(parameter.intTypes.concat(parameter.floatTypes), parameter.type)) {
-            parameter.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(this, parameterPropertyName, {
-                read: () => parameter.value,
-                write: (newVal) => {
-                    parameter.value = newVal;
-                }
-            }, [
-                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['value'])
-            ]));
+            this.assignDerivedProperty(parameterPropertyName, () => parameter.value, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['value'])], (newVal) => {
+                parameter.value = newVal;
+            });
         }
         else {
-            parameter.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(this, parameterPropertyName, {
-                read: () => {
-                    let parseValue = parameter.value;
-                    if (parseValue === null || parseValue === undefined) {
-                        return parseValue;
-                    }
-                    if (parameter.isTypesCurrentType(parameter.intTypes, parameter.type)) {
-                        parseValue = parseInt(parseValue);
-                    }
-                    else if (parameter.isTypesCurrentType(parameter.floatTypes, parameter.type)) {
-                        parseValue = parseFloat(parseValue);
-                    }
+            this.assignDerivedProperty(parameterPropertyName, () => {
+                let parseValue = parameter.value;
+                if (parseValue === null || parseValue === undefined) {
                     return parseValue;
-                },
-                write: (newVal) => {
-                    let expandValue = newVal;
-                    if (parameter.allowNull && (expandValue === '' || expandValue === undefined)) {
-                        expandValue = null;
-                    }
-                    else if (parameter.isTypesCurrentType(parameter.intTypes, parameter.type)) {
-                        expandValue = (0,external_DevExpress_Analytics_Internal_namespaceObject.integerValueConverter)(expandValue, '0');
-                    }
-                    else if (parameter.isTypesCurrentType(parameter.floatTypes, parameter.type)) {
-                        expandValue = (0,external_DevExpress_Analytics_Internal_namespaceObject.floatValueConverter)(expandValue, '0');
-                    }
-                    parameter.value = expandValue;
                 }
-            }, [
-                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['value'])
-            ]));
+                if (parameter.isTypesCurrentType(parameter.intTypes, parameter.type)) {
+                    parseValue = parseInt(parseValue);
+                }
+                else if (parameter.isTypesCurrentType(parameter.floatTypes, parameter.type)) {
+                    parseValue = parseFloat(parseValue);
+                }
+                return parseValue;
+            }, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['value'])], (newVal) => {
+                let expandValue = newVal;
+                if (parameter.allowNull && (expandValue === '' || expandValue === undefined || expandValue === null)) {
+                    expandValue = null;
+                }
+                else if (parameter.isTypesCurrentType(parameter.intTypes, parameter.type)) {
+                    expandValue = (0,external_DevExpress_Analytics_Internal_namespaceObject.integerValueConverter)(expandValue, '0');
+                }
+                else if (parameter.isTypesCurrentType(parameter.floatTypes, parameter.type)) {
+                    expandValue = (0,external_DevExpress_Analytics_Internal_namespaceObject.floatValueConverter)(expandValue, '0');
+                }
+                parameter.value = expandValue;
+            });
         }
+        parameter.createValueInfo();
         const newinfo = this._getInfo.concat(parameter.valueInfo);
         this._getInfo = newinfo;
         return parameter;
@@ -11878,9 +12354,15 @@ class ParameterPanelItemBase extends external_DevExpress_Analytics_Serializer_Na
         const parameter = this._getParameterByPath(name);
         return parameter && !parameter.enabled;
     }
+    getDisabledPropertyDependencies(name) {
+        return this.getPropertyDependencies(name, 'disabled');
+    }
     isPropertyVisible(name) {
         const parameter = this._getParameterByPath(name);
         return !parameter || parameter.visible;
+    }
+    getVisiblePropertyDependencies(name) {
+        return this.getPropertyDependencies(name, 'visible');
     }
     getPropertyDependencies(name, status) {
         const parameter = this._getParameterByPath(name);
@@ -11895,7 +12377,7 @@ class ParameterPanelItemBase extends external_DevExpress_Analytics_Serializer_Na
     }
     initialize(originalParametersInfo, parameters) {
         this._parameters.forEach((usedParameter) => {
-            delete this[PreviewParameterHelper.fixPropertyName(usedParameter.path)];
+            this.disposeDerivedProperty(PreviewParameterHelper.fixPropertyName(usedParameter.path));
             delete this[PreviewParameterHelper.getPrivatePropertyName(usedParameter.path)];
             usedParameter.dispose();
         });
@@ -11916,7 +12398,7 @@ class ParameterPanelItemBase extends external_DevExpress_Analytics_Serializer_Na
     }
     setParameterValueByPath(parameterPath, value) {
         if (this[parameterPath] !== undefined) {
-            this[parameterPath].value ? this[parameterPath].value = value
+            this[parameterPath]?.value ? this[parameterPath].value = value
                 : this[parameterPath] = value;
         }
         else {
@@ -11972,6 +12454,10 @@ var parametersPanelModelBase_decorate = (undefined && undefined.__decorate) || f
 
 
 
+
+
+class ParameterDescriptorModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseEmptyModel {
+}
 class ParametersPanelModelBase extends ParameterPanelItemBase {
     get parameters() {
         return this._parameters;
@@ -12125,8 +12611,8 @@ class ParametersPanelModelBase extends ParameterPanelItemBase {
         this.submit = () => { };
         this.processInvisibleParameters = false;
         this._parametersHolder = parametersHolder;
-        this.addDisposable(parametersHolder.events.on('originalParametersInfoChanged', (args) => {
-            this.initialize(args.newValue);
+        this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(parametersHolder, 'originalParametersInfo', (newValue) => {
+            this.initialize(newValue);
         }));
         this.initialize(parametersHolder.originalParametersInfo);
         this._popupVisible = !this.isEmpty && this._popupVisibleSwitch;
@@ -12139,6 +12625,7 @@ class ParametersPanelModelBase extends ParameterPanelItemBase {
             template: 'dxrd-preview-parameters',
             model: this.getViewModel(),
             propertyGridModel: this,
+            rootContext: null,
             keyboardHelper,
             localizationId: 'PreviewStringId.RibbonPreview_Parameters_Caption',
             imageClassName: 'parameters',
@@ -12172,42 +12659,29 @@ class ParametersPanelModelBase extends ParameterPanelItemBase {
         }
         this.isEmpty = this._visibleParameters.length === 0;
         const actualParametersInfo = [];
-        this._parameters.forEach(x => {
-            this.subscribeParameter(x);
-            const model = new external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseEmptyModel();
-            x.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(model, 'value', {
-                read: () => {
-                    return x.serialize().Value;
-                },
-                write: (newVal) => {
-                    this._setParameterValue(x, newVal);
+        this._parameters.forEach(parameter => {
+            this.subscribeParameter(parameter);
+            const model = new ParameterDescriptorModel();
+            parameter.addDisposable(model);
+            model.parameterDescriptor = parameter.getParameterDescriptor();
+            model.assignDerivedProperty('value', () => parameter.serialize().Value, () => [
+                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, '*'),
+                ...(Array.isArray(parameter.value) ? parameter.value : [parameter.value])
+                    .filter(item => item instanceof MultiValueItem)
+                    .map((item) => (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(item, ['value']))
+            ], (newVal) => {
+                this._setParameterValue(parameter, newVal);
+            });
+            model.assignDerivedProperty('selectAll', () => parameter.value?.isSelectedAll, () => [
+                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['value']),
+                parameter.value && (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter.value, ['isSelectedAll'])
+            ], (newVal) => {
+                const value = parameter.value;
+                if (value?.isSelectedAll) {
+                    value.isSelectedAll = newVal;
                 }
-            }, [
-                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(x, '*')
-            ]));
-            x.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(model, 'selectAll', {
-                read: () => {
-                    const value = x.value;
-                    return value?.isSelectedAll;
-                },
-                write: (newVal) => {
-                    const value = x.value;
-                    if (value?.isSelectedAll) {
-                        value.isSelectedAll = newVal;
-                    }
-                }
-            }, [
-                (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(x, [{
-                        propertyName: 'value',
-                        subscribables: ['isSelectedAll']
-                    }
-                ])
-            ]));
-            model['parameterDescriptor'] = x.getParameterDescriptor(),
-                x.addDisposable(external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.createComputedProperty(model, 'lookUpValues', {
-                    read: () => x.lookUpValues,
-                    write: (newVal) => x.lookUpValues = newVal
-                }, [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(x, ['lookUpValues'])]));
+            });
+            model.assignDerivedProperty('lookUpValues', () => parameter.lookUpValues, () => [(0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.subscribableProperty)(parameter, ['lookUpValues'])], (newVal) => parameter.lookUpValues = newVal);
             actualParametersInfo.push(model);
         });
         if (this.parameterHelper.callbacks && this.parameterHelper.callbacks.parametersInitialized) {
@@ -12406,7 +12880,6 @@ class MobileActionList extends external_DevExpress_Analytics_Serializer_Native_n
         const viewModel = this.getViewModel();
         viewModel.visible = this.visible;
     }
-    onPropertyChanged() { }
     dispose() {
         this.actions.forEach(action => {
             if (action.content && action.content.dispose) {
@@ -12526,7 +12999,6 @@ class PreviewDisposableModelBase extends external_DevExpress_Analytics_Serialize
         this._disposables.push(options.reportPreview);
         this._disposables.push(options.parametersModel);
     }
-    onPropertyChanged(args) { }
     createViewModel() {
         const viewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(super.createViewModel())
             .generateProperty('parts', this.parts)
@@ -12551,9 +13023,10 @@ class PreviewDisposableModelBase extends external_DevExpress_Analytics_Serialize
         const viewModelEventManager = viewModel;
         viewModel
             .parts
-            .filter(part => part.viewModel)
+            .map(part => ({ id: part.id, data: (0,external_DevExpress_Analytics_Internal_namespaceObject.resolvePartData)(part) }))
+            .filter(part => !!part.data?._viewModelEvents)
             .forEach(part => {
-            const disposeCallback = part.viewModel._viewModelEvents?.on(external_DevExpress_Analytics_Serializer_Native_namespaceObject.ViewModelChangedEvent, args => {
+            const disposeCallback = part.data._viewModelEvents.on(external_DevExpress_Analytics_Serializer_Native_namespaceObject.ViewModelChangedEvent, args => {
                 const eventArgs = {
                     ...args,
                     propertyName: `parts.${part.id}.${args.propertyName}`
@@ -12651,7 +13124,7 @@ class PreviewModel extends PreviewDisposableModel {
         this._disposables.push(options.documentMapModel);
         this._disposables.push(options.tabPanel);
         this._disposables.push(options.actionLists);
-        this.keyboardHelper = new external_DevExpress_Analytics_Internal_namespaceObject.ToolbarKeyboardHelper(this.actionLists.toolbarItems);
+        this.keyboardHelper = new external_DevExpress_Analytics_Internal_namespaceObject.ToolbarKeyboardHelper(this.actionLists.toolbarItems, this.rtl);
         this.actionLists.accessibilityAnnouncer = message => this.keyboardHelper.liveRegion(true)?.changeText?.(message, 0);
         this._disposables.push(this.keyboardHelper);
     }
@@ -12693,6 +13166,7 @@ _mobilePreviewModel_decorate([
 
 
 
+
 function createParametersPopupBaseViewModel(base) {
     this._cancelButton = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)({ className: 'dxrdp-parameters-cancel', text: (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Cancel', 'AnalyticsCoreStringId.SearchDialog_Cancel'), action: this._cancel, visible: true, id: 'dxrv-mobile-cancel' })
         .generateProperty('disabled', this.cancelDisabled)
@@ -12726,7 +13200,7 @@ function createParametersPopupBaseViewModel(base) {
 }
 function createParametersPopupViewModel(base) {
     return (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(base)
-        .generateProperty('model', this.objectProperties)
+        .generateProperty('model', this.objectProperties.getViewModel())
         .getViewModel();
 }
 function createDateRangeParemeterPopupViewModel(base) {
@@ -12754,9 +13228,9 @@ function createDateRangeParemeterPopupViewModel(base) {
             this.endButton.focused = true;
     })
         .getViewModel();
-    this.addDisposable(this.model.events.on('startDateChanged', (ev) => {
+    this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.model, 'startDate', (ev) => {
         this.startButton.text = getButtonText(this.model.startDate, startButtonTextPlaceholder);
-    }), this.model.events.on('endDateChanged', (ev) => {
+    }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(this.model, 'endDate', (ev) => {
         this.endButton.text = getButtonText(this.model.endDate, endButtonTextPlaceholder);
     }));
     if (this._submitButton)
@@ -12774,7 +13248,7 @@ function createDateRangeParemeterPopupViewModel(base) {
         .generateProperty('onHidden', (event) => {
         this.model._popupVisible = false;
     })
-        .generateProperty('model', this.model)
+        .generateProperty('model', undefined)
         .getViewModel();
 }
 
@@ -12802,7 +13276,6 @@ class ParametersPopupModelBase extends external_DevExpress_Analytics_Serializer_
         this._cancelButton.disabled = this.cancelDisabled;
         this._cancelAction.disabled = this.cancelDisabled;
     }
-    onPropertyChanged() { }
     constructor(_formModel) {
         super();
         this._formModel = _formModel;
@@ -12869,7 +13342,7 @@ class ParametersPopupModel extends ParametersPopupModelBase {
         }), model.events.on('_getInfoChanged', (args) => {
             this.objectProperties.updateEditorsInfo(model, model.getInfo());
         }));
-        this.addDisposable(this.objectProperties = new external_DevExpress_Analytics_Widgets_namespaceObject.ObjectProperties(model, undefined, undefined, undefined, undefined, undefined, undefined, undefined, 'native'));
+        this.addDisposable(this.objectProperties = new external_DevExpress_Analytics_Widgets_namespaceObject.ObjectProperties(model, { rootContext: null }));
         this.contentTemplate = 'dx-propertieseditor';
         this.title = (0,external_DevExpress_Analytics_Utils_namespaceObject.getLocalization)('Parameters', 'DevExpress.XtraReports.UI.XtraReport.Parameters');
     }
@@ -13077,6 +13550,7 @@ function getUpdateProgressBarCallback(progressBarSettings, designerModel, report
 
 
 
+
 function createMobilePreview(bindingSettings) {
     const callbacks = bindingSettings.callbacks;
     const bindingModel = bindingSettings.model;
@@ -13086,7 +13560,7 @@ function createMobilePreview(bindingSettings) {
     const updatePreviewContentSize_ = updatePreviewContentSizeMobile(reportPreview, $root);
     updatePreviewContentSize_();
     const gallery = new GalleryModel(reportPreview);
-    const searchModel = new MobileSearchViewModel(reportPreview, gallery);
+    const searchModel = new MobileSearchModel(reportPreview, gallery);
     const parametersModel = new PreviewParametersPanelModel(reportPreview, new MobilePreviewParameterHelper(bindingModel.parametersInfo && bindingModel.parametersInfo.knownEnums, callbacks));
     const exportModel = new ExportOptionsModel(reportPreview);
     reportPreview.previewParametersViewModel = parametersModel;
@@ -13149,8 +13623,8 @@ function createMobilePreview(bindingSettings) {
         window.removeEventListener('scroll', onScroll);
         mobileActions.dispose();
     });
-    designerModel.addDisposable(reportPreview.events.on('actionsVisibleChanged', (args) => {
-        if (args.newValue)
+    designerModel.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(reportPreview, 'actionsVisible', (newValue) => {
+        if (newValue)
             updateMobilePreviewActionsPosition_(bindingElement);
     }));
     (0,external_DevExpress_Analytics_Internal_namespaceObject.appendStaticContextToRootViewModel)(designerModel, external_DevExpress_Analytics_Internal_namespaceObject.staticContext);
@@ -13200,7 +13674,7 @@ function createViewModel(viewModel) {
     const SummarizeActionText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Summarize', 'ASPxReportsStringId.AIPanel_SummarizeAction');
     const TranslateActionText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Translate', 'ASPxReportsStringId.AIPanel_TranslateAction');
     const ProcessForAllCheckBoxText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('I agree to process all requests in succession/sequentially.', 'ASPxReportsStringId.AIPanel_AgreeToAllChunks');
-    const textProcessingResultHeaderText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Result', 'ASPxReportsStringId.AIPanel_ProcessingResultHeader');
+    const textProcessingResultHeaderText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('AI-generated Result', 'ASPxReportsStringId.AIPanel_ProcessingResultHeader');
     const ProceedNextChunkButtonText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Proceed', 'ASPxReportsStringId.AIPanel_ProceedChunk');
     const CancelChunkedOperationButtonText = (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Cancel', 'ASPxReportsStringId.AIPanel_CancelChunk');
     const aiPanelViewModel = (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(viewModel)
@@ -13353,7 +13827,7 @@ class AITabInfo extends external_DevExpress_Analytics_Utils_namespaceObject.TabI
         });
     }
 }
-class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
+class AIPanelModel extends external_DevExpress_Analytics_Serializer_Native_namespaceObject.BaseRenderingModel {
     get _currentPage() {
         return this.reportPreview?.currentPage;
     }
@@ -14083,42 +14557,43 @@ class AIPanelViewModel extends external_DevExpress_Analytics_Serializer_Native_n
 }
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
-], AIPanelViewModel.prototype, "aiProcessingResultText", void 0);
+], AIPanelModel.prototype, "aiProcessingResultText", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('en')
-], AIPanelViewModel.prototype, "selectedLanguage", void 0);
+], AIPanelModel.prototype, "selectedLanguage", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('document')
-], AIPanelViewModel.prototype, "selectedTarget", void 0);
+], AIPanelModel.prototype, "selectedTarget", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(0)
-], AIPanelViewModel.prototype, "selectedPage", void 0);
+], AIPanelModel.prototype, "selectedPage", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], AIPanelViewModel.prototype, "proceedForAllChunks", void 0);
+], AIPanelModel.prototype, "proceedForAllChunks", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], AIPanelViewModel.prototype, "warningTextLimitPopupVisible", void 0);
+], AIPanelModel.prototype, "warningTextLimitPopupVisible", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], AIPanelViewModel.prototype, "pageSelectBoxVisible", void 0);
+], AIPanelModel.prototype, "pageSelectBoxVisible", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)()
-], AIPanelViewModel.prototype, "proceedNextButtonClick", void 0);
+], AIPanelModel.prototype, "proceedNextButtonClick", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('dxrd-svg-toolbar-copy')
-], AIPanelViewModel.prototype, "copyButtonTemplate", void 0);
+], AIPanelModel.prototype, "copyButtonTemplate", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)('')
-], AIPanelViewModel.prototype, "limitExceededWarningMsg", void 0);
+], AIPanelModel.prototype, "limitExceededWarningMsg", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)(false)
-], AIPanelViewModel.prototype, "loading", void 0);
+], AIPanelModel.prototype, "loading", void 0);
 _aiPanelModel_decorate([
     (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.mutable)([])
-], AIPanelViewModel.prototype, "pagesListDataSource", void 0);
+], AIPanelModel.prototype, "pagesListDataSource", void 0);
 
 ;// ./dist/viewer/internal/_initializer.js
+
 
 
 
@@ -14169,7 +14644,7 @@ function createDesktopPreview(bindingSettings) {
     const callbacks = bindingSettings.callbacks;
     const bindingModel = bindingSettings.model;
     const bindingElement = bindingSettings.element;
-    const previewWrapper = new PreviewRequestWrapper(null, callbacks), breadcrumb = new BreadcrumbModel(), reportPreview = new ReportPreview(bindingModel.handlerUri, previewWrapper, undefined, callbacks, bindingModel.rtl, enableKeyboardSupport, bindingModel.exportSettings, bindingSettings.element, breadcrumb), searchModel = new SearchViewModel(reportPreview, bindingModel?.searchSettings, enableKeyboardSupport), aiPanelModel = new AIPanelViewModel(reportPreview, bindingModel.aiSettings);
+    const previewWrapper = new PreviewRequestWrapper(null, callbacks), breadcrumb = new BreadcrumbModel(), reportPreview = new ReportPreview(bindingModel.handlerUri, previewWrapper, undefined, callbacks, bindingModel.rtl, enableKeyboardSupport, bindingModel.exportSettings, bindingSettings.element, breadcrumb), searchModel = new SearchModel(reportPreview, bindingModel?.searchSettings, enableKeyboardSupport), aiPanelModel = new AIPanelModel(reportPreview, bindingModel.aiSettings);
     const documentMapModel = new DocumentMapModel(reportPreview);
     const parametersModel = new PreviewParametersPanelModel(reportPreview, new PreviewParameterHelper(bindingModel.parametersInfo && bindingModel.parametersInfo.knownEnums, bindingSettings.callbacks), enableKeyboardSupport);
     const exportModel = new ExportOptionsModel(reportPreview, enableKeyboardSupport);
@@ -14200,7 +14675,11 @@ function createDesktopPreview(bindingSettings) {
         new ExportOptionsPanelAction(reportPreview, exportModel.tabInfo),
         new DocumentMapPanelAction(reportPreview, documentMapModel.tabInfo)
     ];
-    const actionLists = new ActionLists(reportPreview, globalActionProviders, callbacks && callbacks.customizeActions, () => reportPreview.previewVisible, previewTabActions);
+    const panelShortcutActions = [
+        ...previewTabActions,
+        new KeyboardShortcutsAction(() => actionLists.getActions(), !!reportPreview.rtlViewer, () => reportPreview.previewVisible, () => bindingElement)
+    ];
+    const actionLists = new ActionLists(reportPreview, globalActionProviders, callbacks && callbacks.customizeActions, () => reportPreview.previewVisible, panelShortcutActions);
     const designerModelOptions = {
         rootStyle: 'dxrd-preview dxd-back-primary-invariant' + (reportPreview.canSwitchToDesigner ? ' dxrd-designer-preview' : ''),
         reportPreview: reportPreview,
@@ -14217,7 +14696,7 @@ function createDesktopPreview(bindingSettings) {
     const designerModel = new PreviewModel(designerModelOptions);
     designerModel.addDisposable(previewActions);
     designerModel.addDisposable(designPreviewActions);
-    designerModel.addDisposable(...previewTabActions);
+    designerModel.addDisposable(...panelShortcutActions);
     const designerViewModel = designerModel.getViewModel();
     designerModel.parts = [
         { id: PreviewElements.Toolbar, templateName: PreviewElements.Toolbar, model: designerViewModel.toolBar, viewModel: designerViewModel.toolBar },
@@ -14245,23 +14724,21 @@ function createDesktopPreview(bindingSettings) {
     designerModel.resizeCallback = updateSizesCallback;
     window.addEventListener('resize', designerModel.resizeCallback);
     designerModel.addDisposable(fullscreenEnabled.subscribe(designerModel.resizeCallback));
-    designerModel.addDisposable(tabPanel.events.on('widthChanged', (args) => {
+    designerModel.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(tabPanel, 'width', (args) => {
         timers.push(setTimeout(() => updatePreviewContentSize_(tabPanel.position), 50));
-    }), tabPanel.events.on('isEmptyChanged', (args) => {
+    }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(tabPanel, 'isEmpty', (args) => {
         timers.push(setTimeout(() => updatePreviewContentSize_(tabPanel.position), 50));
-    }), tabPanel.events.on('positionChanged', (args) => {
+    }), (0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(tabPanel, 'position', (args) => {
         updatePreviewContentSize_(tabPanel.position);
     }));
     updateSizesCallback();
-    designerModel.addDisposable({
-        dispose: () => {
-            window.removeEventListener('resize', designerModel.resizeCallback);
-            designerModel.updateSurfaceSize = null;
-            designerModel.resizeCallback = null;
-            timers.forEach(x => clearTimeout(x));
-            updatePreviewContentSize_ = null;
-            updateProgressPosition = null;
-        }
+    designerModel.addDisposable(() => {
+        window.removeEventListener('resize', designerModel.resizeCallback);
+        designerModel.updateSurfaceSize = null;
+        designerModel.resizeCallback = null;
+        timers.forEach(x => clearTimeout(x));
+        updatePreviewContentSize_ = null;
+        updateProgressPosition = null;
     });
     return designerModel;
 }
@@ -14272,9 +14749,7 @@ function _createPreview(bindingSettings) {
     bindingSettings.applyBindings = bindingSettings.applyBindings !== undefined ? bindingSettings.applyBindings : true;
     const disposableCallback = bindingSettings.callbacks && bindingSettings.callbacks.onServerError && (0,external_DevExpress_Analytics_Internal_namespaceObject.processErrorEvent)(bindingSettings.callbacks.onServerError);
     external_DevExpress_config_default()({ rtlEnabled: !!bindingModel.rtl });
-    if (bindingModel._licenseOptions && !bindingModel._licenseOptions.isLicensed) {
-        (0,external_DevExpress_Analytics_Internal_namespaceObject._addLicenseTrigger)(bindingModel._licenseOptions);
-    }
+    (0,external_DevExpress_Analytics_Internal_namespaceObject._addLicenseTrigger)(bindingModel._licenseOptions);
     if (bindingModel.remoteSettings && (bindingModel.remoteSettings.authToken || bindingModel.remoteSettings.serverUri)) {
         AsyncExportApproach(true);
         bindingModel.handlerUri = external_DevExpress_Analytics_Internal_namespaceObject.RequestHelper.generateUri(bindingModel.remoteSettings.serverUri, ReportServerInvokeUri);
@@ -14310,7 +14785,7 @@ function _createPreview(bindingSettings) {
     if (bindingSettings.element && bindingSettings.applyBindings && !designerModel.reportPreview.canSwitchToDesigner) {
         bindingSettings.callbacks?.beforeRender && bindingSettings.callbacks.beforeRender(designerModel);
         (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(bindingSettings.element).empty();
-        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.applyBindings(designerModel.getViewModel(), bindingSettings.element);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.applyBindings(designerModel.getViewModel(), bindingSettings.element);
     }
     if (disposableCallback) {
         designerModel.addDisposable(disposableCallback);
@@ -14345,7 +14820,7 @@ function initPreviewModel(previewModel, viewerModel) {
         previewModel.reportPreview.initialize(Promise.resolve(viewerModel));
     }
     else {
-        const unwrappedUrl = external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(viewerModel.reportUrl);
+        const unwrappedUrl = viewerModel.reportUrl;
         if (unwrappedUrl) {
             previewModel.OpenReport(unwrappedUrl);
         }
@@ -14353,6 +14828,7 @@ function initPreviewModel(previewModel, viewerModel) {
 }
 
 ;// ./dist/viewer/binding/jsReportViewerBindingBase.js
+
 
 
 
@@ -14390,8 +14866,8 @@ class JSReportViewerBindingBase extends external_DevExpress_Analytics_Internal_n
                 const child = _$element[0].children[0];
                 if (!child)
                     return;
-                external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.cleanNode(child);
-                external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentMultiPlatformEngine.applyBindings(model.getViewModel(), child);
+                external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.cleanNode(child);
+                external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.applyBindings(model.getViewModel(), child);
             }
             this._fireEvent('Init');
         }, this._showTroubleshootingPageWrapper(), _$element);
@@ -14400,7 +14876,7 @@ class JSReportViewerBindingBase extends external_DevExpress_Analytics_Internal_n
         super(_options, customEventRaiser);
         this._shouldApplyBindings = _shouldApplyBindings;
         this._deferreds = [];
-        _options.viewerModel = (0,external_DevExpress_Analytics_Internal_namespaceObject._wrapModelInObservable)(_options.viewerModel);
+        rejectFunctionOptions(_options, ['reportUrl', 'viewerModel']);
         this.sender = this._createSender(_options.viewerModel);
         this._closeReportOnDisposing = !_options.keepReportOnComponentDisposal;
         _options.callbacks && _options.callbacks._eventSenderCreated && _options.callbacks._eventSenderCreated(this.sender);
@@ -14431,13 +14907,6 @@ class JSReportViewerBindingBase extends external_DevExpress_Analytics_Internal_n
             this._deferreds.push(this._createModel(element)
                 .done((previewModel) => {
                 this.sender.previewModel = previewModel;
-                if (this._options.reportUrl) {
-                    if (external_DevExpress_Analytics_Internal_namespaceObject.koUtils.isSubscribable(this._options.reportUrl)) {
-                        this._disposables.push(this._options.reportUrl.subscribe((newVal) => {
-                            this.sender.OpenReport(newVal);
-                        }));
-                    }
-                }
                 if (this._shouldApplyBindings)
                     this._createDisposeFunction(element);
                 this._applyBindings(this.sender.previewModel, _$element, true);
@@ -14479,7 +14948,6 @@ class JSReportViewerBinding extends JSReportViewerBindingBase {
 
 
 
-
 const dxReportViewerBindingName = 'dxReportViewer';
 class DxReportViewer extends external_DevExpress_Analytics_Internal_namespaceObject.DxAnalyticsComponentCommon {
     constructor(_element, _options) {
@@ -14491,12 +14959,12 @@ class DxReportViewer extends external_DevExpress_Analytics_Internal_namespaceObj
     }
 }
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.registerBaseBinding)(dxReportViewerBindingName, '$data');
-external_ko_namespaceObject.bindingHandlers[dxReportViewerBindingName] = {
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)(dxReportViewerBindingName, {
     init: function (element, valueAccessor) {
-        new JSReportViewerBinding(external_ko_namespaceObject.unwrap(valueAccessor()) || {}).applyBindings(element);
+        new JSReportViewerBinding(valueAccessor() || {}).applyBindings(element);
         return { controlsDescendantBindings: true };
     }
-};
+});
 
 ;// ./dist/viewer/binding/jsReportParametersPanel.js
 
@@ -14537,7 +15005,6 @@ class JSReportParametersPanelBinding extends JSReportViewerBindingBase {
 
 
 
-
 const dxReportParametersPanelBindingName = 'dxReportParametersPanel';
 class DxReportParametersPanel extends external_DevExpress_Analytics_Internal_namespaceObject.DxAnalyticsComponentCommon {
     constructor(_element, _options) {
@@ -14549,12 +15016,12 @@ class DxReportParametersPanel extends external_DevExpress_Analytics_Internal_nam
     }
 }
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.registerBaseBinding)(dxReportParametersPanelBindingName, '$data');
-external_ko_namespaceObject.bindingHandlers[dxReportParametersPanelBindingName] = {
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)(dxReportParametersPanelBindingName, {
     init: function (element, valueAccessor) {
-        new JSReportParametersPanelBinding(external_ko_namespaceObject.unwrap(valueAccessor()) || {}).applyBindings(element);
+        new JSReportParametersPanelBinding(valueAccessor() || {}).applyBindings(element);
         return { controlsDescendantBindings: true };
     }
-};
+});
 
 ;// ./dist/viewer/accessibility/_dateRangeKeyboardHelper.js
 
@@ -14626,6 +15093,9 @@ class DateRangeDialogElementsKeyboardHelper extends external_DevExpress_Analytic
     itemHandleEscKey(e, index) {
         this._dateRangeEditor._hidePopup();
         return true;
+    }
+    handleEscKey(e) {
+        return this.itemHandleEscKey(e);
     }
     itemHandleUpArrowKey(e, index) {
         if (!!(e && e.altKey)) {
@@ -14729,6 +15199,7 @@ class PictureEditorToolbarKeyboardHelper extends PictureEditorKeyboardHelperBase
         if (toolbar) {
             toolbar.setAttribute('role', 'toolbar');
             toolbar.setAttribute('aria-orientation', 'vertical');
+            toolbar.setAttribute('aria-label', (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Image editing tools', 'PreviewStringId.ImageEditingFieldEditor_Tools'));
         }
         this.controlElements.forEach(item => item.element.setAttribute('role', 'button'));
     }
@@ -14750,7 +15221,89 @@ class PictureEditorPopoverKeyboardHelper extends PictureEditorKeyboardHelperBase
     }
     initialize() {
         super.initialize();
-        this.controlElements.forEach(item => item.element.setAttribute('role', 'button'));
+        this.controlElements.forEach(item => {
+            if (!item.element.hasAttribute('role'))
+                item.element.setAttribute('role', 'button');
+        });
+        this.resetTabIndexes();
+        const groups = new Set();
+        this.controlElements.forEach(item => groups.add(this._getGroup(item.element)));
+        groups.forEach(group => {
+            const items = this.controlElements.filter(item => this._getGroup(item.element) === group);
+            const selected = items.find(item => item.element.getAttribute('aria-pressed') === 'true') || items[0];
+            selected?.setTabIndex('0');
+        });
+    }
+    _getGroup(element) {
+        return element.closest(PictureEditorPopoverKeyboardHelper._groupSelector) || this.getContainer();
+    }
+    getIndexByElement(element) {
+        return this.controlElements.findIndex(item => item.element === element || item.element.contains(element));
+    }
+    changeFocus(index, roundTrip = true) {
+        if (!this.controlElements.length)
+            return;
+        const lastIndex = this.controlElements.length - 1;
+        index = index < 0 ? (roundTrip ? lastIndex : 0) : index > lastIndex ? (roundTrip ? 0 : lastIndex) : index;
+        const item = this.controlElements[index];
+        const group = this._getGroup(item.element);
+        this.controlElements.filter(control => this._getGroup(control.element) === group).forEach(control => control.setTabIndex('-1'));
+        item.setTabIndex('0');
+        item.setFocus();
+        this.startIndex = index;
+        return index;
+    }
+    _moveInGroup(index, horizontal, vertical) {
+        const group = this._getGroup(this.controlElements[index].element);
+        const items = this.controlElements.filter(item => this._getGroup(item.element) === group);
+        const currentIndex = items.indexOf(this.controlElements[index]);
+        const columns = group.classList.contains('dx-picture-editing-brush-options-colors') ? 8
+            : group.classList.contains('dx-picture-editing-alignment-values') || group.classList.contains('dx-picture-editing-sizemode-values') ? 3 : items.length;
+        const nextIndex = currentIndex + horizontal + vertical * columns;
+        if (nextIndex >= 0 && nextIndex < items.length)
+            this.changeFocus(this.controlElements.indexOf(items[nextIndex]));
+        return true;
+    }
+    itemHandleUpArrowKey(e, index) {
+        return this._moveInGroup(index, 0, -1);
+    }
+    itemHandleDownArrowKey(e, index) {
+        return this._moveInGroup(index, 0, 1);
+    }
+    itemHandleLeftArrowKey(e, index) {
+        return this._moveInGroup(index, -1, 0);
+    }
+    itemHandleRightArrowKey(e, index) {
+        return this._moveInGroup(index, 1, 0);
+    }
+    itemHandleHomeKey(e, index) {
+        return this._focusGroupBoundary(index, false);
+    }
+    itemHandleEndKey(e, index) {
+        return this._focusGroupBoundary(index, true);
+    }
+    _focusGroupBoundary(index, last) {
+        const group = this._getGroup(this.controlElements[index].element);
+        const items = this.controlElements.filter(item => this._getGroup(item.element) === group);
+        this.changeFocus(this.controlElements.indexOf(items[last ? items.length - 1 : 0]));
+        return true;
+    }
+    handleTabKey(e) {
+        return this._moveTab(e, 1);
+    }
+    handleShiftTabKey(e) {
+        return this._moveTab(e, -1);
+    }
+    _moveTab(e, direction) {
+        const elements = Array.from(this.getContainer().querySelectorAll('input:not([type="hidden"]), select, textarea, button, [tabindex="0"]'))
+            .filter(element => !element.hasAttribute('disabled') && element.tabIndex >= 0 && !element.closest('[hidden], [aria-hidden="true"]') && element.getClientRects().length > 0);
+        const index = elements.findIndex(element => element === e.target || element.contains(e.target));
+        const next = elements[index + direction];
+        if (index > -1 && next)
+            next.focus();
+        else
+            this._leaveHandler();
+        return true;
     }
     getElements(predicate) {
         const container = this.getContainer();
@@ -14776,6 +15329,7 @@ class PictureEditorPopoverKeyboardHelper extends PictureEditorKeyboardHelperBase
         }
     }
 }
+PictureEditorPopoverKeyboardHelper._groupSelector = '.dx-picture-editing-brush-options-colors, .dx-picture-editing-sizemode-values, .dx-picture-editing-alignment-values, .dx-picture-editing-imagescontainer';
 PictureEditorPopoverKeyboardHelper.itemSelectors = [
     '.dx-picture-editing-brush-options-color-cell',
     '.dx-picture-editing-sizemode-alignment-value',
@@ -14838,8 +15392,8 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-align_lefts\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-align_lefts'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-align_middles\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-align_middles'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-align_rights\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-align_rights'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-align_tops\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-align_tops'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-align_to_grid\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-align_to_grid'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-align_tops\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-align_tops'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-apply_localization_service\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-apply_localization_service'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-bottom_margin\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-bottom_margin'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-actions-bring_to_front\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-actions-bring_to_front'; } }; });
@@ -14947,6 +15501,7 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-checkboxglyphs-YesNo_Unchecked\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-checkboxglyphs-YesNo_Unchecked'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-color_gear\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-color_gear'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-errorPanel-accessibility\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-errorPanel-accessibility'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-errorPanel-checkmark_circle\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-errorPanel-checkmark_circle'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-errorPanel-collectErrors\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-errorPanel-collectErrors'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-errorPanel-error\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-errorPanel-error'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-errorPanel-information\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-errorPanel-information'; } }; });
@@ -14957,6 +15512,7 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcbool\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcbool'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcdate\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcdate'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcdatetime\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcdatetime'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcdatetimeoffset\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcdatetimeoffset'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcdefault\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcdefault'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcfloat\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcfloat'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-fieldlist-calcinteger\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-fieldlist-calcinteger'; } }; });
@@ -15016,8 +15572,8 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-back\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-back'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-exit\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-exit'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-localization\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-localization'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-newreport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-newreport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-new_via_wizard\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-new_via_wizard'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-newreport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-newreport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-menu-run_wizard\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-menu-run_wizard'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-multi_select\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-multi_select'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-none\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-none'; } }; });
@@ -15044,19 +15600,6 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-portrait\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-portrait'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-AfterMidday\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-AfterMidday'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-BeforeMidday\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-BeforeMidday'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-breadcrumbs_seperator\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-breadcrumbs_seperator'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-csv\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-csv'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-html\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-html'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-image\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-image'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-mht\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-mht'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-pdf\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-pdf'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-rtf\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-rtf'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-txt\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-txt'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-xls\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-xls'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-xlsx\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-xlsx'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-Export\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-Export'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-first_page\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-first_page'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-IsAfternoon\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-IsAfternoon'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-IsEvening\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-IsEvening'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-IsFreeTime\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-IsFreeTime'; } }; });
@@ -15067,6 +15610,19 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-IsNight\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-IsNight'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-IsThisHour\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-IsThisHour'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-IsWorkTime\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-IsWorkTime'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-breadcrumbs_seperator\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-breadcrumbs_seperator'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-Export\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-Export'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-csv\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-csv'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-html\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-html'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-image\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-image'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-mht\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-mht'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-pdf\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-pdf'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-rtf\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-rtf'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-txt\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-txt'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-xls\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-xls'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to-xlsx\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to-xlsx'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-export-export-to\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-export-export-to'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-first_page\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-first_page'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-last_page\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-last_page'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-multi_page_preview\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-multi_page_preview'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-preview-next_page\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-preview-next_page'; } }; });
@@ -15207,16 +15763,16 @@ PictureEditorPopoverKeyboardHelper.itemSelectors = [
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-toolbox-zipcode\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-toolbox-zipcode'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-AIEmptyReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-AIEmptyReport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-AIStandardReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-AIStandardReport'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-columns\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-columns'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-data\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-data'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-fields\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-fields'; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-rows\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-rows'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-CrossTabReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-CrossTabReport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-EmptyReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-EmptyReport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-LabelReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-LabelReport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-StandardReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-StandardReport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-UndefinedReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-UndefinedReport'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-VerticalReport\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-VerticalReport'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-columns\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-columns'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-data\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-data'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-fields\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-fields'; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-crosstab-rows\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-crosstab-rows'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-wizard-warning\'', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-wizard-warning'; } }; });
 
 ;// ./dist/dx-dev-reporting-svg-templates.generated.js
@@ -15235,8 +15791,8 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-actions-align_lefts': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 2h2v20H2zM13 11H7c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1h6c.6 0 1 .4 1 1v4c0 .6-.4 1-1 1zM21 19H7c-.6 0-1-.5-1-1v-4c0-.6.4-1 1-1h14c.5 0 1 .4 1 1v4c0 .5-.5 1-1 1z"/></svg>',
     'dxrd-svg-actions-align_middles': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 11h20v2H2z"/><path class="dxd-icon-fill" d="M18 20h-4c-.6 0-1-.5-1-1V5c0-.6.4-1 1-1h4c.5 0 1 .4 1 1v14c0 .5-.5 1-1 1zM10 16H6c-.6 0-1-.4-1-1V9c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1z"/></svg>',
     'dxrd-svg-actions-align_rights': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M20 2h2v20h-2zM17 11h-6c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1h6c.5 0 1 .4 1 1v4c0 .6-.5 1-1 1zM17 19H3c-.5 0-1-.5-1-1v-4c0-.6.5-1 1-1h14c.5 0 1 .4 1 1v4c0 .5-.5 1-1 1z"/></svg>',
-    'dxrd-svg-actions-align_tops': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M10 22H6c-.6 0-1-.5-1-1V7c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v14c0 .5-.4 1-1 1zM18 14h-4c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h4c.5 0 1 .4 1 1v6c0 .6-.5 1-1 1zM2 2h20v2H2z"/></svg>',
     'dxrd-svg-actions-align_to_grid': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M23 8V6h-5V1h-2v5H8V1H6v5H1v2h5v8H1v2h5v5h2v-5h8v5h2v-5h5v-2h-5V8h5zm-7 8H8v-2h6V8h2v8z"/></svg>',
+    'dxrd-svg-actions-align_tops': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M10 22H6c-.6 0-1-.5-1-1V7c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v14c0 .5-.4 1-1 1zM18 14h-4c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h4c.5 0 1 .4 1 1v6c0 .6-.5 1-1 1zM2 2h20v2H2z"/></svg>',
     'dxrd-svg-actions-apply_localization_service': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M22 6h-9V3c0-.6-.4-1-1-1s-1 .4-1 1v3H2c-.6 0-1 .4-1 1s.4 1 1 1h12c0 2.3-.7 4.5-2 6.3-.7-1.1-1.3-2.3-1.6-3.5-.2-.5-.5-.8-1-.8-.6 0-1.1.6-.9 1.2.4 1.7 1.2 3.3 2.3 4.6C8.7 17.8 6 19 3 19c-.6 0-1 .4-1 1s.4 1 1 1c3.5 0 6.7-1.4 9-3.6 2.3 2.3 5.5 3.6 9 3.6.6 0 1-.4 1-1s-.4-1-1-1c-3 0-5.7-1.2-7.7-3.1C15 13.7 16 11 16 8h6c.6 0 1-.4 1-1s-.4-1-1-1z"/></svg>',
     'dxrd-svg-actions-bottom_margin': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><g class="dxd-opacity-50"><path class="dxd-icon-fill" d="M21 16V3c0-.5-.5-1-1-1H4c-.5 0-1 .5-1 1v13h18z"/></g><path class="dxd-icon-fill" d="M3 18v3c0 .5.5 1 1 1h16c.5 0 1-.5 1-1v-3H3z"/></svg>',
     'dxrd-svg-actions-bring_to_front': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 8h-5V3c0-.5-.5-1-1-1H3c-.5 0-1 .5-1 1v12c0 .5.5 1 1 1h5v5c0 .5.5 1 1 1h12c.5 0 1-.5 1-1V9c0-.5-.5-1-1-1zm-1 12H10v-4h5c.5 0 1-.5 1-1v-5h4v10z"/></svg>',
@@ -15344,6 +15900,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-checkboxglyphs-YesNo_Unchecked': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" xml:space="preserve"><path class="dxrd-svg-red" d="m14 4-2-2-4 4-4-4-2 2 4 4-4 4 2 2 4-4 4 4 2-2-4-4z"/></svg>',
     'dxrd-svg-color_gear': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" xml:space="preserve"><path class="dxrd-svg-white" d="M30 18v-4l-4.4-.7c-.2-.8-.5-1.5-.9-2.1l2.6-3.6-2.8-2.8-3.6 2.6c-.7-.4-1.4-.7-2.1-.9L18 2h-4l-.7 4.4c-.8.2-1.5.5-2.1.9L7.5 4.7 4.7 7.5l2.6 3.6c-.4.7-.7 1.4-.9 2.1L2 14v4l4.4.7c.2.8.5 1.5.9 2.1l-2.6 3.6 2.8 2.8 3.6-2.6c.7.4 1.4.7 2.1.9L14 30h4l.7-4.4c.8-.2 1.5-.5 2.1-.9l3.6 2.6 2.8-2.8-2.6-3.6c.4-.7.7-1.4.9-2.1L30 18zm-14 2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/></svg>',
     'dxrd-svg-errorPanel-accessibility': '<svg data-bind="svgAttrs" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="dxd-icon-fill" d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.6 4.686-3.6.8h-.057l-3.6-.8c-.4-.057-.713.11-.858.4-.228.457.058.914.515 1.028l2.514.572c.172 0 .172.114.172.171v2.4l-1.543 3.314c-.229.457 0 .914.457 1.029.4.057.743-.114.857-.457l1.372-3.029C11.886 14 11.943 14 12 14c.057 0 .114 0 .171.114l1.372 3.029a.806.806 0 0 0 .857.457c.457-.114.629-.572.457-1.029l-1.543-3.314v-2.4c0-.057.057-.171.171-.171L16 10.114c.514-.114.743-.571.515-1.028-.172-.343-.572-.457-.915-.4Zm-3.6-2.4c-.743 0-1.314.629-1.314 1.371 0 .8.571 1.371 1.314 1.371.743 0 1.314-.57 1.314-1.37 0-.8-.571-1.372-1.314-1.372Z"/></svg>',
+    'dxrd-svg-errorPanel-checkmark_circle': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#379E4E" fill-rule="evenodd" clip-rule="evenodd" d="M24 4c11.046 0 20 8.954 20 20s-8.954 20-20 20S4 35.046 4 24 12.954 4 24 4Zm10.06 13.44a1.5 1.5 0 0 0-2.12 0L22 27.378l-4.94-4.94a1.5 1.5 0 1 0-2.12 2.122l6 6a1.5 1.5 0 0 0 2.12 0l11-11a1.5 1.5 0 0 0 0-2.122Z"/></svg>',
     'dxrd-svg-errorPanel-collectErrors': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 16 16" xml:space="preserve"><path class="dxd-icon-fill" d="M1.1 7C1.6 3.6 4.5 1 8 1c2 0 3.7.8 5 2.1V2c0-.5.5-1 1-1s1 .5 1 1v5h-5c-.5 0-1-.5-1-1s.5-1 1-1h2c-.9-1.2-2.3-2-4-2-2.4 0-4.4 1.7-4.9 4h-2zm11.8 2c-.5 2.3-2.5 4-4.9 4-1.6 0-3.1-.8-4-2h2c.5 0 1-.5 1-1s-.5-1-1-1H1v5c0 .5.5 1 1 1s1-.5 1-1v-1.1C4.3 14.2 6 15 8 15c3.5 0 6.4-2.6 6.9-6h-2z"/></svg>',
     'dxrd-svg-errorPanel-error': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M12 4c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm3.9 10.4c.2.2.2.5 0 .7l-.7.7c-.2.2-.5.2-.7 0L12 13.4l-2.4 2.4c-.2.2-.6.2-.7.1l-.7-.7c-.2-.2-.2-.6-.1-.8l2.4-2.4-2.4-2.4c-.1-.2-.1-.6 0-.7l.7-.7c.2-.2.6-.2.8-.1l2.4 2.4 2.4-2.4c.2-.1.6-.1.7 0l.7.7c.2.2.2.6.1.8L13.4 12l2.5 2.4z"/></svg>',
     'dxrd-svg-errorPanel-information': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M12 4c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm-.5 3h1c.3 0 .5.2.5.5v1c0 .3-.2.5-.5.5h-1c-.3 0-.5-.2-.5-.5v-1c0-.3.2-.5.5-.5zm1 10h-1c-.3 0-.5-.2-.5-.5v-5c0-.3.2-.5.5-.5h1c.3 0 .5.2.5.5v5c0 .3-.2.5-.5.5z"/></svg>',
@@ -15354,6 +15911,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-fieldlist-calcbool': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M0 0v22h22V0H0zm18 8L8 18l-4-4v-4l4 4L18 4v4z"/></svg>',
     'dxrd-svg-fieldlist-calcdate': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" fill-rule="evenodd" clip-rule="evenodd" d="M0 22V0h22v22H0ZM16 7H6v9h10V7ZM4 4v14h14V4h-2V3h-3v1H9V3H6v1H4Zm10 9.064h-1.323V15h-1.335v-1.936H8v-.884L11.496 8h1.18v4.031H14v1.033Zm-2.658-3.237-1.92 2.204h1.92V9.827Z"/></svg>',
     'dxrd-svg-fieldlist-calcdatetime': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" fill-rule="evenodd" clip-rule="evenodd" d="M14.5 17.714a3.183 3.183 0 0 1-3.214-3.214c0-1.8 1.414-3.214 3.214-3.214s3.214 1.414 3.214 3.214-1.414 3.214-3.214 3.214Zm1.929-3.214v.643h-2.572V12.57h.643V14.5h1.929Z"/><path class="dxd-icon-fill" fill-rule="evenodd" clip-rule="evenodd" d="M0 22V0h22v22H0ZM6 7h10v2l2 1V4h-2V3h-3v1H9V3H6v1H4v14h6l-1-2H6V7Zm8.5 3a4.472 4.472 0 0 0-4.5 4.5c0 2.507 1.993 4.5 4.5 4.5 2.507 0 4.5-1.993 4.5-4.5 0-2.507-1.993-4.5-4.5-4.5Z"/></svg>',
+    'dxrd-svg-fieldlist-calcdatetimeoffset': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" fill-rule="evenodd" clip-rule="evenodd" d="M0 22V0h22v22H0Zm15-11c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4Zm2.95 3.5h-.5c-.05-.6-.15-1.15-.35-1.65.45.45.75 1 .85 1.65Zm-3.45-2.35v2.35h-1c.1-1.1.5-1.95 1-2.35Zm0 3.35v2.35c-.5-.35-.9-1.25-1-2.35h1Zm1 2.35V15.5h1c-.1 1.1-.5 1.95-1 2.35Zm0-3.35v-2.35c.5.35.9 1.25 1 2.35h-1Zm-2.6-1.65c-.2.5-.3 1.05-.35 1.65h-.5c.1-.65.4-1.2.85-1.65Zm-.85 2.65h.5c.05.6.15 1.15.35 1.65-.45-.45-.75-1-.85-1.65Zm5.05 1.65c.2-.5.3-1.05.35-1.65h.5c-.1.65-.4 1.2-.85 1.65ZM11 4c3.9 0 7 3.1 7 7a4.975 4.975 0 0 0-2.082-.915C15.498 7.735 13.487 6 11 6c-2.8 0-5 2.2-5 5 0 2.487 1.735 4.498 4.085 4.918.143.77.462 1.48.915 2.082-3.9 0-7-3.1-7-7s3.1-7 7-7Zm1 7a5.029 5.029 0 0 0-1 1H8v-1h3V8h1v3Z"/></svg>',
     'dxrd-svg-fieldlist-calcdefault': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M0 0v22h22V0H0zm17.6 5.8c-.2.1-.4.2-.7.2-.3 0-.5-.1-.7-.2-.2-.1-.2-.3-.2-.4 0-.2 0-.4.1-.6.1-.1.2-.2.2-.3 0-.1 0-.1-.1-.1s-.1-.1-.2-.1c-.4 0-.8.3-1.2.6-.7.6-1.4 2.1-1.8 3.1h2l-1 1.9h-1.6l-.8 2.3c-.6 1.7-1.1 2.8-1.6 3.6-.5.7-1.2 1.3-1.9 1.6-.7.4-1.6.6-2.5.6-.6 0-1-.1-1.3-.3-.2-.1-.3-.5-.3-.7s.2-1 1.2-1c.9 0 1 .8 1 1s-.1.3-.2.4-.2.1-.2.2l.1.1H6c.2 0 .4 0 .5-.1.4-.2.6-.5.8-.9.1-.2.4-.7.7-1.7l1.7-5H8l1-1.9h1.3c.2-.1.6-.9.7-1.1.8-1 1.4-1.7 2.2-2.2.9-.6 1.8-.8 2.9-.8.7 0 1.1.1 1.4.3.3.2.5.4.5.7s-.2.6-.4.8z"/></svg>',
     'dxrd-svg-fieldlist-calcfloat': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M0 0v22h22V0H0zm8 16H2v-2h2v-4H2V8h2V6h2v8h2v2zm4 0h-2v-2h2v2zm8-8v2h-2v2h-2v2h4v2h-6v-4h2v-2h2V8h-4V6h6v2z"/></svg>',
     'dxrd-svg-fieldlist-calcinteger': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M0 0v22h22V0H0zm6 16H4v-6H2V8h2V6h2v10zm6-9v3h-2v4h2v2H8v-6h2V8H8V6h4v1zm8 0v9h-6v-2h4v-2h-2v-2h2V8h-4V6h6v1z"/></svg>',
@@ -15413,8 +15971,8 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-menu-back': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="m6 12 9-9 2 2-7 7 7 7-2 2z"/></svg>',
     'dxrd-svg-menu-exit': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M15 20c.6 0 1 .4 1 1 0 .5-.4 1-1 1H4c-.5 0-1-.5-1-1V3c0-.5.5-1 1-1h11c.6 0 1 .5 1 1 0 .6-.4 1-1 1H5v16h10zm4.3-12.7c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4l2.3 2.3H11c-.5 0-1 .5-1 1s.5 1 1 1h9.2l-2.3 2.3c-.4.4-.4 1 0 1.4.4.4 1 .4 1.4 0L24 12l-4.7-4.7z"/></svg>',
     'dxrd-svg-menu-localization': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 6h-8V4c0-.5-.5-1-1-1s-1 .5-1 1v2H3c-.5 0-1 .5-1 1s.5 1 1 1h11c0 2.5-.7 4.7-2 6.6-.8-1.1-1.3-2.4-1.7-3.8-.1-.5-.5-.8-1-.8-.6 0-1.1.6-1 1.2.4 1.8 1.2 3.5 2.3 4.9C8.9 17.9 6.6 19 4 19c-.6 0-1 .4-1 1s.4 1 1 1c3.1 0 5.9-1.3 8-3.3 2.1 2.1 4.9 3.3 8 3.3.6 0 1-.4 1-1s-.4-1-1-1c-2.6 0-4.9-1.1-6.7-2.8C15 13.9 16 11.1 16 8h5c.5 0 1-.5 1-1s-.5-1-1-1z"/></svg>',
-    'dxrd-svg-menu-newreport': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M16 8V3c0-.6-.4-1-1-1H3c-.5 0-1 .5-1 1v18c0 .5.5 1 1 1h18c.5 0 1-.5 1-1V9c0-.6-.4-1-1-1h-5zm4 12H4V4h10v5c0 .5.5 1 1 1h5v10z"/></svg>',
     'dxrd-svg-menu-new_via_wizard': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M19.2 22H3c-.5 0-1-.5-1-1V3c0-.5.5-1 1-1h18c.5 0 1 .5 1 1v16.2l-2-2V4H4v16h13.2l2 2zm4.5 1.7c.4-.4.4-1 0-1.4l-7-7c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4l7 7c.4.4 1 .4 1.4 0zm-6.2-10.4-3.2 1-1 3.2c-.2.6-1 .8-1.4.2L10 15H6.6c-.7 0-1-.8-.6-1.3L8 11 6.9 7.9c-.2-.6.4-1.2 1-1L11.1 8l2.7-2c.5-.4 1.3 0 1.3.6V10l2.7 1.9c.4.4.3 1.2-.3 1.4zm-3-1.2L13 11V9l-1.6 1.2-1.8-.6.6 1.8L9 13h2l1.1 1.5.6-1.9 1.8-.5z"/></svg>',
+    'dxrd-svg-menu-newreport': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M16 8V3c0-.6-.4-1-1-1H3c-.5 0-1 .5-1 1v18c0 .5.5 1 1 1h18c.5 0 1-.5 1-1V9c0-.6-.4-1-1-1h-5zm4 12H4V4h10v5c0 .5.5 1 1 1h5v10z"/></svg>',
     'dxrd-svg-menu-run_wizard': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="m21.3 22.7-6-6c-.4-.4-.4-1 0-1.4.4-.4 1-.4 1.4 0l6 6c.4.4.4 1 0 1.4-.4.4-1 .4-1.4 0zm-2.9-9.9-4.2 1.3-1.3 4.2c-.2.8-1.3 1-1.8.3L8.5 15H4c-.8 0-1.3-.9-.8-1.6l2.6-3.5-1.4-4.2c-.2-.8.5-1.5 1.3-1.3l4.2 1.4 3.5-2.6A1 1 0 0 1 15 4v4.4l3.6 2.6c.7.5.5 1.6-.2 1.8zm-2.6-1.3-2.8-2V6l-2.7 2.1L7 7l1.1 3.3L6 13h3.5l2 2.8 1-3.3 3.3-1z"/></svg>',
     'dxrd-svg-multi_select': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M12 12h12v12H12zM12 0H0v12h4V4h8z"/><path class="dxd-icon-fill" d="M18 6H6v12h4v-8h8z"/></svg>',
     'dxrd-svg-none': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M4 0v22h16V0H4zm14 14-2 2-4-4-4 4-2-2 4-4-4-4 2-2 4 4 4-4 2 2-4 4 4 4z"/></svg>',
@@ -15441,19 +15999,6 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-portrait': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" xml:space="preserve"><path class="dxd-icon-fill" d="M29 0H5c-.5 0-1 .5-1 1v32c0 .5.5 1 1 1h24c.5 0 1-.5 1-1V1c0-.5-.5-1-1-1zm-1 32H6V2h22v30z"/><g class="dxrd-svg-st2"><path class="dxd-icon-fill" d="M24 8H10V6h14v2zm0 2H10v2h14v-2zm0 4H10v2h14v-2zm0 4H10v2h14v-2zm0 4H10v2h14v-2zm0 4H10v2h14v-2z"/></g></svg>',
     'dxrd-svg-preview-AfterMidday': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g class="dxrv-timerange-svg-cls-1"><path class="dxrv-timerange-svg-green" d="M16 4c6.63 0 12 5.37 12 12s-5.37 12-12 12V4Z"/></g><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/></svg>',
     'dxrd-svg-preview-BeforeMidday': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><g class="dxrv-timerange-svg-cls-1"><path class="dxrv-timerange-svg-green" d="M16 28C9.37 28 4 22.63 4 16S9.37 4 16 4v24Z"/></g></svg>',
-    'dxrd-svg-preview-breadcrumbs_seperator': '<svg data-bind="svgAttrs" width="11" height="9" viewBox="0 0 11 9" xmlns="http://www.w3.org/2000/svg"><path class="dxd-icon-fill" d="m6.527 9-.766-.756 3.152-3.152H.75V4h8.163L5.761.857 6.527.09l4.455 4.454L6.527 9Z"/></svg>',
-    'dxrd-svg-preview-export-export-to-csv': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v11h10v-7l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3zM0 3v7h13V3H0zm4 2H2v3h2v1H2V8H1V5h1V4h2v1zm4 0H6v1h1v1h1v1H7v1H5V8h2V7H6V6H5V5h1V4h2v1zm4 3h-1v1h-1V8H9V4h1v4h1V4h1v4z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4z"/></svg>',
-    'dxrd-svg-preview-export-export-to-html': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h18v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h19V3H0zm4 6H3V7H2v2H1V4h1v2h1V4h1v5zm4-4H7v4H6V5H5V4h3v1zm6 4h-1V6h-1v1h-1V6h-1v3H9V4h1v1h1v1h1V5h1V4h1v5zm4 0h-3V4h1v4h2v1z"/></svg>',
-    'dxrd-svg-preview-export-export-to-image': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h14v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h15V3H0zm2 6H1V4h1v5zm6 0H7V6H6v1H5V6H4v3H3V4h1v1h1v1h1V5h1V4h1v5zm5-4h-3v3h2V7h1v2h-3V8H9V5h1V4h3v1z"/></svg>',
-    'dxrd-svg-preview-export-export-to-mht': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM2 5h1v1H2z"/><path class="dxd-icon-fill" d="M0 3v7h13V3H0zm4 3H3v1h1v2H3V7H2v2H1V4h2v1h1v1zm4-1H7v4H6V5H5V4h3v1zm4 0h-2v1h1v1h-1v2H9V4h3v1z"/></svg>',
-    'dxrd-svg-preview-export-export-to-pdf': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM2 5h1v1H2z"/><path class="dxd-icon-fill" d="M0 3v7h13V3H0zm4 3H3v1H2v2H1V4h2v1h1v1zm4 2H7v1H5V4h2v1h1v3zm4-3h-2v1h1v1h-1v2H9V4h3v1z"/><path class="dxd-icon-fill" d="M6 5h1v3H6z"/></svg>',
-    'dxrd-svg-preview-export-export-to-rtf': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h14v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h15V3H0zm6 6H5V6H4v1H3V6H2v3H1V4h1v1h1v1h1V5h1V4h1v5zm4 0H9V7H8v2H7V4h1v2h1V4h1v5zm4-4h-1v4h-1V5h-1V4h3v1z"/></svg>',
-    'dxrd-svg-preview-export-export-to-txt': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h18v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM18 3H0v7h19V3h-1zM4 6H3v1h1v2H3V7H2v2H1V7h1V6H1V4h1v2h1V4h1v2zm4 3H5V4h1v4h2v1zm4-4h-2v1h1v1h1v1h-1v1H9V8h2V7h-1V6H9V5h1V4h2v1zm4 1h-1v1h1v2h-1V7h-1v2h-1V7h1V6h-1V4h1v2h1V4h1v2z"/></svg>',
-    'dxrd-svg-preview-export-export-to-xls': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM12.3 3H0v7h13V3h-.7zM4 6H3v1h1v2H3V7H2v2H1V7h1V6H1V4h1v2h1V4h1v2zm4 3H5V4h1v4h2v1zm4-4h-2v1h1v1h1v1h-1v1H9V8h2V7h-1V6H9V5h1V4h2v1z"/></svg>',
-    'dxrd-svg-preview-export-export-to-xlsx': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h13V3H0zm4 2H3v4H2V5H1V4h3v1zm4 1H7v1h1v2H7V7H6v2H5V7h1V6H5V4h1v2h1V4h1v2zm4-1h-1v4h-1V5H9V4h3v1z"/></svg>',
-    'dxrd-svg-preview-export-export-to': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M7.7 9.1 11 5.8V16c0 .6.4 1 1 1s1-.4 1-1V5.8l3.3 3.3c.4.4 1 .4 1.4 0s.4-1 0-1.4L12 2 6.3 7.7c-.4.4-.4 1 0 1.4.4.4 1 .4 1.4 0zM22 16v4c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-4c0-.5.5-1 1-1s1 .5 1 1v3h16v-3c0-.5.5-1 1-1s1 .5 1 1z"/></svg>',
-    'dxrd-svg-preview-export-Export': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="m22 10-4-4v2h-1.4C11.8 8 8 11.1 8 15.9V18c1-4.2 4.6-6 8.6-6H18v2l4-4z"/><path class="dxd-icon-fill" d="M18 22H4V2h14l2 2V0H2v24h18v-8l-2 2z"/></svg>',
-    'dxrd-svg-preview-first_page': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M7 19c-.6 0-1-.4-1-1V6c0-.5.4-1 1-1 .5 0 1 .4 1 1v12c0 .6-.4 1-1 1zm11.7-.3c.4-.4.4-1 0-1.4L13.4 12l5.3-5.3c.4-.4.4-1 0-1.4-.4-.4-1-.4-1.4 0L10.6 12l6.7 6.7c.4.4 1 .4 1.4 0z"/></svg>',
     'dxrd-svg-preview-IsAfternoon': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><path class="dxrv-timerange-svg-black" d="m15.7 4.38-1.45 11.63a1.764 1.764 0 1 0 3.5 0L16.3 4.38c-.04-.35-.55-.35-.6 0Z"/></svg>',
     'dxrd-svg-preview-IsEvening': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><g class="dxrv-timerange-svg-cls-1"><path class="dxrv-timerange-svg-green" d="M16 16H4c0 6.63 5.37 12 12 12V16Z"/></g></svg>',
     'dxrd-svg-preview-IsFreeTime': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><g class="dxrv-timerange-svg-cls-1"><path class="dxrv-timerange-svg-black" d="M16 11c-.26 0-.51-.1-.71-.29a.996.996 0 0 1 0-1.41c.15-.15.22-.25.26-.31-.06-.08-.18-.19-.26-.27-.47-.47-1.71-1.71 0-3.41a.996.996 0 1 1 1.41 1.41c-.15.15-.22.25-.26.31.06.08.18.19.26.27.47.47 1.71 1.71 0 3.41-.2.2-.45.29-.71.29Zm-.42-2.08Zm.84-1.84Z"/></g><path class="dxrv-timerange-svg-black" d="M20 14v2c0 2.21-1.79 4-4 4s-4-1.79-4-4v-2h8m1-2H11c-.55 0-1 .45-1 1v3c0 3.31 2.69 6 6 6s6-2.69 6-6v-3c0-.55-.45-1-1-1ZM10 24h12c.55 0 1-.45 1-1s-.45-1-1-1H10c-.55 0-1 .45-1 1s.45 1 1 1Z"/></svg>',
@@ -15464,6 +16009,19 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-preview-IsNight': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><path class="dxrv-timerange-svg-blue" d="M19.4 6.6c.38 1.06.6 2.2.6 3.4 0 5.52-4.48 10-10 10-1.19 0-2.33-.22-3.4-.6A9.991 9.991 0 0 0 16 26c5.52 0 10-4.48 10-10 0-4.33-2.76-8-6.6-9.4Z"/></svg>',
     'dxrd-svg-preview-IsThisHour': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><g class="dxrv-timerange-svg-cls-1"><path class="dxrv-timerange-svg-green" d="m14 18 13.1-6.55a12.02 12.02 0 0 0-6.55-6.55L14 18Z"/></g><path class="dxrv-timerange-svg-black" d="M26 7c-.26 0-.51-.1-.71-.29a.996.996 0 0 1 0-1.41l4-4a.996.996 0 1 1 1.41 1.41l-4 4c-.2.2-.45.29-.71.29Z"/></svg>',
     'dxrd-svg-preview-IsWorkTime': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path class="dxrv-timerange-svg-black" d="M16 2c7.72 0 14 6.28 14 14s-6.28 14-14 14S2 23.72 2 16 8.28 2 16 2m0-2C7.16 0 0 7.16 0 16s7.16 16 16 16 16-7.16 16-16S24.84 0 16 0Z"/><g class="dxrv-timerange-svg-cls-1"><path class="dxrv-timerange-svg-green" d="M16 4C9.37 4 4 9.37 4 16h12v12c6.63 0 12-5.37 12-12S22.63 4 16 4Z"/></g></svg>',
+    'dxrd-svg-preview-breadcrumbs_seperator': '<svg data-bind="svgAttrs" width="11" height="9" viewBox="0 0 11 9" xmlns="http://www.w3.org/2000/svg"><path class="dxd-icon-fill" d="m6.527 9-.766-.756 3.152-3.152H.75V4h8.163L5.761.857 6.527.09l4.455 4.454L6.527 9Z"/></svg>',
+    'dxrd-svg-preview-export-Export': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="m22 10-4-4v2h-1.4C11.8 8 8 11.1 8 15.9V18c1-4.2 4.6-6 8.6-6H18v2l4-4z"/><path class="dxd-icon-fill" d="M18 22H4V2h14l2 2V0H2v24h18v-8l-2 2z"/></svg>',
+    'dxrd-svg-preview-export-export-to-csv': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v11h10v-7l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3zM0 3v7h13V3H0zm4 2H2v3h2v1H2V8H1V5h1V4h2v1zm4 0H6v1h1v1h1v1H7v1H5V8h2V7H6V6H5V5h1V4h2v1zm4 3h-1v1h-1V8H9V4h1v4h1V4h1v4z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4z"/></svg>',
+    'dxrd-svg-preview-export-export-to-html': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h18v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h19V3H0zm4 6H3V7H2v2H1V4h1v2h1V4h1v5zm4-4H7v4H6V5H5V4h3v1zm6 4h-1V6h-1v1h-1V6h-1v3H9V4h1v1h1v1h1V5h1V4h1v5zm4 0h-3V4h1v4h2v1z"/></svg>',
+    'dxrd-svg-preview-export-export-to-image': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h14v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h15V3H0zm2 6H1V4h1v5zm6 0H7V6H6v1H5V6H4v3H3V4h1v1h1v1h1V5h1V4h1v5zm5-4h-3v3h2V7h1v2h-3V8H9V5h1V4h3v1z"/></svg>',
+    'dxrd-svg-preview-export-export-to-mht': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM2 5h1v1H2z"/><path class="dxd-icon-fill" d="M0 3v7h13V3H0zm4 3H3v1h1v2H3V7H2v2H1V4h2v1h1v1zm4-1H7v4H6V5H5V4h3v1zm4 0h-2v1h1v1h-1v2H9V4h3v1z"/></svg>',
+    'dxrd-svg-preview-export-export-to-pdf': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM2 5h1v1H2z"/><path class="dxd-icon-fill" d="M0 3v7h13V3H0zm4 3H3v1H2v2H1V4h2v1h1v1zm4 2H7v1H5V4h2v1h1v3zm4-3h-2v1h1v1h-1v2H9V4h3v1z"/><path class="dxd-icon-fill" d="M6 5h1v3H6z"/></svg>',
+    'dxrd-svg-preview-export-export-to-rtf': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h14v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h15V3H0zm6 6H5V6H4v1H3V6H2v3H1V4h1v1h1v1h1V5h1V4h1v5zm4 0H9V7H8v2H7V4h1v2h1V4h1v5zm4-4h-1v4h-1V5h-1V4h3v1z"/></svg>',
+    'dxrd-svg-preview-export-export-to-txt': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h18v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM18 3H0v7h19V3h-1zM4 6H3v1h1v2H3V7H2v2H1V7h1V6H1V4h1v2h1V4h1v2zm4 3H5V4h1v4h2v1zm4-4h-2v1h1v1h1v1h-1v1H9V8h2V7h-1V6H9V5h1V4h2v1zm4 1h-1v1h1v2h-1V7h-1v2h-1V7h1V6h-1V4h1v2h1V4h1v2z"/></svg>',
+    'dxrd-svg-preview-export-export-to-xls': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM12.3 3H0v7h13V3h-.7zM4 6H3v1h1v2H3V7H2v2H1V7h1V6H1V4h1v2h1V4h1v2zm4 3H5V4h1v4h2v1zm4-4h-2v1h1v1h1v1h-1v1H9V8h2V7h-1V6H9V5h1V4h2v1z"/></svg>',
+    'dxrd-svg-preview-export-export-to-xlsx': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 0v2h12v9H2v12h10v-8l2-2h7V0z"/><path class="dxd-icon-fill" d="M17 14h3v3h-3z"/><path class="dxd-icon-fill" d="M21 14v4h-6v-4l-2 2v8h10V14h-2zm0 9h-6v-4h6v4zM0 3v7h13V3H0zm4 2H3v4H2V5H1V4h3v1zm4 1H7v1h1v2H7V7H6v2H5V7h1V6H5V4h1v2h1V4h1v2zm4-1h-1v4h-1V5H9V4h3v1z"/></svg>',
+    'dxrd-svg-preview-export-export-to': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M7.7 9.1 11 5.8V16c0 .6.4 1 1 1s1-.4 1-1V5.8l3.3 3.3c.4.4 1 .4 1.4 0s.4-1 0-1.4L12 2 6.3 7.7c-.4.4-.4 1 0 1.4.4.4 1 .4 1.4 0zM22 16v4c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-4c0-.5.5-1 1-1s1 .5 1 1v3h16v-3c0-.5.5-1 1-1s1 .5 1 1z"/></svg>',
+    'dxrd-svg-preview-first_page': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M7 19c-.6 0-1-.4-1-1V6c0-.5.4-1 1-1 .5 0 1 .4 1 1v12c0 .6-.4 1-1 1zm11.7-.3c.4-.4.4-1 0-1.4L13.4 12l5.3-5.3c.4-.4.4-1 0-1.4-.4-.4-1-.4-1.4 0L10.6 12l6.7 6.7c.4.4 1 .4 1.4 0z"/></svg>',
     'dxrd-svg-preview-last_page': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M18 6v12c0 .5-.5 1-1 1s-1-.5-1-1V6c0-.5.5-1 1-1s1 .5 1 1zM5.3 5.3c-.4.4-.4 1 0 1.4l5.3 5.3-5.3 5.3c-.4.4-.4 1 0 1.4.4.4 1 .4 1.4 0l6.7-6.7-6.7-6.7c-.4-.4-1-.4-1.4 0z"/></svg>',
     'dxrd-svg-preview-multi_page_preview': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M10 1H2c-.5 0-1 .5-1 1v8c0 .5.5 1 1 1h8c.5 0 1-.5 1-1V2c0-.5-.5-1-1-1zM9 9H3V3h6v6zm13-8h-8c-.5 0-1 .5-1 1v8c0 .5.5 1 1 1h8c.5 0 1-.5 1-1V2c0-.5-.5-1-1-1zm-1 8h-6V3h6v6zm-11 4H2c-.5 0-1 .5-1 1v8c0 .5.5 1 1 1h8c.5 0 1-.5 1-1v-8c0-.5-.5-1-1-1zm-1 8H3v-6h6v6z"/></svg>',
     'dxrd-svg-preview-next_page': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M9.7 5.3c-.4-.4-1-.4-1.4 0-.4.4-.4 1 0 1.4l5.3 5.3-5.3 5.3c-.4.4-.4 1 0 1.4.4.4 1 .4 1.4 0l6.7-6.7-6.7-6.7z"/></svg>',
@@ -15604,16 +16162,16 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-svg-toolbox-zipcode': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M2 2h6v2H2zM0 4h2v6H0zM8 4h2v6H8zM0 12h2v8H0zM8 12h2v8H8zM2 10h6v2H2zM2 20h6v2H2zM14 2h6v2h-6zM12 4h2v6h-2zM20 4h2v6h-2zM12 12h2v8h-2zM20 12h2v8h-2zM14 10h6v2h-6zM14 20h6v2h-6z"/></svg>',
     'dxrd-svg-wizard-AIEmptyReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><path class="dxrd-svg-white" d="M6 6h72v84H6z"/><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M7 7h70v8.353c.32-.108.66-.232 1-.372V6H6v84h72V35.236c-.382.247-.72.502-1 .762V89H7V7Z"/><path class="dxrd-svg-black" d="M78 26.013a7.268 7.268 0 0 1-1-.761V20.23c.32.108.66.232 1 .372v5.411Z"/></g><path class="dxrd-svg-st1 dxrd-svg-black" fill-rule="evenodd" clip-rule="evenodd" d="M57.157 30.625c0 .736.422 1.853 1.657 2.186.894.242 2.277.66 3.659 1.249 1.42.605 2.656 1.313 3.405 2.062.244.244.484.54.718.878H14V25h52.001a4.89 4.89 0 0 1-.123.128c-.749.749-1.984 1.457-3.405 2.062a28.88 28.88 0 0 1-3.66 1.248c-1.234.334-1.656 1.451-1.656 2.187ZM70 16.86a2.15 2.15 0 0 0-.812 1.203 28.87 28.87 0 0 1-1.249 3.66l-.12.276H55v-9h15v3.861ZM68.135 40c.486 1.218.839 2.394 1.053 3.186.149.551.454.94.812 1.202V52H53V40h15.135ZM14 13h38v9H14v-9Zm30 61h26v9H44v-9Zm-30 0h27v9H14v-9Zm0-19h56v16H14V55Zm0-15h17v12H14V40Zm20 0h16v12H34V40Z"/><path class="dxrd-svg-blue" fill-rule="evenodd" clip-rule="evenodd" d="M84.474 10.333c-.069-.237-.463-.237-.532 0-.382 1.322-1.176 3.6-2.384 4.809-1.208 1.208-3.487 2.002-4.809 2.384-.236.068-.236.463 0 .531 1.322.382 3.6 1.177 4.809 2.385 1.208 1.208 2.002 3.486 2.384 4.808.069.237.463.237.532 0 .382-1.322 1.176-3.6 2.384-4.808 1.208-1.209 3.487-2.003 4.809-2.385.236-.068.236-.463 0-.531-1.322-.382-3.6-1.176-4.809-2.384-1.208-1.209-2.002-3.487-2.385-4.81ZM71.63 18.586c-.064-.238-.447-.238-.511 0-.51 1.889-1.785 5.915-3.827 7.956-2.042 2.042-6.068 3.317-7.956 3.827-.238.064-.238.447 0 .512 1.888.51 5.914 1.785 7.956 3.827 2.042 2.041 3.316 6.067 3.827 7.956.064.238.447.238.511 0 .51-1.889 1.785-5.915 3.827-7.956 2.042-2.042 6.068-3.317 7.957-3.827.237-.065.237-.448 0-.512-1.89-.51-5.915-1.785-7.957-3.827-2.042-2.041-3.316-6.067-3.827-7.956Z"/></svg>',
     'dxrd-svg-wizard-AIStandardReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st2"><path class="dxrd-svg-black" d="M23.5 15C13.8 15 6 13 6 10.5v32C6 45 13.8 47 23.5 47S41 45 41 42.5v-32C41 13 33.2 15 23.5 15Z"/></g><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M23.5 13C33.165 13 41 10.985 41 8.5S33.165 4 23.5 4 6 6.015 6 8.5 13.835 13 23.5 13Z"/></g><g class="dxrd-svg-st075"><path class="dxrd-svg-black" fill-rule="evenodd" clip-rule="evenodd" d="M68.8 30h13c.5 0 1 .4 1 1v24.837a16.666 16.666 0 0 1-.722 1.97c-.36.8-.74 1.414-1.092 1.765-.35.35-.964.732-1.766 1.091-.77.346-1.574.61-2.183.786-1.243.36-1.623 1.496-1.623 2.187 0 .691.38 1.828 1.623 2.187.609.176 1.413.44 2.183.786.802.36 1.416.74 1.766 1.092.351.35.733.964 1.092 1.766.306.683.549 1.392.722 1.969v2.241c-.537-.185-1.11-.399-1.681-.643-1.42-.604-2.656-1.313-3.405-2.061-.748-.749-1.457-1.984-2.062-3.405a28.885 28.885 0 0 1-1.248-3.66c-.334-1.234-1.45-1.656-2.187-1.656-.735 0-1.852.422-2.186 1.657a28.87 28.87 0 0 1-1.249 3.659c-.605 1.42-1.313 2.656-2.061 3.405-.749.748-1.985 1.457-3.405 2.061a28.864 28.864 0 0 1-3.66 1.25C58.422 74.616 58 75.733 58 76.47c0 .735.422 1.853 1.657 2.186.894.242 2.277.66 3.659 1.249 1.42.605 2.656 1.313 3.404 2.061.75.749 1.457 1.985 2.062 3.405a28.87 28.87 0 0 1 1.249 3.66c.333 1.234 1.45 1.656 2.186 1.656s1.853-.422 2.187-1.657c.242-.894.66-2.277 1.248-3.659.605-1.42 1.314-2.656 2.062-3.405.749-.748 1.984-1.456 3.405-2.061a25.403 25.403 0 0 1 1.681-.643V91c0 .6-.4 1-1 1H29.9c-.6 0-1-.4-1-1V31c0-.6.4-1 1-1h13.3L56 42.8 68.8 30Z"/></g><path class="dxrd-svg-white" d="M29.865 31.036h51.9v60h-51.9z"/><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M36.9 46h8v6h-8v-6Zm10 0h8v6h-8v-6Zm9.9 0h8v6h-8v-6Zm10 0h8v6h-8v-6Zm-29.9 8h8v6h-8v-6Zm10 0h8v6h-8v-6Zm9.9 0h8v6h-8v-6Zm10 0h8v6h-8v-6Zm-29.9 8h8v6h-8v-6Zm10 0h8v6h-8v-6Zm9.9 0h8v6h-8v-6Zm-19.9 8h8v6h-8v-6Zm10 0h8v6h-8v-6Zm-10 8h8v6h-8v-6Zm10 0h8v6h-8v-6Z"/></g><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M37 38h8v6h-8v-6Zm14.2 0H47v6h8v-2.2L51.2 38Zm5.8 3.8V44h8v-6h-4.2L57 41.8ZM67 38v6h8v-6h-8Z"/></g><path d="M60 30c0-7.2-6.7-13-15-13 3.9 0 7 5.8 7 13h-6l10 10 10-10h-6Z" class="dxrd-svg-blue"/><path class="dxrd-svg-blue" fill-rule="evenodd" clip-rule="evenodd" d="M85.316 56.178c-.068-.237-.463-.237-.53 0-.383 1.322-1.177 3.6-2.385 4.808-1.209 1.208-3.487 2.003-4.81 2.385-.236.068-.236.462 0 .53 1.323.383 3.602 1.177 4.81 2.385 1.208 1.209 2.002 3.487 2.384 4.81.069.236.463.236.531 0 .382-1.323 1.177-3.602 2.385-4.81 1.208-1.208 3.486-2.002 4.809-2.384.236-.069.236-.463 0-.531-1.323-.382-3.601-1.177-4.81-2.385-1.207-1.208-2.002-3.486-2.384-4.808ZM72.473 64.43c-.064-.238-.447-.238-.511 0-.51 1.888-1.785 5.914-3.827 7.956-2.042 2.042-6.068 3.316-7.957 3.827-.237.064-.237.447 0 .511 1.889.51 5.915 1.785 7.957 3.827 2.041 2.042 3.316 6.068 3.826 7.957.065.237.448.237.512 0 .51-1.89 1.785-5.915 3.827-7.957s6.068-3.316 7.956-3.827c.238-.064.238-.447 0-.511-1.888-.51-5.914-1.785-7.956-3.827-2.042-2.042-3.316-6.068-3.827-7.956Z"/></svg>',
-    'dxrd-svg-wizard-crosstab-columns': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 2H3c-.5 0-1 .5-1 1v18c0 .5.5 1 1 1h18c.5 0 1-.5 1-1V3c0-.5-.5-1-1-1zm-7 2v4h-4V4h4zm-4 6h4v4h-4v-4zM4 4h4v4H4V4zm0 6h4v4H4v-4zm0 10v-4h4v4H4zm6 0v-4h4v4h-4zm10 0h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/><g class="dxd-opacity-50"><path class="dxd-icon-fill" d="M4 10h16v4H4z"/></g></svg>',
-    'dxrd-svg-wizard-crosstab-data': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M20 21H4c-.9 0-1.3-1.1-.7-1.7l7.3-7.3-7.3-7.3C2.7 4.1 3.1 3 4 3h16v4h-2V5H6.4l7 7-7 7H18v-2h2v4z"/></svg>',
-    'dxrd-svg-wizard-crosstab-fields': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 7H3V5h18v2zm0 4H3v2h18v-2zm0 6H3v2h18v-2z"/></svg>',
-    'dxrd-svg-wizard-crosstab-rows': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 2H3c-.5 0-1 .5-1 1v18c0 .5.5 1 1 1h18c.5 0 1-.5 1-1V3c0-.5-.5-1-1-1zm-7 2v4h-4V4h4zm-4 6h4v4h-4v-4zM4 4h4v4H4V4zm0 6h4v4H4v-4zm0 10v-4h4v4H4zm6 0v-4h4v4h-4zm10 0h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/><g class="dxd-opacity-50"><path class="dxd-icon-fill" d="M10 4h4v16h-4z"/></g></svg>',
     'dxrd-svg-wizard-CrossTabReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M84 92H14c-.6 0-1-.5-1-1V5c0-.6.4-1 1-1h70c.6 0 1 .4 1 1v86c0 .5-.4 1-1 1z"/></g><path class="dxrd-svg-white" d="M14 5h70v86H14z"/><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M48 45H36V35h12v10z"/></g><g class="dxrd-svg-st2"><path class="dxrd-svg-black" d="M34 45H22V35h12v10zm14-12H36V23h12v10zm-14 0H22V23h12v10z"/></g><g class="dxrd-svg-st2"><path class="dxrd-svg-blue" d="M48 47H36v10h12V47zm14-12H50v10h12V35zm0-12H50v10h12V23zM34 57H22V47h12v10z"/></g><path class="dxrd-svg-blue" d="M75 47H51c-.6 0-1 .4-1 1v24c0 .6.4 1 1 1h24c.6 0 1-.4 1-1V48c0-.6-.4-1-1-1zm-4 8h-8.8l5 5-5 5H71v3H55l8-8-8-8h16v3z"/></svg>',
     'dxrd-svg-wizard-EmptyReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M83 93H13c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1h70c.6 0 1 .4 1 1v86c0 .6-.4 1-1 1z"/></g><path class="dxrd-svg-white" d="M13 6h70v86H13z"/><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M83 14v-1h-7V6h-1v7H21V6h-1v7h-7v1h7v70h-7v1h7v7h1v-7h54v7h1v-7h7v-1h-7V14h7zm-8 70H21V14h54v70z"/></g></svg>',
     'dxrd-svg-wizard-LabelReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M83 92H13c-.6 0-1-.4-1-1V5c0-.6.4-1 1-1h70c.6 0 1 .4 1 1v86c0 .6-.4 1-1 1z"/></g><path class="dxrd-svg-white" d="M13 5h70v86H13z"/><g class="dxrd-svg-st1"><path class="dxrd-svg-blue" d="M47 29H21V13h26v16zm28 0H49V13h26v16zM47 47H21V31h26v16zm28 0H49V31h26v16zM47 65H21V49h26v16zm28 0H49V49h26v16zM47 83H21V67h26v16zm28 0H49V67h26v16z"/></g></svg>',
     'dxrd-svg-wizard-StandardReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st2"><path class="dxrd-svg-black" d="M27.5 15C17.8 15 10 13 10 10.5v32C10 45 17.8 47 27.5 47S45 45 45 42.5v-32C45 13 37.2 15 27.5 15z"/></g><g class="dxrd-svg-st1"><ellipse class="dxrd-svg-black" cx="27.5" cy="8.5" rx="17.5" ry="4.5"/></g><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M85.8 30h-13L60 42.8 47.2 30H33.9c-.6 0-1 .4-1 1v60c0 .6.4 1 1 1h51.9c.6 0 1-.4 1-1V31c0-.6-.5-1-1-1z"/></g><path class="dxrd-svg-white" d="M85.764 31.036v60h-51.9v-60z"/><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M48.9 46h-8v6h8v-6zm10 0h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-29.9 8h-8v6h8v-6zm10 0h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-29.9 8h-8v6h8v-6zm10 0h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-29.9 8h-8v6h8v-6zm10 0h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-29.9 8h-8v6h8v-6zm10 0h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6z"/></g><g class="dxrd-svg-st2"><path class="dxrd-svg-black" d="M41 38h8v6h-8v-6zm14.2 0H51v6h8v-2.2L55.2 38zm5.8 3.8V44h8v-6h-4.2L61 41.8zM71 38v6h8v-6h-8z"/></g><path class="dxrd-svg-blue" d="M64 30c0-7.2-6.7-13-15-13 3.9 0 7 5.8 7 13h-6l10 10 10-10h-6z"/></svg>',
     'dxrd-svg-wizard-UndefinedReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M83 92H13c-.6 0-1-.4-1-1V5c0-.6.4-1 1-1h70c.6 0 1 .4 1 1v86c0 .6-.4 1-1 1Z"/></g><path class="dxrd-svg-white" d="M13 5h70v86H13V5Z"/><foreignObject x="12" y="5" width="70" height="86"><div class="dxrd-svg-black dxrd-report-type-item-text" data-bind="text: $root.getLocalization(`Report Template`, `ASPxReportsStringId.ReportDesigner_Wizard_ReportTemplate_Thumbnail`)"/></foreignObject></svg>',
     'dxrd-svg-wizard-VerticalReport': '<svg data-bind="svgAttrs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" xml:space="preserve"><g class="dxrd-svg-st2"><path class="dxrd-svg-black" d="M27.5 15C17.8 15 10 13 10 10.5v32C10 45 17.8 47 27.5 47S45 45 45 42.5v-32C45 13 37.2 15 27.5 15z"/></g><g class="dxrd-svg-st1"><ellipse class="dxrd-svg-black" cx="27.5" cy="8.5" rx="17.5" ry="4.5"/></g><g class="dxrd-svg-st075"><path class="dxrd-svg-black" d="M85.8 30h-13L60 42.8 47.2 30H33.9c-.6 0-1 .4-1 1v60c0 .6.4 1 1 1h51.9c.6 0 1-.4 1-1V31c0-.6-.5-1-1-1z"/></g><path class="dxrd-svg-white" d="M85.764 31.036v60h-51.9v-60z"/><g class="dxrd-svg-st1"><path class="dxrd-svg-black" d="M55.2 38H51v6h8v-2.2L55.2 38zm5.8 3.8V44h8v-6h-4.2L61 41.8zM71 38v6h8v-6h-8zm-12.1 8h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-19.9 8h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-19.9 8h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-19.9 8h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6zm-19.9 8h-8v6h8v-6zm9.9 0h-8v6h8v-6zm10 0h-8v6h8v-6z"/></g><g class="dxrd-svg-st2"><path class="dxrd-svg-black" d="M41 38h8v6h-8v-6zm7.9 8h-8v6h8v-6zm0 8h-8v6h8v-6zm0 8h-8v6h8v-6zm0 8h-8v6h8v-6zm0 8h-8v6h8v-6z"/></g><path class="dxrd-svg-blue" d="M64 30c0-7.2-6.7-13-15-13 3.9 0 7 5.8 7 13h-6l10 10 10-10h-6z"/></svg>',
+    'dxrd-svg-wizard-crosstab-columns': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 2H3c-.5 0-1 .5-1 1v18c0 .5.5 1 1 1h18c.5 0 1-.5 1-1V3c0-.5-.5-1-1-1zm-7 2v4h-4V4h4zm-4 6h4v4h-4v-4zM4 4h4v4H4V4zm0 6h4v4H4v-4zm0 10v-4h4v4H4zm6 0v-4h4v4h-4zm10 0h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/><g class="dxd-opacity-50"><path class="dxd-icon-fill" d="M4 10h16v4H4z"/></g></svg>',
+    'dxrd-svg-wizard-crosstab-data': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M20 21H4c-.9 0-1.3-1.1-.7-1.7l7.3-7.3-7.3-7.3C2.7 4.1 3.1 3 4 3h16v4h-2V5H6.4l7 7-7 7H18v-2h2v4z"/></svg>',
+    'dxrd-svg-wizard-crosstab-fields': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 7H3V5h18v2zm0 4H3v2h18v-2zm0 6H3v2h18v-2z"/></svg>',
+    'dxrd-svg-wizard-crosstab-rows': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 24 24" xml:space="preserve"><path class="dxd-icon-fill" d="M21 2H3c-.5 0-1 .5-1 1v18c0 .5.5 1 1 1h18c.5 0 1-.5 1-1V3c0-.5-.5-1-1-1zm-7 2v4h-4V4h4zm-4 6h4v4h-4v-4zM4 4h4v4H4V4zm0 6h4v4H4v-4zm0 10v-4h4v4H4zm6 0v-4h4v4h-4zm10 0h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/><g class="dxd-opacity-50"><path class="dxd-icon-fill" d="M10 4h4v16h-4z"/></g></svg>',
     'dxrd-svg-wizard-warning': '<svg data-bind="svgAttrs" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 31 31" xml:space="preserve"><path class="dxd-icon-fill" d="M15.5 0C6.9 0 0 6.9 0 15.5S6.9 31 15.5 31 31 24.1 31 15.5 24.1 0 15.5 0zm0 25c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5zm0-7C14.1 18 13 9.9 13 8.5 13 7.1 14.1 6 15.5 6S18 7.1 18 8.5 16.9 18 15.5 18z"/></svg>',
 });
 
@@ -15648,9 +16206,9 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxMenu: { wrapperAttr: { class: \'dxrd-preview-export-to\' }, items: items, onItemClick: clickAction }, attr: { title: $root.getLocalization(text, $data.textId) }', function ($context, $element) { return { 'dxMenu': function () { return { 'wrapperAttr': { 'class': 'dxrd-preview-export-to' }, 'items': $context.$data.items, 'onItemClick': $context.$data.clickAction }; }, 'attr': function () { return { 'title': $context.$root.getLocalization($context.$data.text, $context.$data.textId) }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { title: $root.getLocalization(text, $data.textId) }', function ($context, $element) { return { 'attr': function () { return { 'title': $context.$root.getLocalization($context.$data.text, $context.$data.textId) }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: $root.getLocalization($data.text, $data.textId)', function ($context, $element) { return { 'text': function () { return $context.$root.getLocalization($context.$data.text, $context.$data.textId); } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: ko.unwrap($data.imageClassName), template: { name: ko.unwrap($data.imageTemplateName), if: !!ko.unwrap($data.imageTemplateName)}', function ($context, $element) { return { 'css': function () { return $context.ko.unwrap($context.$data.imageClassName); }, 'template': function () { return { 'name': $context.ko.unwrap($context.$data.imageTemplateName), 'if': !!$context.ko.unwrap($context.$data.imageTemplateName) }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: $data.imageClassName, template: { name: $data.imageTemplateName, if: !!$data.imageTemplateName}', function ($context, $element) { return { 'css': function () { return $context.$data.imageClassName; }, 'template': function () { return { 'name': $context.$data.imageTemplateName, 'if': !!$context.$data.imageTemplateName }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('visible: visible', function ($context, $element) { return { 'visible': function () { return $context.$data.visible; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('visible: visible, css: $data.imageClassName, template: { name: $data.imageTemplateName, if: !!ko.unwrap($data.imageTemplateName)}, dxclick: clickAction', function ($context, $element) { return { 'visible': function () { return $context.$data.visible; }, 'css': function () { return $context.$data.imageClassName; }, 'template': function () { return { 'name': $context.$data.imageTemplateName, 'if': !!$context.ko.unwrap($context.$data.imageTemplateName) }; }, 'dxclick': function () { return $context.$data.clickAction; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('visible: visible, css: $data.imageClassName, template: { name: $data.imageTemplateName, if: !!$data.imageTemplateName}, dxclick: clickAction', function ($context, $element) { return { 'visible': function () { return $context.$data.visible; }, 'css': function () { return $context.$data.imageClassName; }, 'template': function () { return { 'name': $context.$data.imageTemplateName, 'if': !!$context.$data.imageTemplateName }; }, 'dxclick': function () { return $context.$data.clickAction; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxrdMobilePaginator: $data', function ($context, $element) { return { 'dxrdMobilePaginator': function () { return $context.$data; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text : text', function ($context, $element) { return { 'text': function () { return $context.$data.text; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxPopover: { wrapperAttr: { class: \'dxrd-menu-export-popover\' }, width: \'266px\', height: \'266px\', visible: visible, target: \'.dxrdp-mobile-action.dxrd-image-export-to\', container: $root.getPopupContainer($element), }', function ($context, $element) { return { 'dxPopover': function () { return { 'wrapperAttr': { 'class': 'dxrd-menu-export-popover' }, 'width': '266px', 'height': '266px', 'visible': $context.$data.visible, 'target': '.dxrdp-mobile-action.dxrd-image-export-to', 'container': $context.$root.getPopupContainer($element) }; } }; });
@@ -15672,7 +16230,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: $data.content', function ($context, $element) { return { 'template': function () { return $context.$data.content; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: items', function ($context, $element) { return { 'foreach': function () { return $context.$data.items; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: \'dxrv-preview-parameters-mobile\', data: $data }', function ($context, $element) { return { 'template': function () { return { 'name': 'dxrv-preview-parameters-mobile', 'data': $context.$data }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: $data.contentTemplate, data: model.getViewModel() }', function ($context, $element) { return { 'template': function () { return { 'name': $context.$data.contentTemplate, 'data': $context.$data.model.getViewModel() }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: $data.contentTemplate, data: model }', function ($context, $element) { return { 'template': function () { return { 'name': $context.$data.contentTemplate, 'data': $context.$data.model }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxTemplate: { name: \'item\' }', function () { return { dxTemplate: { name: 'item' } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('style: { pointerEvents: surfaceEvents, touchEvents: surfaceEvents }, styleunit: { top: topOffset, height: previewWrapperSizeHeight, width: previewWrapperSizeWidth }, slide: slideOptions, mobileZoom: mobileZoomOptions, dxclick: click, css: { \'dxrp-editing-fields-hightlighted\': editingFieldsHighlighted }', function ($context, $element) { return { 'style': function () { return { 'pointerEvents': $context.$data.surfaceEvents, 'touchEvents': $context.$data.surfaceEvents }; }, 'styleunit': function () { return { 'top': $context.$data.topOffset, 'height': $context.$data.previewWrapperSizeHeight, 'width': $context.$data.previewWrapperSizeWidth }; }, 'slide': function () { return $context.$data.slideOptions; }, 'mobileZoom': function () { return $context.$data.mobileZoomOptions; }, 'dxclick': function () { return $context.$data.click; }, 'css': function () { return { 'dxrp-editing-fields-hightlighted': $context.$data.editingFieldsHighlighted }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('style: { pointerEvents: galleryEvents, touchEvents: galleryEvents }, dxGalleryReportPreview: { dataSource: gallery.items, gallery: gallery, slideOptions: slideOptions, animationEnabled: gallery.animationEnabled, width:\'100%\', height: \'100%\', showIndicator: false, loop: true, onSelectionChanged: onSlide, onOptionChanged: gallery.onOptionChanged }', function ($context, $element) { return { 'style': function () { return { 'pointerEvents': $context.$data.galleryEvents, 'touchEvents': $context.$data.galleryEvents }; }, 'dxGalleryReportPreview': function () { return { 'dataSource': $context.$data.gallery.items, 'gallery': $context.$data.gallery, 'slideOptions': $context.$data.slideOptions, 'animationEnabled': $context.$data.gallery.animationEnabled, 'width': '100%', 'height': '100%', 'showIndicator': false, 'loop': true, 'onSelectionChanged': $context.$data.onSlide, 'onOptionChanged': $context.$data.gallery.onOptionChanged }; } }; });
@@ -15724,6 +16282,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: $root.getLocalization(\'Export Options\', \'DevExpress.XtraReports.UI.XtraReport.ExportOptions\')', function ($context, $element) { return { 'text': function () { return $context.$root.getLocalization('Export Options', 'DevExpress.XtraReports.UI.XtraReport.ExportOptions'); } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); }  }', function ($context, $element) { return { 'dxScrollView': function () { return { 'showScrollbar': 'onHover', 'useNative': false, 'scrollByThumb': true, 'onInitialized': function (e) { e.component.option('useKeyboard', false); } }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxMutationObserver: keyboardHelper', function ($context, $element) { return { 'dxMutationObserver': function () { return $context.$data.keyboardHelper; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { \'aria-label\': $root.getLocalization(\'Export Options\', \'DevExpress.XtraReports.UI.XtraReport.ExportOptions\') }', function ($context, $element) { return { 'attr': function () { return { 'aria-label': $context.$root.getLocalization('Export Options', 'DevExpress.XtraReports.UI.XtraReport.ExportOptions') }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxMenu: { elementAttr: { class: \'dxrd-preview-export-to dxd-button-back-color dxd-state-normal dxd-icon-highlighted\' }, disabled: disabled, items: widget.items, cssClass: \'dxrdp-export-to-menu\', onItemClick: click, onSubmenuShowing: widget.onSubmenuShowing(getPopupContainer($element), $element), onSubmenuShown: widget.onSubmenuShown, onSubmenuHiding: widget.onSubmenuHiding, onItemRendered: widget.onItemRendered, tabIndex: \'-1\', }', function ($context, $element) { return { 'dxMenu': function () { return { 'elementAttr': { 'class': 'dxrd-preview-export-to dxd-button-back-color dxd-state-normal dxd-icon-highlighted' }, 'disabled': $context.$data.disabled, 'items': $context.$data.widget.items, 'cssClass': 'dxrdp-export-to-menu', 'onItemClick': $context.$data.click, 'onSubmenuShowing': $context.$data.widget.onSubmenuShowing($context.$data.getPopupContainer($element), $element), 'onSubmenuShown': $context.$data.widget.onSubmenuShown, 'onSubmenuHiding': $context.$data.widget.onSubmenuHiding, 'onItemRendered': $context.$data.widget.onItemRendered, 'tabIndex': '-1' }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { title: text }', function ($context, $element) { return { 'attr': function () { return { 'title': $context.$data.text }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: text', function ($context, $element) { return { 'text': function () { return $context.$data.text; } }; });
@@ -15735,7 +16294,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { \'dxrdp-navigation-brick-drill-down\' : !!navigation.drillDownKey, \'dxrdp-navigation-brick-sorting\' : !!navigation.sortData, \'dxrdp-navigation-brick-sorting-desc\': navigation.sortData && navigation.sortData.order === 1, \'dxrdp-navigation-brick-sorting-asc\': navigation.sortData && navigation.sortData.order === 2 }', function ($context, $element) { return { 'css': function () { return { 'dxrdp-navigation-brick-drill-down': !!$context.$data.navigation.drillDownKey, 'dxrdp-navigation-brick-sorting': !!$context.$data.navigation.sortData, 'dxrdp-navigation-brick-sorting-desc': $context.$data.navigation.sortData && $context.$data.navigation.sortData.order === 1, 'dxrdp-navigation-brick-sorting-asc': $context.$data.navigation.sortData && $context.$data.navigation.sortData.order === 2 }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxLoadPanel: { visible: loading, position: { of: \'#\' + page_id } }', function ($context, $element) { return { 'dxLoadPanel': function () { return { 'visible': $context.$data.loading, 'position': { 'of': '#' + $context.$data.page_id } }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxAILoadingPanel: getAILoadingPanelOptions()', function ($context, $element) { return { 'dxAILoadingPanel': function () { return $context.$data.getAILoadingPanelOptions(); } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: {\'aria-label\': currentPageAriaLabelImgAlt, \'id\': page_id }, dxclick: clickToBrick, \'brick-selection-prog\': brickSelectionProg', function ($context, $element) { return { 'attr': function () { return { 'aria-label': $context.$data.currentPageAriaLabelImgAlt, 'id': $context.$data.page_id }; }, 'dxclick': function () { return $context.$data.clickToBrick; }, 'brick-selection-prog': function () { return $context.$data.brickSelectionProg; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { \'id\': page_id }, dxclick: clickToBrick, \'brick-selection-prog\': brickSelectionProg', function ($context, $element) { return { 'attr': function () { return { 'id': $context.$data.page_id }; }, 'dxclick': function () { return $context.$data.clickToBrick; }, 'brick-selection-prog': function () { return $context.$data.brickSelectionProg; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: { \'width\': width + 2, \'height\': height + 2 }, visible: pageLoading', function ($context, $element) { return { 'styleunit': function () { return { 'width': $context.$data.width + 2, 'height': $context.$data.height + 2 }; }, 'visible': function () { return $context.$data.pageLoading; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: { \'paddingTop\': height / 2.3 }', function ($context, $element) { return { 'styleunit': function () { return { 'paddingTop': $context.$data.height / 2.3 }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: loadingText', function ($context, $element) { return { 'text': function () { return $context.$data.loadingText; } }; });
@@ -15759,9 +16318,9 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: $data.icon', function ($context, $element) { return { 'if': function () { return $context.$data.icon; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: aiServicesEnabled && !!aiCustomDocumentStorageId', function ($context, $element) { return { 'if': function () { return $context.$data.aiServicesEnabled && !!$context.$data.aiCustomDocumentStorageId; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('style: containerStyle', function ($context, $element) { return { 'style': function () { return $context.$data.containerStyle; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxclick: activateEditor, css: parentPopupClass, attr: { role: \'button\', \'aria-label\': ariaLabel }', function ($context, $element) { return { 'dxclick': function () { return $context.$data.activateEditor; }, 'css': function () { return $context.$data.parentPopupClass; }, 'attr': function () { return { 'role': 'button', 'aria-label': $context.$data.ariaLabel }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxclick: activateEditor, cacheElement: { action: function(elt) { setEditingFieldElement(elt); } }, css: parentPopupClass, attr: { role: \'button\', \'aria-label\': ariaLabel }', function ($context, $element) { return { 'dxclick': function () { return $context.$data.activateEditor; }, 'cacheElement': function () { return { 'action': function (elt) { $context.$data.setEditingFieldElement(elt); } }; }, 'css': function () { return $context.$data.parentPopupClass; }, 'attr': function () { return { 'role': 'button', 'aria-label': $context.$data.ariaLabel }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxPainter: getPainterOptions()', function ($context, $element) { return { 'dxPainter': function () { return $context.$data.getPainterOptions(); } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxPopup: { width: containerStyle.width, height: containerStyle.height, position: { boundary: popupData.getPopupContainer($element), of: popupData.getPositionTarget($element), collision: \'flipfit flipfit\' }, container: popupData.getPopupContainer($element), showTitle: false, target: popupData.getPopupContainer($element), deferRendering: false, hideOnOutsideClick: true, showCloseButton: false, onContentReady: popupData.onContentReady, onHiding: popupData.onHiding, onShown: popupData.onShown, shading: popupData.shading, wrapperAttr: { class: \'dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen\' }, animation: { show: { type: \'slide\', duration: 0, to: { opacity: 1 }, from: { opacity: 0 } }, hide: { type: \'fade\', duration: 100, to: { opacity: 0 }, from: { opacity: 1 } } }, visible: popupData.visible }, cacheElement: { action: function(elt) { setEditingFieldElement(elt); } }', function ($context, $element) { return { 'dxPopup': function () { return { 'width': $context.$data.containerStyle.width, 'height': $context.$data.containerStyle.height, 'position': { 'boundary': $context.$data.popupData.getPopupContainer($element), 'of': $context.$data.popupData.getPositionTarget($element), 'collision': 'flipfit flipfit' }, 'container': $context.$data.popupData.getPopupContainer($element), 'showTitle': false, 'target': $context.$data.popupData.getPopupContainer($element), 'deferRendering': false, 'hideOnOutsideClick': true, 'showCloseButton': false, 'onContentReady': $context.$data.popupData.onContentReady, 'onHiding': $context.$data.popupData.onHiding, 'onShown': $context.$data.popupData.onShown, 'shading': $context.$data.popupData.shading, 'wrapperAttr': { 'class': 'dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen' }, 'animation': { 'show': { 'type': 'slide', 'duration': 0, 'to': { 'opacity': 1 }, 'from': { 'opacity': 0 } }, 'hide': { 'type': 'fade', 'duration': 100, 'to': { 'opacity': 0 }, 'from': { 'opacity': 1 } } }, 'visible': $context.$data.popupData.visible }; }, 'cacheElement': function () { return { 'action': function (elt) { $context.$data.setEditingFieldElement(elt); } }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxPopup: { width: containerStyle.width, height: containerStyle.height, position: { boundary: popupData.getPopupContainer($element), of: popupData.getPositionTarget($element), collision: \'flipfit flipfit\' }, container: popupData.getPopupContainer($element), showTitle: false, target: popupData.getPopupContainer($element), deferRendering: false, hideOnOutsideClick: true, showCloseButton: false, onContentReady: popupData.onContentReady, onHiding: popupData.onHiding, onShown: popupData.onShown, shading: popupData.shading, wrapperAttr: { class: \'dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen\' }, animation: { show: { type: \'slide\', duration: 0, to: { opacity: 1 }, from: { opacity: 0 } }, hide: { type: \'fade\', duration: 100, to: { opacity: 0 }, from: { opacity: 1 } } }, visible: popupData.visible }', function ($context, $element) { return { 'dxPopup': function () { return { 'width': $context.$data.containerStyle.width, 'height': $context.$data.containerStyle.height, 'position': { 'boundary': $context.$data.popupData.getPopupContainer($element), 'of': $context.$data.popupData.getPositionTarget($element), 'collision': 'flipfit flipfit' }, 'container': $context.$data.popupData.getPopupContainer($element), 'showTitle': false, 'target': $context.$data.popupData.getPopupContainer($element), 'deferRendering': false, 'hideOnOutsideClick': true, 'showCloseButton': false, 'onContentReady': $context.$data.popupData.onContentReady, 'onHiding': $context.$data.popupData.onHiding, 'onShown': $context.$data.popupData.onShown, 'shading': $context.$data.popupData.shading, 'wrapperAttr': { 'class': 'dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen' }, 'animation': { 'show': { 'type': 'slide', 'duration': 0, 'to': { 'opacity': 1 }, 'from': { 'opacity': 0 } }, 'hide': { 'type': 'fade', 'duration': 100, 'to': { 'opacity': 0 }, 'from': { 'opacity': 1 } } }, 'visible': $context.$data.popupData.visible }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: \'dx-picture-editing-popup\' }', function ($context, $element) { return { 'template': function () { return { 'name': 'dx-picture-editing-popup' }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: popupData.showContent', function ($context, $element) { return { 'if': function () { return $context.$data.popupData.showContent; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: popupData.contentTemplate, afterRender: popupData.renderedHandler }', function ($context, $element) { return { 'template': function () { return { 'name': $context.$data.popupData.contentTemplate, 'afterRender': $context.$data.popupData.renderedHandler }; } }; });
@@ -15831,7 +16390,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: listItems', function ($context, $element) { return { 'foreach': function () { return $context.$data.listItems; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: $index() !== ($parent.listItems.length - 1)', function ($context, $element) { return { 'if': function () { return $context.$index() !== ($context.$parent.listItems.length - 1); } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: $index() === ($parent.listItems.length - 1)', function ($context, $element) { return { 'if': function () { return $context.$index() === ($context.$parent.listItems.length - 1); } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('with: model.getViewModel()', function ($context, $element) { return { 'with': function () { return $context.$data.model.getViewModel(); } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('with: model', function ($context, $element) { return { 'with': function () { return $context.$data.model; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: (searchResultCount > 0 || loading)', function ($context, $element) { return { 'if': function () { return ($context.$data.searchResultCount > 0 || $context.$data.loading); } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: (searchCompleted && searchResultCount == 0)', function ($context, $element) { return { 'if': function () { return ($context.$data.searchCompleted && $context.$data.searchResultCount == 0); } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: languageSelectBoxOptions.visible', function ($context, $element) { return { 'if': function () { return $context.$data.languageSelectBoxOptions.visible; } }; });
@@ -15846,9 +16405,9 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('visible: reportPreview.previewVisible, cssArray: [ $data.rootStyle , { \'dx-rtl\' : $data.rtl, \'dx-ltr\': !$data.rtl } ]', function ($context, $element) { return { 'visible': function () { return $context.$data.reportPreview.previewVisible; }, 'cssArray': function () { return [$context.$data.rootStyle, { 'dx-rtl': $context.$data.rtl, 'dx-ltr': !$context.$data.rtl }]; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('textCopier, css: { \'dx-rtl\': rtlReport, \'dxrp-editing-fields-hightlighted\': editingFieldsHighlighted }', function ($context, $element) { return { 'textCopier': function () { return undefined; }, 'css': function () { return { 'dx-rtl': $context.$data.rtlReport, 'dxrp-editing-fields-hightlighted': $context.$data.editingFieldsHighlighted }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxMutationObserver: previewBrickKeyboardHelper', function ($context, $element) { return { 'dxMutationObserver': function () { return $context.$data.previewBrickKeyboardHelper; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('autoFit: autoFitOptions, styleunit: { width: width, height: height }', function ($context, $element) { return { 'autoFit': function () { return $context.$data.autoFitOptions; }, 'styleunit': function () { return { 'width': $context.$data.width, 'height': $context.$data.height }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { \'aria-label\': currentPageAriaLabelImgAlt }, autoFit: autoFitOptions, styleunit: { width: width, height: height }', function ($context, $element) { return { 'attr': function () { return { 'aria-label': $context.$data.currentPageAriaLabelImgAlt }; }, 'autoFit': function () { return $context.$data.autoFitOptions; }, 'styleunit': function () { return { 'width': $context.$data.width, 'height': $context.$data.height }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('lazyImages: lazyImagesOptions', function ($context, $element) { return { 'lazyImages': function () { return $context.$data.lazyImagesOptions; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: { \'width\': width, \'height\': height }, toView: { setPageActiveChangedEvent: setPageActiveChangedEvent }, css : { \'dxrd-report-preview-active\': active }', function ($context, $element) { return { 'styleunit': function () { return { 'width': $context.$data.width, 'height': $context.$data.height }; }, 'toView': function () { return { 'setPageActiveChangedEvent': $context.$data.setPageActiveChangedEvent }; }, 'css': function () { return { 'dxrd-report-preview-active': $context.$data.active }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { \'aria-label\': currentPageAriaLabelImgAlt }, styleunit: { \'width\': width, \'height\': height }, toView: { setPageActiveChangedEvent: setPageActiveChangedEvent }, css : { \'dxrd-report-preview-active\': active }', function ($context, $element) { return { 'attr': function () { return { 'aria-label': $context.$data.currentPageAriaLabelImgAlt }; }, 'styleunit': function () { return { 'width': $context.$data.width, 'height': $context.$data.height }; }, 'toView': function () { return { 'setPageActiveChangedEvent': $context.$data.setPageActiveChangedEvent }; }, 'css': function () { return { 'dxrd-report-preview-active': $context.$data.active }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { \'dxrd-visually-hidden\': !!currentPage || _aiOperationInProgress }', function ($context, $element) { return { 'css': function () { return { 'dxrd-visually-hidden': !!$context.$data.currentPage || $context.$data._aiOperationInProgress }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: emptyDocumentCaption', function ($context, $element) { return { 'text': function () { return $context.$data.emptyDocumentCaption; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxAILoadingPanel: _getAILoadingPanelOptions($element)', function ($context, $element) { return { 'dxAILoadingPanel': function () { return $context.$data._getAILoadingPanelOptions($element); } }; });
@@ -15858,7 +16417,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxButton: { text: _exportOriginalDocumentButtonText, onClick: _exportTranslatedCancel }', function ($context, $element) { return { 'dxButton': function () { return { 'text': $context.$data._exportOriginalDocumentButtonText, 'onClick': $context.$data._exportTranslatedCancel }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxViewerExport: $data', function ($context, $element) { return { 'dxViewerExport': function () { return $context.$data; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: parts', function ($context, $element) { return { 'foreach': function () { return $context.$data.parts; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: templateName, data: viewModel || model }', function ($context, $element) { return { 'template': function () { return { 'name': $context.$data.templateName, 'data': $context.$data.viewModel || $context.$data.model }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: templateName, data: $root.partData($data) }', function ($context, $element) { return { 'template': function () { return { 'name': $context.$data.templateName, 'data': $context.$root.partData($context.$data) }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('with: progressBar', function ($context, $element) { return { 'with': function () { return $context.$data.progressBar; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-preview-progress-bar\'', function ($context, $element) { return { 'template': function () { return 'dxrd-preview-progress-bar'; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: !showMultipagePreview', function ($context, $element) { return { 'if': function () { return !$context.$data.showMultipagePreview; } }; });
@@ -15903,7 +16462,7 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: \'dx-propertieseditor\', data: getProperties() }', function ($context, $element) { return { 'template': function () { return { 'name': 'dx-propertieseditor', 'data': $context.$data.getProperties() }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('with: value', function ($context, $element) { return { 'with': function () { return $context.$data.value; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('if: value', function ($context, $element) { return { 'if': function () { return $context.$data.value; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxdAccordion: { collapsed: collapsed, alwaysShow: alwaysShow, setCollapsed: setCollapsed, getCollapsed: getCollapsed, setCollapsedChangedEvent: setCollapsedChangedEvent }', function ($context, $element) { return { 'dxdAccordion': function () { return { 'collapsed': $context.$data.collapsed, 'alwaysShow': $context.$data.alwaysShow, 'setCollapsed': $context.$data.setCollapsed, 'getCollapsed': $context.$data.getCollapsed, 'setCollapsedChangedEvent': $context.$data.setCollapsedChangedEvent }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxdAccordion: { collapsed: collapsedAccessor, alwaysShow: alwaysShow }', function ($context, $element) { return { 'dxdAccordion': function () { return { 'collapsed': $context.$data.collapsedAccessor, 'alwaysShow': $context.$data.alwaysShow }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { \'dxrd-empty-header\': hideEditorHeader }', function ($context, $element) { return { 'css': function () { return { 'dxrd-empty-header': $context.$data.hideEditorHeader }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { role: \'treeitem\', \'id\': isComplexEditor && headerId, \'aria-owns\': isComplexEditor && contentId, \'aria-expanded\': isComplexEditor && (alwaysShow || !collapsed ? \'true\' : \'false\') }, css: { \'dxrd-complex-editor dxrd-accessibility-accordion-trigger dx-accessibility-focus-border-accented\': isComplexEditor, \'dxrd-vertical-label\': editorOptions && editorOptions.hasVerticalLabel }', function ($context, $element) { return { 'attr': function () { return { 'role': 'treeitem', 'id': $context.$data.isComplexEditor && $context.$data.headerId, 'aria-owns': $context.$data.isComplexEditor && $context.$data.contentId, 'aria-expanded': $context.$data.isComplexEditor && ($context.$data.alwaysShow || !$context.$data.collapsed ? 'true' : 'false') }; }, 'css': function () { return { 'dxrd-complex-editor dxrd-accessibility-accordion-trigger dx-accessibility-focus-border-accented': $context.$data.isComplexEditor, 'dxrd-vertical-label': $context.$data.editorOptions && $context.$data.editorOptions.hasVerticalLabel }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: padding, css: { \'dx-accordion-empty\': templateName === \'dx-emptyHeader\', \'dxd-back-secondary\': isGroupLabel, \'dx-accordion-hide-collapsing-image\': alwaysShow }', function ($context, $element) { return { 'styleunit': function () { return $context.$data.padding; }, 'css': function () { return { 'dx-accordion-empty': $context.$data.templateName === 'dx-emptyHeader', 'dxd-back-secondary': $context.$data.isGroupLabel, 'dx-accordion-hide-collapsing-image': $context.$data.alwaysShow }; } }; });
@@ -15911,8 +16470,8 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: \'dxrd-svg-collapsed\', css: { \'dx-image-expanded\': !collapsed }', function ($context, $element) { return { 'template': function () { return 'dxrd-svg-collapsed'; }, 'css': function () { return { 'dx-image-expanded': !$context.$data.collapsed }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: { \'title\': displayName }', function ($context, $element) { return { 'searchHighlighting': function () { return { 'text': $context.$data.displayName, 'textToSearch': $context.$data.textToSearch }; }, 'attr': function () { return { 'title': $context.$data.displayName }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: displayName, attr: { \'title\': displayName }', function ($context, $element) { return { 'text': function () { return $context.$data.displayName; }, 'attr': function () { return { 'title': $context.$data.displayName }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: labelAttributes, css: { \'dx-field-label-required\': isRequired }, style: { fontWeight: ko.unwrap(isPropertyModified) ? \'Bold\' : \'\'}', function ($context, $element) { return { 'searchHighlighting': function () { return { 'text': $context.$data.displayName, 'textToSearch': $context.$data.textToSearch }; }, 'attr': function () { return $context.$data.labelAttributes; }, 'css': function () { return { 'dx-field-label-required': $context.$data.isRequired }; }, 'style': function () { return { 'fontWeight': $context.ko.unwrap($context.$data.isPropertyModified) ? 'Bold' : '' }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: displayName, attr: labelAttributes, css: { \'dx-property-required\': isRequired }, style: { fontWeight: ko.unwrap(isPropertyModified) ? \'Bold\' : \'\'}', function ($context, $element) { return { 'text': function () { return $context.$data.displayName; }, 'attr': function () { return $context.$data.labelAttributes; }, 'css': function () { return { 'dx-property-required': $context.$data.isRequired }; }, 'style': function () { return { 'fontWeight': $context.ko.unwrap($context.$data.isPropertyModified) ? 'Bold' : '' }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: labelAttributes, css: { \'dx-field-label-required\': isRequired }, style: { fontWeight: isPropertyModified ? \'Bold\' : \'\'}', function ($context, $element) { return { 'searchHighlighting': function () { return { 'text': $context.$data.displayName, 'textToSearch': $context.$data.textToSearch }; }, 'attr': function () { return $context.$data.labelAttributes; }, 'css': function () { return { 'dx-field-label-required': $context.$data.isRequired }; }, 'style': function () { return { 'fontWeight': $context.$data.isPropertyModified ? 'Bold' : '' }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: displayName, attr: labelAttributes, css: { \'dx-property-required\': isRequired }, style: { fontWeight: isPropertyModified ? \'Bold\' : \'\'}', function ($context, $element) { return { 'text': function () { return $context.$data.displayName; }, 'attr': function () { return $context.$data.labelAttributes; }, 'css': function () { return { 'dx-property-required': $context.$data.isRequired }; }, 'style': function () { return { 'fontWeight': $context.$data.isPropertyModified ? 'Bold' : '' }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { \'dxd-border-accented\': $data.isPropertyHighlighted }', function ($context, $element) { return { 'css': function () { return { 'dxd-border-accented': $context.$data.isPropertyHighlighted }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('service: { name: \'createEditorAddOn\' }', function ($context, $element) { return { 'service': function () { return { 'name': 'createEditorAddOn' }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('attr: { \'aria-labelledby\': headerId, \'id\': contentId, \'aria-hidden\': !alwaysShow && collapsed ? \'true\' : \'false\' }', function ($context, $element) { return { 'attr': function () { return { 'aria-labelledby': $context.$data.headerId, 'id': $context.$data.contentId, 'aria-hidden': !$context.$data.alwaysShow && $context.$data.collapsed ? 'true' : 'false' }; } }; });
@@ -15928,22 +16487,21 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: contentTemplateName', function ($context, $element) { return { 'template': function () { return $context.$data.contentTemplateName; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('zoom: painter.scale', function ($context, $element) { return { 'zoom': function () { return $context.$data.painter.scale; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxPopup: { width: 48, height: \'auto\', wrapperAttr: { class: \'dx-picture-editing-active\' }, position:{ my: \'left top\', at: \'right top\', boundary: getPopupContainer($element), of: element, collision: \'fit fit\', offset: \'1 -1\' }, container: shadingEnabled ? \'.dx-overlay-wrapper.dx-picture-edit-popup-content-fullscreen\' : getPopupContainer($element), target: getPopupContainer($element), showTitle: false, onContentReady: onContentReady, showCloseButton: false, animation: {}, shading: false, visible: true }', function ($context, $element) { return { 'dxPopup': function () { return { 'width': 48, 'height': 'auto', 'wrapperAttr': { 'class': 'dx-picture-editing-active' }, 'position': { 'my': 'left top', 'at': 'right top', 'boundary': $context.$data.getPopupContainer($element), 'of': $context.$data.element, 'collision': 'fit fit', 'offset': '1 -1' }, 'container': $context.$data.shadingEnabled ? '.dx-overlay-wrapper.dx-picture-edit-popup-content-fullscreen' : $context.$data.getPopupContainer($element), 'target': $context.$data.getPopupContainer($element), 'showTitle': false, 'onContentReady': $context.$data.onContentReady, 'showCloseButton': false, 'animation': {}, 'shading': false, 'visible': true }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxclick: action, attr: { title: title }', function ($context, $element) { return { 'dxclick': function () { return $context.$data.action; }, 'attr': function () { return { 'title': $context.$data.title }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxclick: action, attr: { title: title, \'aria-label\': title, \'aria-haspopup\': $data.template ? \'dialog\' : null, \'aria-expanded\': $data.template ? (templateOptions.visible ? \'true\' : \'false\') : null }', function ($context, $element) { return { 'dxclick': function () { return $context.$data.action; }, 'attr': function () { return { 'title': $context.$data.title, 'aria-label': $context.$data.title, 'aria-haspopup': $context.$data.template ? 'dialog' : null, 'aria-expanded': $context.$data.template ? ($context.$data.templateOptions.visible ? 'true' : 'false') : null }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('template: { name: icon }', function ($context, $element) { return { 'template': function () { return { 'name': $context.$data.icon }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('zoom: scale', function ($context, $element) { return { 'zoom': function () { return $context.$data.scale; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxPopover: { width: width, height: height, wrapperAttr: { class: \'dx-picture-edit-popup-content\' }, hideOnOutsideClick: hideOnOutsideClick, onShown: onShown, onHidden: onHidden, onContentReady: onContentReady, position: { my: \'left top\', at: \'right top\', boundary: $root.getPopupContainer($element), of: getPositionTarget($element), collision: \'flipfit fit\', offset: \'-10 0\' }, container: getPositionTarget($element), showTitle: false, target: getPositionTarget($element), showCloseButton: false, shading: false, animation: {}, visible: visible }', function ($context, $element) { return { 'dxPopover': function () { return { 'width': $context.$data.width, 'height': $context.$data.height, 'wrapperAttr': { 'class': 'dx-picture-edit-popup-content' }, 'hideOnOutsideClick': $context.$data.hideOnOutsideClick, 'onShown': $context.$data.onShown, 'onHidden': $context.$data.onHidden, 'onContentReady': $context.$data.onContentReady, 'position': { 'my': 'left top', 'at': 'right top', 'boundary': $context.$root.getPopupContainer($element), 'of': $context.$data.getPositionTarget($element), 'collision': 'flipfit fit', 'offset': '-10 0' }, 'container': $context.$data.getPositionTarget($element), 'showTitle': false, 'target': $context.$data.getPositionTarget($element), 'showCloseButton': false, 'shading': false, 'animation': {}, 'visible': $context.$data.visible }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: brushWidthText', function ($context, $element) { return { 'text': function () { return $context.$data.brushWidthText; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxSlider: { min: 1, max: 9, value: lineWidth, onValueChanged: onLineWidthChanged, label: { visible: true }, tooltip: { enabled: true, showMode: \'always\', position: \'bottom\' } }', function ($context, $element) { return { 'dxSlider': function () { return { 'min': 1, 'max': 9, 'value': $context.$data.lineWidth, 'onValueChanged': $context.$data.onLineWidthChanged, 'label': { 'visible': true }, 'tooltip': { 'enabled': true, 'showMode': 'always', 'position': 'bottom' } }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxSlider: { min: 1, max: 9, value: lineWidth, onValueChanged: onLineWidthChanged, onContentReady: onSliderContentReady, label: { visible: true }, tooltip: { enabled: true, showMode: \'always\', position: \'bottom\' } }', function ($context, $element) { return { 'dxSlider': function () { return { 'min': 1, 'max': 9, 'value': $context.$data.lineWidth, 'onValueChanged': $context.$data.onLineWidthChanged, 'onContentReady': $context.$data.onSliderContentReady, 'label': { 'visible': true }, 'tooltip': { 'enabled': true, 'showMode': 'always', 'position': 'bottom' } }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: brushColorText', function ($context, $element) { return { 'text': function () { return $context.$data.brushColorText; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: colors', function ($context, $element) { return { 'foreach': function () { return $context.$data.colors; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: colors, attr: { \'aria-label\': brushColorText }', function ($context, $element) { return { 'foreach': function () { return $context.$data.colors; }, 'attr': function () { return { 'aria-label': $context.$data.brushColorText }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { selected: isSelected }', function ($context, $element) { return { 'css': function () { return { 'selected': $context.$data.isSelected }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('style: { background: value }, dxclick: action', function ($context, $element) { return { 'style': function () { return { 'background': $context.$data.value }; }, 'dxclick': function () { return $context.$data.action; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('style: { background: value }, dxclick: action, attr: { \'aria-label\': $parent.brushColorText + \', \' + value, \'aria-pressed\': isSelected ? \'true\' : \'false\' }', function ($context, $element) { return { 'style': function () { return { 'background': $context.$data.value }; }, 'dxclick': function () { return $context.$data.action; }, 'attr': function () { return { 'aria-label': $context.$parent.brushColorText + ', ' + $context.$data.value, 'aria-pressed': $context.$data.isSelected ? 'true' : 'false' }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: sizeModeText', function ($context, $element) { return { 'text': function () { return $context.$data.sizeModeText; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: { data: sizeModeValues }', function ($context, $element) { return { 'foreach': function () { return { 'data': $context.$data.sizeModeValues }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { selected: isSelected }, template: iconTemplate, dxclick: action, attr: { title: attrTitle }', function ($context, $element) { return { 'css': function () { return { 'selected': $context.$data.isSelected }; }, 'template': function () { return $context.$data.iconTemplate; }, 'dxclick': function () { return $context.$data.action; }, 'attr': function () { return { 'title': $context.$data.attrTitle }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: { data: sizeModeValues }, attr: { \'aria-label\': sizeModeText }', function ($context, $element) { return { 'foreach': function () { return { 'data': $context.$data.sizeModeValues }; }, 'attr': function () { return { 'aria-label': $context.$data.sizeModeText }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { selected: isSelected }, template: iconTemplate, dxclick: action, attr: { title: attrTitle, \'aria-label\': attrTitle, \'aria-pressed\': isSelected ? \'true\' : \'false\' }', function ($context, $element) { return { 'css': function () { return { 'selected': $context.$data.isSelected }; }, 'template': function () { return $context.$data.iconTemplate; }, 'dxclick': function () { return $context.$data.action; }, 'attr': function () { return { 'title': $context.$data.attrTitle, 'aria-label': $context.$data.attrTitle, 'aria-pressed': $context.$data.isSelected ? 'true' : 'false' }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('text: alignmentText', function ($context, $element) { return { 'text': function () { return $context.$data.alignmentText; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: { data: alignmentValues }', function ($context, $element) { return { 'foreach': function () { return { 'data': $context.$data.alignmentValues }; } }; });
-(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('css: { selected: isSelected }, template: iconTemplate, dxclick: action, , attr: { title: attrTitle }', function ($context, $element) { return { 'css': function () { return { 'selected': $context.$data.isSelected }; }, 'template': function () { return $context.$data.iconTemplate; }, 'dxclick': function () { return $context.$data.action; }, '': function () { return undefined; }, 'attr': function () { return { 'title': $context.$data.attrTitle }; } }; });
+(0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('foreach: { data: alignmentValues }, attr: { \'aria-label\': alignmentText }', function ($context, $element) { return { 'foreach': function () { return { 'data': $context.$data.alignmentValues }; }, 'attr': function () { return { 'aria-label': $context.$data.alignmentText }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: { width: contentWidth }', function ($context, $element) { return { 'styleunit': function () { return { 'width': $context.$data.contentWidth }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('dxTextBox: { value: filter, valueChangeEvent: \'keyup\', onValueChanged: onFilterChanged, placeholder: searchPlaceholder, showClearButton: true  }', function ($context, $element) { return { 'dxTextBox': function () { return { 'value': $context.$data.filter, 'valueChangeEvent': 'keyup', 'onValueChanged': $context.$data.onFilterChanged, 'placeholder': $context.$data.searchPlaceholder, 'showClearButton': true }; } }; });
 (0,external_DevExpress_Analytics_Widgets_Internal_namespaceObject.addToBindingsCache)('styleunit: { width: contentWidth }, dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true }', function ($context, $element) { return { 'styleunit': function () { return { 'width': $context.$data.contentWidth }; }, 'dxScrollView': function () { return { 'showScrollbar': 'onHover', 'useNative': false, 'scrollByThumb': true }; } }; });
@@ -15979,12 +16537,12 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-preview-page-mobile': '<div class="dxrdp-content" data-bind="dxclick: clickToBrick, styleunit: { width: width, height: height }, autoFit: autoFitOptions, dxPreviewPageRenderer: imageOptions"> <div class="dxrdp-loading-wrapper" data-bind="styleunit: { width: width, height: height, lineHeight: height }, style: { \'background-color\': color }, visible: pageLoading, text: loadingText"> </div> <div class="dxrdp-active-border" data-bind="css: { \'dxrdp-active\': active && hasBricks }, visible: !readerMode"></div> <!-- ko foreach: activeBricks --> <!-- ko template: { name: "dxrd-page-brick-mobile" } --> <!--/ko--> <!--/ko--> <!-- ko if: !brickLoading && editingFields--> <!-- ko foreach: editingFields --> <!-- ko template: template --> <!--/ko--> <!--/ko--> <!--/ko--> </div>',
     'dxrd-page-brick-mobile': '<div class="dxrd-report-preview-brick" data-bind="style: { top: topP, left: leftP, right: rightP, height: heightP, width: widthP }, css: { \'dxrd-report-preview-brick-selected\': active }"> </div>',
     'dxrdp-search-mobile': '<!-- ko if: $data.enabled --> <div class="dxrdp-search-wrapper" data-bind="styleunit:{ height: height }, dxrdSearchBar: $data"> <div class="dxrd-mobile-search"> <div class="dxrdp-taptosearch" data-bind="visible: !editorVisible, dxclick: focusEditor"> <div class="dxrdp-taptosearch-text" data-bind="text: tapToSearchText"></div> </div> <div class="dxrdp-search-panel" data-bind="visible: editorVisible"> <div class="dxrdp-search-editor" data-bind="dxTextBox: { value: searchText, onValueChanged: onSearchTextChanged, onEnterKey: startSearch }"></div> </div> </div> </div> <!-- /ko -->',
-    'dxrd-preview-export-to-mobile': '<div class="dxrd-preview-export-to" data-bind="dxMenu: { wrapperAttr: { class: \'dxrd-preview-export-to\' }, items: items, onItemClick: clickAction }, attr: { title: $root.getLocalization(text, $data.textId) }"> <div data-options="dxTemplate: { name: \'item\' }" data-bind="attr: { title: $root.getLocalization(text, $data.textId) }"> <!--ko if: $data.format --> <div class="dxrd-preview-export-item-text" data-bind="text: $root.getLocalization($data.text, $data.textId)"></div> <!-- /ko --> <!--ko ifnot: $data.format --> <div class="dxrd-preview-export-item-image-wrapper"> <div class="dxrd-preview-export-item-image" data-bind="css: ko.unwrap($data.imageClassName), template: { name: ko.unwrap($data.imageTemplateName), if: !!ko.unwrap($data.imageTemplateName)}"> </div> </div> <div class="dx-menu-item-popout-container"> <div class="dx-menu-item-popout"></div> </div> <!-- /ko --> </div> </div>',
-    'dxrdp-surface-mobile-bottom': '<div class="dxrdp-mobile-actions" data-bind="visible: visible"> <div class="dxrdp-mobile-actions-content"> <!-- ko foreach: actions --> <div class="dxrdp-mobile-action" data-bind="visible: visible, css: $data.imageClassName, template: { name: $data.imageTemplateName, if: !!ko.unwrap($data.imageTemplateName)}, dxclick: clickAction"> </div> <!-- ko if: $data.content --> <!-- ko template: $data.content --> <!-- /ko --> <!-- /ko --> <!-- /ko --> </div> </div>',
+    'dxrd-preview-export-to-mobile': '<div class="dxrd-preview-export-to" data-bind="dxMenu: { wrapperAttr: { class: \'dxrd-preview-export-to\' }, items: items, onItemClick: clickAction }, attr: { title: $root.getLocalization(text, $data.textId) }"> <div data-options="dxTemplate: { name: \'item\' }" data-bind="attr: { title: $root.getLocalization(text, $data.textId) }"> <!--ko if: $data.format --> <div class="dxrd-preview-export-item-text" data-bind="text: $root.getLocalization($data.text, $data.textId)"></div> <!-- /ko --> <!--ko ifnot: $data.format --> <div class="dxrd-preview-export-item-image-wrapper"> <div class="dxrd-preview-export-item-image" data-bind="css: $data.imageClassName, template: { name: $data.imageTemplateName, if: !!$data.imageTemplateName}"> </div> </div> <div class="dx-menu-item-popout-container"> <div class="dx-menu-item-popout"></div> </div> <!-- /ko --> </div> </div>',
+    'dxrdp-surface-mobile-bottom': '<div class="dxrdp-mobile-actions" data-bind="visible: visible"> <div class="dxrdp-mobile-actions-content"> <!-- ko foreach: actions --> <div class="dxrdp-mobile-action" data-bind="visible: visible, css: $data.imageClassName, template: { name: $data.imageTemplateName, if: !!$data.imageTemplateName}, dxclick: clickAction"> </div> <!-- ko if: $data.content --> <!-- ko template: $data.content --> <!-- /ko --> <!-- /ko --> <!-- /ko --> </div> </div>',
     'dxrdp-pages-mobile': '<div class="dxrdp-mobile-paginator" data-bind="dxrdMobilePaginator: $data"> <div class="dxrdp-mobile-paginator-content"> <div class="dxrdp-mobile-paginator-text" data-bind="text : text"></div> </div> </div>',
     'dxrd-menu-export-content': '<div class="dxrd-menu-export-popover" data-bind="dxPopover: { wrapperAttr: { class: \'dxrd-menu-export-popover\' }, width: \'266px\', height: \'266px\', visible: visible, target: \'.dxrdp-mobile-action.dxrd-image-export-to\', container: $root.getPopupContainer($element), }"> <!-- ko foreach: items --> <div class="dxrd-menu-export-item" data-bind="dxclick: action, text: text"> </div> <!-- /ko--> </div>',
     'dxrd-menu-parameters-content': '<div data-bind="dxPopup: { wrapperAttr: { class: \'dxrd-menu-parameters-popup\' }, showTitle: false, onHidden: onHidden, width: \'100vw\', height: \'100vh\', visible: visible, container: $root.getPopupContainer($element), }"> <!-- ko template: { name: \'dxrv-preview-parameters-mobile\', data: $data }--> <!-- /ko --> </div>',
-    'dxrv-preview-parameters-mobile': '<div class="dxrdp-parameters-mobile" data-bind="dxValidationGroup: {}, css: className"> <div class="dxrdp-parameters-title" data-bind="text: $data.title"> </div> <div class="dxrdp-parameters-scroll" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, bounceEnabled: false }"> <!-- ko template: { name: $data.contentTemplate, data: model.getViewModel() }--> <!-- /ko --> </div> <div class="dxrdp-parameters-buttons text-buttons" data-bind="foreach: { data: $data.actionButtons }, cacheElement: { action: function(element) { $data.cacheElementContent(element); } }"> <div class="dxrdp-parameter-action" data-bind="dxButton: { text: text, onClick: function(params){ $data.action(params) }, disabled: disabled, visible: visible }, css: className"></div> </div> <div class="dxrdp-parameters-buttons" data-bind="visible: showIcons, foreach: { data: $data.actionIcons }"> <div class="dxrdp-parameter-icon" data-bind="dxButton: { onClick: function(params){ $data.action(params)}, disabled: disabled }, css: className"></div> </div> </div>',
+    'dxrv-preview-parameters-mobile': '<div class="dxrdp-parameters-mobile" data-bind="dxValidationGroup: {}, css: className"> <div class="dxrdp-parameters-title" data-bind="text: $data.title"> </div> <div class="dxrdp-parameters-scroll" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, bounceEnabled: false }"> <!-- ko template: { name: $data.contentTemplate, data: model }--> <!-- /ko --> </div> <div class="dxrdp-parameters-buttons text-buttons" data-bind="foreach: { data: $data.actionButtons }, cacheElement: { action: function(element) { $data.cacheElementContent(element); } }"> <div class="dxrdp-parameter-action" data-bind="dxButton: { text: text, onClick: function(params){ $data.action(params) }, disabled: disabled, visible: visible }, css: className"></div> </div> <div class="dxrdp-parameters-buttons" data-bind="visible: showIcons, foreach: { data: $data.actionIcons }"> <div class="dxrdp-parameter-icon" data-bind="dxButton: { onClick: function(params){ $data.action(params)}, disabled: disabled }, css: className"></div> </div> </div>',
     'dxrv-range-parameter-mobile': '<div data-bind="dxrvDateRangeEditor: {value: value, isMobile: true }"></div>',
     'dxrdp-surface-mobile': '<div class="dxrd-preview-wrapper dxrdp-fullscreen dxrd-preview-surface" data-bind="style: { pointerEvents: surfaceEvents, touchEvents: surfaceEvents }, styleunit: { top: topOffset, height: previewWrapperSizeHeight, width: previewWrapperSizeWidth }, slide: slideOptions, mobileZoom: mobileZoomOptions, dxclick: click, css: { \'dxrp-editing-fields-hightlighted\': editingFieldsHighlighted }"> <!-- ko template: {name: \'dxrd-preview-progress-bar\', data: progressBar }--> <!-- /ko --> <div class="dxrd-mobile-content"> <div class="dxrd-mobile-gallery" data-bind="style: { pointerEvents: galleryEvents, touchEvents: galleryEvents }, dxGalleryReportPreview: { dataSource: gallery.items, gallery: gallery, slideOptions: slideOptions, animationEnabled: gallery.animationEnabled, width:\'100%\', height: \'100%\', showIndicator: false, loop: true, onSelectionChanged: onSlide, onOptionChanged: gallery.onOptionChanged }"> <div data-options="dxTemplate: { name: \'item\' }"> <div class="dxrd-scrollView-mobile" data-bind="dxScrollView: reportPreview.scrollViewOptions"> <div class="dxrd-gallery-blocks" data-bind="style: gallery.contentSize"> <!-- ko foreach: blocks --> <!-- ko if: page --> <div class="dxrd-gallery-block" data-bind="styleunit: position, css: classSet"> <div class="dxrd-gallery-block-content" data-bind="styleunit: { width: Math.max(page.width, position.width), height: Math.max(page.height, position.height) }, style: { \'background-color\': page.color }"> <div class="dxrdp-active-border" data-bind="css: { \'dxrdp-active\': page.active && active, \'dxrdp-page-padding\': page.active && active }, visible: reportPreview.slideOptions.readerMode"></div> <div class="dxrd-mobile-page" data-bind="styleunit: { width: page.width, height: page.height }, style: { pointerEvents: reportPreview.pageEvents, touchEvents: reportPreview.pageEvents }"> <!-- ko template: { name :\'dxrd-preview-page-mobile\', data: page } --> <!-- /ko --> </div> </div> </div> <!-- /ko --> <!-- /ko --> </div> </div> </div> </div> </div> </div> <input type="text" class="dxrd-display-none" />',
     'dxrp-editing-field-container': '<div class="dxrp-editing-field-container dx-accessibility-editing-field-item dx-accessibility-border-accented" data-bind="style: containerStyle, cacheElement: { action: function (elt) { setEditingFieldElement(elt); } }, zoom: zoom, css: { active: active, readonly: field.readOnly }, attr: { role: \'button\', \'aria-label\': ariaLabel }"> <div class="dxrp-editing-field-borders" data-bind="style: borderStyle"></div> <div class="dxrp-editing-field-content" data-bind="dxclick: activateEditor"> <!-- ko if: !active || field.readOnly  --> <!-- ko if: field.htmlValue  --> <div class="dxrp-editing-field-readonly-text" data-bind="style: textStyle, css: {\'dxrp-editing-field-text-wordwrap\': !wordWrap}"> <div class="dxrp-editing-field-text-html dxrp-editing-field-text-html-complex" data-bind="style: breakOffsetStyle, html: field.htmlValue"></div> </div> <!--/ko--> <!-- ko ifnot: field.htmlValue  --> <div class="dxrp-editing-field-readonly-text" data-bind="style: textStyle, css: {\'dxrp-editing-field-text-wordwrap\': !wordWrap}, text: field.editValue"></div> <!--/ko--> <!--/ko--> <!-- ko if: active && !field.readOnly --> <!-- ko template: { name: editorTemplate, data: data } --> <!--/ko--> <!--/ko--> </div> </div>',
@@ -15998,23 +16556,23 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrp-editing-field-radio': '<div class="dxrp-editing-field-check-container dx-accessibility-editing-field-item dx-accessibility-border-accented" data-bind="style: containerStyle, zoom: zoom, click: onClick, attr: { role: \'radio\', \'aria-checked\': ariaChecked, \'aria-readonly\': field.readOnly, \'aria-label\': ariaLabel }"> <div class="dxrp-editing-field-check" data-bind="style: checkStyle"> <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 760 760" preserveAspectRatio="xMidYMid meet"> <g fill="#010101" stroke="none"> <path d="M32,380a348,348 0 1,0 696,0a348,348 0 1,0 -696,0" class="highlight dxrd-stroke-width-50 dxrd-stroke-rgb-0"  /> <path d="M185,380a195,195 0 1,0 390,0a195,195 0 1,0 -390,0" data-bind="style: { fill: checked ? \'black\' : \'transparent\' }" /> </g> </svg> </div> </div>',
     'dxrp-character-comb-editing-field': '<div class="dxrp-editing-field-charactercomb dx-accessibility-editing-field-item dx-accessibility-border-accented" data-bind="style: containerStyle, dxclick: activateEditor, zoom: zoom, css: { active: active, readonly: field.readOnly }, attr: { role: \'button\', \'aria-label\': ariaLabel }"> <!-- ko if: !active || field.readOnly  --> <!-- ko foreach: cells --> <div class="dxrp-editing-field-charactercomb-cell" data-bind="style: style, text: text"></div> <!-- /ko --> <!-- /ko --> <!-- ko if: active && !field.readOnly --> <textarea  class="dxrp-editing-field-text dxrd-background-white" data-bind="value: field.editorValue, valueUpdate: \'keypress\', style: textStyle, event: { blur: hideEditor, input: onInput, keyup: keypressAction }, attr: { \'aria-label\': editorAriaLabel }"></textarea> <!--/ko--> </div>',
     'dxrd-export-tool-content': '<div class="dxrd-visually-hidden"> <form method="post"> </form> </div> <div data-bind="dxPopup: { width: popupOptions.width, height: popupOptions.height, title: popupOptions.title, visible: popupOptions.visible, showCloseButton: true, onHidden: popupOptions.onHidden, toolbarItems: popupOptions.toolbarItems, wrapperAttr: popupOptions.wrapperAttr, container: popupOptions.getPopupContainer($element), position: { of: popupOptions.getPopupContainer($element) } }"> <div class="dxrd-print-dialog-content"> <div data-bind="text: printingTexts.caption"></div> <p></p> <!-- ko if: printingTexts.prefix --> <div class="dxrdp-print-text-prefix" data-bind="text: printingTexts.prefix"></div> <!-- /ko --> <a href="" class="dxrd-preview-printing-link" data-bind="click: printingLinkCallback, text: printingTexts.link"></a> <!-- ko if: printingTexts.postfix --> <div class="dxrdp-print-text-postfix" data-bind="text: printingTexts.postfix"></div> <!-- /ko --> </div> </div>',
-    'dxrd-preview-export-options': '<div class="dxrd-preview-export-options-wrapper dxrd-preview-property-wrapper" data-bind="visible: active && visible"> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: $root.getLocalization(\'Export Options\', \'DevExpress.XtraReports.UI.XtraReport.ExportOptions\')"></span> </div> <div class="dxrd-right-panel-body" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); }  }"> <div data-bind="dxMutationObserver: keyboardHelper"> <div class="dxrd-right-panel-content dxrd-export-options-content" role="tree"> <!-- ko template: { name: \'dx-propertieseditor\', data: propertyGrid } --> <!-- /ko --> </div> <!-- ko template: { name: \'dx-propertygrid-popoverservice\', if: propertyGrid.popover, data: propertyGrid.popover } --> <!-- /ko --> </div> </div></div>',
+    'dxrd-preview-export-options': '<div class="dxrd-preview-export-options-wrapper dxrd-preview-property-wrapper" data-bind="visible: active && visible"> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: $root.getLocalization(\'Export Options\', \'DevExpress.XtraReports.UI.XtraReport.ExportOptions\')"></span> </div> <div class="dxrd-right-panel-body" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); }  }"> <div data-bind="dxMutationObserver: keyboardHelper"> <div class="dxrd-right-panel-content dxrd-export-options-content" role="group" data-bind="attr: { \'aria-label\': $root.getLocalization(\'Export Options\', \'DevExpress.XtraReports.UI.XtraReport.ExportOptions\') }"> <!-- ko template: { name: \'dx-propertieseditor\', data: propertyGrid } --> <!-- /ko --> </div> <!-- ko template: { name: \'dx-propertygrid-popoverservice\', if: propertyGrid.popover, data: propertyGrid.popover } --> <!-- /ko --> </div> </div></div>',
     'dxrd-preview-export-to': '<div class="dxrd-preview-export-toolbar-item dxrd-toolbar-item" data-bind="visible: visible"> <div class="dx-accessibility-toolbar-item dx-accessibility-focus-border-accented"> <div class="dxrd-preview-export-to dxd-button-back-color dxd-state-normal dxd-icon-highlighted" data-bind="dxMenu: { elementAttr: { class: \'dxrd-preview-export-to dxd-button-back-color dxd-state-normal dxd-icon-highlighted\' }, disabled: disabled, items: widget.items, cssClass: \'dxrdp-export-to-menu\', onItemClick: click, onSubmenuShowing: widget.onSubmenuShowing(getPopupContainer($element), $element), onSubmenuShown: widget.onSubmenuShown, onSubmenuHiding: widget.onSubmenuHiding, onItemRendered: widget.onItemRendered, tabIndex: \'-1\', }"> <div data-options="dxTemplate: { name: \'item\' }" data-bind="attr: { title: text }"> <!--ko if: $data.format --> <div class="dxrd-preview-export-item-text" data-bind="text: text"></div> <!-- /ko --> <!--ko ifnot: $data.format --> <div class="dxrd-preview-export-item-image-wrapper"> <div class="dxrd-preview-export-item-image" data-bind="css: imageClassName, template: imageTemplateName"> </div> </div> <div class="dx-menu-item-popout-container"> <div class="dx-menu-item-popout"></div> </div> <!-- /ko --> </div> </div> </div> <div class="dxrd-toolbar-item-separator dxd-toolbar-separator-color dxd-border-secondary" data-bind="visible: hasSeparator"></div> </div>',
     'dxrd-page-brick-clickable': '<div class="dxrd-report-preview-brick" data-bind="dxclick: function(_, event){ onClick(event); event.stopPropagation(); }, style: { top: topP, left: $data.leftP, right: $data.rightP, height: heightP, width: widthP }, css: { \'dxrd-report-preview-brick-selected\': $data.active, \'dxrd-report-preview-brick-selectable\': !($data.bricks) }"> <!-- ko if: $data.navigation --> <div class="dxrd-report-preview-brick-navigation" data-bind="css: { \'dxrdp-navigation-brick-drill-down\' : !!navigation.drillDownKey, \'dxrdp-navigation-brick-sorting\' : !!navigation.sortData, \'dxrdp-navigation-brick-sorting-desc\': navigation.sortData && navigation.sortData.order === 1, \'dxrdp-navigation-brick-sorting-asc\': navigation.sortData && navigation.sortData.order === 2 }"></div> <!--/ko--> </div>',
-    'dxrd-preview-page': '<div data-bind="dxLoadPanel: { visible: loading, position: { of: \'#\' + page_id } }"></div> <!-- ko if: $data.aiOperationInProgress --> <div data-bind="dxAILoadingPanel: getAILoadingPanelOptions()"></div> <!-- /ko --> <div role="img" class="dxrd-report-preview-content dxrd-position-relative dxrd-width-100 dxrd-height-100"  data-bind="attr: {\'aria-label\': currentPageAriaLabelImgAlt, \'id\': page_id }, dxclick: clickToBrick, \'brick-selection-prog\': brickSelectionProg"> <div class="dxrd-report-preview-content-loading-wrapper dxrd-background-white"  data-bind="styleunit: { \'width\': width + 2, \'height\': height + 2 }, visible: pageLoading"> <div class="dxrd-report-preview-content-loading-panel dxrd-text-align-center"  data-bind="styleunit: { \'paddingTop\': height / 2.3 }"> <div class="dxrd-report-preview-content-loading-panel-text" data-bind="text: loadingText"></div> </div> </div> <div data-bind="dxPreviewPageRenderer: imageOptions, visible: !pageLoading"> <!-- ko foreach: activeBricks --> <!-- ko template: { name: "dxrd-page-brick-mobile", data: $data } --> <!--/ko--> <!--/ko--> <!-- ko foreach: clickableBricks --> <!-- ko template: { name: "dxrd-page-brick-clickable", data: $data } --> <!--/ko--> <!--/ko--> <!-- ko if: !brickLoading && $data.editingFields--> <div data-bind="dxMutationObserver: editingFieldsKeyboardHelper"> <!-- ko foreach: editingFields --> <!-- ko template: template --> <!--/ko--> <!--/ko--> </div> <!--/ko--> <!-- ko if: aiServicesEnabled && active --> <div data-bind="style: { \'position\': \'absolute\', top: smartTagAIMenuPosition.topP, left: smartTagAIMenuPosition.leftP, right: smartTagAIMenuPosition.rightP, height: smartTagAIMenuPosition.heightP, width: smartTagAIMenuPosition.widthP }"> <div class="dxrd-control-ai-smart-tag dxd-icon-accented" data-bind="dxMenu: smartTagAIMenu"> <div class="dxrd-ai-floating-smart-tag-container"> <!-- ko if: $data.text --> <div class="dxrd-ai-floating-smart-tag-text" data-bind="text: text"></div> <!-- ko if: $data.items --> <div class="dx-icon dxrd-ai-floating-smart-tag-items" data-bind="css: { \'dx-icon-spinright\': !$root.rtl, \'dx-icon-spinleft\': $root.rtl }"></div> <!-- /ko --> <!-- /ko --> <!-- ko if: $data.icon --> <div class="dxrd-ai-floating-smart-tag-icon"> <div data-bind="template: icon"> </div> </div> <!-- /ko --> </div> </div> </div> <!-- /ko --> <!-- ko if: aiServicesEnabled && !!aiCustomDocumentStorageId --> <div class="dxrd-report-preview-page-modified"> <span data-bind="text: translatedPageBadgeText" class="dxrd-report-preview-page-modified-text"></span> <div data-bind="dxButton: { onClick: revertToOriginal, icon: \'revert\', width: 22, height: 22 }, attr: { title: revertToOriginalBtnTxt }" class="dxrd-report-preview-page-modified-button"></div> </div> <!-- /ko --> </div> </div>',
-    'dxrp-popup-editing-field-image': '<div class="dxrp-editing-field-container" data-bind="style: containerStyle"> <div class="dx-accessibility-editing-field-item dx-accessibility-border-accented" data-bind="dxclick: activateEditor, css: parentPopupClass, attr: { role: \'button\', \'aria-label\': ariaLabel }"> <div class="dxrp-editing-field-popup-container-cloned" data-bind="dxPainter: getPainterOptions()"></div> <!-- ko template: { name: \'dx-picture-editing-popup\' } --> <!-- /ko --> </div> </div>',
-    'dx-picture-editing-popup': '<div class="dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen" data-bind="dxPopup: { width: containerStyle.width, height: containerStyle.height, position: { boundary: popupData.getPopupContainer($element), of: popupData.getPositionTarget($element), collision: \'flipfit flipfit\' }, container: popupData.getPopupContainer($element), showTitle: false, target: popupData.getPopupContainer($element), deferRendering: false, hideOnOutsideClick: true, showCloseButton: false, onContentReady: popupData.onContentReady, onHiding: popupData.onHiding, onShown: popupData.onShown, shading: popupData.shading, wrapperAttr: { class: \'dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen\' }, animation: { show: { type: \'slide\', duration: 0, to: { opacity: 1 }, from: { opacity: 0 } }, hide: { type: \'fade\', duration: 100, to: { opacity: 0 }, from: { opacity: 1 } } }, visible: popupData.visible }, cacheElement: { action: function(elt) { setEditingFieldElement(elt); } }"> <!-- ko if: popupData.showContent --> <!-- ko template: { name: popupData.contentTemplate, afterRender: popupData.renderedHandler } --> <!--/ko--> <!--/ko--> </div>',
+    'dxrd-preview-page': '<div data-bind="dxLoadPanel: { visible: loading, position: { of: \'#\' + page_id } }"></div> <!-- ko if: $data.aiOperationInProgress --> <div data-bind="dxAILoadingPanel: getAILoadingPanelOptions()"></div> <!-- /ko --> <div class="dxrd-report-preview-content dxrd-position-relative dxrd-width-100 dxrd-height-100"  data-bind="attr: { \'id\': page_id }, dxclick: clickToBrick, \'brick-selection-prog\': brickSelectionProg"> <div class="dxrd-report-preview-content-loading-wrapper dxrd-background-white"  data-bind="styleunit: { \'width\': width + 2, \'height\': height + 2 }, visible: pageLoading"> <div class="dxrd-report-preview-content-loading-panel dxrd-text-align-center"  data-bind="styleunit: { \'paddingTop\': height / 2.3 }"> <div class="dxrd-report-preview-content-loading-panel-text" data-bind="text: loadingText"></div> </div> </div> <div data-bind="dxPreviewPageRenderer: imageOptions, visible: !pageLoading"> <!-- ko foreach: activeBricks --> <!-- ko template: { name: "dxrd-page-brick-mobile", data: $data } --> <!--/ko--> <!--/ko--> <!-- ko foreach: clickableBricks --> <!-- ko template: { name: "dxrd-page-brick-clickable", data: $data } --> <!--/ko--> <!--/ko--> <!-- ko if: !brickLoading && $data.editingFields--> <div data-bind="dxMutationObserver: editingFieldsKeyboardHelper"> <!-- ko foreach: editingFields --> <!-- ko template: template --> <!--/ko--> <!--/ko--> </div> <!--/ko--> <!-- ko if: aiServicesEnabled && active --> <div data-bind="style: { \'position\': \'absolute\', top: smartTagAIMenuPosition.topP, left: smartTagAIMenuPosition.leftP, right: smartTagAIMenuPosition.rightP, height: smartTagAIMenuPosition.heightP, width: smartTagAIMenuPosition.widthP }"> <div class="dxrd-control-ai-smart-tag dxd-icon-accented" data-bind="dxMenu: smartTagAIMenu"> <div class="dxrd-ai-floating-smart-tag-container"> <!-- ko if: $data.text --> <div class="dxrd-ai-floating-smart-tag-text" data-bind="text: text"></div> <!-- ko if: $data.items --> <div class="dx-icon dxrd-ai-floating-smart-tag-items" data-bind="css: { \'dx-icon-spinright\': !$root.rtl, \'dx-icon-spinleft\': $root.rtl }"></div> <!-- /ko --> <!-- /ko --> <!-- ko if: $data.icon --> <div class="dxrd-ai-floating-smart-tag-icon"> <div data-bind="template: icon"> </div> </div> <!-- /ko --> </div> </div> </div> <!-- /ko --> <!-- ko if: aiServicesEnabled && !!aiCustomDocumentStorageId --> <div class="dxrd-report-preview-page-modified"> <span data-bind="text: translatedPageBadgeText" class="dxrd-report-preview-page-modified-text"></span> <div data-bind="dxButton: { onClick: revertToOriginal, icon: \'revert\', width: 22, height: 22 }, attr: { title: revertToOriginalBtnTxt }" class="dxrd-report-preview-page-modified-button"></div> </div> <!-- /ko --> </div> </div>',
+    'dxrp-popup-editing-field-image': '<div class="dxrp-editing-field-container" data-bind="style: containerStyle"> <div class="dx-accessibility-editing-field-item dx-accessibility-border-accented" data-bind="dxclick: activateEditor, cacheElement: { action: function(elt) { setEditingFieldElement(elt); } }, css: parentPopupClass, attr: { role: \'button\', \'aria-label\': ariaLabel }"> <div class="dxrp-editing-field-popup-container-cloned" data-bind="dxPainter: getPainterOptions()"></div> <!-- ko template: { name: \'dx-picture-editing-popup\' } --> <!-- /ko --> </div> </div>',
+    'dx-picture-editing-popup': '<div class="dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen" data-bind="dxPopup: { width: containerStyle.width, height: containerStyle.height, position: { boundary: popupData.getPopupContainer($element), of: popupData.getPositionTarget($element), collision: \'flipfit flipfit\' }, container: popupData.getPopupContainer($element), showTitle: false, target: popupData.getPopupContainer($element), deferRendering: false, hideOnOutsideClick: true, showCloseButton: false, onContentReady: popupData.onContentReady, onHiding: popupData.onHiding, onShown: popupData.onShown, shading: popupData.shading, wrapperAttr: { class: \'dx-picture-edit-popup-content dx-picture-edit-popup-content-fullscreen\' }, animation: { show: { type: \'slide\', duration: 0, to: { opacity: 1 }, from: { opacity: 0 } }, hide: { type: \'fade\', duration: 100, to: { opacity: 0 }, from: { opacity: 1 } } }, visible: popupData.visible }"> <!-- ko if: popupData.showContent --> <!-- ko template: { name: popupData.contentTemplate, afterRender: popupData.renderedHandler } --> <!--/ko--> <!--/ko--> </div>',
     'dxrd-zoom-autofit-select-template': '<div class="dxrd-toolbar-item-zoom" data-bind="visible: visible"> <div class="dx-accessibility-toolbar-item dx-accessibility-focus-border-accented" data-bind="attr: { \'aria-label\': $data.displayText }" > <div class="dxrd-toolbar-item-zoom-editor" data-bind="dxSelectBox: { items: widget.dataSource, value: widget.value, onValueChanged: widget.onValueChanged, displayExpr: widget.displayExpr, displayCustomValue: true, acceptCustomValue: true, onCustomItemCreating: widget.onCustomItemCreating, useItemTextAsTitle: true, width: 140, dropDownOptions: { container: getPopupContainer($element), position: { my: \'left top\', at: \'left bottom\', of: $element }, wrapperAttr: { class: \'dx-zoom-selectbox-popup-wrapper\' } }, tabIndex: \'-1\', inputAttr: widget.inputAttr }"> </div> </div> </div>',
     'dxrd-preview-toolbar-scrollable': '<div class="dxrd-toolbar-wrapper dxrdp-toolbar-scrollable dx-shadow-top dxd-back-secondary-invariant" data-bind="dxScrollView: { showScrollbar: \'onHover\', direction: \'horizontal\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); } }"> <div class="dxrd-toolbar" role="toolbar" data-bind="keyDownActions: actionLists, dxMutationObserver: keyboardHelper"> <div id="dxrd-preview-toolbar-live-region" class="dxrd-visually-hidden" aria-live="polite" aria-atomic="true"></div> <div id="dxrd-preview-toolbar-live-region-assertive" class="dxrd-visually-hidden" aria-live="assertive" aria-atomic="true"></div> <div class="dx-accessibility-container-background dxd-back-accented"></div> <!-- ko template: {name: \'dxrd-toolbar-tmplt\', data: actionLists.toolbarItems } --> <!-- /ko --> </div> </div>',
     'dxrd-preview-breadcrumb': '<!-- ko if: listItems.length > 1 --><div class="dxrd-breadcrumbs-wrapper" data-bind="dxMutationObserver: keyboardHelper" aria-label="Breadcrumbs" role="navigation"> <!-- ko foreach: listItems --> <!-- ko if: $index() !== ($parent.listItems.length - 1) --> <a class="dxrd-breadcrump-link dxrd-breadcrumb-item dxd-text-accented dx-accessibility-border-accented" data-bind="click: function(s, e) { $parent.onClick($data.position); }"> <span data-bind="text: $data.displayText"></span> </a> <span class="dxrd-breadcrumb-item-seperator" data-bind="template: { name: \'dxrd-svg-preview-breadcrumbs_seperator\' }"> </span> <!-- /ko --> <!-- ko if: $index() === ($parent.listItems.length - 1) --> <div class="dxrd-breadcrumb-item dxd-text-primary dx-accessibility-border-accented" aria-current="location"> <span data-bind="text: $data.displayText"></span> </div> <!-- /ko --> <!-- /ko --></div><!-- /ko -->',
-    'dxrd-preview-search': '<div role="search" aria-haspopup="listbox" class="dxrd-preview-search-wrapper" data-bind="visible: active && visible, dxMutationObserver: keyboardHelper"> <div id="dxrd-preview-search-live-region" class="dxrd-visually-hidden" aria-live="polite" aria-atomic="true"></div> <!-- ko with: model.getViewModel() --> <div class="dxrd-preview-search-tab-header"> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: headerText"></span> </div> <div class="dxrd-preview-search-tab-editor-button-container"> <div class="dxrd-preview-search-editor dx-searcheditor" data-bind="dxTextBox: searchEditor"></div> <div data-bind="dxButton: buttons.searchButton" class="dxrd-preview-search-button dx-accessibility-focus-border-accented"></div> </div> <div class="dxrd-preview-search-tab-header-text"> <div class="dxrd-preview-search-checkbox" data-bind="dxCheckBox: matchCaseEditor"></div> <div class="dxrd-preview-search-checkbox dxrd-preview-search-checkbox-second" data-bind="dxCheckBox: matchWholeWordEditor"></div> </div> </div> <!-- ko if: (searchResultCount > 0 || loading) --> <div class="dxrd-preview-search-result-wrapper"> <div  class="dxrd-preview-search-result-header dxd-border-primary dxd-text-primary"> <div class="dxrd-preview-search-tab-header dxrd-preview-search-indicator-group"> <div class = "dxrd-preview-search-results dxrd-preview-search-result-text" data-bind="attr: { id: searchResultHeaderId, \'aria-busy\': loading ? \'true\' : \'false\' }"> <span class="dxrd-preview-search-result-text-bold" data-bind="text: searchResultCount"></span>&nbsp <span data-bind="text: resultsInText"></span>&nbsp <span class="dxrd-preview-search-result-text-bold" data-bind="text: searchResultPageCount"></span>&nbsp <span data-bind="text: resultsPagesText"></span> </div> <div class="dxrd-preview-search-results-navigation"> <div class="dxrdp-search-loading" data-bind="dxLoadIndicator: { visible: loading }"></div> <div data-bind="dxButton: buttons.upButton " class="dxrd-preview-search-results-navigation-button dx-searcheditor-button dx-widget dx-dropdowneditor-button dxd-icon-highlighted dx-shape-standard dx-accessibility-focus-border-accented"></div> <div data-bind="dxButton: buttons.downButton " class="dxrd-preview-search-results-navigation-button dx-searcheditor-button dx-widget dx-dropdowneditor-button dxd-icon-highlighted dx-shape-standard dx-accessibility-focus-border-accented"></div> </div> </div> </div> <div class="dx-accessibility-container-background dxd-back-accented"></div> <div class="dxrd-preview-search-result dxd-border-accented" data-bind="dxList: { dataSource: searchResultDataSource, pageLoadMode: \'scrollBottom\', focusStateEnabled:false, hoverStateEnabled:false, onItemRendered: onItemRendered, noDataText: \'\', encodeNoDataText: true }, attr: { \'aria-labelledby\': searchResultHeaderId }"> <div class="dxrd-preview-search-result-item dxd-list-item-back-color dxd-back-highlighted dx-accessibility-list-item dx-accessibility-focus-border-accented" data-bind="dxAction: { model: data, action: itemClickAction }, attr: attr" data-options="dxTemplate : { name: \'item\' }" > <div class="dx-accessibility-field-background dxd-back-accented"></div> <div class="dxrd-preview-search-tab-item-text propertygrid-editor-displayName dxd-text-primary" data-bind="text: data.text"></div> <div class="dxrd-preview-search-tab-item-info dxd-text-primary" data-bind="text: info"></div> </div> </div> </div> <!-- /ko --> <!-- ko if: (searchCompleted && searchResultCount == 0) --> <div  class="dxrd-preview-search-result-header dxd-border-primary dxd-text-primary"> <div class="dxrd-preview-search-tab-header dxrd-preview-search-indicator-group"> <div data-bind="text: noResultText" class = "dxrd-preview-search-result-text"> </div> </div> </div> <!-- /ko --> <!-- /ko --> </div>',
-    'dxrd-preview-ai-panel': '<div id="dxrd-preview-ai-panel-id" class="dxrd-preview-ai-panel" data-bind="visible: active && visible"> <!-- ko with: model.getViewModel() --> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: aiPanelHeaderLabel"></span> </div> <div class="dxrd-preview-ai-panel-wrapper dx-editors"> <div class="dx-fieldset"> <div class="dx-field dxrd-preview-ai-select-box"> <label class="dxrd-preview-ai-form-label" for="dxrv-ai-target-select" data-bind="text: targetContentText"></label> <div class="dxrd-preview-ai-form-input" data-bind="dxSelectBox: getSelectBoxOptions(targetSelectBoxOptions, $element)"></div> </div> <!-- ko if: languageSelectBoxOptions.visible --> <div class="dx-field dxrd-preview-ai-select-box"> <label class="dxrd-preview-ai-form-label" for="dxrv-ai-language-select" data-bind="text: targetLanguageText"></label> <div class="dxrd-preview-ai-form-input" data-bind="dxSelectBox: getSelectBoxOptions(languageSelectBoxOptions, $element)"></div> </div> <!-- /ko --> <!-- ko if: pageSelectBoxVisible --> <div class="dx-field dxrd-preview-ai-select-box"> <label class="dxrd-preview-ai-form-label" for="dxrv-ai-page-select" data-bind="text: pageSelectText"></label> <div class="dxrd-preview-ai-form-input" data-bind="dxSelectBox: getSelectBoxOptions(pageSelectBoxOptions, $element)"> </div> </div> <!-- /ko --> <div class="dx-field"> <div class="dxrd-preview-ai-buttons-wrapper"> <div class="dxrd-preview-ai-buttons dx-accessibility-focus-border-accented" data-bind="dxButton: buttons.translateTextButton"> </div> <div class="dxrd-preview-ai-buttons dx-accessibility-focus-border-accented" data-bind="dxButton: buttons.summarizeTextButton"> </div> </div> </div> </div> <div class="dxrd-ai-panel-result-container"> <!-- ko if: resultVisible --> <div class="dxrd-right-panel-header dxd-text-primary dxd-border-primary dxrd-ai-result-text"> <span data-bind="text: textProcessingResultHeaderText" class="dxrd-right-panel-result-text"></span> <div role="button" class="dxrd-right-panel-copy-button dx-accessibility-focus-border-accented" tabindex="0" data-bind="event: { keydown: copyText }"> <div class="dxd-icon-highlighted" data-bind="template: { name: buttons.copyResultButton.template }, dxclick: buttons.copyResultButton.onClick"></div> </div> </div> <div id="dxrd-ai-panel-text-area-id" tabindex="0" role="presentation" class="dx-accessibility-focus-border-accented dxrd-preview-ai-panel-textarea dxd-back-primary2" data-bind="dxTextArea: { value: aiProcessingResultText, onInput: function(e) { e.event.preventDefault(); }, onPaste: function(e) { e.event.preventDefault(); }, onKeyDown: function(e) { if (e.event.key !== \'Tab\') e.event.preventDefault(); }, hoverStateEnabled: false, inputAttr: { spellcheck: \'false\' }, tabIndex: -1 }"> </div> <!-- /ko --> <!-- ko if: loading --> <div data-bind="dxAILoadingPanel: getLoadPanelOptions($element)"></div> <!-- /ko --> </div> </div> <div data-bind="dxPopup: { width: 350, height: 200, shading: false, focusStateEnabled: false, visible: warningTextLimitPopupVisible, container: \'.dxrd-preview-ai-panel\', target: \'.dxrd-preview-ai-panel\', position: { at: \'top\', my: \'top\', collision: \'fit\', of: \'.dxrd-preview-ai-panel\' }, showCloseButton: false, showTitle: false, wrapperAttr: { class: \'dxrd-preview-ai-panel-warning-popup\' }, }"> <span data-bind="text: limitExceededWarningMsg" class="dxrd-preview-ai-panel-warning-popup-text"></span> <div class="dxrd-preview-ai-panel-warning-popup-checkbox" data-bind="dxCheckBox: proceedForAllCheckBoxOptions"> </div> <div class="dxrd-preview-ai-panel-warning-popup-button-group"> <div class="dxrd-preview-ai-panel-warning-popup-button dx-button-default" data-bind="dxButton: { text: proceedNextChunkButtonText, onClick: proceedNextButtonClick }"> </div> <div class="dxrd-preview-ai-panel-warning-popup-button" data-bind="dxButton: { text: cancelChunkedOperationButtonText, onClick: cancelProcessButtonClick }"> </div> </div> </div> <!-- /ko --></div>',
+    'dxrd-preview-search': '<div role="search" aria-haspopup="listbox" class="dxrd-preview-search-wrapper" data-bind="visible: active && visible, dxMutationObserver: keyboardHelper"> <div id="dxrd-preview-search-live-region" class="dxrd-visually-hidden" aria-live="polite" aria-atomic="true"></div> <!-- ko with: model --> <div class="dxrd-preview-search-tab-header"> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: headerText"></span> </div> <div class="dxrd-preview-search-tab-editor-button-container"> <div class="dxrd-preview-search-editor dx-searcheditor" data-bind="dxTextBox: searchEditor"></div> <div data-bind="dxButton: buttons.searchButton" class="dxrd-preview-search-button dx-accessibility-focus-border-accented"></div> </div> <div class="dxrd-preview-search-tab-header-text"> <div class="dxrd-preview-search-checkbox" data-bind="dxCheckBox: matchCaseEditor"></div> <div class="dxrd-preview-search-checkbox dxrd-preview-search-checkbox-second" data-bind="dxCheckBox: matchWholeWordEditor"></div> </div> </div> <!-- ko if: (searchResultCount > 0 || loading) --> <div class="dxrd-preview-search-result-wrapper"> <div  class="dxrd-preview-search-result-header dxd-border-primary dxd-text-primary"> <div class="dxrd-preview-search-tab-header dxrd-preview-search-indicator-group"> <div class = "dxrd-preview-search-results dxrd-preview-search-result-text" data-bind="attr: { id: searchResultHeaderId, \'aria-busy\': loading ? \'true\' : \'false\' }"> <span class="dxrd-preview-search-result-text-bold" data-bind="text: searchResultCount"></span>&nbsp <span data-bind="text: resultsInText"></span>&nbsp <span class="dxrd-preview-search-result-text-bold" data-bind="text: searchResultPageCount"></span>&nbsp <span data-bind="text: resultsPagesText"></span> </div> <div class="dxrd-preview-search-results-navigation"> <div class="dxrdp-search-loading" data-bind="dxLoadIndicator: { visible: loading }"></div> <div data-bind="dxButton: buttons.upButton " class="dxrd-preview-search-results-navigation-button dx-searcheditor-button dx-widget dx-dropdowneditor-button dxd-icon-highlighted dx-shape-standard dx-accessibility-focus-border-accented"></div> <div data-bind="dxButton: buttons.downButton " class="dxrd-preview-search-results-navigation-button dx-searcheditor-button dx-widget dx-dropdowneditor-button dxd-icon-highlighted dx-shape-standard dx-accessibility-focus-border-accented"></div> </div> </div> </div> <div class="dx-accessibility-container-background dxd-back-accented"></div> <div class="dxrd-preview-search-result dxd-border-accented" data-bind="dxList: { dataSource: searchResultDataSource, pageLoadMode: \'scrollBottom\', focusStateEnabled:false, hoverStateEnabled:false, onItemRendered: onItemRendered, noDataText: \'\', encodeNoDataText: true }, attr: { \'aria-labelledby\': searchResultHeaderId }"> <div class="dxrd-preview-search-result-item dxd-list-item-back-color dxd-back-highlighted dx-accessibility-list-item dx-accessibility-focus-border-accented" data-bind="dxAction: { model: data, action: itemClickAction }, attr: attr" data-options="dxTemplate : { name: \'item\' }" > <div class="dx-accessibility-field-background dxd-back-accented"></div> <div class="dxrd-preview-search-tab-item-text propertygrid-editor-displayName dxd-text-primary" data-bind="text: data.text"></div> <div class="dxrd-preview-search-tab-item-info dxd-text-primary" data-bind="text: info"></div> </div> </div> </div> <!-- /ko --> <!-- ko if: (searchCompleted && searchResultCount == 0) --> <div  class="dxrd-preview-search-result-header dxd-border-primary dxd-text-primary"> <div class="dxrd-preview-search-tab-header dxrd-preview-search-indicator-group"> <div data-bind="text: noResultText" class = "dxrd-preview-search-result-text"> </div> </div> </div> <!-- /ko --> <!-- /ko --> </div>',
+    'dxrd-preview-ai-panel': '<div id="dxrd-preview-ai-panel-id" class="dxrd-preview-ai-panel" data-bind="visible: active && visible"> <!-- ko with: model --> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: aiPanelHeaderLabel"></span> </div> <div class="dxrd-preview-ai-panel-wrapper dx-editors"> <div class="dx-fieldset"> <div class="dx-field dxrd-preview-ai-select-box"> <label class="dxrd-preview-ai-form-label" for="dxrv-ai-target-select" data-bind="text: targetContentText"></label> <div class="dxrd-preview-ai-form-input" data-bind="dxSelectBox: getSelectBoxOptions(targetSelectBoxOptions, $element)"></div> </div> <!-- ko if: languageSelectBoxOptions.visible --> <div class="dx-field dxrd-preview-ai-select-box"> <label class="dxrd-preview-ai-form-label" for="dxrv-ai-language-select" data-bind="text: targetLanguageText"></label> <div class="dxrd-preview-ai-form-input" data-bind="dxSelectBox: getSelectBoxOptions(languageSelectBoxOptions, $element)"></div> </div> <!-- /ko --> <!-- ko if: pageSelectBoxVisible --> <div class="dx-field dxrd-preview-ai-select-box"> <label class="dxrd-preview-ai-form-label" for="dxrv-ai-page-select" data-bind="text: pageSelectText"></label> <div class="dxrd-preview-ai-form-input" data-bind="dxSelectBox: getSelectBoxOptions(pageSelectBoxOptions, $element)"> </div> </div> <!-- /ko --> <div class="dx-field"> <div class="dxrd-preview-ai-buttons-wrapper"> <div class="dxrd-preview-ai-buttons dx-accessibility-focus-border-accented" data-bind="dxButton: buttons.translateTextButton"> </div> <div class="dxrd-preview-ai-buttons dx-accessibility-focus-border-accented" data-bind="dxButton: buttons.summarizeTextButton"> </div> </div> </div> </div> <div class="dxrd-ai-panel-result-container"> <!-- ko if: resultVisible --> <div class="dxrd-right-panel-header dxd-text-primary dxd-border-primary dxrd-ai-result-text"> <span data-bind="text: textProcessingResultHeaderText" class="dxrd-right-panel-result-text"></span> <div role="button" class="dxrd-right-panel-copy-button dx-accessibility-focus-border-accented" tabindex="0" data-bind="event: { keydown: copyText }"> <div class="dxd-icon-highlighted" data-bind="template: { name: buttons.copyResultButton.template }, dxclick: buttons.copyResultButton.onClick"></div> </div> </div> <div id="dxrd-ai-panel-text-area-id" tabindex="0" role="presentation" class="dx-accessibility-focus-border-accented dxrd-preview-ai-panel-textarea dxd-back-primary2" data-bind="dxTextArea: { value: aiProcessingResultText, onInput: function(e) { e.event.preventDefault(); }, onPaste: function(e) { e.event.preventDefault(); }, onKeyDown: function(e) { if (e.event.key !== \'Tab\') e.event.preventDefault(); }, hoverStateEnabled: false, inputAttr: { spellcheck: \'false\' }, tabIndex: -1 }"> </div> <!-- /ko --> <!-- ko if: loading --> <div data-bind="dxAILoadingPanel: getLoadPanelOptions($element)"></div> <!-- /ko --> </div> </div> <div data-bind="dxPopup: { width: 350, height: 200, shading: false, focusStateEnabled: false, visible: warningTextLimitPopupVisible, container: \'.dxrd-preview-ai-panel\', target: \'.dxrd-preview-ai-panel\', position: { at: \'top\', my: \'top\', collision: \'fit\', of: \'.dxrd-preview-ai-panel\' }, showCloseButton: false, showTitle: false, wrapperAttr: { class: \'dxrd-preview-ai-panel-warning-popup\' }, }"> <span data-bind="text: limitExceededWarningMsg" class="dxrd-preview-ai-panel-warning-popup-text"></span> <div class="dxrd-preview-ai-panel-warning-popup-checkbox" data-bind="dxCheckBox: proceedForAllCheckBoxOptions"> </div> <div class="dxrd-preview-ai-panel-warning-popup-button-group"> <div class="dxrd-preview-ai-panel-warning-popup-button dx-button-default" data-bind="dxButton: { text: proceedNextChunkButtonText, onClick: proceedNextButtonClick }"> </div> <div class="dxrd-preview-ai-panel-warning-popup-button" data-bind="dxButton: { text: cancelChunkedOperationButtonText, onClick: cancelProcessButtonClick }"> </div> </div> </div> <!-- /ko --></div>',
     'dxrd-preview-progress-bar': '<div role="dialog" class="dxrd-preview-progress dxd-popup-back-color dxd-back-primary2 dxd-border-primary" data-bind="visible: visible, css: cssClasses, dxMutationObserver: progressBarAccessibilityKeyboardHelper"> <div class="dxrd-preview-progress-text dxd-text-primary" data-bind="text : text"></div> <div class="dxrd-preview-progress-bar dxd-back-primary"> <div class="dxrd-preview-progress-value dxd-preview-progress-bar-value-color dxd-back-accented" data-bind="style : { width: progress  + \'%\' }"></div> </div> <div role="button" class="dxrd-preview-progress-cancel dxd-hyperlink-color dxd-border-accented dxd-text-accented dx-accessibility-list-item dx-accessibility-border-accented" data-bind="text: cancelButton.text, visible: cancelButton.visible, click: function() { cancelButton.action && cancelButton.action(); }"></div> </div>',
     'dxrd-preview-parameters': '<div class="dxrd-preview-parameters-wrapper dxrd-preview-property-wrapper" data-bind="visible: active && visible"> <div class="dxrd-right-panel-header dxd-text-primary"> <span data-bind="text: model.headerText, visible: model.showHeader"></span> <!-- ko if: (model && !model.isEmpty) --> <!-- /ko --> </div> <!-- ko if: (!model || model.isEmpty) --> <div class="dxrd-group-header-parameters-empty dxd-text-primary" data-bind="text: model.emptyText"></div> <!-- /ko --> <!-- ko if: (model && !model.isEmpty) --> <div class="dxrd-right-panel-body" id="propertiesPanel" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); } }, dxValidationGroup: {}, dxMutationObserver: keyboardHelper"> <div role="tree" class="dx-fieldset dxrd-right-panel-content"> <!-- ko template: { name: \'dx-propertieseditor\', data: propertyGrid } --> <!-- /ko --> </div> <div class="dxrd-preview-parameter-actions-container" data-bind="visible: model.showButtons"> <div class="dxrd-preview-parameter-action dxrd-preview-loading" data-bind="dxLoadIndicator: { visible: model.parametersLoading }"></div> <!-- ko foreach: model.buttons --> <div class="dxrd-preview-parameter-action dx-accessibility-focus-border-accented" data-bind="dxButton: $data"></div> <!-- /ko --> </div> </div> <!-- /ko --> </div>',
     'dxrd-preview-pager': '<div class="dxrd-preview-pager dxrd-toolbar-item" data-bind="visible: visible"> <div class="dx-accessibility-toolbar-item dx-accessibility-focus-border-accented" data-bind="attr: { \'aria-label\': $data.displayText }"> <div class="dxrd-preview-pager-selectbox" data-bind="dxSelectBox: { dataSource: widget.dataSource, onValueChanged: widget.onValueChanged, value: widget.value, displayExpr: widget.displayExpr, useItemTextAsTitle: true, itemTemplate: widget.itemTemplate, searchMode: widget.searchMode, searchEnabled: widget.searchEnabled, searchTimeout: widget.searchTimeout, disabled: widget.disabled, dropDownOptions: { container: getPopupContainer($element), wrapperAttr: widget.wrapperAttr, }, tabIndex: \'-1\', inputAttr: widget.inputAttr }"> </div> </div> <div class="dxrd-toolbar-item-separator dxd-toolbar-separator-color dxd-border-secondary" data-bind="visible: $data.hasSeparator"></div> </div>',
-    'dxrd-preview-document-map': '<div class="dxrd-preview-document-map dxrd-height-100 dxrd-overflow-hidden" data-bind="visible: active && visible" > <div class="dxrd-right-panel-header dxd-text-primary"> <div class="dxrd-display-inline-block" data-bind="text: $root.getLocalization(\'Document Map\', \'ASPxReportsStringId.DocumentViewer_RibbonCommandText_DocumentMap\')"></div> </div> <!-- ko if: model --> <!-- ko with: model.getViewModel() --> <div class="dxrd-right-panel-body" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); } }, dxMutationObserver: keyboardHelper"> <div role="tree" id="documentMapTree" data-bind="treelist: treeListOptions" class="dxrd-width-100 dxrd-height-100"></div> </div> <!-- /ko --> <!-- /ko --></div>',
-    'dxrd-report-preview': '<div class="dxrd-preview dxrd-designer-wrapper dxd-scrollbar-color dxd-surface-back-color" data-bind="visible: reportPreview.previewVisible, cssArray: [ $data.rootStyle , { \'dx-rtl\' : $data.rtl, \'dx-ltr\': !$data.rtl } ]"> <!-- ko foreach: parts --> <!-- ko template: { name: templateName, data: viewModel || model }--> <!-- /ko --> <!-- /ko --> </div>',
-    'dxrdp-surface': '<div class="dxrd-preview-wrapper" data-bind="textCopier, css: { \'dx-rtl\': rtlReport, \'dxrp-editing-fields-hightlighted\': editingFieldsHighlighted } "> <!-- ko with: progressBar --> <!-- ko template: \'dxrd-preview-progress-bar\'--> <!-- /ko --> <!-- /ko --> <div class="dxrd-preview-surface" data-bind="dxMutationObserver: previewBrickKeyboardHelper"> <!-- ko if: !showMultipagePreview --> <div class="dxrd-report-preview-holder" role="tablist"> <!-- ko with: currentPage --> <!-- ko if: pageLoading || (!pageLoading && pageLoaded) --> <div role="tab" class="dxrd-report-preview dx-accessibility-page-item dx-accessibility-border-accented" data-bind="autoFit: autoFitOptions, styleunit: { width: width, height: height }"> <!-- ko template: { name: \'dxrd-preview-page\', afterRender: function() { delayedInit() } }--> <!-- /ko --> </div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> <!-- ko if: showMultipagePreview && !!currentPage --> <div class="dxrd-report-preview-holder" role="list" data-bind="lazyImages: lazyImagesOptions"> <!-- ko foreach: {data: pages, afterRender: function() { delayedInit() } }  --> <!-- ko lazy: { if: pageLoading || (!pageLoading && pageLoaded) } --> <div role="listitem" class="dxrd-report-preview dxrd-report-preview-multipage dx-accessibility-page-item dx-accessibility-border-accented" data-bind="styleunit: { \'width\': width, \'height\': height }, toView: { setPageActiveChangedEvent: setPageActiveChangedEvent }, css : { \'dxrd-report-preview-active\': active }"> <!-- ko template: \'dxrd-preview-page\'--> <!-- /ko --> </div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> <div data-bind="css: { \'dxrd-visually-hidden\': !!currentPage || _aiOperationInProgress }" class="dxrd-report-preview-placeholder"> <div aria-live="assertive" aria-atomic="true" class="dxd-empty-area-placeholder-text-color dxd-text-info" data-bind="text: emptyDocumentCaption"></div> </div> <!-- ko if: _aiOperationInProgress --> <div data-bind="dxAILoadingPanel: _getAILoadingPanelOptions($element)"></div> <!-- /ko --> </div> <div data-bind="dxPopup: { width: 450, height: 150, visible: _exportTranslatedDocPopupVisible, container: \'.dxrd-preview-surface\', target: \'.dxrd-preview-surface\', position: { at: \'center\', my: \'center\', collision: \'fit\', of: \'.dxrd-preview-surface\' }, dragEnabled: false, hideOnOutsideClick: true, showCloseButton: false, showTitle: false, onHiding: function(e) { onExportPopupHiding(); } }"> <span data-bind="text: _exportTranslatedDodumentWarningMsg" class="dxrd-preview-export-warning-popup-text"></span> <div class="dxrd-preview-export-warning-popup-button-group"> <div class="dxrd-preview-export-warning-popup-button dx-button-default" data-bind="dxButton: { text: _exportTranslatedDocumentButtonText, onClick: _exportTranslatedHandler }"> </div> <div class="dxrd-preview-export-warning-popup-button" data-bind="dxButton: { text: _exportOriginalDocumentButtonText, onClick: _exportTranslatedCancel }"> </div> </div> </div> </div> <div id="dxrd-preview-bricks-live-region" class="dxrd-visually-hidden" aria-live="polite" aria-atomic="true"></div>',
+    'dxrd-preview-document-map': '<div class="dxrd-preview-document-map dxrd-height-100 dxrd-overflow-hidden" data-bind="visible: active && visible" > <div class="dxrd-right-panel-header dxd-text-primary"> <div class="dxrd-display-inline-block" data-bind="text: $root.getLocalization(\'Document Map\', \'ASPxReportsStringId.DocumentViewer_RibbonCommandText_DocumentMap\')"></div> </div> <!-- ko if: model --> <!-- ko with: model --> <div class="dxrd-right-panel-body" data-bind="dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true, onInitialized: function(e) { e.component.option(\'useKeyboard\', false); } }, dxMutationObserver: keyboardHelper"> <div role="tree" id="documentMapTree" data-bind="treelist: treeListOptions" class="dxrd-width-100 dxrd-height-100"></div> </div> <!-- /ko --> <!-- /ko --></div>',
+    'dxrd-report-preview': '<div class="dxrd-preview dxrd-designer-wrapper dxd-scrollbar-color dxd-surface-back-color" data-bind="visible: reportPreview.previewVisible, cssArray: [ $data.rootStyle , { \'dx-rtl\' : $data.rtl, \'dx-ltr\': !$data.rtl } ]"> <!-- ko foreach: parts --> <!-- ko template: { name: templateName, data: $root.partData($data) }--> <!-- /ko --> <!-- /ko --> </div>',
+    'dxrdp-surface': '<div class="dxrd-preview-wrapper" data-bind="textCopier, css: { \'dx-rtl\': rtlReport, \'dxrp-editing-fields-hightlighted\': editingFieldsHighlighted } "> <!-- ko with: progressBar --> <!-- ko template: \'dxrd-preview-progress-bar\'--> <!-- /ko --> <!-- /ko --> <div class="dxrd-preview-surface" data-bind="dxMutationObserver: previewBrickKeyboardHelper"> <!-- ko if: !showMultipagePreview --> <div class="dxrd-report-preview-holder"> <!-- ko with: currentPage --> <!-- ko if: pageLoading || (!pageLoading && pageLoaded) --> <div role="application" class="dxrd-report-preview dx-accessibility-page-item dx-accessibility-border-accented" data-bind="attr: { \'aria-label\': currentPageAriaLabelImgAlt }, autoFit: autoFitOptions, styleunit: { width: width, height: height }"> <!-- ko template: { name: \'dxrd-preview-page\', afterRender: function() { delayedInit() } }--> <!-- /ko --> </div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> <!-- ko if: showMultipagePreview && !!currentPage --> <div class="dxrd-report-preview-holder" data-bind="lazyImages: lazyImagesOptions"> <!-- ko foreach: {data: pages, afterRender: function() { delayedInit() } }  --> <!-- ko lazy: { if: pageLoading || (!pageLoading && pageLoaded) } --> <div role="application" class="dxrd-report-preview dxrd-report-preview-multipage dx-accessibility-page-item dx-accessibility-border-accented" data-bind="attr: { \'aria-label\': currentPageAriaLabelImgAlt }, styleunit: { \'width\': width, \'height\': height }, toView: { setPageActiveChangedEvent: setPageActiveChangedEvent }, css : { \'dxrd-report-preview-active\': active }"> <!-- ko template: \'dxrd-preview-page\'--> <!-- /ko --> </div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> <div data-bind="css: { \'dxrd-visually-hidden\': !!currentPage || _aiOperationInProgress }" class="dxrd-report-preview-placeholder"> <div aria-live="assertive" aria-atomic="true" class="dxd-empty-area-placeholder-text-color dxd-text-info" data-bind="text: emptyDocumentCaption"></div> </div> <!-- ko if: _aiOperationInProgress --> <div data-bind="dxAILoadingPanel: _getAILoadingPanelOptions($element)"></div> <!-- /ko --> </div> <div data-bind="dxPopup: { width: 450, height: 150, visible: _exportTranslatedDocPopupVisible, container: \'.dxrd-preview-surface\', target: \'.dxrd-preview-surface\', position: { at: \'center\', my: \'center\', collision: \'fit\', of: \'.dxrd-preview-surface\' }, dragEnabled: false, hideOnOutsideClick: true, showCloseButton: false, showTitle: false, onHiding: function(e) { onExportPopupHiding(); } }"> <span data-bind="text: _exportTranslatedDodumentWarningMsg" class="dxrd-preview-export-warning-popup-text"></span> <div class="dxrd-preview-export-warning-popup-button-group"> <div class="dxrd-preview-export-warning-popup-button dx-button-default" data-bind="dxButton: { text: _exportTranslatedDocumentButtonText, onClick: _exportTranslatedHandler }"> </div> <div class="dxrd-preview-export-warning-popup-button" data-bind="dxButton: { text: _exportOriginalDocumentButtonText, onClick: _exportTranslatedCancel }"> </div> </div> </div> </div> <div id="dxrd-preview-bricks-live-region" class="dxrd-visually-hidden" aria-live="polite" aria-atomic="true"></div>',
     'dxrd-export-tool': '<div data-bind="dxViewerExport: $data"></div>',
     'dxrv-daterange-editor': '<div class="dxrv-daterange-editor"> <div data-bind="cacheElement: { action: cacheElement }, dxEllipsisEditor: { value: displayValue, disabled: disabled, visible: visible, readOnly: true, inputAttr: { \'aria-label\': _displayName, id: _editorInputId }, openOnFieldClick: true, buttonAction: function() { showPopup(); } }"></div> <!-- ko template: { name: popupTemplate, data: popupModel } --> <!-- /ko -->  </div>',
     'dxrv-daterange-editor-popup': '<div role="dialog" aria-modal="true" data-bind="dxPopup: getPopupSettings()"> <div data-bind="dxScrollView: scrollViewOptions"> <div class="dxrv-daterange-editor-popup-container" data-bind="dxMutationObserver: dialogKeyboardHelper" > <div role="listbox" class="dxrv-daterange-editor-list dxrv-daterange-editor-item dxd-border-primary dx-accessibility-daterange-item" data-bind="attr: predefinedDateRanges.attr, dxScrollView: predefinedDateRanges.scrollViewOptions, dxMutationObserver: predefinedDateRanges.accessibilityKeyboardHelper"> <div class="dx-accessibility-container-background dxd-back-accented"></div> <!-- ko foreach: predefinedDateRanges.items --> <div role="option" class="dxrv-daterange-editor-list-item dxd-state-normal dxd-back-highlighted dx-accessibility-list-item dx-accessibility-focus-border-accented" data-bind="attr: { \'aria-selected\': selected }, css: { \'dxd-state-selected\': selected }, dxAction: { action: click }"> <div class="dx-accessibility-field-background dxd-back-accented"></div> <!-- ko text: displayName --> <!-- /ko --> </div> <!-- /ko --> </div> <div class="dxrv-daterange-editor-item"> <div class="dx-accessibility-container-background dxd-back-accented"></div> <!-- ko template: { name: \'dxrv-daterange-calendar\', data: startRange } --> <!-- /ko --> </div> <div class="dxrv-daterange-editor-item"> <div class="dx-accessibility-container-background dxd-back-accented"></div> <!-- ko template: { name: \'dxrv-daterange-calendar\', data: endRange } --> <!-- /ko --> </div> </div> </div>  </div>',
@@ -16026,12 +16584,12 @@ external_DevExpress_Analytics_Widgets_Internal_namespaceObject.SvgTemplatesEngin
     'dxrd-parameters-separator': '<div class="dxrd-parameters-item-separator"> <div class="dxrd-item-separator dxd-border-secondary"></div> </div>',
     'dxrd-multivalue': '<!-- ko with: value --> <div data-bind="dxTagBox: getOptions({ dataSource: dataSource, searchEnabled: true, useItemTextAsTitle: true, searchExpr: searchExpr || [\'displayValue\'], value: value, displayExpr: displayExpr || \'displayValue\', valueExpr: valueExpr || \'value\', multiline: false, showSelectionControls: true, showDropDownButton: !!showDropDownButton, selectAllMode: \'allPages\', selectedItems: selectedItems, inputAttr: { \'aria-label\': displayName, id: editorInputId }, disabled: disabled, selectAllText: selectAllText, placeholder: placeholder, maxDisplayedTags: maxDisplayedTags, showMultiTagOnly: true, dropDownOptions: { container: getPopupContainer($element), position: { boundary: getPopupContainer($element), collision: \'flipfit flipfit\', of: $element, at: \'bottom\', my: \'top\' } } }), dxValidator: getValidatorOptions ? getValidatorOptions(validatorOptions || { validationRules: validationRules || [] }) : (validatorOptions || { validationRules: validationRules || [] })"> </div> <!-- /ko -->',
     'dxrd-multivalue-editable': '<!-- ko if: value --> <div class="dxrd-editor" data-bind="visible: visible"> <div data-bind="dxCollectionEditor: { values: value, info: info, level: level, displayName: $root.getLocalization(displayName) }"> <div data-bind="template: { name: \'dx-propertieseditor\', data: getProperties() }"></div> </div> </div> <!-- /ko -->',
-    'dxrd-parameters-property-editor': '<div class="dx-editor" data-bind="visible: visible"> <div class="dx-group" data-bind="dxdAccordion: { collapsed: collapsed, alwaysShow: alwaysShow, setCollapsed: setCollapsed, getCollapsed: getCollapsed, setCollapsedChangedEvent: setCollapsedChangedEvent }"> <div class="dx-editor-header" data-bind="css: { \'dxrd-empty-header\': hideEditorHeader }"> <!-- ko ifnot: $data.hideEditorHeader --> <div class="dx-field" data-bind="attr: { role: \'treeitem\', \'id\': isComplexEditor && headerId, \'aria-owns\': isComplexEditor && contentId, \'aria-expanded\': isComplexEditor && (alwaysShow || !collapsed ? \'true\' : \'false\') }, css: { \'dxrd-complex-editor dxrd-accessibility-accordion-trigger dx-accessibility-focus-border-accented\': isComplexEditor, \'dxrd-vertical-label\': editorOptions && editorOptions.hasVerticalLabel }"> <div class="dx-field-label dxrd-group-label dxd-back-secondary dx-accordion-header dxd-text-primary" data-bind="styleunit: padding, css: { \'dx-accordion-empty\': templateName === \'dx-emptyHeader\', \'dxd-back-secondary\': isGroupLabel, \'dx-accordion-hide-collapsing-image\': alwaysShow }"> <!-- ko if: isComplexEditor --> <div data-bind="enable: templateName === \'dx-emptyHeader\'"> <!-- ko ifnot: $data.alwaysShow --> <div class="dx-collapsing-image dxrd-display-inline-block" data-bind="template: \'dxrd-svg-collapsed\', css: { \'dx-image-expanded\': !collapsed }"></div> <!-- /ko --> <!-- ko if: !!$data.textToSearch --> <div class="dx-group-header-font" data-bind="searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: { \'title\': displayName }"></div> <!-- /ko --> <!-- ko ifnot: !!$data.textToSearch --> <div class="dx-group-header-font" data-bind="text: displayName, attr: { \'title\': displayName }"></div> <!-- /ko --> </div> <!-- /ko --> <!-- ko if: !isComplexEditor --> <!-- ko if: !!$data.textToSearch --> <label class="propertygrid-editor-displayName" data-bind="searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: labelAttributes, css: { \'dx-field-label-required\': isRequired }, style: { fontWeight: ko.unwrap(isPropertyModified) ? \'Bold\' : \'\'}"></label> <!-- /ko --> <!-- ko ifnot: !!$data.textToSearch --> <label class="propertygrid-editor-displayName" data-bind="text: displayName, attr: labelAttributes, css: { \'dx-property-required\': isRequired }, style: { fontWeight: ko.unwrap(isPropertyModified) ? \'Bold\' : \'\'}"></label> <!-- /ko --> <!-- /ko --> </div> <div class="dx-field-value" data-bind="css: { \'dxd-border-accented\': $data.isPropertyHighlighted }"> <div data-bind="service: { name: \'createEditorAddOn\' }"></div> <!-- ko if: templateName !== \'dx-emptyHeader\' --> <!-- ko lazy: { innerBindings: { template: templateName }, isResolved: function(val) { $data.setIsRendered(val) } } --> <!-- /ko --> <!-- /ko --> </div> </div> <!-- /ko --> </div> <!-- ko if: isComplexEditor --> <div class="dx-editor-content dx-accordion-content" role="group" data-bind="attr: { \'aria-labelledby\': headerId, \'id\': contentId, \'aria-hidden\': !alwaysShow && collapsed ? \'true\' : \'false\' }"> <!-- ko if: editorCreated --> <!-- ko template: contentTemplateName --> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> </div> </div>',
-    'dx-picture-editing': '<div class="dx-picture-editing"> <canvas data-bind="zoom: painter.scale"></canvas> <div class="dx-picture-editing-active" data-bind="dxPopup: { width: 48, height: \'auto\', wrapperAttr: { class: \'dx-picture-editing-active\' }, position:{ my: \'left top\', at: \'right top\', boundary: getPopupContainer($element), of: element, collision: \'fit fit\', offset: \'1 -1\' }, container: shadingEnabled ? \'.dx-overlay-wrapper.dx-picture-edit-popup-content-fullscreen\' : getPopupContainer($element), target: getPopupContainer($element), showTitle: false, onContentReady: onContentReady, showCloseButton: false, animation: {}, shading: false, visible: true }"> <div data-options="dxTemplate: { name: \'content\' }"> <div class="dx-picture-editing-toolbar" data-bind="foreach: actions"> <div class="dx-picture-editing-toolbar-item" data-bind="dxclick: action, attr: { title: title }"> <div class="dx-picture-editing-toolbar-item-icon" data-bind="template: { name: icon }"> </div> </div> <!-- ko template: { if: $data.template, name: $data.template, data: $data.templateOptions }--> <!-- /ko --> </div> </div> </div> </div>',
-    'dx-painter': '<div class="dx-painter"> <canvas data-bind="zoom: scale"></canvas> </div>',
+    'dxrd-parameters-property-editor': '<div class="dx-editor" data-bind="visible: visible"> <div class="dx-group" data-bind="dxdAccordion: { collapsed: collapsedAccessor, alwaysShow: alwaysShow }"> <div class="dx-editor-header" data-bind="css: { \'dxrd-empty-header\': hideEditorHeader }"> <!-- ko ifnot: $data.hideEditorHeader --> <div class="dx-field" data-bind="attr: { role: \'treeitem\', \'id\': isComplexEditor && headerId, \'aria-owns\': isComplexEditor && contentId, \'aria-expanded\': isComplexEditor && (alwaysShow || !collapsed ? \'true\' : \'false\') }, css: { \'dxrd-complex-editor dxrd-accessibility-accordion-trigger dx-accessibility-focus-border-accented\': isComplexEditor, \'dxrd-vertical-label\': editorOptions && editorOptions.hasVerticalLabel }"> <div class="dx-field-label dxrd-group-label dxd-back-secondary dx-accordion-header dxd-text-primary" data-bind="styleunit: padding, css: { \'dx-accordion-empty\': templateName === \'dx-emptyHeader\', \'dxd-back-secondary\': isGroupLabel, \'dx-accordion-hide-collapsing-image\': alwaysShow }"> <!-- ko if: isComplexEditor --> <div data-bind="enable: templateName === \'dx-emptyHeader\'"> <!-- ko ifnot: $data.alwaysShow --> <div class="dx-collapsing-image dxrd-display-inline-block" data-bind="template: \'dxrd-svg-collapsed\', css: { \'dx-image-expanded\': !collapsed }"></div> <!-- /ko --> <!-- ko if: !!$data.textToSearch --> <div class="dx-group-header-font" data-bind="searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: { \'title\': displayName }"></div> <!-- /ko --> <!-- ko ifnot: !!$data.textToSearch --> <div class="dx-group-header-font" data-bind="text: displayName, attr: { \'title\': displayName }"></div> <!-- /ko --> </div> <!-- /ko --> <!-- ko if: !isComplexEditor --> <!-- ko if: !!$data.textToSearch --> <label class="propertygrid-editor-displayName" data-bind="searchHighlighting: { text: displayName, textToSearch: textToSearch }, attr: labelAttributes, css: { \'dx-field-label-required\': isRequired }, style: { fontWeight: isPropertyModified ? \'Bold\' : \'\'}"></label> <!-- /ko --> <!-- ko ifnot: !!$data.textToSearch --> <label class="propertygrid-editor-displayName" data-bind="text: displayName, attr: labelAttributes, css: { \'dx-property-required\': isRequired }, style: { fontWeight: isPropertyModified ? \'Bold\' : \'\'}"></label> <!-- /ko --> <!-- /ko --> </div> <div class="dx-field-value" data-bind="css: { \'dxd-border-accented\': $data.isPropertyHighlighted }"> <div data-bind="service: { name: \'createEditorAddOn\' }"></div> <!-- ko if: templateName !== \'dx-emptyHeader\' --> <!-- ko lazy: { innerBindings: { template: templateName }, isResolved: function(val) { $data.setIsRendered(val) } } --> <!-- /ko --> <!-- /ko --> </div> </div> <!-- /ko --> </div> <!-- ko if: isComplexEditor --> <div class="dx-editor-content dx-accordion-content" role="group" data-bind="attr: { \'aria-labelledby\': headerId, \'id\': contentId, \'aria-hidden\': !alwaysShow && collapsed ? \'true\' : \'false\' }"> <!-- ko if: editorCreated --> <!-- ko template: contentTemplateName --> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> </div> </div>',
+    'dx-picture-editing': '<div class="dx-picture-editing"> <canvas aria-hidden="true" data-bind="zoom: painter.scale"></canvas> <div class="dx-picture-editing-active" data-bind="dxPopup: { width: 48, height: \'auto\', wrapperAttr: { class: \'dx-picture-editing-active\' }, position:{ my: \'left top\', at: \'right top\', boundary: getPopupContainer($element), of: element, collision: \'fit fit\', offset: \'1 -1\' }, container: shadingEnabled ? \'.dx-overlay-wrapper.dx-picture-edit-popup-content-fullscreen\' : getPopupContainer($element), target: getPopupContainer($element), showTitle: false, onContentReady: onContentReady, showCloseButton: false, animation: {}, shading: false, visible: true }"> <div data-options="dxTemplate: { name: \'content\' }"> <div class="dx-picture-editing-toolbar" data-bind="foreach: actions"> <div class="dx-picture-editing-toolbar-item" data-bind="dxclick: action, attr: { title: title, \'aria-label\': title, \'aria-haspopup\': $data.template ? \'dialog\' : null, \'aria-expanded\': $data.template ? (templateOptions.visible ? \'true\' : \'false\') : null }"> <div class="dx-picture-editing-toolbar-item-icon" aria-hidden="true" data-bind="template: { name: icon }"> </div> </div> <!-- ko template: { if: $data.template, name: $data.template, data: $data.templateOptions }--> <!-- /ko --> </div> </div> </div> </div>',
+    'dx-painter': '<div class="dx-painter"> <canvas aria-hidden="true" data-bind="zoom: scale"></canvas> </div>',
     'dx-picture-editing-toolbar-popup': '<div class="dx-picture-edit-popup-content" data-bind="dxPopover: { width: width, height: height, wrapperAttr: { class: \'dx-picture-edit-popup-content\' }, hideOnOutsideClick: hideOnOutsideClick, onShown: onShown, onHidden: onHidden, onContentReady: onContentReady, position: { my: \'left top\', at: \'right top\', boundary: $root.getPopupContainer($element), of: getPositionTarget($element), collision: \'flipfit fit\', offset: \'-10 0\' }, container: getPositionTarget($element), showTitle: false, target: getPositionTarget($element), showCloseButton: false, shading: false, animation: {}, visible: visible }"> <!-- ko template: { name: contentTemplate, data: contentData } --> <!--/ko--> </div>',
-    'dx-picture-editing-brush-options': '<div class="dx-picture-editing-brush-options"> <div class="dx-picture-editing-line-width"> <div class="dx-picture-editing-text" data-bind="text: brushWidthText"></div> <div class="dx-picture-editing-line-width-slider" data-bind="dxSlider: { min: 1, max: 9, value: lineWidth, onValueChanged: onLineWidthChanged, label: { visible: true }, tooltip: { enabled: true, showMode: \'always\', position: \'bottom\' } }"></div> </div> <div class="dx-picture-editing-line-color"> <div class="dx-picture-editing-text" data-bind="text: brushColorText"></div> <div class="dx-picture-editing-brush-options-colors" data-bind="foreach: colors"> <div class="dx-picture-editing-brush-options-color" data-bind="css: { selected: isSelected }"> <div class="dx-picture-editing-brush-options-color-cell" data-bind="style: { background: value }, dxclick: action"></div> </div> </div> </div> </div>',
-    'dx-picture-editing-sizemode-alignment': '<div class="dx-picture-editing-sizemode-alignment"> <div class="dx-picture-editing-sizemode"> <div class="dx-picture-editing-text" data-bind="text: sizeModeText"></div> <div class="dx-picture-editing-sizemode-values" data-bind="foreach: { data: sizeModeValues }"> <div class="dx-picture-editing-sizemode-alignment-value" data-bind="css: { selected: isSelected }, template: iconTemplate, dxclick: action, attr: { title: attrTitle }"> </div> </div> </div> <div class="dx-picture-editing-alignment"> <div class="dx-picture-editing-text" data-bind="text: alignmentText"></div> <div class="dx-picture-editing-alignment-values" data-bind="foreach: { data: alignmentValues }"> <div class="dx-picture-editing-sizemode-alignment-value" data-bind="css: { selected: isSelected }, template: iconTemplate, dxclick: action, , attr: { title: attrTitle }"> </div> </div> </div> </div>',
+    'dx-picture-editing-brush-options': '<div class="dx-picture-editing-brush-options"> <div class="dx-picture-editing-line-width"> <div class="dx-picture-editing-text" data-bind="text: brushWidthText"></div> <div class="dx-picture-editing-line-width-slider" data-bind="dxSlider: { min: 1, max: 9, value: lineWidth, onValueChanged: onLineWidthChanged, onContentReady: onSliderContentReady, label: { visible: true }, tooltip: { enabled: true, showMode: \'always\', position: \'bottom\' } }"></div> </div> <div class="dx-picture-editing-line-color"> <div class="dx-picture-editing-text" data-bind="text: brushColorText"></div> <div class="dx-picture-editing-brush-options-colors" role="group" data-bind="foreach: colors, attr: { \'aria-label\': brushColorText }"> <div class="dx-picture-editing-brush-options-color" data-bind="css: { selected: isSelected }"> <div class="dx-picture-editing-brush-options-color-cell" role="button" data-bind="style: { background: value }, dxclick: action, attr: { \'aria-label\': $parent.brushColorText + \', \' + value, \'aria-pressed\': isSelected ? \'true\' : \'false\' }"></div> </div> </div> </div> </div>',
+    'dx-picture-editing-sizemode-alignment': '<div class="dx-picture-editing-sizemode-alignment"> <div class="dx-picture-editing-sizemode"> <div class="dx-picture-editing-text" data-bind="text: sizeModeText"></div> <div class="dx-picture-editing-sizemode-values" role="group" data-bind="foreach: { data: sizeModeValues }, attr: { \'aria-label\': sizeModeText }"> <div class="dx-picture-editing-sizemode-alignment-value" role="button" data-bind="css: { selected: isSelected }, template: iconTemplate, dxclick: action, attr: { title: attrTitle, \'aria-label\': attrTitle, \'aria-pressed\': isSelected ? \'true\' : \'false\' }"> </div> </div> </div> <div class="dx-picture-editing-alignment"> <div class="dx-picture-editing-text" data-bind="text: alignmentText"></div> <div class="dx-picture-editing-alignment-values" role="group" data-bind="foreach: { data: alignmentValues }, attr: { \'aria-label\': alignmentText }"> <div class="dx-picture-editing-sizemode-alignment-value" role="button" data-bind="css: { selected: isSelected }, template: iconTemplate, dxclick: action, attr: { title: attrTitle, \'aria-label\': attrTitle, \'aria-pressed\': isSelected ? \'true\' : \'false\' }"> </div> </div> </div> </div>',
     'dx-picture-editing-imagepickerwithfilter': '<div class="dx-picture-editing-filtercontent" data-bind="styleunit: { width: contentWidth }"> <div class="dx-picture-editing-filtercontent-editor" data-bind="dxTextBox: { value: filter, valueChangeEvent: \'keyup\', onValueChanged: onFilterChanged, placeholder: searchPlaceholder, showClearButton: true  }"></div> <div class="dx-picture-editing-filtercontent-images"> <!-- ko template: \'dx-picture-editing-imagespicker\' --> <!-- /ko --> </div> </div>',
     'dx-picture-editing-imagespicker': '<div class="dx-picture-editing-imagescontainer dxd-text-primary" data-bind="styleunit: { width: contentWidth }, dxScrollView: { showScrollbar: \'onHover\', useNative: false, scrollByThumb: true }"> <!-- ko foreach: images --> <div class="dx-picture-editing-block dxd-state-normal dxd-back-highlighted" data-bind="styleunit: { width: width + 10 }, visible: visible, click: action"> <div class="dx-picture-editing-block-image" data-bind="styleunit: { width: width, height: height }, style: { backgroundImage: \'url(\' + (url || data) + \')\' }"></div> <!-- ko if: $data.text--> <!-- ko if: $parent.filterEnabled --> <div class="dx-picture-editing-block-text" data-bind="searchHighlighting: { text: text, textToSearch: filter }, attr: { title: text }"></div> <!-- /ko --> <!-- ko ifnot: $parent.filterEnabled --> <div class="dx-picture-editing-block-text" data-bind="text: text, attr: { title: text }"></div> <!-- /ko --> <!-- /ko --> </div> <!-- /ko --> </div>',
     'dx-selectbox': '<div data-bind="dxSelectBox: getOptions({ dataSource: values, value: value, valueExpr: \'value\', displayExpr: \'displayValue\', displayCustomValue: true, disabled: disabled, useItemTextAsTitle: true, noDataText: $root.dx._static.noDataText(), encodeNoDataText: true, dropDownOptions: { container: $root.getPopupContainer($element) }, popupPosition: { boundary: $root.getPopupContainer($element) }, inputAttr: { \'aria-label\': displayName, id: editorInputId } }), dxValidator: getValidatorOptions ? getValidatorOptions(validatorOptions || { validationRules: validationRules || [] }) : (validatorOptions || { validationRules: validationRules || [] })"></div>',
@@ -16259,38 +16817,40 @@ function updatePreviewPageRendererBinding(element, imageData) {
 function wrapWithDisposeCallback(element, disposeFunc) {
     (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, disposeFunc);
 }
-external_ko_namespaceObject.bindingHandlers['toView'] = {
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('toView', {
     init: (element, valueAccessor) => wrapWithDisposeCallback(element, initializeToViewBinding(element, valueAccessor()))
-};
-external_ko_namespaceObject.bindingHandlers['lazyImages'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('lazyImages', {
     init: (element, valueAccessor) => wrapWithDisposeCallback(element, initializeLazyImagesBinding(element, valueAccessor()))
-};
-external_ko_namespaceObject.bindingHandlers['textCopier'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('textCopier', {
     init: (element, valueAccessor, allBindings, viewModel, bindingContext) => wrapWithDisposeCallback(element, initializeTextCopierBinding(element, { viewModel }))
-};
-external_ko_namespaceObject.bindingHandlers['autoFit'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('autoFit', {
     init: (element, valueAccessor) => wrapWithDisposeCallback(element, initializeAutoFitBinding(element, valueAccessor()))
-};
-external_ko_namespaceObject.bindingHandlers['childStyle'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('childStyle', {
     init: (element, valueAccessor) => initializeChildStyleBinding(element, valueAccessor())
-};
-external_ko_namespaceObject.bindingHandlers['brick-selection-prog'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('brick-selection-prog', {
     init: function (element, valueAccessor) {
         (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, initializeBrickSelectionProg(element, valueAccessor()));
     }
-};
-external_ko_namespaceObject.bindingHandlers['dxViewerExport'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxViewerExport', {
     init: function (element, valueAccessor) {
         const templateHtml = (0,external_DevExpress_Analytics_Utils_namespaceObject.getTemplate)('dxrd-export-tool-content');
         (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(element).append(templateHtml);
         initializeViewerExportBinding(element, valueAccessor());
     }
-};
-external_ko_namespaceObject.bindingHandlers['dxPreviewPageRenderer'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxPreviewPageRenderer', {
     update: (element, valueAccessor) => updatePreviewPageRendererBinding(element, valueAccessor())
-};
+});
 
 ;// ./dist/scopes/reporting-viewer-internal.js
+
+
 
 
 
@@ -16688,12 +17248,12 @@ class EventProcessor extends external_DevExpress_Analytics_Utils_namespaceObject
             if (!direction.vertical && !direction.horizontal)
                 return;
             if (direction.vertical && direction.scrollDown || this.slideOptions.searchPanel.height !== 0) {
-                if (this.slideOptions.getReachedTop() && (MobileSearchViewModel.maxHeight + this.$element.offset().top) > this.$window.scrollY) {
+                if (this.slideOptions.getReachedTop() && (MobileSearchModel.maxHeight + this.$element.offset().top) > this.$window.scrollY) {
                     this.slideOptions.setBrickEventsDisabled(true);
                     e.stopPropagation();
                     const currentHeight = this.slideOptions.searchPanel.height;
                     const difference = currentHeight + (e.clientY - this.latestY) / slowdownDisctanceFactor;
-                    const distance = difference > 0 ? Math.min(difference, MobileSearchViewModel.maxHeight) : 0;
+                    const distance = difference > 0 ? Math.min(difference, MobileSearchModel.maxHeight) : 0;
                     this.slideOptions.searchPanel.height = distance;
                 }
             }
@@ -16738,13 +17298,13 @@ class EventProcessor extends external_DevExpress_Analytics_Utils_namespaceObject
             }
         }
         if (SearchAvailable() && !this.slideOptions.searchPanel.editorVisible) {
-            if (this.slideOptions.searchPanel.height >= MobileSearchViewModel.maxHeight / 2) {
-                this.slideOptions.searchPanel.height = MobileSearchViewModel.maxHeight;
+            if (this.slideOptions.searchPanel.height >= MobileSearchModel.maxHeight / 2) {
+                this.slideOptions.searchPanel.height = MobileSearchModel.maxHeight;
             }
             else {
                 this.slideOptions.searchPanel.height = 0;
             }
-            if (this.slideOptions.searchPanel.height == MobileSearchViewModel.maxHeight) {
+            if (this.slideOptions.searchPanel.height == MobileSearchModel.maxHeight) {
                 this.slideOptions.setAutoFitBy(ZoomAutoBy.PageWidth);
             }
         }
@@ -16778,18 +17338,18 @@ class EventProcessor extends external_DevExpress_Analytics_Utils_namespaceObject
                 this.slideOptions.setTopOffset(newVal);
             }
             else {
-                this.slideOptions.setTopOffset(Math.min(newVal, Math.max(0, MobileSearchViewModel.maxHeight - this.firstMobilePageOffset.top)));
+                this.slideOptions.setTopOffset(Math.min(newVal, Math.max(0, MobileSearchModel.maxHeight - this.firstMobilePageOffset.top)));
             }
             if (!newVal) {
                 this.applySearchAnimation(newVal);
             }
-            else if (newVal === MobileSearchViewModel.maxHeight) {
+            else if (newVal === MobileSearchModel.maxHeight) {
                 this.slideOptions.searchPanel.searchPanelVisible = true;
                 this.applySearchAnimation(newVal);
             }
             else {
                 const dif = 1 - minScale;
-                const perc = newVal / MobileSearchViewModel.maxHeight;
+                const perc = newVal / MobileSearchModel.maxHeight;
                 const scale = 1 - dif * perc;
                 setTransform(this.$galleryblocks, 'scale(' + Math.max(minScale, scale) + ')');
             }
@@ -16928,18 +17488,18 @@ function initializeMobilePaginatorBinding(element, viewModel) {
 
 
 
-external_ko_namespaceObject.bindingHandlers['mobileZoom'] = {
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('mobileZoom', {
     init: (element, valueAccessor) => (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, initializeMobileZoomBinding(element, valueAccessor()))
-};
-external_ko_namespaceObject.bindingHandlers['slide'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('slide', {
     init: (element, valueAccessor) => (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, initializeSlideBinding(element, valueAccessor()))
-};
-external_ko_namespaceObject.bindingHandlers['dxrdMobilePaginator'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxrdMobilePaginator', {
     init: (element, valueAccessor) => initializeMobilePaginatorBinding(element, valueAccessor())
-};
-external_ko_namespaceObject.bindingHandlers['dxrdSearchBar'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxrdSearchBar', {
     init: (element, valueAccessor) => (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, initializeMobileSearchBinding(element, valueAccessor()))
-};
+});
 
 ;// ./dist/scopes/reporting-viewer-mobile-internal.js
 
@@ -17098,9 +17658,10 @@ const defaultDateRanges = [
     ]),
     createRangeItem('Current Week', 'PreviewStringId.DateRangeParameterEditor_CurrentWeek', () => {
         const firstDayOfWeek = (0,external_DevExpress_Analytics_Internal_namespaceObject.getWeekFirstDay)() % 7;
+        const daysFromWeekStart = (CSDateTime.today.day - firstDayOfWeek + 7) % 7;
         return [
-            CSDateTime.today.addDays(-CSDateTime.today.day + firstDayOfWeek).date,
-            CSDateTime.today.addDays(-CSDateTime.today.day + firstDayOfWeek).addDays(6).date
+            CSDateTime.today.addDays(-daysFromWeekStart).date,
+            CSDateTime.today.addDays(-daysFromWeekStart).addDays(6).date
         ];
     }),
     createRangeItem('Last Week', 'PreviewStringId.DateRangeParameterEditor_LastWeek', () => [
@@ -17109,9 +17670,10 @@ const defaultDateRanges = [
     ]),
     createRangeItem('Previous Week', 'PreviewStringId.DateRangeParameterEditor_PreviousWeek', () => {
         const firstDayOfWeek = (0,external_DevExpress_Analytics_Internal_namespaceObject.getWeekFirstDay)() % 7;
+        const daysFromWeekStart = (CSDateTime.today.day - firstDayOfWeek + 7) % 7;
         return [
-            CSDateTime.today.addDays(-CSDateTime.today.day + firstDayOfWeek - 7).date,
-            CSDateTime.today.addDays(-CSDateTime.today.day + firstDayOfWeek - 1).date
+            CSDateTime.today.addDays(-daysFromWeekStart - 7).date,
+            CSDateTime.today.addDays(-daysFromWeekStart - 1).date
         ];
     }),
     createRangeItem('Current Month', 'PreviewStringId.DateRangeParameterEditor_CurrentMonth', () => [
@@ -17214,6 +17776,7 @@ const predefinedTimeRanges = predefinedDateRangesModel.timeRanges;
 const external_DevExpress_ui_dxButton_namespaceObject = DevExpress.ui.dxButton;
 var external_DevExpress_ui_dxButton_default = /*#__PURE__*/__webpack_require__.n(external_DevExpress_ui_dxButton_namespaceObject);
 ;// ./dist/viewer/widgets/dateRange/dateRangeEditor.viewmodel.js
+
 
 
 
@@ -17373,13 +17936,19 @@ function createDateRangeEditorViewModel(baseViewModel) {
         .generateProperty('displayValue', this._displayText)
         .generateProperty('type', this.type)
         .getViewModel();
-    this.addDisposable(predefinedDateRangesModel.events.on('dateRangesChanged', (e) => {
+    this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(predefinedDateRangesModel, 'dateRanges', () => {
         viewModel.predefinedDateRanges.items = createPredefinedItemsViewModel();
     }));
-    this.addDisposable(predefinedDateRangesModel.events.on('timeRangesChanged', (e) => {
+    this.addDisposable((0,external_DevExpress_Analytics_Internal_namespaceObject.subscribeProperty)(predefinedDateRangesModel, 'timeRanges', () => {
         viewModel.predefinedDateRanges.groupedItems = createPredefinedGroupedItemsViewModel(this);
     }));
-    viewModel.popupModel = this['_options'].isMobile ? this.popupModel.getViewModel() : viewModel;
+    if (this['_options'].isMobile) {
+        const popupModel = this.popupModel.getViewModel();
+        popupModel.model = viewModel;
+        viewModel.popupModel = popupModel;
+    }
+    else
+        viewModel.popupModel = viewModel;
     return viewModel;
 }
 
@@ -17402,22 +17971,17 @@ function createDateRangeEditor(_options, element, model) {
     const editor = model instanceof external_DevExpress_Analytics_Widgets_namespaceObject.Editor ? model : model?.getModel();
     const rangeEditorOptions = {
         ..._options,
-        visible: external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(model?.visible),
-        disabled: external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(model?.disabled),
-        displayName: external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(model?.displayName),
-        value: external_DevExpress_Analytics_Internal_namespaceObject.koUtils.unwrap(_options.value),
+        visible: model?.visible,
+        disabled: model?.disabled,
+        displayName: model?.displayName,
+        value: _options.value,
         onValueChanged: (e) => {
-            if (external_DevExpress_Analytics_Internal_namespaceObject.koUtils.isSubscribable(_options.value))
-                _options.value(e.value);
-            else
-                editor._set('value', e.value);
+            editor.setEditorValue(e.value);
         }
     };
-    const type = external_DevExpress_Analytics_Serializer_Native_namespaceObject.nativeMultiPlatformEngine.unwrap(model?.info)?.editor?.type;
+    const type = model?.info?.editor?.type;
     const rangeEditor = new DateRangeEditor(rangeEditorOptions, model?.editorInputId, type, model?.visibilityChanged);
-    if (external_DevExpress_Analytics_Internal_namespaceObject.koUtils.isSubscribable(_options.value))
-        rangeEditor.addDisposable(_options.value.subscribe((newVal) => rangeEditor.applyDate(newVal)));
-    else if (editor) {
+    if (editor) {
         rangeEditor.addDisposable(editor.events.on('propertyChanged', (args) => {
             if (args.propertyName === 'value') {
                 rangeEditor.applyDate(args.newValue);
@@ -17567,19 +18131,20 @@ dateRangeEditor_decorate([
 
 
 
-external_ko_namespaceObject.bindingHandlers['dxrvDateRangeEditor'] = {
+
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxrvDateRangeEditor', {
     init: (element, valueAccessor, bindings, model, bindingContext) => {
         const rangeEditor = createDateRangeEditor(valueAccessor(), element, model);
         (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(element).empty();
         const templateHtml = (0,external_DevExpress_Analytics_Utils_namespaceObject.getTemplate)('dxrv-daterange-editor'), $element = (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(element).append(templateHtml);
         const context = bindingContext.createChildContext(rangeEditor.getViewModel());
         const child = $element[0].children[0];
-        external_ko_namespaceObject.cleanNode(child);
-        external_ko_namespaceObject.applyBindingsToDescendants(context, child);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.cleanNode(child);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.applyBindingsToDescendants(context, child);
         (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, () => rangeEditor.dispose());
         return { controlsDescendantBindings: true };
     }
-};
+});
 
 ;// ./dist/scopes/reporting-viewer-widgets.js
 
@@ -18141,7 +18706,6 @@ class Painter extends external_DevExpress_Analytics_Serializer_Native_namespaceO
         this.initSize(element, options.editingFieldModel.zoom);
         this.initCanvas(options.editingFieldModel.zoom);
     }
-    onPropertyChanged(args) { }
     createViewModel() {
         return (0,external_DevExpress_Analytics_Serializer_Native_namespaceObject.createViewModelGenerator)(super.createViewModel())
             .generateProperty('scale', this.scale)
@@ -18150,6 +18714,10 @@ class Painter extends external_DevExpress_Analytics_Serializer_Native_namespaceO
             .generateProperty('lineColor', this.lineColor)
             .generateProperty('colors', this._getColorValues())
             .generateProperty('onLineWidthChanged', (event) => this.lineWidth = event.value)
+            .generateProperty('onSliderContentReady', (event) => {
+            const slider = (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(event.element).find('[role="slider"]').element;
+            slider?.setAttribute('aria-label', (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Brush size', 'PreviewStringId.ImageEditingFieldEditor_BrushSize'));
+        })
             .generateProperty('brushWidthText', (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Brush size', 'PreviewStringId.ImageEditingFieldEditor_BrushSize'))
             .generateProperty('brushColorText', (0,external_DevExpress_Analytics_Internal_namespaceObject.getLocalization)('Brush color', 'PreviewStringId.ImageEditingFieldEditor_BrushColor'))
             .getViewModel())
@@ -18205,7 +18773,7 @@ class Painter extends external_DevExpress_Analytics_Serializer_Native_namespaceO
         });
     }
     imageFormatByType(imageType) {
-        return imageType === ImageEditingFieldViewModel.__DefaultImageType ? 'png' : imageType;
+        return imageType === ImageEditingFieldModel.__DefaultImageType ? 'png' : imageType;
     }
     getImage() {
         return this._context.canvas.toDataURL('image/png');
@@ -18270,7 +18838,13 @@ class PictureEditorModel extends external_DevExpress_Analytics_Serializer_Native
         if (!content)
             return;
         const overlayContent = content.closest('.dx-overlay-content');
-        overlayContent && overlayContent.removeAttribute('tabindex');
+        if (overlayContent) {
+            overlayContent.removeAttribute('tabindex');
+            overlayContent.setAttribute('role', 'presentation');
+            overlayContent.removeAttribute('aria-label');
+            overlayContent.removeAttribute('aria-labelledby');
+            overlayContent.removeAttribute('aria-modal');
+        }
         this._toolbarKeyboardHelper && this._toolbarKeyboardHelper.dispose();
         this._toolbarKeyboardHelper = new PictureEditorToolbarKeyboardHelper(this._leaveEditingField);
         this._toolbarKeyboardHelper.bindHandler(content);
@@ -18304,7 +18878,13 @@ class PictureEditorModel extends external_DevExpress_Analytics_Serializer_Native
         if (!content)
             return;
         const overlayContent = content.closest('.dx-overlay-content');
-        overlayContent && overlayContent.removeAttribute('tabindex');
+        if (overlayContent) {
+            overlayContent.removeAttribute('tabindex');
+            overlayContent.setAttribute('role', 'dialog');
+            overlayContent.setAttribute('aria-label', item.title);
+            overlayContent.removeAttribute('aria-labelledby');
+            overlayContent.setAttribute('aria-modal', 'false');
+        }
         this._disposePopoverKeyboardNavigation();
         this._popoverKeyboardHelper = new PictureEditorPopoverKeyboardHelper(() => this._closePopover(item));
         this._popoverKeyboardHelper.bindHandler(content);
@@ -18339,6 +18919,9 @@ class PictureEditorModel extends external_DevExpress_Analytics_Serializer_Native
     }
     _releaseFocus() {
         if (this.editingFieldModel.active) {
+            this._toolbarFocusTimeout && clearTimeout(this._toolbarFocusTimeout);
+            this._disposePopoverKeyboardNavigation();
+            this.actions.forEach(action => action.active = false);
             this._callbacks && this._callbacks.onFocusOut && this._callbacks.onFocusOut(this);
             this.editingFieldModel.active = false;
             this.canDraw = false;
@@ -18470,7 +19053,7 @@ class PictureEditorModel extends external_DevExpress_Analytics_Serializer_Native
             .generateProperty('onContentReady', (event) => {
             if (!event.component)
                 return;
-            event.component.registerKeyHandler('tab', this._leaveEditingField);
+            event.component.registerKeyHandler('tab', () => { });
             this._initToolbarKeyboardNavigation(event.component);
         })
             .generateProperty('painter', this.painter.getViewModel())
@@ -18518,7 +19101,7 @@ class PictureEditorModel extends external_DevExpress_Analytics_Serializer_Native
         return {
             sizeMode: this.painter.imageSizeMode,
             alignment: this.painter.imageAlignment,
-            imageType: this.painter.hasSignature() ? ImageEditingFieldViewModel.__DefaultImageType : this.painter.format(),
+            imageType: this.painter.hasSignature() ? ImageEditingFieldModel.__DefaultImageType : this.painter.format(),
             image: imageParts[imageParts.length - 1]
         };
     }
@@ -18536,7 +19119,8 @@ _pictureEditorModel_decorate([
 
 
 
-external_ko_namespaceObject.bindingHandlers['dxPainter'] = {
+
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxPainter', {
     init: function (element, valueAccessor, allBindings, viewModel, bindingContext) {
         const options = valueAccessor();
         (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(element).empty();
@@ -18549,12 +19133,12 @@ external_ko_namespaceObject.bindingHandlers['dxPainter'] = {
             model.dispose();
             options.setPainter(null);
         });
-        external_ko_namespaceObject.cleanNode(child);
-        external_ko_namespaceObject.applyBindings(model.getViewModel(), child);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.cleanNode(child);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.applyBindings(model.getViewModel(), child);
         return { controlsDescendantBindings: true };
     }
-};
-external_ko_namespaceObject.bindingHandlers['dxPictureEditor'] = {
+});
+(0,external_DevExpress_Analytics_Internal_namespaceObject.registerKoBinding)('dxPictureEditor', {
     init: function (element, valueAccessor) {
         const viewModel = valueAccessor();
         (0,external_DevExpress_Analytics_Internal_namespaceObject.$dx)(element).empty();
@@ -18564,17 +19148,19 @@ external_ko_namespaceObject.bindingHandlers['dxPictureEditor'] = {
         const model = viewModel.getModel();
         const pictureEditorModel = new PictureEditorModel(model, child);
         model._setPictureEditor && model._setPictureEditor(pictureEditorModel);
-        external_ko_namespaceObject.cleanNode(child);
-        external_ko_namespaceObject.applyBindings(pictureEditorModel.getViewModel(), child);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.cleanNode(child);
+        external_DevExpress_Analytics_Serializer_Native_namespaceObject.currentRenderingEngine.applyBindings(pictureEditorModel.getViewModel(), child);
         (0,external_DevExpress_Analytics_Internal_namespaceObject.addDisposeCallback)(element, function () {
             pictureEditorModel.dispose();
             model._setPictureEditor && model._setPictureEditor(null);
         });
         return { controlsDescendantBindings: true };
     }
-};
+});
 
 ;// ./dist/scopes/reporting-viewer-widgets-internal.js
+
+
 
 
 

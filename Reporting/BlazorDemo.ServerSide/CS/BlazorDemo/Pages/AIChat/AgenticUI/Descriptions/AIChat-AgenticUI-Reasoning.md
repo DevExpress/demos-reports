@@ -1,0 +1,6 @@
+<div class="alert dxbl-alert alert-primary" role="alert">Important note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions.
+<br />When connected to your own AI model/service without rate limits, DevExpress AI-powered Extensions will perform seamlessly, without artificial delays.</div>
+
+DevExpress Blazor [AI Chat](https://docs.devexpress.com/Blazor/DevExpress.AIIntegration.Blazor.Chat.DxAIChat) displays model reasoning out of the box. When a reasoning model returns [TextReasoningContent](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.textreasoningcontent) items together with the final response, the component renders them in an expandable section above the answer. No templates are required.
+
+Use the [VisibleContentType](https://docs.devexpress.com/Blazor/DevExpress.AIIntegration.Blazor.Chat.DxAIChat.VisibleContentType) property to show or hide reasoning (the `Reasoning` flag). To customize how reasoning is rendered, use the [ReasoningContentTemplate](https://docs.devexpress.com/Blazor/DevExpress.AIIntegration.Blazor.Chat.DxAIChat.ReasoningContentTemplate).

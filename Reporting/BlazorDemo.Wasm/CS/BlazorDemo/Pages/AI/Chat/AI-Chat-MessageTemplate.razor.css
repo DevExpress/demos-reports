@@ -22,27 +22,27 @@
     }
 
         /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-assistant-message {
-            border-color: var(--dxds-color-surface-neutral-default-inverted-rest, black);
+            border-color: var(--dxds-color-bg-inverted, black);
             border-start-start-radius: 0;
             width: 100%;
             align-self: self-start;
         }
 
         .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-assistant-message {
-            border-color: var(--dxds-color-surface-neutral-default-inverted-rest, white);
+            border-color: var(--dxds-color-bg-inverted, white);
         }
 
         /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-user-message {
             border-color: transparent;
             border-start-end-radius: 0;
-            background-color: var(--dxds-color-surface-neutral-default-inverted-rest, black);
-            color: var(--dxds-color-content-neutral-default-inverted-rest, white);
+            background-color: var(--dxds-color-bg-inverted, black);
+            color: var(--dxds-color-content-inverted, white);
             align-self: self-end;
         }
 
         .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-user-message {
-            background-color: var(--dxds-color-surface-neutral-default-inverted-rest, white);
-            color: var(--dxds-color-content-neutral-default-inverted-rest, black);
+            background-color: var(--dxds-color-bg-inverted, white);
+            color: var(--dxds-color-content-on-color, black);
         }
 
         /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-error-message {

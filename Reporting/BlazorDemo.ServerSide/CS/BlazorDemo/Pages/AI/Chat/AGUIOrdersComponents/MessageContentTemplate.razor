@@ -1,0 +1,258 @@
+﻿@using System.Text.Json
+@using System.Text.Json.Serialization
+@using BlazorDemo.Agents.Orders
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.Blazor.Internal
+@using Microsoft.Extensions.AI
+
+@foreach(var deletedOrder in GetDeletedOrderResults()) {
+    var order = deletedOrder.Order;
+    <section class="dx-orders-template dx-delete-result-card">
+        <div class="dx-orders-template-header d-flex align-items-center p-3 gap-1 justify-content-start">
+            <DxImage CssClass="dx-orders-template-icon" IconUrl="@Icons.Delete.PaletteNeutral"/>
+            <div class="dx-orders-template-title">@deletedOrder.Message</div>
+        </div>
+        @if(order is not null) {
+            <div class="p-3 d-flex flex-column gap-3">
+                <div class="dx-order-summary d-flex">
+                    <OrderSummaryEntry Label="Customer">
+                        @order.Customer
+                    </OrderSummaryEntry>
+                    <OrderSummaryEntry Label="Status">
+                        <div class="@GetStatusClass(order.Status)">@order.Status</div>
+                    </OrderSummaryEntry>
+                    <OrderSummaryEntry Label="Priority">
+                        <div class="dx-priority-badge d-inline-flex align-items-center mw-100 overflow-hidden">
+                            <div class="@GetPriorityClass(order.Priority)"></div>
+                            <div class="dx-priority-text">
+                                @order.Priority
+                            </div>
+                        </div>
+                    </OrderSummaryEntry>
+                    <OrderSummaryEntry Label="Total">
+                        @FormatCurrency(order.Total)
+                    </OrderSummaryEntry>
+                </div>
+            </div>
+        }
+    </section>
+}
+
+@foreach(var orders in GetOrdersResults()) {
+    <section class="dx-orders-template overflow-hidden border-0">
+        <DxGrid Data="@orders.Orders"
+                GridlinesVisible="Gridlines.Outside | Gridlines.Horizontal"
+                CssClass="dx-orders-grid"
+                AllowSort="true"
+                HighlightRowOnHover="true"
+                VirtualScrollingEnabled="true"
+                VirtualScrollingMode="GridVirtualScrollingMode.Rows"
+                TextWrapEnabled="false"
+                SkeletonRowsEnabled="true"
+                DataItemDeleting="DeleteOrder"
+                ColumnResizeMode="GridColumnResizeMode.ColumnsContainer">
+            <Columns>
+                <DxGridDataColumn FieldName="@nameof(OrderSummary.OrderId)"
+                                  Caption="Order"
+                                  Width="14%">
+                    <CellDisplayTemplate>
+                        @{
+                            var order = (OrderSummary)context.DataItem;
+                        }
+                        <a class="dx-order-link"
+                           @onclick:preventDefault="true"
+                           @onclick="() => SelectOrder(order.OrderId)">
+                            @order.OrderId
+                        </a>
+                    </CellDisplayTemplate>
+                </DxGridDataColumn>
+                <DxGridDataColumn FieldName="@nameof(OrderSummary.Customer)"
+                                  Caption="Customer" Width="27%"/>
+                <DxGridDataColumn FieldName="@nameof(OrderSummary.Status)"
+                                  Caption="Status"
+                                  Width="17%">
+                    <CellDisplayTemplate>
+                        @{
+                            var order = (OrderSummary)context.DataItem;
+                        }
+                        <div class="@GetStatusClass(order.Status)">@order.Status</div>
+                    </CellDisplayTemplate>
+                </DxGridDataColumn>
+                <DxGridDataColumn FieldName="@nameof(OrderSummary.OrderDate)"
+                                  Caption="Order Date"
+                                  Width="15%">
+                    <CellDisplayTemplate>
+                        @{
+                            var order = (OrderSummary)context.DataItem;
+                        }
+                        @order.OrderDate.ToString("MM/dd/yyyy")
+                    </CellDisplayTemplate>
+                </DxGridDataColumn>
+                <DxGridDataColumn FieldName="@nameof(OrderSummary.Total)"
+                                  Caption="Total"
+                                  Width="22%"
+                                  DisplayFormat="C"
+                                  CaptionAlignment="GridTextAlignment.Right"/>
+                <DxGridCommandColumn NewButtonVisible="false"
+                                     EditButtonVisible="false"/>
+            </Columns>
+            <TotalSummary>
+                <DxGridSummaryItem SummaryType="GridSummaryItemType.Count"
+                                   FieldName="@nameof(OrderSummary.OrderId)"/>
+                <DxGridSummaryItem SummaryType="GridSummaryItemType.Sum"
+                                   FieldName="@nameof(OrderSummary.Total)"
+                                   ValueDisplayFormat="C"/>
+            </TotalSummary>
+        </DxGrid>
+    </section>
+}
+
+@foreach(var details in GetOrderDetailsResults()) {
+    var order = details.Order;
+    <section class="dx-orders-template overflow-hidden">
+        <div class="p-3 d-flex flex-column gap-3">
+            <div class="dx-order-summary d-flex">
+                <OrderSummaryEntry Label="Order">
+                    @order.OrderId
+                </OrderSummaryEntry>
+                <OrderSummaryEntry Label="Customer">
+                    @order.Customer
+                </OrderSummaryEntry>
+                <OrderSummaryEntry Label="Status">
+                    <div class="@GetStatusClass(order.Status)">@order.Status</div>
+                </OrderSummaryEntry>
+                <OrderSummaryEntry Label="Order Date">
+                    @order.OrderDate.ToString("MM/dd/yyyy")
+                </OrderSummaryEntry>
+            </div>
+
+            <DxGrid Data="@order.Lines"
+                    CssClass="dx-order-lines-grid"
+                    AllowSort="false">
+                <Columns>
+                    <DxGridDataColumn FieldName="@nameof(OrderLine.ProductId)"
+                                      Caption="Product ID"
+                                      Width="20%"/>
+                    <DxGridDataColumn FieldName="@nameof(OrderLine.Product)"
+                                      Caption="Product"
+                                      Width="20%"/>
+                    <DxGridDataColumn FieldName="@nameof(OrderLine.Quantity)"
+                                      Caption="Quantity"
+                                      Width="20%"/>
+                    <DxGridDataColumn FieldName="@nameof(OrderLine.UnitPrice)"
+                                      Caption="Unit Price"
+                                      DisplayFormat="C"
+                                      Width="20%"/>
+                    <DxGridDataColumn FieldName="@nameof(OrderLine.Amount)"
+                                      Caption="Amount"
+                                      DisplayFormat="C"
+                                      Width="20%"/>
+                </Columns>
+                <TotalSummary>
+                    <DxGridSummaryItem SummaryType="GridSummaryItemType.Sum"
+                                       FieldName="@nameof(OrderLine.Amount)"
+                                       ValueDisplayFormat="C"/>
+                </TotalSummary>
+            </DxGrid>
+        </div>
+    </section>
+}
+
+@if(GetText() is { Length: > 0 } text) {
+    <div class="dx-message-text">@(new MarkupString(MarkdownRenderHelper.ToHtml(text)))</div>
+}
+
+@code {
+    [CascadingParameter] public IAIChat Chat { get; set; } = default!;
+    [Parameter] public BlazorChatMessage Message { get; set; } = default!;
+    [Parameter] public Func<string, Task> ShowOrderDetailsAsync { get; set; } = default!;
+    [Parameter] public Func<OrderSummary, Task> DeleteOrderAsync { get; set; } = default!;
+
+    static readonly CultureInfo CurrencyCulture = CultureInfo.GetCultureInfo("en-US");
+    static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) {
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    IEnumerable<OrdersResult> GetOrdersResults() =>
+        GetToolResults<IReadOnlyList<OrderSummary>>(OrderAgentTools.GetOrdersToolName)
+            .Select(result => new OrdersResult(result.CallId, result.Value));
+
+    IEnumerable<OrderDetailsResult> GetOrderDetailsResults() =>
+        GetToolResults<OrderDetails>(OrderAgentTools.GetOrderDetailsToolName)
+            .Select(result => new OrderDetailsResult(result.CallId, result.Value));
+
+    IEnumerable<DeletedOrderResult> GetDeletedOrderResults() =>
+        GetToolResults<DeletedOrderResult>(OrderAgentTools.DeleteOrderToolName)
+            .Select(result => result.Value);
+
+    IEnumerable<ToolResult<T>> GetToolResults<T>(string toolName) {
+        foreach(var call in Message.FunctionCalls) {
+            if(!string.Equals(call.Request?.Name, toolName, StringComparison.Ordinal))
+                continue;
+
+            FunctionResultContent? result = call.Result;
+            if(TryReadToolResult(result, out T? value) && value is not null)
+                yield return new ToolResult<T>(result!.CallId, value);
+        }
+    }
+
+    bool TryReadToolResult<T>(FunctionResultContent? result, out T? value) {
+        value = default;
+        if(result?.Result is not string json || string.IsNullOrWhiteSpace(json))
+            return false;
+
+        try {
+            value = JsonSerializer.Deserialize<T>(json, JsonOptions);
+            return value is not null;
+        } catch(JsonException) {
+            return false;
+        }
+    }
+
+    string GetText() =>
+        string.Concat(Message.Contents
+                             .OfType<TextContent>()
+                             .Select(content => content.Text)
+                             .Where(text => !string.IsNullOrEmpty(text)));
+
+    async Task SelectOrder(string orderId) {
+        if(ShowOrderDetailsAsync != null)
+            await ShowOrderDetailsAsync(orderId);
+    }
+
+    async Task DeleteOrder(GridDataItemDeletingEventArgs args) {
+        var order = (OrderSummary)args.DataItem;
+        if(DeleteOrderAsync != null)
+            await DeleteOrderAsync(order);
+    }
+
+    string FormatCurrency(decimal value) => value.ToString("C", CurrencyCulture);
+
+    string GetStatusClass(string status) {
+        var suffix = status.ToLowerInvariant() switch {
+            "shipped" => "shipped",
+            "ready to ship" => "ready",
+            "on hold" => "hold",
+            _ => "processing"
+        };
+        return $"dx-status-badge d-inline-flex align-items-center mw-100 overflow-hidden dx-status-{suffix}";
+    }
+
+    string GetPriorityClass(string priority) {
+        var suffix = priority.ToLowerInvariant() switch {
+            "priority" => "priority",
+            "expedited" => "expedited",
+            "review" => "review",
+            _ => "standard"
+        };
+        return $"dx-priority-indicator dx-priority-{suffix}";
+    }
+
+    sealed record OrdersResult(string CallId, IReadOnlyList<OrderSummary> Orders);
+
+    sealed record OrderDetailsResult(string CallId, OrderDetails Order);
+
+    sealed record ToolResult<T>(string CallId, T Value);
+
+}

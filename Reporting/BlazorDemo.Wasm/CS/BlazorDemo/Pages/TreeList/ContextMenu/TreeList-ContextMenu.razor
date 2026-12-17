@@ -118,7 +118,11 @@
                         var isChecked = existingItem != null;
                         var itemText = summaryType == TreeListSummaryItemType.Custom ? "Custom Sum" : summaryType.ToString();
                         var menuItem = e.Items.AddCustomItem(itemText, () => OnSummaryCommand(footerCommandContext, summaryType));
-                        menuItem.IconCssClass = isChecked ? "menu-icon menu-icon-check" : null;
+                        menuItem.IconUrl = isChecked ? Icons.Checkmark.PaletteNeutral : null;
+                        menuItem.Attributes = new Dictionary<string, object>() {
+                            { "role", "switch" },
+                            { "aria-checked", isChecked ? "true" : "false"  },
+                        };
                     }
                 }
                 if(e.Context is TreeListDataRowCommandContext dataRowCommandContext) {
@@ -126,7 +130,7 @@
                         TreeListData.Remove((EmployeeTask)dataRowCommandContext.DataItem);
                     });
                     menuItem.Enabled = ((EmployeeTask)dataRowCommandContext.DataItem).ParentId > 0;
-                    menuItem.IconCssClass = "menu-icon grid-icon-delete";
+                    menuItem.IconUrl = Icons.Delete.PaletteNeutral;
                 }
             }
 

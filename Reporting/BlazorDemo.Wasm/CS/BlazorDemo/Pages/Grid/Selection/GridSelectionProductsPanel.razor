@@ -1,0 +1,19 @@
+<div class="products-panel">
+    <div class="products-caption">@Caption</div>
+    <DxListBox Data="@Data"
+               TData="Product"
+               TValue="Product"
+               SizeMode="SizeMode"
+               SelectionMode="ListBoxSelectionMode.None"
+               TextFieldName="@nameof(Product.ProductName)"
+               CssClass="products-listbox"
+               aria-label="@AriaLabel">
+    </DxListBox>
+</div>
+
+@code {
+    [Parameter] public string Caption { get; set; }
+    [Parameter] public string AriaLabel { get; set; }
+    [Parameter] public IEnumerable<Product> Data { get; set; }
+    [Parameter] public SizeMode SizeMode { get; set; }
+}

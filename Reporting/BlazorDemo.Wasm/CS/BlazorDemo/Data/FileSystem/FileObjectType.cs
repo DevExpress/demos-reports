@@ -2,8 +2,14 @@
 
 public enum FileElementType {
     FileFolder,
-    DocumentFile,
-    ImageFile,
-    AudioFile,
-    VideoFile
+    TextFile,
+    WordDocument,
+    PowerPointPresentation,
+    ExcelWorksheet,
+    PdfDocument,
+    Mp3AudioFile,
+    Mp4VideoFile,
+    MovVideoFile,
+    JpgImageFile,
+    PngImageFile
 }

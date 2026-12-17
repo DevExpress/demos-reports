@@ -24,7 +24,7 @@
                     <DxGridDataColumn FieldName="UnitPrice" DisplayFormat="c" />
                     <DxGridDataColumn FieldName="Quantity" MinWidth="80" />
                     <DxGridDataColumn FieldName="Total"
-                                      UnboundType="GridUnboundColumnType.Decimal"
+                                      UnboundDataType="typeof(decimal)"
                                       UnboundExpression="[UnitPrice] * [Quantity]"
                                       DisplayFormat="c"
                                       MinWidth="100" />
@@ -94,14 +94,18 @@
                         var isChecked = existingItem != null;
 
                         var menuItem = e.Items.AddCustomItem(summaryType.ToString(), () => OnSummaryCommand(dataColumn, summaryType, summaryItemsCollection));
-                        menuItem.IconCssClass = isChecked ? "menu-icon menu-icon-check" : null;
+                        menuItem.IconUrl = isChecked ? Icons.Checkmark.PaletteNeutral : null;
+                        menuItem.Attributes = new Dictionary<string, object>() {
+                            { "role", "switch" },
+                            { "aria-checked", isChecked ? "true" : "false"  },
+                        };
                     }
                 }
                 if(e.Context is GridDataRowCommandContext dataRowCommandContext) {
                     var menuItem = e.Items.AddCustomItem("Delete", () => {
                         Data.Remove((Invoice)dataRowCommandContext.DataItem);
                     });
-                    menuItem.IconCssClass = "menu-icon grid-icon-delete";
+                    menuItem.IconUrl = Icons.Delete.PaletteNeutral;
                 }
 
             }

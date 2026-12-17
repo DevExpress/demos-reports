@@ -1,11 +1,15 @@
-@using DevExpress.AIIntegration.Blazor.Chat
+﻿@page "/AI/Chat/AGUIIntegration"
 
-<DemoPageSectionComponent Id="AIChat-AGUIIntegration"
+@using BlazorDemo.Pages.AI.Chat.AGUIWeatherComponents
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.Blazor.Internal
+
+<DemoPageSectionComponent Id="AIChat-AGUI-AGUIIntegration"
                           ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
         <div class="chat-demo-container">
-            <DxAIChat HeaderText="AI Assistant"
-                      ShowHeader="true"
+            <DxAIChat ShowHeader="true"
+                      HeaderText="AG-UI Weather Agent"
                       ChatResponseProviderServiceKey="@ChatClientKeys.AGUIWeather"
                       CssClass="demo-chat"
                       ResponseContentFormat="ResponseContentFormat.PlainText"
@@ -13,13 +17,8 @@
                       UseStreaming="false">
                 <EmptyMessageAreaTemplate>
                     <div class="demo-chat-ui-description">
-                        <div class="demo-chat-ui-icon">&#x1F324;&#xFE0F;</div>
-                        <div class="demo-chat-ui-title">AG-UI Weather Agent</div>
-                        <div>
-                            Ask about the weather in any city. Pick a suggestion below or enter your own prompt.
-                            The chat control queries a self-hosted <strong>Weather Agent</strong>.
-                            <strong>AG-UI protocol</strong> is used for communication.
-                        </div>
+                        <DxImage CssClass="demo-chat-ui-icon" IconUrl="@Icons.Sun.PaletteNeutral"/>
+                        <div class="demo-chat-ui-title">Ask about the weather in any city</div>
                     </div>
                 </EmptyMessageAreaTemplate>
                 <PromptSuggestions>
@@ -37,7 +36,7 @@
                                               SendOnClick="true"/>
                 </PromptSuggestions>
                 <MessageContentTemplate>
-                    <AI_Chat_AGUIWeatherMessageContentTemplate Message="@context"/>
+                    <MessageContentTemplate Message="@context"/>
                 </MessageContentTemplate>
             </DxAIChat>
         </div>

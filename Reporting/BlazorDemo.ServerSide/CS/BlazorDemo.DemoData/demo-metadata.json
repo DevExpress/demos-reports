@@ -10,15 +10,16 @@
       "Pages": [
         {
           "Id": "AIChat",
-          "Url": "AI/Chat",
           "Title": "AI Chat",
           "Keywords": "Chat, ai, bot, instant answers, messaging, ai tool, tool calling, function calling",
           "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7",
           "Description": "A chat component that allows users to interact with AI services (OpenAI, Azure OpenAI, and Ollama).",
-          "PageSections": [
+          "Pages": [
             {
               "Id": "Overview",
+              "Url": "AI/Chat",
               "Title": "Overview",
+              "RedirectFrom": [ "AI/Chat#Overview" ],
               "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
               "AdditionalCodeFiles": [
                 {
@@ -36,31 +37,10 @@
               ]
             },
             {
-              "Id": "MessageTemplate",
-              "Title": "Customize Message Appearance",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.MessageTemplate",
-              "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-MessageTemplate.razor"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-MessageTemplate.razor.css"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
-                },
-                {
-                  "Title": "AIGeneratedLabel.razor",
-                  "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
-                }
-              ]
-            },
-            {
               "Id": "MessageHandling",
+              "Url": "AI/Chat/MessageHandling",
               "Title": "Manual Message Processing",
+              "RedirectFrom": [ "AI/Chat#MessageHandling" ],
               "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.MessageSent",
               "AdditionalCodeFiles": [
                 {
@@ -78,54 +58,10 @@
               ]
             },
             {
-              "Id": "EmptyTemplate",
-              "Title": "Customize Empty Message Area",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.EmptyMessageAreaTemplate",
-              "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-EmptyTemplate.razor"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-EmptyTemplate.razor.css"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
-                }
-              ]
-            },
-            {
-              "Id": "ContentTemplate",
-              "Title": "Rich Formatted Response",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.MessageContentTemplate",
-              "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-ContentTemplate.razor"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-ContentTemplate.razor.css"
-                },
-                {
-                  "Title": "MarkdownRenderHelper.cs",
-                  "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
-                },
-                {
-                  "Title": "AIGeneratedLabel.razor",
-                  "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
-                }
-              ]
-            },
-            {
               "Id": "PromptSuggestions",
+              "Url": "AI/Chat/PromptSuggestions",
               "Title": "Prompt Suggestions",
+              "RedirectFrom": [ "AI/Chat#PromptSuggestions" ],
               "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat#prompt-suggestions",
               "AdditionalCodeFiles": [
                 {
@@ -156,7 +92,9 @@
             },
             {
               "Id": "FileAttachments",
+              "Url": "AI/Chat/FileAttachments",
               "Title": "File Attachments",
+              "RedirectFrom": [ "AI/Chat#FileAttachments" ],
               "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat#file-attachments",
               "AdditionalCodeFiles": [
                 {
@@ -174,31 +112,10 @@
               ]
             },
             {
-              "Id": "ToolCalling",
-              "Title": "Tool Call Visualization",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.IncludeFunctionCallInfo",
-              "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-FunctionCalling.razor"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-FunctionCalling.razor.css"
-                },
-                {
-                  "Title": "AIFunctions",
-                  "Path": "Services\\CustomAIFunctions.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithFunctions.Startup.cs"
-                }
-              ]
-            },
-            {
               "Id": "Resources",
+              "Url": "AI/Chat/Resources",
               "Title": "Resources",
+              "RedirectFrom": [ "AI/Chat#Resources" ],
               "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.Resources",
               "AdditionalCodeFiles": [
                 {
@@ -221,7 +138,9 @@
             },
             {
               "Id": "ToolsIntegration",
+              "Url": "AI/Chat/ToolsIntegration",
               "Title": "AI Tools Integration",
+              "RedirectFrom": [ "AI/Chat#ToolsIntegration" ],
               "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat#ai-tool-calling",
               "AdditionalCodeFiles": [
                 {
@@ -243,210 +162,502 @@
                 {
                   "Title": "Startup.cs",
                   "Path": "Pages\\CodeSnippets\\AIIntegrationWithGridFunctions.Startup.cs"
+                },
+                {
+                  "Title": "DrawerUtils.cs",
+                  "Path": "Pages\\Layout\\Drawer\\DrawerUtils.cs"
                 }
               ]
             },
             {
-              "Id": "ToolApproval",
-              "Title": "AI Tool Approval",
-              "IsNew": true,
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.BlazorChatMessage.Contents",
-              "AdditionalCodeFiles": [
+              "Id": "AgenticUI",
+              "Title": "Agentic UI",
+              "Description": "Explore built-in AI Chat visualizations for tool calls, reasoning, and tool approval. No custom templates are required.",
+              "Pages": [
                 {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-ToolApproval.razor"
+                  "Id": "ToolCalling",
+                  "Url": "AI/Chat/ToolCalling",
+                  "Title": "Tool Call Visualization",
+                  "RedirectFrom": [ "AI/Chat#ToolCalling" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.VisibleContentType",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-FunctionCalling.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-FunctionCalling.razor.css"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "AIFunctions",
+                      "Path": "Services\\CustomAIFunctions.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithFunctions.Startup.cs"
+                    }
+                  ]
                 },
                 {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-ToolApproval.razor.css"
+                  "Id": "Reasoning",
+                  "Url": "AI/Chat/Reasoning",
+                  "Title": "Reasoning Visualization",
+                  "IsNew": true,
+                  "RedirectFrom": [ "AI/Chat#Reasoning" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.VisibleContentType",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-Reasoning.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-Reasoning.razor.css"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithReasoning.Startup.cs"
+                    }
+                  ]
                 },
                 {
-                  "Title": "ToolApprovalAIFunctions.cs",
-                  "Path": "Services\\ToolApprovalAIFunctions.cs"
-                },
-                {
-                  "Title": "ToolApprovalRequestBatch.cs",
-                  "Path": "Services\\ToolApprovalRequestBatch.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithToolApproval.Startup.cs"
+                  "Id": "ToolApproval",
+                  "Url": "AI/Chat/ToolApproval",
+                  "Title": "AI Tool Approval",
+                  "IsNew": true,
+                  "RedirectFrom": [ "AI/Chat#ToolApproval" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.ToolApprovalResponseMode",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-ToolApproval.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-ToolApproval.razor.css"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "ToolApprovalAIFunctions.cs",
+                      "Path": "Services\\ToolApprovalAIFunctions.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithToolApproval.Startup.cs"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "Id": "Reasoning",
-              "Title": "Reasoning Visualization",
-              "IsNew": true,
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.BlazorChatMessage.Contents",
-              "AdditionalCodeFiles": [
+              "Id": "UICustomization",
+              "Title": "UI Customization",
+              "Description": "Customize AI Chat appearance: messages, the empty message area, rich content, and content visualizations.",
+              "Pages": [
                 {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-Reasoning.razor"
+                  "Id": "MessageTemplate",
+                  "Url": "AI/Chat/MessageTemplate",
+                  "Title": "Customize Message Appearance",
+                  "RedirectFrom": [ "AI/Chat#MessageTemplate" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.MessageTemplate",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-MessageTemplate.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-MessageTemplate.razor.css"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
+                    },
+                    {
+                      "Title": "AIGeneratedLabel.razor",
+                      "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
+                    }
+                  ]
                 },
                 {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-Reasoning.razor.css"
+                  "Id": "EmptyTemplate",
+                  "Url": "AI/Chat/EmptyTemplate",
+                  "Title": "Customize Empty Message Area",
+                  "RedirectFrom": [ "AI/Chat#EmptyTemplate" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.EmptyMessageAreaTemplate",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-EmptyTemplate.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-EmptyTemplate.razor.css"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
+                    }
+                  ]
                 },
                 {
-                  "Title": "MarkdownRenderHelper.cs",
-                  "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                  "Id": "ContentTemplate",
+                  "Url": "AI/Chat/ContentTemplate",
+                  "Title": "Rich Formatted Response",
+                  "RedirectFrom": [ "AI/Chat#ContentTemplate" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.MessageContentTemplate",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-ContentTemplate.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-ContentTemplate.razor.css"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
+                    },
+                    {
+                      "Title": "AIGeneratedLabel.razor",
+                      "Path": "Pages\\AI\\Chat\\AIGeneratedLabel.razor"
+                    }
+                  ]
                 },
                 {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithReasoning.Startup.cs"
+                  "Id": "ContentVisualizations",
+                  "Url": "AI/Chat/ContentVisualizations",
+                  "Title": "Customize Content Visualizations",
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat.ToolApprovalContentTemplate",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-ContentVisualizations.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-ContentVisualizations.razor.css"
+                    },
+                    {
+                      "Title": "ToolApprovalAIFunctions.cs",
+                      "Path": "Services\\ToolApprovalAIFunctions.cs"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithToolApproval.Startup.cs"
+                    }
+                  ],
+                  "IsNew": true
                 }
               ]
             },
             {
-              "Id": "WorkflowAsAgent",
-              "IsNew": true,
-              "Title": "Workflow as Agent",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
-              "AdditionalCodeFiles": [
+              "Id": "AGUI",
+              "Title": "AG-UI",
+              "Description": "Connect AI Chat to AG-UI agents: render tool results, run server-side tools, and request human approval.",
+              "Pages": [
                 {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowAsAgent.razor"
+                  "Id": "AGUIIntegration",
+                  "Url": "AI/Chat/AGUIIntegration",
+                  "Title": "AG-UI Tool Rendering",
+                  "RedirectFrom": [ "AI/Chat#AGUIIntegration" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIIntegration.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIIntegration.razor.css"
+                    },
+                    {
+                      "Title": "MessageContentTemplate.razor",
+                      "Path": "Pages\\AI\\Chat\\AGUIWeatherComponents\\MessageContentTemplate.razor"
+                    },
+                    {
+                      "Title": "WeatherWidgetComponent.razor",
+                      "Path": "Pages\\AI\\Chat\\AGUIWeatherComponents\\WeatherWidgetComponent.razor"
+                    },
+                    {
+                      "Title": "WeatherService.cs",
+                      "Path": "Services\\WeatherService.cs"
+                    },
+                    {
+                      "Title": "WeatherAgentTools.cs",
+                      "Path": "Agents\\Weather\\WeatherAgentTools.cs"
+                    },
+                    {
+                      "Title": "WeatherWidgetData.cs",
+                      "Path": "Data\\WeatherWidgetData.cs"
+                    },
+                    {
+                      "Title": "AgentFactory.cs",
+                      "Path": "Agents\\AgentFactory.cs"
+                    },
+                    {
+                      "Title": "AGUIExtensions.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIExtensions.cs"
+                    },
+                    {
+                      "Title": "AGUIEventStreamResult.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIEventStreamResult.cs"
+                    },
+                    {
+                      "Title": "AGUIResults.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIResults.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithAGUIIntegration.Startup.cs"
+                    }
+                  ]
                 },
                 {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowAsAgent.razor.css"
+                  "Id": "AGUIOrders",
+                  "Url": "AI/Chat/AGUIOrders",
+                  "Title": "AG-UI Server-Side Tools",
+                  "RedirectFrom": [ "AI/Chat#AGUIOrders" ],
+                  "IsNew": true,
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIOrders.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIOrders.razor.css"
+                    },
+                    {
+                      "Title": "MessageContentTemplate.razor",
+                      "Path": "Pages\\AI\\Chat\\AGUIOrdersComponents\\MessageContentTemplate.razor"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "OrderSummaryEntry.razor",
+                      "Path": "Pages\\AI\\Chat\\AGUIOrdersComponents\\OrderSummaryEntry.razor"
+                    },
+                    {
+                      "Title": "OrderRepository.cs",
+                      "Path": "Pages\\CodeSnippets\\OrderRepository.cs"
+                    },
+                    {
+                      "Title": "OrderDataProvider.cs",
+                      "Path": "DataProviders\\AGUIOrderDataProvider.cs"
+                    },
+                    {
+                      "Title": "OrderAgentTools.cs",
+                      "Path": "Agents\\Order\\OrderAgentTools.cs"
+                    },
+                    {
+                      "Title": "AgentFactory.cs",
+                      "Path": "Agents\\AgentFactory.cs"
+                    },
+                    {
+                      "Title": "AGUIExtensions.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIExtensions.cs"
+                    },
+                    {
+                      "Title": "AGUIEventStreamResult.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIEventStreamResult.cs"
+                    },
+                    {
+                      "Title": "AGUIResults.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIResults.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithAGUIOrders.Startup.cs"
+                    }
+                  ]
                 },
                 {
-                  "Title": "WorkflowFactory",
-                  "Path": "Agents\\AgentFactory.cs"
-                },
-                {
-                  "Title": "DictionaryTool",
-                  "Path": "Agents\\Shakespearean\\ShakespeareanTools.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithWorkflowAsAgent.Startup.cs"
+                  "Id": "AGUIHITL",
+                  "Url": "AI/Chat/AGUIHITL",
+                  "Title": "AG-UI Human-In-The-Loop",
+                  "RedirectFrom": [ "AI/Chat#AGUIHITL" ],
+                  "IsNew": true,
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIHITL.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIHITL.razor.css"
+                    },
+                    {
+                      "Title": "MessageTemplate.razor",
+                      "Path": "Pages\\AI\\Chat\\AGUIHITLComponents\\MessageTemplate.razor"
+                    },
+                    {
+                      "Title": "MarkdownRenderHelper.cs",
+                      "Path": "Pages\\AI\\Chat\\MarkdownRenderHelper.cs"
+                    },
+                    {
+                      "Title": "OrderCard.razor",
+                      "Path": "Pages\\AI\\Chat\\AGUIHITLComponents\\OrderCard.razor"
+                    },
+                    {
+                      "Title": "HITLOrderRepository.cs",
+                      "Path": "Services\\HITLOrderRepository.cs"
+                    },
+                    {
+                      "Title": "OrderClientSideChatClient.cs",
+                      "Path": "Agents\\Order\\OrderClientSideChatClient.cs"
+                    },
+                    {
+                      "Title": "OrderServerSideChatClient.cs",
+                      "Path": "Agents\\Order\\OrderServerSideChatClient.cs"
+                    },
+                    {
+                      "Title": "OrderWorkflowMessages.cs",
+                      "Path": "Agents\\Order\\OrderWorkflowMessages.cs"
+                    },
+                    {
+                      "Title": "OrderWorkflowRunner.cs",
+                      "Path": "Agents\\Order\\OrderWorkflowRunner.cs"
+                    },
+                    {
+                      "Title": "AgentFactory.cs",
+                      "Path": "Agents\\AgentFactory.cs"
+                    },
+                    {
+                      "Title": "AGUIExtensions.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIExtensions.cs"
+                    },
+                    {
+                      "Title": "AGUIEventStreamResult.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIEventStreamResult.cs"
+                    },
+                    {
+                      "Title": "AGUIResults.cs",
+                      "Path": "Pages\\CodeSnippets\\AGUI\\AGUIResults.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithAGUIHITL.Startup.cs"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "Id": "WorkflowResponseStreaming",
-              "IsNew": true,
-              "Title": "Workflow Response Streaming",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat#streaming-response",
-              "AdditionalCodeFiles": [
+              "Id": "AgentWorkflow",
+              "Title": "Agent Workflow",
+              "Description": "Use AI Chat as a front end for agent workflows.",
+              "Pages": [
                 {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowResponseStreaming.razor"
+                  "Id": "WorkflowResponseStreaming",
+                  "Url": "AI/Chat/WorkflowResponseStreaming",
+                  "Title": "Workflow Response Streaming",
+                  "RedirectFrom": [ "AI/Chat#WorkflowResponseStreaming" ],
+                  "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat#streaming-response",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowResponseStreaming.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowResponseStreaming.razor.css"
+                    },
+                    {
+                      "Title": "WorkflowFactory",
+                      "Path": "Agents\\AgentFactory.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithWorkflowResponseStreaming.Startup.cs"
+                    }
+                  ]
                 },
                 {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowResponseStreaming.razor.css"
-                },
-                {
-                  "Title": "WorkflowProvider",
-                  "Path": "Agents\\WorkflowInfra\\WorkflowResponseProvider.cs"
-                },
-                {
-                  "Title": "WorkflowEventContent",
-                  "Path": "Agents\\WorkflowInfra\\WorkflowEventContent.cs"
-                },
-                {
-                  "Title": "WorkflowFactory",
-                  "Path": "Agents\\AgentFactory.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithWorkflowResponseStreaming.Startup.cs"
-                }
-              ]
-            },
-            {
-              "Id": "WorkflowWithExecutors",
-              "IsNew": true,
-              "Title": "Workflow with Execution Steps",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
-              "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowWithExecutors.razor"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowWithExecutors.razor.css"
-                },
-                {
-                  "Title": "WorkflowProvider",
-                  "Path": "Agents\\WorkflowInfra\\WorkflowResponseProvider.cs"
-                },
-                {
-                  "Title": "WorkflowEventContent",
-                  "Path": "Agents\\WorkflowInfra\\WorkflowEventContent.cs"
-                },
-                {
-                  "Title": "WorkflowFactory",
-                  "Path": "Agents\\AgentFactory.cs"
-                },
-                {
-                  "Title": "TextProcessingExecutors",
-                  "Path": "Agents\\TextProcessing\\TextProcessingExecutors.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithWorkflowWithExecutors.Startup.cs"
-                }
-              ]
-            },
-            {
-              "Id": "AGUIIntegration",
-              "IsNew": true,
-              "Title": "AG-UI Integration",
-              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat",
-              "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIIntegration.razor"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIIntegration.razor.css"
-                },
-                {
-                  "Title": "WeatherMessageContentTemplate.razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIWeatherMessageContentTemplate.razor"
-                },
-                {
-                  "Title": "WeatherWidgetComponent.razor",
-                  "Path": "Pages\\AI\\Chat\\AI-Chat-AGUIWeatherWidgetComponent.razor"
-                },
-                {
-                  "Title": "WeatherService.cs",
-                  "Path": "Services\\WeatherService.cs"
-                },
-                {
-                  "Title": "WeatherAgentTools.cs",
-                  "Path": "Agents\\Weather\\WeatherAgentTools.cs"
-                },
-                {
-                  "Title": "WeatherWidgetData.cs",
-                  "Path": "Data\\WeatherWidgetData.cs"
-                },
-                {
-                  "Title": "AgentFactory.cs",
-                  "Path": "Agents\\AgentFactory.cs"
-                },
-                {
-                  "Title": "AGUIExtensions.cs",
-                  "Path": "Pages\\CodeSnippets\\AGUI\\AGUIExtensions.cs"
-                },
-                {
-                  "Title": "AGUIEventStreamResult.cs",
-                  "Path": "Pages\\CodeSnippets\\AGUI\\AGUIEventStreamResult.cs"
-                },
-                {
-                  "Title": "AGUIResults.cs",
-                  "Path": "Pages\\CodeSnippets\\AGUI\\AGUIResults.cs"
-                },
-                {
-                  "Title": "Startup.cs",
-                  "Path": "Pages\\CodeSnippets\\AIIntegrationWithAGUIIntegration.Startup.cs"
+                  "Id": "WorkflowVisualization",
+                  "Url": "AI/Chat/WorkflowVisualization",
+                  "Title": "Workflow Visualization",
+                  "IsNew": true,
+                  "Keywords": "workflow, agent framework, human in the loop, checkpoint, purchase approval, executor, request port",
+                  "AdditionalCodeFiles": [
+                    {
+                      "Title": "Razor",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowVisualization.razor"
+                    },
+                    {
+                      "Title": "CSS",
+                      "Path": "Pages\\AI\\Chat\\AI-Chat-WorkflowVisualization.razor.css"
+                    },
+                    {
+                      "Title": "PurchaseWorkflowView.razor",
+                      "Path": "Pages\\AI\\Chat\\WorkflowVisualizationComponents\\PurchaseWorkflowView.razor"
+                    },
+                    {
+                      "Title": "RequestFormCard.razor",
+                      "Path": "Pages\\AI\\Chat\\WorkflowVisualizationComponents\\RequestFormCard.razor"
+                    },
+                    {
+                      "Title": "SupplierChoiceCard.razor",
+                      "Path": "Pages\\AI\\Chat\\WorkflowVisualizationComponents\\SupplierChoiceCard.razor"
+                    },
+                    {
+                      "Title": "ManagerApprovalCard.razor",
+                      "Path": "Pages\\AI\\Chat\\WorkflowVisualizationComponents\\ManagerApprovalCard.razor"
+                    },
+                    {
+                      "Title": "PurchaseRequestGrid.razor",
+                      "Path": "Pages\\AI\\Chat\\WorkflowVisualizationComponents\\PurchaseRequestGrid.razor"
+                    },
+                    {
+                      "Title": "PurchaseApprovalWorkflow.cs",
+                      "Path": "Agents\\WorkflowVisualization\\PurchaseApprovalWorkflow.cs"
+                    },
+                    {
+                      "Title": "PurchaseApprovalPresentation.cs",
+                      "Path": "Agents\\WorkflowVisualization\\PurchaseApprovalPresentation.cs"
+                    },
+                    {
+                      "Title": "PurchaseAssistant.cs",
+                      "Path": "Agents\\WorkflowVisualization\\PurchaseAssistant.cs"
+                    },
+                    {
+                      "Title": "PurchaseRequestStore.cs",
+                      "Path": "Agents\\WorkflowVisualization\\PurchaseRequestStore.cs"
+                    },
+                    {
+                      "Title": "AgentFactory.cs",
+                      "Path": "Agents\\AgentFactory.cs"
+                    },
+                    {
+                      "Title": "Startup.cs",
+                      "Path": "Pages\\CodeSnippets\\AIIntegrationWithWorkflowVisualization.Startup.cs"
+                    }
+                  ]
                 }
               ]
             }
@@ -535,14 +746,12 @@
           "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7:e33ea808-c07a-42c7-9850-a34380eb5133",
           "DocUrl": "DevExpress.Blazor.DxFormLayout#ai-powered-smart-paste",
           "Keywords": "DxFormLayout, layout, ai, smart paste, data entry, autofill, input parsing",
-          "IsNew": true,
           "Title": "Form Layout",
           "PageSections": [
             {
               "Id": "Content",
               "Title": "Smart Paste",
               "IsAI": true,
-              "IsNew": true,
               "AdditionalCodeFiles": [
                 {
                   "Title": "Razor",
@@ -561,25 +770,35 @@
           ]
         },
         {
-          "Id": "AI-SemanticSearch",
-          "Url": "AI/SemanticSearch",
+          "Id": "AI-Grid",
           "Title": "Grid",
-          "Description": "Incorporate AI-powered semantic search into the DevExpress Blazor Grid.",
-          "Keywords": "DxGrid, data grid, datagrid, grid, grid filter, grid filtering, datagrid filter, filter data in code, filter criteria, datagrid filtering, data filter, semantic search, ai search, openai, azureai, search, find similarities",
+          "Description": "Incorporate AI-powered extensions into the DevExpress Blazor Grid.",
           "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7",
-          "PageSections": [
+          "Pages": [
             {
-              "Id": "Content",
+              "Id": "AIAssistant",
+              "Url": "AI/AIAssistant",
+              "Title": "AI Assistant",
+              "Keywords": "data grid, datagrid, grid, data, data management, grid table, data shaping",
+              "Description": "A component that displays data in a tabular format and allows users to edit, shape, and print/export data.",
+              "DocUrl": "DevExpress.AIIntegration.Blazor.Chat.DxAIChat#ai-tool-calling",
+              "IsAI": true
+            },
+            {
+              "Id": "SemanticSearch",
+              "Url": "AI/SemanticSearch",
               "Title": "Semantic Search",
+              "Description": "Incorporate AI-powered semantic search into the DevExpress Blazor Grid.",
+              "Keywords": "DxGrid, data grid, datagrid, grid, grid filter, grid filtering, datagrid filter, filter data in code, filter criteria, datagrid filtering, data filter, semantic search, ai search, openai, azureai, search, find similarities",
               "IsAI": true,
               "AdditionalCodeFiles": [
                 {
                   "Title": "Razor",
-                  "Path": "Pages\\AI\\SemanticSearch\\AI-SemanticSearch-Content.razor"
+                  "Path": "Pages\\AI\\Grid\\AI-Grid-SemanticSearch.razor"
                 },
                 {
                   "Title": "CSS",
-                  "Path": "Pages\\AI\\SemanticSearch\\AI-SemanticSearch-Content.razor.css"
+                  "Path": "Pages\\AI\\Grid\\AI-Grid-SemanticSearch.razor.css"
                 },
                 {
                   "Title": "SmartFilterProvider.cs",
@@ -596,6 +815,40 @@
                 {
                   "Title": "Startup",
                   "Path": "Pages\\CodeSnippets\\AISemanticSearch.Startup.cs"
+                }
+              ]
+            },
+            {
+              "Id": "SmartPaste",
+              "Url": "AI/SmartPaste",
+              "Title": "Smart Paste",
+              "Description": "Incorporate AI-powered Smart Paste into the DevExpress Blazor Grid.",
+              "Keywords": "DxGrid, data grid, datagrid, grid, data editing, edit data, smart paste, ai, autofill, form fill, paste clipboard data, openai, azureai",
+              "IsNew": true,
+              "AdditionalCodeFiles": [
+                {
+                  "Title": "Razor",
+                  "Path": "Pages\\AI\\Grid\\AI-Grid-SmartPaste.razor"
+                },
+                {
+                  "Title": "AI-Grid-SmartPaste-Button.razor",
+                  "Path": "Pages\\AI\\Grid\\AI-Grid-SmartPaste-Button.razor"
+                },
+                {
+                  "Title": "CSS",
+                  "Path": "Pages\\AI\\Grid\\AI-Grid-SmartPaste.razor.css"
+                },
+                {
+                  "Title": "NwindDataService.cs",
+                  "Path": "Services\\NwindDataService.Products.cs"
+                },
+                {
+                  "Title": "Nwind.Startup.cs",
+                  "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
+                },
+                {
+                  "Title": "Startup.cs",
+                  "Path": "Pages\\CodeSnippets\\AIIntegration.Startup.cs"
                 }
               ]
             }
@@ -1141,6 +1394,7 @@
                   "Url": "Grid/EditData/EditRow",
                   "Title": "EditRow Mode",
                   "DocUrl": "404758",
+                  "IsUpdated": true,
                   "Keywords": "data grid, datagrid, grid, data editing, CRUD, inplace edit, inplace editing, edit data, edit row, row editing, edit in row, add rows, add new row, insert row, remove row, delete row, edit modes, edit options, command column",
                   "AdditionalCodeFiles": [
                     {
@@ -1165,7 +1419,6 @@
                   "Url": "Grid/EditData/EditCell",
                   "Title": "EditCell Mode",
                   "DocUrl": "404756",
-                  "IsUpdated": true,
                   "Keywords": "DxGrid, data grid, datagrid, grid, data editing, edit data, CRUD, edit cell, inplace edit, inplace editing, cell editing, add rows, add new row, insert row, remove rows, delete rows, edit options, command column",
                   "AdditionalCodeFiles": [
                     {
@@ -1298,7 +1551,6 @@
                   "DocUrl": "404417?v=26.1",
                   "Description": "An Excel-inspired drop-down filter menu. The drop-down contains all unique column values.",
                   "Keywords": "DxGrid, data grid, datagrid, grid, grid filter, column filter menu, grid filtering, datagrid filter, datagrid filtering, data filter, drop-down filter, excel-inspired filter, hierarchical filter view, plain filter view, list filter view, plain list filter, templated drop-down filter",
-                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "Grid_Filtering_ColumnFilterMenu_CustomRange.razor",
@@ -1344,7 +1596,8 @@
                   "Title": "Filter Row",
                   "DocUrl": "404325",
                   "Description": "The DevExpress Grid for Blazor allows users to filter data in the Filter Row.",
-                  "Keywords": "DxGrid, data grid, datagrid, grid, grid filter, grid filtering, datagrid filter, datagrid filtering, data filter, filter row, search condition, search criteria",
+                  "Keywords": "DxGrid, data grid, datagrid, grid, grid filter, grid filtering, datagrid filter, datagrid filtering, data filter, filter row, search condition, search criteria, incremental search",
+                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "Invoice.cs",
@@ -1682,6 +1935,14 @@
                       "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
                     },
                     {
+                      "Title": "GridSelectionProductsPanel.razor",
+                      "Path": "Pages\\Grid\\Selection\\GridSelectionProductsPanel.razor"
+                    },
+                    {
+                      "Title": "GridSelectionProductsPanel.razor.css",
+                      "Path": "Pages\\Grid\\Selection\\GridSelectionProductsPanel.razor.css"
+                    },
+                    {
                       "Title": "CSS",
                       "Path": "Pages\\Grid\\Selection\\Grid-Selection-Multiple.razor.css"
                     }
@@ -1789,6 +2050,14 @@
                     {
                       "Title": "Startup.cs",
                       "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
+                    },
+                    {
+                      "Title": "GridSelectionProductsPanel.razor",
+                      "Path": "Pages\\Grid\\Selection\\GridSelectionProductsPanel.razor"
+                    },
+                    {
+                      "Title": "GridSelectionProductsPanel.razor.css",
+                      "Path": "Pages\\Grid\\Selection\\GridSelectionProductsPanel.razor.css"
                     },
                     {
                       "Title": "CSS",
@@ -2240,18 +2509,13 @@
               ]
             },
             {
-              "Id": "GridLines",
-              "IsNew": true,
-              "Url": "Grid/Gridlines",
-              "Title": "Gridlines",
-              "Keywords": "DxGrid, data grid, datagrid, grid, grid lines, gridlines, horizontal lines, vertical lines, outside border, borders, appearance, visual settings",
-              "Description": "Use the GridlinesVisible property to specify visible grid lines. You can use bitwise logical operators to combine Gridlines values as needed.",
-              "DocUrl": "DevExpress.Blazor.DxGrid.GridlinesVisible?v=26.1",
+              "Id": "ConditionalFormatting",
+              "Url": "Grid/ConditionalFormatting",
+              "Title": "Conditional Formatting",
+              "Description": "The DevExpress Grid for Blazor allows you to customize the appearance of UI elements based on custom conditions. You can apply custom CSS rules and attributes.",
+              "DocUrl": "404725",
+              "Keywords": "DxGrid, data grid, datagrid, grid, template, customization, appearance customization, style, conditional formatting, conditional data highlighting, html attributes, grid styling, css customization",
               "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\Grid\\GridLines\\Grid-GridLines.razor"
-                },
                 {
                   "Title": "Invoice.cs",
                   "Path": "Data\\Northwind\\Invoice.cs"
@@ -2274,95 +2538,61 @@
                 },
                 {
                   "Title": "CSS",
-                  "Path": "Pages\\Grid\\GridLines\\Grid-GridLines.razor.css"
+                  "Path": "Pages\\Grid\\ConditionalFormatting\\Grid-ConditionalFormatting.razor.css"
                 }
+              ],
+              "RedirectFrom": [
+                "Grid/Customization",
+                "Grid/Customization#Rows",
+                "Grid/Customization#ConditionalFormatting",
+                "Grid/Customization/ConditionalFormatting"
               ]
             },
             {
-              "Id": "Customization",
-              "Title": "Customization",
-              "Description": "The DevExpress Grid for Blazor allows you to customize the appearance of UI elements based on custom conditions. You can apply custom CSS rules and attributes.",
-              "Pages": [
+              "Id": "LayoutStyles",
+              "Url": "Grid/LayoutStyles",
+              "Title": "Layout Styles",
+              "IsNew": true,
+              "Keywords": "DxGrid, data grid, datagrid, grid, grid lines, gridlines, horizontal lines, vertical lines, outside border, borders, alternating row style, alternating rows, highlight odd rows, grid row height, row height, appearance, visual settings",
+              "Description": "The DevExpress Blazor Grid ships with built-in customization options: gridlines visibility, alternating row style, and minimum row height.",
+              "DocUrl": "404725",
+              "AdditionalCodeFiles": [
                 {
-                  "Id": "ConditionalFormatting",
-                  "Url": "Grid/Customization/ConditionalFormatting",
-                  "Title": "Conditional Formatting",
-                  "DocUrl": "404725",
-                  "Keywords": "DxGrid, data grid, datagrid, grid, template, customization, appearance customization, style, conditional formatting, conditional data highlighting, html attributes, grid styling, css customization",
-                  "AdditionalCodeFiles": [
-                    {
-                      "Title": "Invoice.cs",
-                      "Path": "Data\\Northwind\\Invoice.cs"
-                    },
-                    {
-                      "Title": "Customer.cs",
-                      "Path": "Data\\Northwind\\Customer.cs"
-                    },
-                    {
-                      "Title": "NwindDataService.Invoices.cs",
-                      "Path": "Services\\NwindDataService.Invoices.cs"
-                    },
-                    {
-                      "Title": "NwindDataService.Customers.cs",
-                      "Path": "Services\\NwindDataService.Customers.cs"
-                    },
-                    {
-                      "Title": "Startup.cs",
-                      "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
-                    },
-                    {
-                      "Title": "CSS",
-                      "Path": "Pages\\Grid\\Customization\\Grid-Customization-ConditionalFormatting.razor.css"
-                    }
-                  ],
-                  "RedirectFrom": [
-                    "Grid/Customization",
-                    "Grid/Customization#Rows",
-                    "Grid/Customization#ConditionalFormatting"
-                  ]
+                  "Title": "Invoice.cs",
+                  "Path": "Data\\Northwind\\Invoice.cs"
                 },
                 {
-                  "Id": "AltRowStyle",
-                  "Url": "Grid/Customization/AltRowStyle",
-                  "Title": "Alternating Row Style",
-                  "DocUrl": "DevExpress.Blazor.DxGrid.CustomizeElement#alternate-row-style",
-                  "Keywords": "DxGrid, data grid, datagrid, grid, template, customization, appearance customization, style, row style, row color, column style, cell style, custom style, html decoration, html row decoration, html cell decoration, html attributes, alternating row style, higlight odd rows, css customization",
-                  "AdditionalCodeFiles": [
-                    {
-                      "Title": "Invoice.cs",
-                      "Path": "Data\\Northwind\\Invoice.cs"
-                    },
-                    {
-                      "Title": "Customer.cs",
-                      "Path": "Data\\Northwind\\Customer.cs"
-                    },
-                    {
-                      "Title": "NwindDataService.Invoices.cs",
-                      "Path": "Services\\NwindDataService.Invoices.cs"
-                    },
-                    {
-                      "Title": "NwindDataService.Customers.cs",
-                      "Path": "Services\\NwindDataService.Customers.cs"
-                    },
-                    {
-                      "Title": "Startup.cs",
-                      "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
-                    },
-                    {
-                      "Title": "CSS",
-                      "Path": "Pages\\Grid\\Customization\\Grid-Customization-AltRowStyle.razor.css"
-                    }
-                  ],
-                  "RedirectFrom": [
-                    "Grid/Customization#AltRowStyle"
-                  ]
+                  "Title": "Customer.cs",
+                  "Path": "Data\\Northwind\\Customer.cs"
+                },
+                {
+                  "Title": "NwindDataService.Invoices.cs",
+                  "Path": "Services\\NwindDataService.Invoices.cs"
+                },
+                {
+                  "Title": "NwindDataService.Customers.cs",
+                  "Path": "Services\\NwindDataService.Customers.cs"
+                },
+                {
+                  "Title": "Startup.cs",
+                  "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
+                },
+                {
+                  "Title": "CSS",
+                  "Path": "Pages\\Grid\\LayoutStyles\\Grid-LayoutStyles.razor.css"
                 }
+              ],
+              "RedirectFrom": [
+                "Grid/Gridlines",
+                "Grid/Customization/AltRowStyle",
+                "Grid/Customization#AltRowStyle"
               ]
             },
             {
               "Id": "Toolbar",
               "Url": "Grid/ToolbarTemplate",
               "Title": "Toolbar",
+              "IsUpdated": true,
               "Description": "Add a toolbar at the top edge of a Grid component to shape data from the UI.",
               "DocUrl": "DevExpress.Blazor.DxGrid.ToolbarTemplate",
               "Keywords": "DxGrid, data grid, datagrid, grid, template, toolbar, toolbar template, templated content, grid header content, grid header template",
@@ -2376,21 +2606,8 @@
                   "Path": "Services\\NwindDataService.Employees.Editable.cs"
                 },
                 {
-                  "Title": "Grid-Toolbar.razor.css",
-                  "Path": "Pages\\Grid\\Toolbar\\Grid-Toolbar.razor.css"
-                },
-                {
                   "Title": "Startup.cs",
                   "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
-                },
-                {
-                  "Title": "CSS",
-                  "Path": "Pages\\Grid\\Toolbar\\Grid-Toolbar.razor.css"
-                },
-                {
-                  "Title": "Icons.css",
-                  "Path": "wwwroot\\css\\dx-demo-pages.css",
-                  "ExtractRegex": "(\\.grid-toolbar-new|\\.grid-toolbar-edit|\\.grid-toolbar-delete|\\.grid-toolbar-column-chooser|\\.grid-toolbar-export|\\.grid-toolbar-document-csv|\\.grid-toolbar-document-xlsx|\\.grid-toolbar-document-xls|\\.grid-toolbar-document-pdf) {[^}]+}"
                 }
               ]
             },
@@ -2398,6 +2615,7 @@
               "Id": "ContextMenu",
               "Url": "Grid/ContextMenuIntegration",
               "Title": "Context Menu",
+              "IsUpdated": true,
               "Description": "The DevExpress Blazor Grid ships with a customizable built-in context menu.",
               "DocUrl": "DevExpress.Blazor.DxGrid.ContextMenus",
               "Keywords": "DxGrid, data grid, datagrid, grid, context menu, grid context menu, context menu customization, context commands",
@@ -2413,11 +2631,6 @@
                 {
                   "Title": "Startup.cs",
                   "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
-                },
-                {
-                  "Title": "Icons.css",
-                  "Path": "wwwroot\\css\\dx-demo-pages.css",
-                  "ExtractRegex": "(\\.menu-icon-check|\\.menu-icon|\\.grid-icon-delete) {[^}]+}"
                 },
                 {
                   "Title": "CSS",
@@ -2504,7 +2717,6 @@
                   "Title": "Paging",
                   "DocUrl": "404474",
                   "Keywords": "DxGrid, data grid, datagrid, grid, paging, pager, pages, go to page, page size selection, custom page size",
-                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "Order.cs",
@@ -2614,7 +2826,6 @@
                   "Title": "1M Rows × 1K Columns",
                   "Keywords": "DxGrid, data grid, datagrid, grid, performance, optimize performance, performance optimization, high-performance grid, large data, big data, data virtualization, virtual scrolling, load records on demand, million rows",
                   "DocUrl": "405843?v=26.1",
-                  "IsNew": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "LargeAreaRentInfo.cs",
@@ -2662,6 +2873,15 @@
               "RedirectFrom": [
                 "Grid/Filtering/AI"
               ]
+            },
+            {
+              "Id": "AISmartPaste",
+              "Url": "Grid/AISmartPaste",
+              "Title": "AI Smart Paste",
+              "Description": "Incorporate AI-powered Smart Paste into the DevExpress Blazor Grid.",
+              "Keywords": "DxGrid, data grid, datagrid, grid, data editing, edit data, smart paste, ai, autofill, form fill, paste clipboard data, openai, azureai",
+              "IsAI": true,
+              "IsNew": true
             }
           ]
         },
@@ -2845,7 +3065,6 @@
                   "Title": "Unbound Columns",
                   "Keywords": "DxTreeList, treelist, tree list, data binding, bind to data, data collections, unbound columns, custom column content",
                   "DocUrl": "DevExpress.Blazor.DxTreeListDataColumn.UnboundType?v=26.1",
-                  "IsNew": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "SalesByRegion",
@@ -2920,6 +3139,7 @@
                   "Url": "TreeList/EditData/EditRow",
                   "Title": "EditRow Mode",
                   "DocUrl": "405168",
+                  "IsUpdated": true,
                   "Keywords": "DxTreeList, tree list, treelist, data editing, edit data, edit form, popup edit form, add rows, add new row, insert row, remove row, delete rows, edit row values, edit modes, edit options, command column",
                   "AdditionalCodeFiles": [
                     {
@@ -2941,7 +3161,6 @@
                   "Url": "TreeList/EditData/EditCell",
                   "Title": "EditCell Mode",
                   "DocUrl": "405166",
-                  "IsUpdated": true,
                   "Keywords": "DxTreeList, tree list, treelist, data editing, edit data, edit cell, inplace edit, inplace editing, cell editing, add rows, add new row, insert row, remove rows, delete rows, edit options, command column, ",
                   "AdditionalCodeFiles": [
                     {
@@ -3044,7 +3263,6 @@
                   "DocUrl": "405186?v=26.1",
                   "Description": "An Excel-inspired drop-down filter menu. The drop-down contains all unique column values.",
                   "Keywords": "DxTreeList, data treeList, dataTreeList, datatreeList, treeList, tree, treeList filter, column filter menu, treeList filtering, dataTreeList filter, dataTreeList filtering, data filter, drop-down filter, excel-inspired filter, hierarchical filter view, plain filter view, list filter view, plain list filter, templated drop-down filter",
-                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "EmployeeTask",
@@ -3070,6 +3288,7 @@
                   "Title": "Filter Row",
                   "Keywords": "DxTreeList, treelist, tree list, treelist filter, treelist filtering, tree list filter, tree list filtering, data filter, filter out, filter row, customize filter editors, search condition, search criteria",
                   "DocUrl": "405033",
+                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "EmployeeTask",
@@ -3415,6 +3634,7 @@
               "Id": "ContextMenu",
               "Url": "TreeList/ContextMenuIntegration",
               "Title": "Context Menu",
+              "IsUpdated": true,
               "Description": "The DevExpress Blazor TreeList ships with a customizable built-in context menu.",
               "DocUrl": "DevExpress.Blazor.DxTreeList.ContextMenus",
               "Keywords": "DxTreeList, treelist, tree list, context menu, treelist context menu, context menu customization, context commands",
@@ -3430,27 +3650,17 @@
                 {
                   "Title": "EmployeeTaskDataProvider",
                   "Path": "DataProviders\\EmployeeTaskDataProvider.cs"
-                },
-                {
-                  "Title": "Icons.css",
-                  "Path": "wwwroot\\css\\dx-demo-pages.css",
-                  "ExtractRegex": "(\\.menu-icon-check|\\.menu-icon|\\.grid-icon-delete) {[^}]+}"
                 }
               ]
             },
             {
-              "Id": "GridLines",
-              "IsNew": true,
-              "Url": "TreeList/Gridlines",
-              "Title": "Gridlines",
-              "Keywords": "DxTreeList, treelist, tree list, grid lines, gridlines, horizontal lines, vertical lines, outside border, borders, appearance, visual settings",
-              "Description": "Use the GridlinesVisible property to specify visible grid lines. You can use bitwise logical operators to combine TreeListGridlines values as needed.",
-              "DocUrl": "DevExpress.Blazor.DxTreeList.GridlinesVisible?v=26.1",
+              "Id": "ConditionalFormatting",
+              "Url": "TreeList/ConditionalFormatting",
+              "Title": "Conditional Formatting",
+              "Description": "The DevExpress TreeList for Blazor allows you to customize the appearance of UI elements based on custom conditions.",
+              "Keywords": "DxTreeList, treelist, tree list, customization, appearance customization, style, conditional formatting, conditional data highlighting, html attributes, treelist styling, css customization",
+              "DocUrl": "405088",
               "AdditionalCodeFiles": [
-                {
-                  "Title": "Razor",
-                  "Path": "Pages\\TreeList\\GridLines\\TreeList-GridLines.razor"
-                },
                 {
                   "Title": "SalesByRegion",
                   "Path": "Data\\SalesByRegion.cs"
@@ -3463,55 +3673,36 @@
                   "Title": "SalesByRegionDataProvider",
                   "Path": "DataProviders\\SalesByRegionDataProvider.cs"
                 }
+              ],
+              "RedirectFrom": [
+                "TreeList/Customization/ConditionalFormatting"
               ]
             },
             {
-              "Id": "Customization",
-              "Title": "Customization",
-              "Description": "The DevExpress TreeList for Blazor allows you to customize the appearance of UI elements based on custom conditions.",
-              "Pages": [
+              "Id": "LayoutStyles",
+              "Url": "TreeList/LayoutStyles",
+              "Title": "Layout Styles",
+              "IsNew": true,
+              "Keywords": "DxTreeList, treelist, tree list, grid lines, gridlines, horizontal lines, vertical lines, outside border, borders, alternating row style, alternating rows, highlight odd rows, grid row height, row height, appearance, visual settings",
+              "Description": "The DevExpress TreeList for Blazor ships with built-in customization options: gridlines visibility, alternating row style, and minimum row height.",
+              "DocUrl": "405088",
+              "AdditionalCodeFiles": [
                 {
-                  "Id": "ConditionalFormatting",
-                  "Url": "TreeList/Customization/ConditionalFormatting",
-                  "Title": "Conditional Formatting",
-                  "Keywords": "DxTreeList, treelist, tree list, customization, appearance customization, style, conditional formatting, conditional data highlighting, html attributes, treelist styling, css customization",
-                  "DocUrl": "405088",
-                  "AdditionalCodeFiles": [
-                    {
-                      "Title": "SalesByRegion",
-                      "Path": "Data\\SalesByRegion.cs"
-                    },
-                    {
-                      "Title": "ISalesByRegionDataProvider",
-                      "Path": "DataProviders\\ISalesByRegionDataProvider.cs"
-                    },
-                    {
-                      "Title": "SalesByRegionDataProvider",
-                      "Path": "DataProviders\\SalesByRegionDataProvider.cs"
-                    }
-                  ]
+                  "Title": "SalesByRegion",
+                  "Path": "Data\\SalesByRegion.cs"
                 },
                 {
-                  "Id": "AltRowStyle",
-                  "Url": "TreeList/Customization/AltRowStyle",
-                  "Title": "Alternating Row Style",
-                  "Keywords": "DxTreeList, treelist, tree list, customization, appearance customization, style, row style, row color, column style, cell style, custom style, html decoration, html row decoration, html cell decoration, html attributes, alternating row style, higlight odd rows, treelist styling, css customization",
-                  "DocUrl": "DevExpress.Blazor.DxTreeList.CustomizeElement#alternate-row-style",
-                  "AdditionalCodeFiles": [
-                    {
-                      "Title": "SalesByRegion",
-                      "Path": "Data\\SalesByRegion.cs"
-                    },
-                    {
-                      "Title": "ISalesByRegionDataProvider",
-                      "Path": "DataProviders\\ISalesByRegionDataProvider.cs"
-                    },
-                    {
-                      "Title": "SalesByRegionDataProvider",
-                      "Path": "DataProviders\\SalesByRegionDataProvider.cs"
-                    }
-                  ]
+                  "Title": "ISalesByRegionDataProvider",
+                  "Path": "DataProviders\\ISalesByRegionDataProvider.cs"
+                },
+                {
+                  "Title": "SalesByRegionDataProvider",
+                  "Path": "DataProviders\\SalesByRegionDataProvider.cs"
                 }
+              ],
+              "RedirectFrom": [
+                "TreeList/Gridlines",
+                "TreeList/Customization/AltRowStyle"
               ]
             },
             {
@@ -3525,7 +3716,6 @@
                   "Title": "Paging",
                   "Keywords": "DxTreeList, treelist, tree list, paging, pager, pages, go to page, page size selection, custom page size",
                   "DocUrl": "405040",
-                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "EmployeeTask",
@@ -3822,7 +4012,6 @@
                 {
                   "Id": "ServerMode",
                   "Url": "PivotTable/DataBinding/ServerMode",
-                  "IsNew": true,
                   "Title": "Large Dataset (Server Mode)",
                   "Keywords": "DxPivotTable, pivot, pivot table, pivot grid, data binding, bind to data, server mode, optimize performance, high performance, large data, virtual scrolling, endless paging",
                   "Description": "DevExpress Blazor Pivot Table supports server mode data binding for large datasets.",
@@ -4047,7 +4236,6 @@
           "Title": "Common Concepts",
           "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7:d2def247-370a-4a20-9edd-78715fd9963b",
           "HideInDemoCenter": true,
-          "IsUpdated": true,
           "Pages": [
             {
               "Id": "CommandButtons",
@@ -4056,7 +4244,6 @@
               "Keywords": "DxComboBox, DxSpinEdit, DxDateEdit, DxMaskedInput, editor button, command button, custom button, button customization, built-in buttons",
               "DocUrl": "404267",
               "Description": "DevExpress Blazor Editors allow you to customize built-in command buttons or add custom buttons.",
-              "IsUpdated": true,
               "AdditionalCodeFiles": [
                 {
                   "Title": "AddEmployeePopup",
@@ -5733,6 +5920,7 @@
             {
               "Id": "Password",
               "Title": "Password",
+              "IsUpdated": true,
               "DocUrl": "DevExpress.Blazor.DxTextBox#password"
             }
           ]
@@ -6337,6 +6525,19 @@
                     {
                       "Title": "StockDataPoint.cs",
                       "Path": "Data\\StockDataPoint.cs"
+                    },
+                    {
+                      "Title": "IFinancialSeriesDataProvider.cs",
+                      "Path": "DataProviders\\IFinancialSeriesDataProvider.cs"
+                    },
+                    {
+                      "Title": "FinancialSeriesDataProvider.cs",
+                      "Path": "DataProviders\\FinancialSeriesDataProvider.cs"
+                    },
+                    {
+                      "Title": "Styles.css",
+                      "Path": "wwwroot\\css\\dx-demo-pages.css",
+                      "ExtractRegex": "(\\.chart-toolbar|\\.chart-icon|\\.chart-icon-caret-left|\\.chart-icon-caret-right|\\.chart-icon-zoom-in|\\.chart-icon-zoom-out|\\.chart-icon-arrow-reset) {[^}]+}"
                     }
                   ],
                   "RedirectFrom": [
@@ -6789,15 +6990,15 @@
                   "Id": "ZoomAndPan",
                   "Title": "Zoom and Pan",
                   "DocUrl": "405057",
-                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "DatePricePoint.cs",
                       "Path": "Data\\DatePricePoint.cs"
                     },
                     {
-                      "Title": "CSS",
-                      "Path": "Pages\\Charts\\Zooming\\Charts-Zooming-ZoomAndPan.razor.css"
+                      "Title": "Styles.css",
+                      "Path": "wwwroot\\css\\dx-demo-pages.css",
+                      "ExtractRegex": "(\\.chart-toolbar|\\.chart-icon|\\.chart-icon-caret-left|\\.chart-icon-caret-right|\\.chart-icon-zoom-in|\\.chart-icon-zoom-out|\\.chart-icon-arrow-reset) {[^}]+}"
                     }
                   ],
                   "RedirectFrom": [
@@ -6808,7 +7009,6 @@
                   "Id": "ZoomArea",
                   "Title": "Zoom Selected Area",
                   "DocUrl": "405057",
-                  "IsUpdated": true,
                   "AdditionalCodeFiles": [
                     {
                       "Title": "BirthLife.cs",
@@ -6821,6 +7021,11 @@
                     {
                       "Title": "ChartBirthLifeDataProvider.cs",
                       "Path": "DataProviders\\ChartBirthLifeDataProvider.cs"
+                    },
+                    {
+                      "Title": "Styles.css",
+                      "Path": "wwwroot\\css\\dx-demo-pages.css",
+                      "ExtractRegex": "(\\.chart-toolbar|\\.chart-icon|\\.chart-icon-caret-left|\\.chart-icon-caret-right|\\.chart-icon-zoom-in|\\.chart-icon-zoom-out|\\.chart-icon-arrow-reset) {[^}]+}"
                     },
                     {
                       "Title": "CSS",
@@ -7232,7 +7437,6 @@
               "Url": "RangeSelectorOverview",
               "Keywords": "RangeSelector, range, interval, scale, predefined interval, chart integration",
               "DocUrl": "DevExpress.Blazor.DxRangeSelector#bind-to-data",
-              "IsUpdated": true,
               "AdditionalCodeFiles": [
                 {
                   "Title": "ZoomingData.cs",
@@ -7448,7 +7652,6 @@
           "Id": "Layout-FormLayout",
           "Url": "FormLayout",
           "Title": "Form Layout",
-          "IsUpdated": true,
           "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7:e33ea808-c07a-42c7-9850-a34380eb5133",
           "Keywords": "DxFormLayout, form, form editor, form layout, formlayout, collapsible groups, expand groups",
           "Description": "A container that allows you to create responsive data edit forms. Form Layout can group items and display UI elements in tabs.",
@@ -7469,7 +7672,6 @@
               "Url": "FormLayoutSmartPaste",
               "Title": "Smart Paste",
               "IsAI": true,
-              "IsNew": true,
               "DocUrl": "DevExpress.Blazor.DxFormLayout#ai-powered-smart-paste",
               "AdditionalCodeFiles": [
                 {
@@ -7489,6 +7691,7 @@
             {
               "Id": "Vertical",
               "Title": "Caption Position",
+              "IsUpdated": true,
               "DocUrl": "DevExpress.Blazor.DxFormLayout.CaptionPosition"
             },
             {
@@ -7798,13 +8001,22 @@
           "HideInDemoCenter": true,
           "AdditionalCodeFiles": [
             {
-              "Title": "Icons.css",
-              "Path": "wwwroot\\css\\dx-demo-pages.css",
-              "ExtractRegex": "((.menu-icon(()|(-title)|(-home)|(-products)|(-support)|(-user-profile)))|(.icon-logo)) {[^}]+}"
+              "Title": "CSS",
+              "Path": "Pages\\Navigation\\Overview\\Navigation-Overview.razor.css"
             },
             {
-              "Title": "UserData.cs",
-              "Path": "Data\\UserData\\UserData.cs"
+              "Title": "appbar.css",
+              "Path": "wwwroot\\css\\dx-demo-pages.css",
+              "ExtractRegex": "\\n\\.appbar-[\\s\\S]+?\\}"
+            },
+            {
+              "Title": "Icons.css",
+              "Path": "wwwroot\\css\\dx-demo-pages.css",
+              "ExtractRegex": "(.icon-logo) {[^}]+}"
+            },
+            {
+              "Title": "DrawerUtils.cs",
+              "Path": "Pages\\Layout\\Drawer\\DrawerUtils.cs"
             }
           ]
         },
@@ -7868,8 +8080,7 @@
                   "Title": "ProductData.cs",
                   "Path": "Data\\Products\\ProductData.cs"
                 }
-              ],
-              "IsUpdated": true
+              ]
             },
             {
               "Id": "ItemSelection",
@@ -7879,6 +8090,169 @@
                 {
                   "Title": "CSS",
                   "Path": "Pages\\Navigation\\Accordion\\Navigation-Accordion-ItemSelection.razor.css"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "Navigation-AppBar",
+          "Url": "AppBar",
+          "IsNew": true,
+          "Title": "AppBar",
+          "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7:e33ea808-c07a-42c7-9850-a34380eb5133",
+          "Keywords": "DxAppBar, AppBar, adaptivity, top-level navigation, context-specific commands, horizontal bar, application header",
+          "Description": "A bar-component that combines application branding, top-level navigation, and screen-specific actions in one place.",
+          "PageSections": [
+            {
+              "Id": "Overview",
+              "Title": "Overview",
+              "DocUrl": "DevExpress.Blazor.DxAppBar",
+              "AdditionalCodeFiles": [
+                {
+                  "Title": "appbar.css",
+                  "Path": "wwwroot\\css\\dx-demo-pages.css",
+                  "ExtractRegex": "\\n(?:@[\\w-]+[^{]*\\{\\s*\\.appbar-overview[\\s\\S]*?\\}\\s*\\}|\\.appbar-[\\s\\S]+?\\})"
+                },
+                {
+                  "Title": "CSS",
+                  "Path": "Pages\\Navigation\\AppBar\\Navigation-AppBar-Overview.razor.css"
+                }
+              ]
+            },
+            {
+              "Id": "Drawer",
+              "Title": "Custom Navigation Menu",
+              "DocUrl": "DevExpress.Blazor.DxAppBar#hamburger-button",
+              "AdditionalCodeFiles": [
+                {
+                  "Title": "appbar.css",
+                  "Path": "wwwroot\\css\\dx-demo-pages.css",
+                  "ExtractRegex": "\\n(\\.appbar-|\\.demo-drawer:has\\(\\.demo-drawer-treeview\\))[\\s\\S\\n]+?\\}"
+                },
+                {
+                  "Title": "CSS",
+                  "Path": "Pages\\Navigation\\AppBar\\Navigation-AppBar-Drawer.razor.css"
+                }
+              ]
+            },
+            {
+              "Id": "Adaptivity",
+              "Title": "Adaptivity",
+              "DocUrl": "DevExpress.Blazor.DxAppBar#adaptivity",
+              "AdditionalCodeFiles": [
+                {
+                  "Title": "appbar.css",
+                  "Path": "wwwroot\\css\\dx-demo-pages.css",
+                  "ExtractRegex": "\\n(?:@[\\w-]+[^{]*\\{\\s*\\.appbar-adaptivity[\\s\\S]*?\\}\\s*\\}|\\.appbar-[\\s\\S]+?\\})"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Id": "Navigation-SideBar",
+          "Url": "SideBar",
+          "IsNew": true,
+          "Title": "SideBar",
+          "SupportCenterId": "3c616c71-03dc-46b9-a54f-1334a22dffe7:e33ea808-c07a-42c7-9850-a34380eb5133",
+          "Keywords": "DxSideBar, SideBar, adaptivity, navigation, side navigation, collapsible bar, two-level navigation, links, actions",
+          "Description": "A component that displays a vertical icon-based navigation strip. Allows users to easily switch between app modules.",
+          "PageSections": [
+            {
+              "Id": "Overview",
+              "Title": "Overview",
+              "DocUrl": "DevExpress.Blazor.DxSideBar",
+              "AdditionalCodeFiles": [
+                {
+                  "Title": "DashboardView.razor",
+                  "Path": "Pages\\Navigation\\Shared\\DashboardView.razor"
+                },
+                {
+                  "Title": "DashboardView.razor.css",
+                  "Path": "Pages\\Navigation\\Shared\\DashboardView.razor.css"
+                },
+                {
+                  "Title": "CustomersView.razor",
+                  "Path": "Pages\\Navigation\\Shared\\CustomersView.razor"
+                },
+                {
+                  "Title": "CustomersView.razor.css",
+                  "Path": "Pages\\Navigation\\Shared\\CustomersView.razor.css"
+                },
+                {
+                  "Title": "OrdersView.razor",
+                  "Path": "Pages\\Navigation\\Shared\\OrdersView.razor"
+                },
+                {
+                  "Title": "OrdersView.razor.css",
+                  "Path": "Pages\\Navigation\\Shared\\OrdersView.razor.css"
+                },
+                {
+                  "Title": "KpiCard.razor",
+                  "Path": "Pages\\Navigation\\Shared\\KpiCard.razor"
+                },
+                {
+                  "Title": "KpiCard.razor.css",
+                  "Path": "Pages\\Navigation\\Shared\\KpiCard.razor.css"
+                },
+                {
+                  "Title": "KPIs",
+                  "Path": "Pages\\Navigation\\Shared\\DashboardView.razor",
+                  "ExtractRegex": "@\\*BeginHide\\*@(?<KPIs>[\\s\\S]*?)@\\*EndHide\\*@",
+                  "ExtractRegexGroups": [ "KPIs" ]
+                },
+                {
+                  "Title": "Invoice.cs",
+                  "Path": "Data\\Northwind\\Invoice.cs"
+                },
+                {
+                  "Title": "Customer.cs",
+                  "Path": "Data\\Northwind\\Customer.cs"
+                },
+                {
+                  "Title": "OrderDataProvider.cs",
+                  "Path": "DataProviders\\OrderDataProvider.cs"
+                },
+                {
+                  "Title": "SalesByRegion",
+                  "Path": "Data\\SalesByRegion.cs"
+                },
+                {
+                  "Title": "ISalesByRegionDataProvider",
+                  "Path": "DataProviders\\ISalesByRegionDataProvider.cs"
+                },
+                {
+                  "Title": "SalesByRegionDataProvider",
+                  "Path": "DataProviders\\SalesByRegionDataProvider.cs"
+                },
+                {
+                  "Title": "NwindDataService.Invoices.cs",
+                  "Path": "Services\\NwindDataService.Invoices.cs"
+                },
+                {
+                  "Title": "NwindDataService.Customers.cs",
+                  "Path": "Services\\NwindDataService.Customers.cs"
+                },
+                {
+                  "Title": "Startup.cs",
+                  "Path": "Pages\\CodeSnippets\\Nwind.Startup.cs"
+                }
+              ]
+            },
+            {
+              "Id": "Adaptivity",
+              "Title": "Adaptivity",
+              "DocUrl": "DevExpress.Blazor.DxSideBar#adaptivity"
+            },
+            {
+              "Id": "TwoLevelNavigation",
+              "Title": "Two-Level Navigation",
+              "DocUrl": "DevExpress.Blazor.DxSideBar#two-level-navigation",
+              "AdditionalCodeFiles": [
+                {
+                  "Title": "CSS",
+                  "Path": "Pages\\Navigation\\SideBar\\Navigation-SideBar-TwoLevelNavigation.razor.css"
                 }
               ]
             }
@@ -8190,8 +8564,7 @@
                   "Path": "wwwroot\\css\\dx-demo-pages.css",
                   "ExtractRegex": "\\.tb-icon(()|(-alert)) {[^}]+}"
                 }
-              ],
-              "IsUpdated": true
+              ]
             },
             {
               "Id": "CheckedItemsAndGroups",
@@ -8329,31 +8702,6 @@
               "DocUrl": "DevExpress.Blazor.DxTreeView#check-nodes",
               "AdditionalCodeFiles": [
                 {
-                  "Title": "Icons.css",
-                  "Path": "wwwroot\\css\\dx-demo-pages.css",
-                  "ExtractRegex": "\\.treeview-icon(()|(-folder)|(-image)|(-video)|(-music)|(-document)) {[^}]+}"
-                },
-                {
-                  "Title": "FluentIcons.css",
-                  "Path": "wwwroot\\css\\fluent\\common.css",
-                  "ExtractRegex": "(?<BeginIconSizes>body \\{)[^}]*?(?<IconSizes>\\s*--dxbl-icon-width:[^;]+;\\s*--dxbl-icon-height:[^;]+;)[^}]*?(?<EndIconSizes>\\s*\\})|\\.treeview-icon(()|(-folder)|(-image)|(-video)|(-music)|(-document)) {[^}]+}",
-                  "ExtractRegexGroups": [
-                    "BeginIconSizes",
-                    "IconSizes",
-                    "EndIconSizes"
-                  ]
-                },
-                {
-                  "Title": "ClassicIcons.css",
-                  "Path": "wwwroot\\css\\dx\\common.css",
-                  "ExtractRegex": "(?<BeginIconSizes>body \\{)[^}]*?(?<IconSizes>\\s*--dxbl-icon-width:[^;]+;\\s*--dxbl-icon-height:[^;]+;)[^}]*?(?<EndIconSizes>\\s*\\})|\\.treeview-icon(()|(-folder)|(-image)|(-video)|(-music)|(-document)) {[^}]+}",
-                  "ExtractRegexGroups": [
-                    "BeginIconSizes",
-                    "IconSizes",
-                    "EndIconSizes"
-                  ]
-                },
-                {
                   "Title": "FileSystemObject.cs",
                   "Path": "Data\\FileSystem\\FileSystemObject.cs"
                 },
@@ -8376,8 +8724,7 @@
                   "Title": "DateTimeGroup.cs",
                   "Path": "Data\\DateTimeGroups\\DateTimeGroup.cs"
                 }
-              ],
-              "IsUpdated": true
+              ]
             },
             {
               "Id": "Templates",
@@ -8576,7 +8923,6 @@
               "Id": "DialogService",
               "Title": "Dialog Service",
               "DocUrl": "DevExpress.Blazor.IDialogService",
-              "IsUpdated": true,
               "AdditionalCodeFiles": [
                 {
                   "Title": "CSS",
@@ -8586,8 +8932,7 @@
             },
             {
               "Id": "CustomContent",
-              "Title": "Customization",
-              "IsNew": true
+              "Title": "Customization"
             }
           ]
         },
@@ -10398,7 +10743,7 @@
           "SupportCenterId": "6f751f3a-01d4-4264-bee5-440bc593e780",
           "Keywords": "Blazor, icon, icons, icon library, icon sets, icon explorer, SVG icons, icon API",
           "Description": "DevExpress Blazor components allow you to use icons from the DevExpress Icon Library.",
-          "DocUrl": "DevExpress.Images.Blazor",
+          "DocUrl": "406294",
           "IsPreview": true,
           "PreviewMessage": "The Icon Library is currently available as a community technology preview [(CTP)](https://www.devexpress.com/aboutus/pre-release.xml)."
         },
@@ -10415,7 +10760,7 @@
             {
               "Id": "AdaptiveIcons",
               "Title": "Adaptive Icons",
-              "DocUrl": "DevExpress.Images.Blazor.Icon",
+              "DocUrl": "DevExpress.Images.Blazor.Icons",
               "AdditionalCodeFiles": [
                 {
                   "Title": "Razor.css",
@@ -10431,7 +10776,7 @@
             {
               "Id": "StaticIcons",
               "Title": "Static Icons",
-              "DocUrl": "DevExpress.Images.Blazor.IconStatic"
+              "DocUrl": "DevExpress.Images.Blazor.Icon"
             }
           ]
         }
@@ -10445,7 +10790,7 @@
           "Id": "OfficeFileApi",
           "Title": "Office File API ↗",
           "IsExternal": true,
-          "Url": "https://demos.devexpress.com/OfficeFileAPI/BlazorServer/"
+          "Url": "https://demos.devexpress.com/OfficeFileAPI/"
         }
       ]
     },

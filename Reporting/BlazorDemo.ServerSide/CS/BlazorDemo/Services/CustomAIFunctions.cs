@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using Microsoft.Extensions.AI;
 
 namespace BlazorDemo.Services {
@@ -9,7 +10,7 @@ namespace BlazorDemo.Services {
         public static AIFunction TestExceptionTool => AIFunctionFactory.Create(TestException);
 
         [Description("Gets the current weather in the city")]
-        public static string GetWeather([Description("The name of the city")] string city) {
+        public static string GetWeather([Description("The name of the city")] string city, [Description("The unit of temperature")] string unit) {
             switch(city) {
                 case "Los Angeles":
                     return GetTemperatureValue(20);
@@ -24,7 +25,7 @@ namespace BlazorDemo.Services {
         public static string GetTimeWithZone() {
             var now = DateTime.Now;
             var tz = TimeZoneInfo.Local;
-            return $"{now:HH:mm} ({tz.DisplayName})";
+            return $"{now.ToString("t", CultureInfo.CurrentCulture)} ({tz.DisplayName})";
         }
 
         [Description("A test function that always fails with an exception")]

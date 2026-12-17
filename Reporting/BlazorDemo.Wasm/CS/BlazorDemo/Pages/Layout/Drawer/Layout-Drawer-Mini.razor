@@ -52,9 +52,12 @@
     </ChildContentWithParameters>
 
     @code {
-        const string MiniPanelWidth = "2.9375rem";
-        const string SmallMiniPanelWidth = "2.6875rem";
-        const string LargeMiniPanelWidth = "3.1875rem";
+        bool isActiveThemeFluent;
+        string MiniPanelWidth => isActiveThemeFluent ? "3rem" : "2.9375rem";
+        string SmallMiniPanelWidth => isActiveThemeFluent ? "2.5rem" : "2.6875rem";
+        string LargeMiniPanelWidth => isActiveThemeFluent ? "3.5rem" : "3.1875rem";
+
+        [Inject] DemoThemeService ThemeService { get; set; }
 
         bool IsOpen { get; set; }
 
@@ -74,6 +77,10 @@
             return new Dictionary<string, object> {
                 { A11yAriaAttributeUtils.AriaLabel, name }
             };
+        }
+
+        protected override void OnInitialized() {
+            isActiveThemeFluent = ThemeService.ActiveTheme.IsFluent;
         }
     }
 </DemoPageSectionComponent>

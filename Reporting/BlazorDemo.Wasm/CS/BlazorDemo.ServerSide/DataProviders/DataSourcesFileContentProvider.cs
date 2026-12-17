@@ -23,7 +23,7 @@ public class DataSourcesFileContentProvider : IDataSourcesFileContentProvider {
 
     public async Task<string> GetIconMetadataContentAsync() {
         if(iconMetadataContent == null) {
-            string pathToDataFile = Path.Combine(AppContext.BaseDirectory, "DataSources", "IconMetadata.json");
+            string pathToDataFile = Path.Combine(AppContext.BaseDirectory, "DataSources", "IconMetadata", "metadata.json");
             iconMetadataContent = await File.ReadAllTextAsync(pathToDataFile);
         }
         return iconMetadataContent;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 
@@ -21,6 +22,7 @@ namespace DevExpress.Blazor.DocumentMetadata {
             _unsubscribe = Metadata.Subscribe(this);
         }
 
+        [SuppressMessage("Usage", "ASP0006:Do not use non-literal sequence numbers", Justification = "")]
         protected override void BuildRenderTree(RenderTreeBuilder builder) {
             int seq = 0;
             while (_renderers.TryDequeue(out Renderer renderer)) {

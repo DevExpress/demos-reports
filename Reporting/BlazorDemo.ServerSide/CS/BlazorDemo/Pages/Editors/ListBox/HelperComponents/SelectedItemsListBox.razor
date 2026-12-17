@@ -1,0 +1,23 @@
+@typeparam TItem
+
+<div class="card flex-grow-1 mt-1 me-1 max-h-220 flex-basis-240">
+    <div class="selected-items-caption card-header">@Caption</div>
+    <DxListBox Data="@Data"
+               TData="TItem"
+               TValue="TItem"
+               TextFieldName="@(TextFieldName ?? string.Empty)"
+               ReadOnly="true"
+               SizeMode="@SizeMode"
+               CssClass="selected-items-listbox"
+               aria-label="@AriaLabel">
+        <EmptyDataAreaTemplate />
+    </DxListBox>
+</div>
+
+@code {
+    [Parameter] public string Caption { get; set; }
+    [Parameter] public IEnumerable<TItem> Data { get; set; }
+    [Parameter] public string? TextFieldName { get; set; }
+    [Parameter] public SizeMode SizeMode { get; set; }
+    [Parameter] public string AriaLabel { get; set; }
+}

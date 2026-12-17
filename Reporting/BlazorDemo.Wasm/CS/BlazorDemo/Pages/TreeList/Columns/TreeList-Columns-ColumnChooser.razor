@@ -34,7 +34,7 @@
                 </Columns>
                 <ToolbarTemplate>
                     <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Contained">
-                        <DxToolbarItem Alignment="ToolbarItemAlignment.Right" Text="Column Chooser" Click="ColumnChooserButton_Click" IconCssClass="treelist-toolbar-column-chooser" />
+                        <DxTreeListColumnChooserToolbarItem Alignment="ToolbarItemAlignment.Right" />
                     </DxToolbar>
                 </ToolbarTemplate>
             </DxTreeList>
@@ -55,10 +55,6 @@
                     TreeList.ExpandRow(3);
                     TreeList.EndUpdate();
                 }
-            }
-
-            void ColumnChooserButton_Click () {
-                TreeList.ShowColumnChooser();
             }
         }
     </ChildContentWithParameters>

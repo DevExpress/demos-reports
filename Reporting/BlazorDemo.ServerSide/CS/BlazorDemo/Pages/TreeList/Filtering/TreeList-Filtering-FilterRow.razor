@@ -11,6 +11,8 @@
                     ParentKeyFieldName="ParentId"
                     VirtualScrollingEnabled="true"
                     ShowFilterRow="true"
+                    FilterRowOperatorSelectorDisplayMode="@(ShowFilterRowOperatorSelectors ? TreeListFilterRowOperatorSelectorDisplayMode.Always : TreeListFilterRowOperatorSelectorDisplayMode.Never)"
+                    FilterRowBindValueMode="BindValueMode.OnInput"
                     FilterTreeMode="FilterTreeMode.Mode"
                     ColumnResizeMode="TreeListColumnResizeMode.NextColumn"
                     TextWrapEnabled="false"
@@ -57,6 +59,11 @@
                                 </div>
                             </Template>
                         </DxToolbarItem>
+                        <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
+                            <Template Context="toolbar_item_context">
+                                <DxCheckBox class="ps-1" @bind-Checked="@ShowFilterRowOperatorSelectors">Filter Row Operator Selectors</DxCheckBox>
+                            </Template>
+                        </DxToolbarItem>
                     </Items>
                 </DxToolbar>
             </ToolbarTemplate>
@@ -83,6 +90,7 @@
             List<EmployeeTask> TreeListData { get; set; }
             List<string> EmployeeNames { get; set; }
             TreeListFilterTreeModeItem FilterTreeMode { get; set; }
+            bool ShowFilterRowOperatorSelectors { get; set; } = true;
 
             protected override void OnInitialized() {
                 FilterTreeMode = FilterModes.First();

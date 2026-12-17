@@ -1,0 +1,31 @@
+@using BlazorDemo.Agents.WorkflowVisualization
+
+@* The result of the run. All values come from the steps of this run. *@
+<div class="wfv-card">
+    <div class="wfv-card-header">
+        <div class="wfv-card-title">Purchase order @Purchase.Order.Number created</div>
+    </div>
+    <dl class="wfv-fields">
+        <dt>Supplier</dt>
+        <dd>@Purchase.Order.Supplier</dd>
+        <dt>Items</dt>
+        <dd>@Purchase.Request.Quantity × @Purchase.Request.Item</dd>
+        <dt>Total</dt>
+        <dd>@PurchaseFormat.Money(Purchase.Order.Total)</dd>
+        <dt>Approval</dt>
+        <dd>@ApprovalText</dd>
+        <dt>Expected delivery</dt>
+        <dd>In @Purchase.Order.DeliveryDays business days</dd>
+    </dl>
+    <div class="wfv-actions">
+        <DxButton Text="New request" RenderStyle="ButtonRenderStyle.Secondary" Enabled="@(!State.Store.IsResponding)" Click="State.StartAnotherRequest"/>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public PurchaseCase Purchase { get; set; }
+    [Parameter, EditorRequired] public WorkflowVisualizationContext State { get; set; }
+
+    static string RevisedText => $"Revised after {PurchaseCatalog.Manager}’s comment, under {PurchaseFormat.Money(PurchaseCatalog.ApprovalLimit)}";
+    string ApprovalText => Purchase.IsRevisedAfterRejection ? RevisedText : Purchase.ApprovedBy != null ? $"Approved by {Purchase.ApprovedBy}" : $"Not needed, under {PurchaseFormat.Money(PurchaseCatalog.ApprovalLimit)}";
+}

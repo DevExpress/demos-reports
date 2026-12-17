@@ -1,6 +1,6 @@
 .demo-resizable-container {
     width: 100%;
-    justify-self: flex-start
+    justify-self: flex-start;
 }
 
 .demo-resizable-card {
@@ -8,11 +8,12 @@
     display: block;
     width: 100%;
     justify-self: flex-start;
+    overflow: hidden;
 }
 
-    .demo-resizable-card > .demo-resizable-content {
-        margin-right: 1rem;
-    }
+.demo-resizable-card > .demo-resizable-content {
+    margin-inline-end: 1rem;
+}
 
 ::deep .demo-img-resize {
     background-color: currentColor;
@@ -29,19 +30,53 @@
     overflow: hidden;
     width: 15px;
     height: 100%;
-    cursor: w-resize;
-    right: 0;
+    cursor: ew-resize;
+    inset-inline-end: 0;
     top: 0;
-    -webkit-box-shadow: none;
     box-shadow: none;
     border: inherit;
-    border-width: 0 0 0 1px;
+    border-width: 0;
+    border-inline-start-width: 1px;
     border-radius: inherit;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+    touch-action: none;
+}
+
+.demo-resizable-card.demo-resizable-vertical {
+    display: flex;
+    flex-direction: column;
+}
+
+.demo-resizable-vertical > .demo-resizable-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    margin-inline-end: 0;
+    margin-bottom: 1rem;
+}
+
+.demo-resizable-vertical > .demo-resize-handler {
+    width: 100%;
+    height: 1rem;
+    cursor: s-resize;
+    top: auto;
+    bottom: 0;
+    border-width: 1px 0 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+}
+
+::deep .demo-resizable-vertical .demo-img-resize {
+    -webkit-mask-image: url("images/mobile-view/resize-vertical.svg");
+    mask-image: url("images/mobile-view/resize-vertical.svg");
+    width: 15px;
+    height: 6px;
 }
 
 @media (max-width: 400px) {
@@ -49,16 +84,17 @@
         min-width: 0px !important;
     }
 
-    .demo-resize-handler {
+    .demo-resizable-card:not(.demo-resizable-vertical) > .demo-resize-handler {
         display: none;
     }
 
     .demo-resizable-card > .demo-resizable-content {
-        margin-right: initial;
+        margin-inline-end: initial;
     }
 }
 
-@media (forced-colors: active) {    ::deep .demo-img-resize {
+@media (forced-colors: active) {
+    ::deep .demo-img-resize {
         background-color: CanvasText;
     }
 }

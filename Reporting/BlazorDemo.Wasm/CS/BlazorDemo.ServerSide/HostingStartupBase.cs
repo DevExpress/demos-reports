@@ -1,11 +1,13 @@
 using System.Net.Http;
+using BlazorDemo.Agents;
+using BlazorDemo.Agents.Orders;
+using BlazorDemo.Agents.Weather;
+using BlazorDemo.AspNetCoreHost.AGUI;
+using BlazorDemo.AspNetCoreHost.AGUI.Services;
 using BlazorDemo.Data;
 using BlazorDemo.DataProviders;
 using BlazorDemo.DataProviders.Implementation;
 using BlazorDemo.Services;
-using BlazorDemo.Agents;
-using BlazorDemo.Agents.Weather;
-using BlazorDemo.AspNetCoreHost.AGUI;
 using BlazorDemo.Wasm.Server.DataProviders;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -42,11 +44,6 @@ namespace BlazorDemo.ServerSide {
                     app.UsePathBase(pathString);
                 }
 
-                app.Use((httpContext, next) => {
-                    httpContext.Response.Headers["Permissions-Policy"] = "unload=(self)";
-                    return next(httpContext);
-                });
-
                 app.UseRequestLocalization(new RequestLocalizationOptions().SetDefaultCulture("en-US"));
 
                 app.UseResponseCompression();
@@ -62,6 +59,8 @@ namespace BlazorDemo.ServerSide {
 
                 app.UseEndpoints(endpoints => {
                     endpoints.MapAGUI($"api/{AIChatResourcesEndpoints.WeatherAgentEndpoint}", ChatClientKeys.WeatherAgent);
+                    endpoints.MapAGUI($"api/{AIChatResourcesEndpoints.OrdersAgentEndpoint}", ChatClientKeys.OrdersAgent);
+                    endpoints.MapAGUI($"api/{AIChatResourcesEndpoints.HITLAgentEndpoint}", ChatClientKeys.HITLAgent);
                     endpoints.MapControllers();
 
                     endpoints.MapFallbackToPage("/_Host");
@@ -98,6 +97,12 @@ namespace BlazorDemo.ServerSide {
                 services.AddControllers().AddJsonOptions(ConfigureJsonOptions);
                 services.AddDemoServices(azureOpenAIEndpoint, azureOpenAIKey, deploymentName);
 
+                services.AddSingleton<WeatherService>();
+                services.AddSingleton<WeatherAgentTools>();
+                services.AddSingleton<HITLOrderRepository>();
+                services.AddSingleton<IOrderRepository, OrderRepository>();
+                services.AddScoped<OrderAgentTools>();
+
                 services.AddKeyedScoped<IChatClient>(ChatClientKeys.WeatherAgent, (provider, key) => {
                     var chatClient = provider.GetRequiredService<IChatClient>();
                     var weatherTools = provider.GetRequiredService<WeatherAgentTools>();
@@ -105,7 +110,24 @@ namespace BlazorDemo.ServerSide {
 
                     return agentFactory.CreateWeatherAgent(weatherTools.GetWeatherTool(), (string)key);
                 });
+
+                services.AddKeyedScoped<IChatClient>(ChatClientKeys.OrdersAgent, (provider, key) => {
+                    var chatClient = provider.GetRequiredService<IChatClient>();
+                    var ordersTools = provider.GetRequiredService<OrderAgentTools>();
+                    var agentFactory = new AgentFactory(chatClient);
+
+                    return agentFactory.CreateOrdersAgent(ordersTools.GetOrdersTools(), (string)key);
+                });
+
+                services.AddKeyedSingleton<IChatClient>(ChatClientKeys.HITLAgent, (provider, key) => {
+                    var chatClient = provider.GetRequiredService<IChatClient>();
+                    var orderRepository = provider.GetRequiredService<HITLOrderRepository>();
+                    return new OrderServerSideChatClient(orderRepository, chatClient);
+                });
+
+#if !SERVER_BLAZOR
                 services.AddAGUI();
+#endif
 
                 services.AddSingleton<ISalesInfoDataProvider, SalesInfoDataProvider>();
                 services.AddSingleton<IExperimentResultDataProvider, ExperimentResultDataProvider>();
@@ -158,6 +180,7 @@ namespace BlazorDemo.ServerSide {
                 services.AddSingleton<IPromptSuggestionsDataProvider, PromptSuggestionsDataProvider>();
                 services.AddSingleton<DictionaryEntryDataProvider>();
                 services.AddSingleton<IOrderDataProvider, OrderDataProvider>();
+                services.AddSingleton<IAGUIOrderDataProvider, AGUIOrderDataProvider>();
 
                 services.AddScoped<CspNonceService>();
                 services.AddScoped<ICspNonceService>(sp => sp.GetRequiredService<CspNonceService>());

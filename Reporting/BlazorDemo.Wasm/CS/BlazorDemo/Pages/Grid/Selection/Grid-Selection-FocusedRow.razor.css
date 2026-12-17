@@ -1,3 +1,14 @@
-/*BeginHide*/ ::deep /*EndHide*/.dxbl-grid {
+/*BeginHide*/::deep /*EndHide*/.dxbl-grid {
     height: 522px;
+    flex: 1 1 auto;
+}
+
+.grid-container {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        flex-direction: column;
+    }
 }

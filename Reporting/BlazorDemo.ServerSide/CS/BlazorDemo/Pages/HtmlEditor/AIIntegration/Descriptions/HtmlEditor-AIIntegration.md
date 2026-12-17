@@ -1,4 +1,4 @@
-<div class="alert dxbl-alert alert-primary" role="alert">Note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions.
+<div class="alert dxbl-alert alert-primary" role="alert">Important note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions.
 <br />When connected to your own AI model/service without rate limits, DevExpress AI-powered Extensions will perform seamlessly, without artificial delays.</div>
 
 The DevExpress AI-powered extension for our Blazor HTML Editor adds AI-related commands to the editor’s toolbar. Commands are designed to process text/HTML content. Available predefined commands are as follows:

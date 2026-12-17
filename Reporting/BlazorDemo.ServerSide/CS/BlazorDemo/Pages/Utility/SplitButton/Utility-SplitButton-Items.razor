@@ -30,7 +30,7 @@
         IDropDownButtonItemInfo SelectedItem { get; set; }
 
         void OnItemClick(DropDownButtonItemClickEventArgs args) {
-            if(!args.ItemInfo.DropDownToggleVisible)
+            if(!args.ItemInfo.DropDownToggleIconVisible)
                 SelectedItem = args.ItemInfo;
         }
 

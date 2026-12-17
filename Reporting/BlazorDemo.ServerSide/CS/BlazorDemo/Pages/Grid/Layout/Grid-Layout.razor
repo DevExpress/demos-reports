@@ -9,7 +9,7 @@
 
         <div class="grid-container">
         @if(PreRendered) {
-            <DxGrid @ref="Grid" Data="GridData" AutoExpandAllGroupRows="true"
+            <DxGrid Data="GridData" AutoExpandAllGroupRows="true"
                 ColumnResizeMode="GridColumnResizeMode.NextColumn"
                 ShowGroupPanel="true"
                 ShowFilterRow="true"
@@ -33,7 +33,7 @@
                         <Items>
                             <DxToolbarItem Text="Reload Page" Click="ReloadPageButton_ClickAsync" BeginGroup="true" />
                             <DxToolbarItem Text="Reset Layout" Click="ResetLayoutButton_ClickAsync" BeginGroup="true" />
-                            <DxToolbarItem Text="Show Column Chooser" Click="ShowColumnChooser_Click" BeginGroup="true" />
+                            <DxGridColumnChooserToolbarItem BeginGroup="true" />
                         </Items>
                     </DxToolbar>
                 </ToolbarTemplate>
@@ -47,7 +47,6 @@
             const string LocalStorageKey = "Grid-LayoutPersistence-Data";
 
             bool PreRendered { get; set; }
-            IGrid Grid { get; set; }
             object GridData { get; set; }
 
             protected override async Task OnInitializedAsync() {
@@ -107,10 +106,6 @@
             async Task ResetLayoutButton_ClickAsync() {
                 await RemoveLayoutFromLocalStorageAsync();
                 await JSRuntime.InvokeVoidAsync("location.reload");
-            }
-
-            void ShowColumnChooser_Click() {
-                Grid.ShowColumnChooser();
             }
         }
     </ChildContentWithParameters>

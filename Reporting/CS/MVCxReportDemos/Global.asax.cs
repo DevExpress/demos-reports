@@ -44,7 +44,6 @@ namespace DevExpress.Web.Demos {
             DevExpress.XtraReports.Web.Extensions.ReportStorageWebExtension.RegisterExtensionGlobal(DemoReportStorageExtension.ReportStorageExtension);
             DevExpress.Web.ASPxWebControl.CallbackError += new EventHandler(CallbackError);
             DevExpress.XtraReports.Web.WebDocumentViewer.DefaultWebDocumentViewerContainer.UseFileDocumentStorage(Server.MapPath("~/App_Data/WebDocumentViewerCache"));
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(LogException);
             DevExpress.Security.Resources.AccessSettings.DataResources.SetRules(DevExpress.Security.Resources.DirectoryAccessRule.Allow(MvcApplication.AppData_Path), DevExpress.Security.Resources.UrlAccessRule.Deny());
             DevExpress.Security.Resources.AccessSettings.StaticResources.SetRules(DevExpress.Security.Resources.DirectoryAccessRule.Deny(), DevExpress.Security.Resources.UrlAccessRule.Deny());
             DevExpress.Security.Resources.AccessSettings.ReportingSpecificResources.SetRules(DevExpress.Security.Resources.DirectoryAccessRule.Deny(), DevExpress.Security.Resources.UrlAccessRule.Deny());
@@ -57,10 +56,6 @@ namespace DevExpress.Web.Demos {
         void CallbackError(object sender, EventArgs e) {
             // Logging exceptions occur on callback events of DevExpress ASP.NET MVC controls.
             // To learn more, see https://supportcenter.devexpress.com/ticket/details/e4588/
-        }
-
-        void LogException(Exception exception, string message) {
-            DevExpress.Utils.About.UAlgo.Default.DoEventException(exception);
         }
 
         protected void Session_Start(object sender, EventArgs e) {

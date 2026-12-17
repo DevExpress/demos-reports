@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 
@@ -9,6 +10,7 @@ namespace DevExpress.Blazor.DocumentMetadata {
             return  new Renderer(RendererFlag.OpenGraph | RendererFlag.UniqueByName, content, name);
         }
 
+        [SuppressMessage("Usage", "ASP0006:Do not use non-literal sequence numbers", Justification = "")]
         public int OpenGraphRender(RenderTreeBuilder renderTreeBuilder, int seq, NavigationManager _) {
             renderTreeBuilder.OpenElement(seq + 0, "meta");
             renderTreeBuilder.AddAttribute(seq + 1, "property", "og:" + _name);

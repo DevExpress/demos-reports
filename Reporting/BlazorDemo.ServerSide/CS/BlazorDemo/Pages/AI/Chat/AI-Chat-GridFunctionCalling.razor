@@ -1,34 +1,38 @@
-﻿@using BlazorDemo.Services;
+﻿@page "/AI/Chat/ToolsIntegration"
+
+@using BlazorDemo.Services;
+@using BlazorDemo.Pages.Layout.Drawer
 @using DevExpress.AIIntegration
 @using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
 @using DevExpress.AIIntegration.Tools
-@using DevExpress.AIIntegration.Blazor
-@using System.Text.Json;
-@using System.IO;
-@using DevExpress.Data.Filtering;
 @implements IDisposable
 
 <DemoPageSectionComponent Id="AIChat-ToolsIntegration"
                           ShowSizeMode="true">
     <OptionsContent>
         <OptionCheckBox Label="Use Streaming" @bind-Checked="UseStreaming" />
-        <OptionCheckBox Label="Include Function Call Details" @bind-Checked="IncludeFunctionCallInfo" />
+        <OptionCheckBox Label="Display Tool Call Details" @bind-Checked="DisplayToolCallDetails" />
     </OptionsContent>
     <ChildContentWithParameters Context="Params">
         @inject IOrderDataProvider OrderDataProvider
         @inject AIToolsContextContainer AIToolsContextContainer
         @inject IAIExtensionsContainer IAIExtensionsContainer
 
+        <DxLayoutBreakpoint MaxWidth="768" @bind-IsActive="smallScreenActive" />
+
         <div class="chat-demo-container">
             <DxDrawer CssClass="demo-drawer"
-                      IsOpen="true"
-                      Mode="DrawerMode.Shrink"
+                      @bind-IsOpen="ChatVisible"
+                      Mode="DrawerMode"
                       Position="DrawerPosition.Right"
-                      PanelWidth="30%"
+                      PanelWidth="@PanelWidth"
                       aria-label="Demo Drawer">
                 <TargetContent>
                     <DxGrid @ref="Grid"
                             Data="@Data"
+                            CssClass="chat-demo-grid"
+                            GridlinesVisible="Gridlines.Horizontal | Gridlines.Vertical"
                             TextWrapEnabled="false"
                             HighlightRowOnHover="true"
                             ShowAllRows="true"
@@ -36,58 +40,123 @@
                             FilterMenuButtonDisplayMode="GridFilterMenuButtonDisplayMode.Default"
                             FilterPanelDisplayMode="GridFilterPanelDisplayMode.Auto"
                             EditMode="GridEditMode.EditRow">
+                        <ToolbarTemplate>
+                            <div class="chat-demo-grid-toolbar-container">
+                                <DxToolbar>
+                                    <Items>
+                                        <DxToolbarItem RenderStyle="ButtonRenderStyle.Secondary"
+                                                       Click="() => ChatVisible = !ChatVisible"
+                                                       IconUrl="@Icons.Sparkle.SetFluent.PaletteNeutral.Size20"
+                                                       Text="AI Chat"
+                                                       Attributes="@(DrawerUtils.GetToolbarButtonAttributes(ChatVisible))"
+                                                       Alignment="ToolbarItemAlignment.Right" />
+                                    </Items>
+                                </DxToolbar>
+                            </div>
+                        </ToolbarTemplate>
                         <Columns>
-                            <DxGridDataColumn FieldName="OrderID" Caption="Order ID" />
-                            <DxGridDataColumn FieldName="CustomerName" Caption="Customer Name" />
-                            <DxGridDataColumn FieldName="Country" Caption="Country" />
-                            <DxGridDataColumn FieldName="OrderDate" Caption="Order Date" DisplayFormat="d" />
-                            <DxGridDataColumn FieldName="ProductName" Caption="Product Name" />
-                            <DxGridDataColumn FieldName="Quantity" Caption="Quantity" />
-                            <DxGridDataColumn FieldName="TotalAmount" Caption="Total ($)" DisplayFormat="c2" />
-                            <DxGridDataColumn FieldName="Status" Caption="Status" />
+                            <DxGridDataColumn MinWidth="70" FieldName="OrderID" Caption="Order ID" />
+                            <DxGridDataColumn MinWidth="120" FieldName="CustomerName" Caption="Customer Name" />
+                            <DxGridDataColumn MinWidth="100" FieldName="Country" Caption="Country" />
+                            <DxGridDataColumn MinWidth="100" FieldName="OrderDate" Caption="Order Date" DisplayFormat="d" />
+                            <DxGridDataColumn MinWidth="120" FieldName="ProductName" Caption="Product Name" />
+                            <DxGridDataColumn MinWidth="70" FieldName="Quantity" Caption="Quantity" />
+                            <DxGridDataColumn MinWidth="80" FieldName="TotalAmount" Caption="Total ($)" DisplayFormat="c2" />
+                            <DxGridDataColumn MinWidth="80" FieldName="Status" Caption="Status" />
                         </Columns>
                     </DxGrid>
                 </TargetContent>
                 <BodyTemplate>
-                    <DxAIChat ShowHeader="true" ChatResponseProviderServiceKey="@ChatClientKeys.FunctionCallingWithGrid" CssClass="demo-chat" IncludeFunctionCallInfo="IncludeFunctionCallInfo" UseStreaming="UseStreaming" SizeMode="Params.SizeMode">
-                        <EmptyMessageAreaTemplate>
-                            <div class="demo-chat-ui-description">
-                                Click a tile below to call a function
-                            </div>
-                        </EmptyMessageAreaTemplate>
-                        <PromptSuggestions>
-                            <DxAIChatPromptSuggestion Title="Sort Grid Column"
-                                                      Text="Sort the grid against a specific column in ascending order."
-                                                      PromptMessage="Sort the grid by Country in ascending order."
-                                                      SendOnClick="true" />
-                            <DxAIChatPromptSuggestion Title="Group Grid Data"
-                                                      Text="Group grid data against a specific column."
-                                                      PromptMessage="Group grid data by Country."
-                                                      SendOnClick="true" />
-                            <DxAIChatPromptSuggestion Title="Clear Grouping"
-                                                      Text="Remove all data groupings from the grid."
-                                                      PromptMessage="Clear all data groupings in the grid."
-                                                      SendOnClick="true" />
-                            <DxAIChatPromptSuggestion Title="Filter Grid Data"
-                                                      Text="Filter the grid by order total amount."
-                                                      PromptMessage="Filter the grid and display orders where total amount is greater than 500."
-                                                      SendOnClick="true" />
-                            <DxAIChatPromptSuggestion Title="Clear Filters"
-                                                      Text="Remove all data filters from the grid."
-                                                      PromptMessage="Clear all data filters from the grid."
-                                                      SendOnClick="true" />
-                        </PromptSuggestions>
-                    </DxAIChat>
+                    <div class="demo-chat-container">
+                        <div class="demo-chat-toolbar-container">
+                            <DxToolbar SizeMode="Params.SizeMode">
+                                <Items>
+                                    <DxToolbarItem RenderStyle="ButtonRenderStyle.Link"
+                                                   Click="() => chatVisible = false"
+                                                   Tooltip="Go back"
+                                                   Visible="smallScreenActive"
+                                                   IconUrl="@Icons.ArrowLeft.PaletteNeutral" />
+                                    <DxToolbarItem Text="AI Assistant"
+                                                   CssClass="demo-chat-toolbar-title-item"
+                                                   Enabled="false"
+                                                   RenderStyleMode="ToolbarItemRenderStyleMode.Plain" />
+                                    <DxToolbarItem RenderStyle="ButtonRenderStyle.Link"
+                                                   Click="ClearChat"
+                                                   Tooltip="Clear chat"
+                                                   Enabled="chatClearButtonEnabled"
+                                                   IconUrl="@Icons.ClearHistory.PaletteNeutral"
+                                                   Alignment="ToolbarItemAlignment.Right" />
+                                </Items>
+                            </DxToolbar>
+                        </div>
+                        <DxAIChat @ref="Chat"
+                            MessageSending="() => chatClearButtonEnabled = true"
+                            ChatResponseProviderServiceKey="@ChatClientKeys.FunctionCallingWithGrid"
+                            CssClass="demo-chat"
+                            VisibleContentType="visibleContentType"
+                            UseStreaming="UseStreaming"
+                            SizeMode="Params.SizeMode">
+                            <EmptyMessageAreaTemplate />
+                            <PromptSuggestions>
+                                <DxAIChatPromptSuggestion Title="Sort Grid Column"
+                                                          Text="Sort against a specific column."
+                                                          PromptMessage="Sort the grid by Country in ascending order."
+                                                          SendOnClick="true" />
+                                <DxAIChatPromptSuggestion Title="Group Grid Data"
+                                                          Text="Group against a specific column."
+                                                          PromptMessage="Group grid data by Country."
+                                                          SendOnClick="true" />
+                                <DxAIChatPromptSuggestion Title="Clear Grouping"
+                                                          Text="Remove all data groupings."
+                                                          PromptMessage="Clear all data groupings in the grid."
+                                                          SendOnClick="true" />
+                                <DxAIChatPromptSuggestion Title="Filter Grid Data"
+                                                          Text="Filter by order total amount."
+                                                          PromptMessage="Filter the grid and display orders where total amount is greater than 500."
+                                                          SendOnClick="true" />
+                                <DxAIChatPromptSuggestion Title="Clear Filters"
+                                                          Text="Remove all data filters."
+                                                          PromptMessage="Clear all data filters from the grid."
+                                                          SendOnClick="true" />
+                            </PromptSuggestions>
+                        </DxAIChat>
+                    </div>
                 </BodyTemplate>
             </DxDrawer>
         </div>
         @code {
+            bool smallScreenActive;
+            bool chatClearButtonEnabled;
+            bool? chatVisible;
             AIToolsContext context;
+            AIChatVisibleContentTypes visibleContentType = AIChatVisibleContentTypes.All;
             DxGrid Grid { get; set; }
+            DxAIChat Chat { get; set; }
             bool UseStreaming { get; set; } = false;
-            bool IncludeFunctionCallInfo { get; set; } = true;
+            bool DisplayToolCallDetails {
+                get => visibleContentType.HasFlag(AIChatVisibleContentTypes.FunctionCallInfo);
+                set {
+                    if (value)
+                        visibleContentType |= AIChatVisibleContentTypes.FunctionCallInfo;
+                    else
+                        visibleContentType &= ~AIChatVisibleContentTypes.FunctionCallInfo;
+                }
+            }
+
+            DrawerMode DrawerMode => smallScreenActive ? DrawerMode.Overlap : DrawerMode.Shrink;
+            string PanelWidth => smallScreenActive ? "100%" : "calc(max(30%, 300px))";
+
+            bool ChatVisible {
+                get => chatVisible ?? !smallScreenActive;
+                set => chatVisible = value;
+            }
 
             object Data { get; set; }
+
+            void ClearChat() {
+                Chat?.ClearMessages();
+                chatClearButtonEnabled = false;
+            }
 
             protected override void OnInitialized() {
                 Data = OrderDataProvider.GetData(20);

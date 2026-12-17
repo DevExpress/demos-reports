@@ -5,6 +5,14 @@ body {
     --dxbl-treeview-sidebar-tree-ctp-badge-color: rgba(var(--bs-dark-rgb), var(--bs-text-opacity));
 }
 
+/* Sidebar */
+.sidebar {
+    --dxbl-demo-sidebar-border-color: var(--bs-border-color);
+}
+.theme-blazing-dark .sidebar {
+    --dxbl-demo-sidebar-border-color: var(--bs-gray-400);
+}
+
 /* Toolbar */
 .tb-icon {
     --dxbl-icon-bold: url("../images/icons/bold.svg");
@@ -92,24 +100,8 @@ body {
 }
 
 /* Grid */
-.grid-icon-column-chooser,
-.treelist-icon-column-chooser,
-.treelist-toolbar-column-chooser,
-.grid-toolbar-column-chooser {
+.grid-icon-column-chooser {
     --dxbl-toolbar-column-chooser: url("../images/icons/column-chooser.svg");
-}
-
-/* PivotTable */
-.pivot-table-icon-reload-page {
-    --dxbl-pivot-table-reload-page: url("../images/icons/pivot-reload-page.svg");
-}
-
-.pivot-table-icon-reset-layout {
-    --dxbl-pivot-table-reset-layout: url("../images/icons/pivot-reset-layout.svg");
-}
-
-.pivot-table-icon-field-list {
-    --dxbl-pivot-table-field-list: url("../images/icons/field-list.svg");
 }
 
 .file-system-icon-folder {
@@ -118,56 +110,6 @@ body {
 
 .file-system-icon-file {
     --dxbl-file-system-icon-file: url("../images/icons/document-color.svg");
-}
-
-.grid-toolbar-export {
-    --dxbl-grid-toolbar-export: url("../images/icons/export.svg");
-}
-
-.grid-toolbar-delete {
-    --dxbl-grid-toolbar-delete: url("../images/icons/grid-toolbar-delete.svg");
-}
-
-.grid-toolbar-edit {
-    --dxbl-grid-toolbar-edit: url("../images/icons/grid-toolbar-edit.svg");
-}
-
-.grid-toolbar-cancel,
-.treelist-toolbar-cancel {
-    --dxbl-grid-toolbar-cancel: url("../images/icons/undo.svg");
-}
-
-.grid-toolbar-document-csv {
-    --dxbl-grid-toolbar-document-csv: url("../images/icons/document-csv.svg");
-}
-
-.grid-toolbar-document-xlsx {
-    --dxbl-grid-toolbar-document-xlsx: url("../images/icons/document-xlsx.svg");
-}
-
-.grid-toolbar-document-xls {
-    --dxbl-grid-toolbar-document-xls: url("../images/icons/document-xls.svg");
-}
-
-.grid-toolbar-document-pdf {
-    --dxbl-grid-toolbar-document-pdf: url("../images/icons/document-pdf.svg");
-}
-
-.grid-toolbar-save,
-.treelist-toolbar-save {
-    --dxbl-grid-toolbar-save: url("../images/icons/save.svg");
-}
-
-.grid-toolbar-new {
-    --dxbl-grid-toolbar-new: url("../images/icons/grid-toolbar-new.svg");
-}
-
-.grid-icon-delete {
-    --grid-icon-delete: url("../images/icons/delete.svg");
-}
-
-.grid-icon-add {
-    --dxbl-grid-icon-add: url("../images/icons/add.svg");
 }
 
 /* Buttons */
@@ -262,7 +204,7 @@ body {
 
 /* Demo Page */
 dxbl-check {
-    --dxbl-demo-page-margin-right: 0.5rem;
+    --dxbl-demo-page-margin-inline-end: 0.5rem;
 }
 
 .icon-doc {
@@ -276,7 +218,7 @@ dxbl-check {
 
 .demo-group {
     --dxbl-demo-group-color: #495057;
-    --dxbl-demo-group-border-bottom-color: #E9ECEF;
+    --dxbl-demo-group-border-bottom-color: var(--bs-border-color);
 }
 
 .demo-group-icon {
@@ -293,7 +235,7 @@ dxbl-check {
 
 .theme-blazing-dark .demo-group {
     --dxbl-demo-group-color: rgb(222, 226, 230);
-    --dxbl-demo-group-border-bottom-color: #6C757D;
+    --dxbl-demo-group-border-bottom-color: var(--bs-gray-400);
 }
 
 .theme-default-dark .demo-group {
@@ -303,7 +245,7 @@ dxbl-check {
 .theme-purple .demo-group,
 .theme-office-white .demo-group {
     --dxbl-demo-group-color: #495057;
-    --dxbl-demo-group-border-bottom-color: #6C757D;
+    --dxbl-demo-group-border-bottom-color: var(--bs-border-color);
 }
 
 /* Accordion */
@@ -368,26 +310,6 @@ dxbl-check {
 }
 
 /* TreeView */
-.treeview-icon-folder {
-    --dxbl-icon-folder: url("../images/icons/folder-color.svg");
-}
-
-.treeview-icon-image {
-    --dxbl-icon-image: url("../images/icons/image-colors.svg");
-}
-
-.treeview-icon-video {
-    --dxbl-icon-video: url("../images/icons/video-colors.svg");
-}
-
-.treeview-icon-music {
-    --dxbl-icon-music: url("../images/icons/music-colors.svg");
-}
-
-.treeview-icon-document {
-    --dxbl-icon-document: url("../images/icons/document-color.svg");
-}
-
 .treeview-standard-icon {
     --treeview-icon-visibility: block
 }
@@ -461,13 +383,29 @@ dxbl-check {
 /* AIChat */
 .aichat-icon {
     --dxbl-icon-ai-chat: url("../images/icons/ai-chat.svg");
+    --dxbl-icon-checkmark-circle: url("../images/icons/checkmark-circle.svg");
+    --dxbl-icon-clock: url("../images/icons/clock.svg");
+    --dxbl-icon-close-circle: url("../images/icons/close-circle.svg");
+    --dxbl-icon-checkmark: url("../images/icons/checkmark.svg");
+    --dxbl-icon-warning: url("../images/icons/warning.svg");
+    --dxbl-icon-close: url("../images/icons/close.svg");
+}
+
+/* Charts */
+.chart-icon-calendar {
+    --dxbl-icon-calendar: url("../images/icons/calendar.svg");
 }
 
 /* Products */
 .demo-products .demo-product,
 .demo-products .demo-rwa {
-    border: 1px solid #DBDBDB;
+    border: 1px solid var(--bs-border-color);
     color: rgba(var(--bs-body-color-rgb), var(--bs-text-opacity));
+}
+
+.theme-blazing-dark .demo-products .demo-product,
+.theme-blazing-dark .demo-products .demo-rwa {
+    border-color: var(--bs-gray-400);
 }
 
 .demo-products .demo-product:hover,

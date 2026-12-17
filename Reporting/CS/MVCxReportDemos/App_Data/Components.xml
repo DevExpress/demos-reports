@@ -23,10 +23,6 @@
 		<Product Text="ASPxSchedulerControlPrintAdapter" Index="19" />
 		<Product Text="ASPxSchedulerStoragePrintAdapter" Index="20" />
 	</Group>
-	<Group Text="Reporting">
-		<Product Text="ReportToolbar" Index="21" />
-		<Product Text="ReportViewer" Index="22" />
-	</Group>
 	<Group Text="Navigation &amp; Layout">
 		<Product Text="ASPxCallbackPanel" Index="23" />
 		<Product Text="ASPxCloudControl" Index="24" />

@@ -4,14 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics.Tensors;
 using System.Threading.Tasks;
-using Azure.AI.OpenAI;
+using OpenAI;
 using Microsoft.Extensions.AI;
 
 namespace BlazorDemo.DataProviders;
 public class SmartFilterProvider {
     readonly IEmbeddingGenerator<string, Embedding<float>> Embedder;
     readonly static ConcurrentDictionary<string, Embedding<float>> cache = new(StringComparer.OrdinalIgnoreCase);
-    public SmartFilterProvider(AzureOpenAIClient openAIClient) {
+    public SmartFilterProvider(OpenAIClient openAIClient) {
         Embedder = openAIClient.GetEmbeddingClient("text-embedding-3-small").AsIEmbeddingGenerator();
     }
 

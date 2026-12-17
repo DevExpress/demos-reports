@@ -1,0 +1,26 @@
+.demo-kpis-container {
+    container-type: inline-size;
+    container-name: demo-kpis;
+}
+
+.demo-kpis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--dxds-spacing-160, 1rem);
+}
+
+@container demo-kpis (min-width: 560px) {
+    .demo-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container demo-kpis (min-width: 830px) {
+    .demo-kpis {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.demo-region {
+    grid-template-columns: minmax(0, min(128px, 100%)) 1fr 48px;
+    gap: var(--dxds-spacing-120, 0.75rem);
+}

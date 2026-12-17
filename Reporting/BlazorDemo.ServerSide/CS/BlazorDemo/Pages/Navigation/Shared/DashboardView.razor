@@ -1,0 +1,94 @@
+@inject NwindDataService NwindDataService
+@inject ISalesByRegionDataProvider SalesByRegionDataProvider
+
+<div class="demo-kpis-container mb-3">
+    <div class="demo-kpis d-grid">
+        @foreach(var kpi in Kpis) {
+            var iconUrl = kpi.Label switch {
+                "Revenue" => Icons.Usd.SetFluent.PaletteNeutral,
+                "Average Order" => Icons.UsdStarburst.SetFluent.PaletteNeutral,
+                "Orders" => Icons.Cart.PaletteNeutral,
+                _ => Icons.UserGroup.PaletteNeutral
+            };
+            <KpiCard Label="@kpi.Label"
+                     Value="@kpi.Value"
+                     IconUrl="@iconUrl"
+                     Change="@kpi.Change"
+                     PreviousValue="@kpi.PreviousYear" />
+        }
+    </div>
+</div>
+<div class="card rounded-3 p-3">
+    <div class="fw-semibold mb-3">Sales by Region</div>
+    @foreach(var region in Regions) {
+        <div class="demo-region d-grid align-items-center py-1">
+            <span>@region.Region</span>
+            <DxProgressBar Value="GetRegionPercent(region)"
+                           aria-label="@($"Sales Share for {region.Region}")"
+                           SizeMode="SizeMode"
+                           Size="100%"
+                           ShowLabel="false" />
+            <span class="text-end">@GetRegionPercent(region)%</span>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public SizeMode SizeMode { get; set; }
+
+    IEnumerable<SalesByRegion> Regions = Array.Empty<SalesByRegion>();
+    IEnumerable<Kpi> Kpis = Array.Empty<Kpi>();
+    decimal TotalRegionSales;
+
+    protected override async Task OnInitializedAsync() {
+        Kpis = CreateKpis(await NwindDataService.GetInvoicesAsync());
+
+        var regions = SalesByRegionDataProvider.GenerateData()
+            .Where(region => region.RegionID == 0)
+            .ToList();
+        TotalRegionSales = regions.Sum(region => region.MonthlySales.Sum());
+        Regions = regions;
+    }
+
+    int GetRegionPercent(SalesByRegion region) =>
+        TotalRegionSales == 0 ? 0 : (int)Math.Round(region.MonthlySales.Sum() / TotalRegionSales * 100);
+
+    @*BeginHide*@
+    record Kpi(string Label, string Value, decimal? Change, int CurrentYear, int PreviousYear);
+
+    static Kpi[] CreateKpis(IEnumerable<Invoice> invoices) {
+        var validInvoices = invoices
+            .Where(invoice => invoice.OrderDate.HasValue && !string.IsNullOrWhiteSpace(invoice.CustomerId))
+            .ToList();
+        if(validInvoices.Count > 0) {
+            var currentYear = validInvoices.Max(invoice => invoice.OrderDate.Value.Year);
+            var previousYear = currentYear - 1;
+            var currentYearInvoices = validInvoices.Where(invoice => invoice.OrderDate.Value.Year == currentYear).ToList();
+            var previousYearInvoices = validInvoices.Where(invoice => invoice.OrderDate.Value.Year == previousYear).ToList();
+            var currentYearOrders = currentYearInvoices.GroupBy(invoice => invoice.OrderId).ToList();
+            var previousYearOrders = previousYearInvoices.GroupBy(invoice => invoice.OrderId).ToList();
+            var currentRevenue = currentYearInvoices.Sum(GetInvoiceAmount);
+            var previousRevenue = previousYearInvoices.Sum(GetInvoiceAmount);
+            var currentAverageOrder = currentYearOrders.Count == 0 ? 0 : currentYearOrders.Average(order => order.Sum(GetInvoiceAmount));
+            var previousAverageOrder = previousYearOrders.Count == 0 ? 0 : previousYearOrders.Average(order => order.Sum(GetInvoiceAmount));
+            var firstOrderYears = validInvoices.GroupBy(invoice => invoice.CustomerId)
+                .Select(customerInvoices => customerInvoices.Min(invoice => invoice.OrderDate.Value.Year))
+                .ToList();
+            var newCustomers = firstOrderYears.Count(year => year == currentYear);
+            var previousNewCustomers = firstOrderYears.Count(year => year == previousYear);
+
+            return new[] {
+                new Kpi("Revenue", currentRevenue.ToString("C0"), GetChange(currentRevenue, previousRevenue), currentYear, previousYear),
+                new Kpi("Orders", currentYearOrders.Count.ToString("N0"), GetChange(currentYearOrders.Count, previousYearOrders.Count), currentYear, previousYear),
+                new Kpi("New Customers", newCustomers.ToString("N0"), GetChange(newCustomers, previousNewCustomers), currentYear, previousYear),
+                new Kpi("Average Order", currentAverageOrder.ToString("C2"), GetChange(currentAverageOrder, previousAverageOrder), currentYear, previousYear)
+            };
+        }
+        return Array.Empty<Kpi>();
+    }
+
+    static decimal GetInvoiceAmount(Invoice invoice) => invoice.ExtendedPrice ?? invoice.UnitPrice * invoice.Quantity * (1 - (decimal)invoice.Discount);
+
+    static decimal? GetChange(decimal current, decimal previous) => previous == 0 ? null : (current - previous) / previous;
+    @*EndHide*@
+}

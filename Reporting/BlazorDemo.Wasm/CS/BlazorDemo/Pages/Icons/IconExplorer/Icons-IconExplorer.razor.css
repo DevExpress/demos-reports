@@ -17,7 +17,7 @@
 }
 
 .icon-tags {
-    color: var(--dxds-color-content-neutral-subdued-rest, var(--bs-gray-700));
+    color: var(--dxds-color-content-subtle, var(--bs-gray-700));
 }
 .theme-blazing-dark .icon-tags,
 .theme-default-dark .icon-tags {

@@ -15,7 +15,20 @@
 </script>
 
 <script id="dx-theme-colorbox" type="text/html">
-    <div data-bind="dxColorBox: $data._model().dxColorBoxCustomized($data, $root, $element)"></div>
+    <div data-bind="dxColorBox: getOptions({
+        value: value,
+        disabled: disabled,
+        dropDownOptions: {
+            container: getPopupContainer($element),
+            position: {
+                at: 'left bottom',
+                collision: 'flipfit flipfit',
+                my: 'left top',
+                boundary: getPopupContainer($element),
+                of: $element
+            }
+        }
+     })"></div>
 </script>
 
 <script id="dx-colorScheme-tab-item" type="text/html">
@@ -38,8 +51,8 @@
 </script>
 
 <script id="dx-colorScheme-tab" type="text/html">
-    <!-- ko with: $data.getModel() -->
     <div class="dxrd-properties-wrapper dx-colorScheme-tab" data-bind="visible: active && visible">
+        <!-- ko with: model -->
         <div class="dxrd-right-panel-header dxd-text-primary">
             <span data-bind="text: 'Color Scheme Customization'"></span>
         </div>
@@ -53,13 +66,22 @@
                         </div>
                     </div>
                     <div class="dx-property-grid-sorting-actions-container" style="width:102px;">
-                        <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-secondary" data-bind="dxButtonWithTemplate: { onClick: function() { $data.saveCSSAs() }, disabled: !isEditorsModified(), icon: 'dx-theme-icon-save', elementAttr: { 'title': 'Save Changes' } }"></div>
-                        <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-secondary" data-bind="dxButtonWithTemplate: { onClick: function() { $data.showCSSPopup() }, disabled: !isEditorsModified(), icon: 'dx-theme-icon-copy', elementAttr: { 'title': 'View Changes' } }"></div>
-                        <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-secondary" data-bind="dxButtonWithTemplate: { onClick: function() { $data.resetEditors() }, disabled: !isEditorsModified(), icon: 'dx-theme-icon-reset', elementAttr: { 'title': 'Reset Changes' } }"></div>
+                        <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-secondary" data-bind="dxButtonWithTemplate: { onClick: function() { $data.saveCSSAs() }, disabled: !isEditorsModified, icon: 'dx-theme-icon-save', elementAttr: { 'title': 'Save Changes' } }"></div>
+                        <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-secondary" data-bind="dxButtonWithTemplate: { onClick: function() { $data.showCSSPopup() }, disabled: !isEditorsModified, icon: 'dx-theme-icon-copy', elementAttr: { 'title': 'View Changes' } }"></div>
+                        <div class="dx-property-grid-sorting-action dxd-button-back-color dxd-state-normal dxd-back-highlighted dxd-back-secondary" data-bind="dxButtonWithTemplate: { onClick: function() { $data.resetEditors() }, disabled: !isEditorsModified, icon: 'dx-theme-icon-reset', elementAttr: { 'title': 'Reset Changes' } }"></div>
                     </div>
-                    <div data-bind="dxPopup: $.extend(true, $data.cssPopupOptions, { container: $($element).closest('.dx-designer'), position: { of: '.report-designer-preview' } })">
+                    <div data-bind="dxPopup: {
+                        title: 'Customization Results',
+                        visible: cssPopupVisible,
+                        onHiding: hideCSSPopup,
+                        height: 450,
+                        width: 600,
+                        dragEnabled: true,
+                        container: $($element).closest('.dx-designer'),
+                        position: { of: '.report-designer-preview' }
+                    }">
                         <div id="tabpanel">
-                            <div id="tabpanel-container" data-bind="dxTabPanel: { items: $data.tabPanelItems }">
+                            <div id="tabpanel-container" data-bind="dxTabPanel: { items: tabPanelItems }">
                                 <div data-options="dxTemplate: { name: 'item' }">
                                     <!-- ko template: templateName -->
                                     <!-- /ko -->
@@ -70,46 +92,37 @@
                 </div>
             </div>
         </div>
-        <!-- ko if: model-->
         <div class="dxrd-properties-grid dxd-border-primary" style="top: 80px;" data-bind="dxScrollView: { showScrollbar: 'onHover', useNative: false, scrollByThumb: true }">
-            <div class="dx-editors">
-                <div class="dx-fieldset">
-                    <!-- ko with: model-->
-                    <!-- ko foreach: getEditors() -->
-                    <!-- ko template: editorTemplate -->
+            <!-- ko template: { name: 'dx-propertieseditor', data: propertyGrid } -->
+            <!-- /ko -->
+            <div data-bind="dxPopup: {
+                    width: 148, height: 'auto',
+                    position: rtl ? { my: 'left top', at: 'right top', of: popupService.target } : { my: 'right top', at: 'left top', of: popupService.target },
+                    container: '.dx-designer-viewport',
+                    target: popupService.target,
+                    showTitle: false,
+                    showCloseButton: false,
+                    animation: {},
+                    hideOnOutsideClick: true,
+                    shading: false,
+                    visible: popupService.visible,
+                    onHiding: popupService.hide
+                }">
+                <div class="dxrd-custom-popupService" data-options="dxTemplate: { name: 'content' }">
+                    <!-- ko if: popupService.title -->
+                    <div class="dxrd-editor-menu-caption dxd-text-primary" data-bind="text: popupService.title"></div>
                     <!-- /ko -->
-                    <!-- /ko -->
-                    <!-- /ko -->
-                </div>
-                <div data-bind="dxPopup: {
-                                                width: 148, height: 'auto',
-                                                position: $data.rtl ? { my: 'left top', at: 'right top', of: popupService.target } : { my: 'right top', at: 'left top', of: popupService.target },
-                                                container: '.dx-designer-viewport',
-                                                target: popupService.target,
-                                                showTitle: false,
-                                                showCloseButton: false,
-                                                animation: {},
-                                                hideOnOutsideClick: true,
-                                                shading: false,
-                                                visible: popupService.visible
-                                            }">
-                    <div class="dxrd-custom-popupService" data-options="dxTemplate: { name: 'content' }">
-                        <!-- ko if: popupService.title -->
-                        <div class="dxrd-editor-menu-caption dxd-text-primary" data-bind="text: popupService.title"></div>
-                        <!-- /ko -->
-                        <!-- ko foreach: popupService.actions -->
-                        <!-- ko if: (!visible || visible && visible()) -->
-                        <div class="dxrd-editor-menu-item dxd-list-item-back-color dxd-back-highlighted dxd-state-normal" data-bind="dxAction: { model: $data, action: action }">
-                            <div class="dxrd-menuitem-box dxd-property-grid-menu-box-color dxd-border-secondary dxd-back-primary"></div>
-                            <span class="dxrd-editor-menu-title dxd-text-primary" data-bind="text: title"></span>
-                        </div>
-                        <!-- /ko -->
-                        <!-- /ko -->
+                    <!-- ko foreach: popupService.actions -->
+                    <!-- ko if: (!visible || visible()) -->
+                    <div class="dxrd-editor-menu-item dxd-list-item-back-color dxd-back-highlighted dxd-state-normal" data-bind="dxAction: { model: $data, action: action }">
+                        <div class="dxrd-menuitem-box dxd-property-grid-menu-box-color dxd-border-secondary dxd-back-primary"></div>
+                        <span class="dxrd-editor-menu-title dxd-text-primary" data-bind="text: title"></span>
                     </div>
+                    <!-- /ko -->
+                    <!-- /ko -->
                 </div>
             </div>
         </div>
         <!-- /ko -->
     </div>
-    <!-- /ko -->
 </script>

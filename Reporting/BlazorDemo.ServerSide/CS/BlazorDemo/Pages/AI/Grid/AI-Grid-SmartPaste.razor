@@ -1,0 +1,355 @@
+﻿@page "/AI/SmartPaste"
+@layout DataProviderAccessArea<INwindDataProvider>
+@implements IDisposable
+
+<DemoPageSectionComponent Id="AI-Grid-SmartPaste" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @using System.Threading
+        @using DevExpress.AIIntegration.Blazor
+        @inject NwindDataService NwindDataService
+        @inject IJSRuntime JS
+        @inject IToastNotificationService ToastService
+
+        <div class="grid-smart-paste-demo">
+            <DxToastProvider HorizontalAlignment="HorizontalAlignment.Right" VerticalAlignment="VerticalEdge.Top" />
+
+            <DxTabs ActiveTabIndex="@ActiveSourceTextTabIndex" ActiveTabIndexChanged="OnActiveTabIndexChanged" SizeMode="Params.SizeMode">
+                <DxTabPage Text="Update Product: Chai">
+                    <DxMemo @bind-Text="ChaiUpdateSourceText"
+                            Rows="10"
+                            Columns="72"
+                            SizeMode="Params.SizeMode"
+                            CssClass="mt-2"
+                            aria-label="Source Text" />
+                </DxTabPage>
+                <DxTabPage Text="Add New Product">
+                    <DxMemo @bind-Text="NewProductSourceText"
+                            Rows="10"
+                            Columns="72"
+                            SizeMode="Params.SizeMode"
+                            CssClass="mt-2"
+                            aria-label="Source Text" />
+                </DxTabPage>
+            </DxTabs>
+            <div class="d-flex align-items-center justify-content-start py-3">
+                <DxButton Text="@(IsCopied ? "Copied!" : "Copy to Clipboard")"
+                          IconUrl="@(IsCopied ? Icons.ClipboardCheckmark : Icons.ClipboardContent)"
+                          RenderStyle="ButtonRenderStyle.Secondary"
+                          SizeMode="Params.SizeMode"
+                          CssClass="copy-button justify-content-start"
+                          Click="OnCopyToClipboardClick" />
+            </div>
+
+            @if(IsSmartPasteProcessing) {
+                <DxLoadingPanel Visible="true" PositionTarget="@LoadingPanelTarget" ApplyBackgroundShading="true" />
+            }
+
+            <DxGrid @ref="Grid"
+                    Data="@Products"
+                    KeyFieldName="@nameof(ProductItem.ProductId)"
+                    EditMode="@CurrentEditMode"
+                    EditFormButtonsVisible="false"
+                    DataItemDeleting="OnDataItemDeleting"
+                    EditModelSaving="OnEditModelSaving"
+                    CustomizeEditModel="OnCustomizeEditModel"
+                    VirtualScrollingEnabled="true"
+                    FocusedRowEnabled="true"
+                    TextWrapEnabled="false"
+                    SizeMode="Params.SizeMode"
+                    CssClass="smart-paste-grid">
+                <ToolbarTemplate>
+                    <DxToolbar SizeMode="Params.SizeMode">
+                        <DxToolbarItem>
+                            <Template Context="itemInfo">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="edit-mode-combo">Edit Mode:</label>
+                                    <DxComboBox TData="GridEditMode"
+                                                TValue="GridEditMode"
+                                                InputId="edit-mode-combo"
+                                                Data="@EditModeOptions"
+                                                Value="@CurrentEditMode"
+                                                ValueChanged="OnEditModeChanged"
+                                                ValueExpression="@(() => CurrentEditMode)"
+                                                SizeMode="Params.SizeMode" />
+                                </div>
+                            </Template>
+                        </DxToolbarItem>
+                    </DxToolbar>
+                </ToolbarTemplate>
+                <Columns>
+                    <DxGridCommandColumn Width="120px">
+                        <CellEditTemplate Context="cmdContext">
+                            @{ var product = (ProductItem)cmdContext.Grid.GetEditContext().Model; }
+                            <div class="dxbl-grid-full-cell-content">
+                                <AI_Grid_SmartPaste_Button EditModel="@product"
+                                                      Categories="@Categories"
+                                                      Products="@Products"
+                                                      ItemDescriptions="@SmartPasteItemDescriptions"
+                                                      PromptAugmentation="@SmartPastePromptAugmentation"
+                                                      SizeMode="Params.SizeMode"
+                                                      @bind-IsProcessing="IsSmartPasteProcessing"
+                                                      @bind-ErrorMessage="SmartPasteError"
+                                                      Completed="OnSmartPasteCompleted" />
+                                <DxButton Click="@(() => cmdContext.Grid.SaveChangesAsync())"
+                                          IconUrl="@Icons.Save.PaletteNeutral"
+                                          RenderStyle="ButtonRenderStyle.Link"
+                                          RenderStyleMode="ButtonRenderStyleMode.Text"
+                                          SizeMode="Params.SizeMode"
+                                          CssClass="dxbl-grid-command-button"
+                                          Enabled="@(!IsSmartPasteProcessing)"
+                                          title="Save"
+                                          aria-label="Save" />
+                                <DxButton Click="@(() => cmdContext.Grid.CancelEditAsync())"
+                                          IconUrl="@Icons.Close.PaletteNeutral"
+                                          RenderStyle="ButtonRenderStyle.Link"
+                                          RenderStyleMode="ButtonRenderStyleMode.Text"
+                                          SizeMode="Params.SizeMode"
+                                          CssClass="dxbl-grid-command-button"
+                                          Enabled="@(!IsSmartPasteProcessing)"
+                                          title="Cancel"
+                                          aria-label="Cancel" />
+                            </div>
+                        </CellEditTemplate>
+                    </DxGridCommandColumn>
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.ProductId)" Caption="ID" Width="70px" ReadOnly="true" SortOrder="GridColumnSortOrder.Ascending" SortIndex="0" />
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.ProductName)" />
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.CategoryId)" Caption="Category">
+                        <EditSettings>
+                            <DxComboBoxSettings Data="@Categories" ValueFieldName="@nameof(Category.CategoryId)" TextFieldName="@nameof(Category.CategoryName)" />
+                        </EditSettings>
+                    </DxGridDataColumn>
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.UnitPrice)" DisplayFormat="c2" Width="10%" />
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.UnitsInStock)" Width="10%" />
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.RestockDate)" DisplayFormat="d" Width="10%" />
+                    <DxGridDataColumn FieldName="@nameof(ProductItem.Discontinued)" Width="10%" />
+                </Columns>
+                <EditFormTemplate Context="editFormContext">
+                    @{ var product = (ProductItem)editFormContext.EditModel; }
+                    <DxFormLayout CssClass="w-100 smart-paste-edit-form" SizeMode="Params.SizeMode">
+                        <DxFormLayoutItem Caption="Product Name:" ColSpanMd="12">
+                            <DxTextBox @bind-Text="@product.ProductName" />
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Category:" ColSpanMd="6">
+                            <DxComboBox Data="@Categories"
+                                        ValueFieldName="@nameof(Category.CategoryId)"
+                                        TextFieldName="@nameof(Category.CategoryName)"
+                                        @bind-Value="@product.CategoryId" />
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Unit Price:" ColSpanMd="6">
+                            <DxSpinEdit @bind-Value="@product.UnitPrice" DisplayFormat="c2" />
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Units In Stock:" ColSpanMd="6">
+                            <DxSpinEdit @bind-Value="@product.UnitsInStock" />
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Restock Date:" ColSpanMd="6">
+                            <DxDateEdit @bind-Date="@product.RestockDate" />
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Discontinued:" ColSpanMd="12">
+                            <DxCheckBox @bind-Checked="@product.Discontinued" />
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem ColSpanMd="12">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <AI_Grid_SmartPaste_Button EditModel="@product"
+                                                      Categories="@Categories"
+                                                      Products="@Products"
+                                                      ItemDescriptions="@SmartPasteItemDescriptions"
+                                                      PromptAugmentation="@SmartPastePromptAugmentation"
+                                                      ShowText="true"
+                                                      SizeMode="Params.SizeMode"
+                                                      @bind-IsProcessing="IsSmartPasteProcessing"
+                                                      @bind-ErrorMessage="SmartPasteError"
+                                                      Completed="OnSmartPasteCompleted" />
+                                <div class="d-flex align-items-center gap-2">
+                                    <DxButton Click="@(() => editFormContext.Grid.SaveChangesAsync())"
+                                              IconUrl="@Icons.Save.PaletteNeutral"
+                                              Text="Save"
+                                              RenderStyle="ButtonRenderStyle.Primary"
+                                              SizeMode="Params.SizeMode"
+                                              Enabled="@(!IsSmartPasteProcessing)" />
+                                    <DxButton Click="@(() => editFormContext.Grid.CancelEditAsync())"
+                                              IconUrl="@Icons.Close.PaletteNeutral"
+                                              Text="Cancel"
+                                              RenderStyle="ButtonRenderStyle.Secondary"
+                                              SizeMode="Params.SizeMode"
+                                              Enabled="@(!IsSmartPasteProcessing)" />
+                                </div>
+                            </div>
+                        </DxFormLayoutItem>
+                    </DxFormLayout>
+                </EditFormTemplate>
+            </DxGrid>
+        </div>
+
+        @code {
+            List<ProductItem> Products { get; set; } = new();
+            List<Category> Categories { get; set; } = new();
+            Dictionary<string, string> SmartPasteItemDescriptions { get; set; } = new();
+
+            IGrid Grid { get; set; }
+            GridEditMode CurrentEditMode { get; set; } = GridEditMode.EditRow;
+            static readonly GridEditMode[] EditModeOptions = [GridEditMode.EditRow, GridEditMode.EditForm, GridEditMode.PopupEditForm];
+
+            bool IsSmartPasteProcessing { get; set; }
+            string SmartPasteError { get; set; }
+
+            int ActiveSourceTextTabIndex { get; set; }
+            bool IsCopied { get; set; }
+            CancellationTokenSource copyResetCts;
+
+            string LoadingPanelTarget => CurrentEditMode == GridEditMode.EditRow ? ".smart-paste-grid" : ".smart-paste-edit-form";
+
+            const string SmartPastePromptAugmentation =
+                "Always override the current field value with the extracted one. If a value cannot be determined, leave the field unchanged.";
+
+            string ChaiUpdateSourceText { get; set; } =
+                "Hi team,\n\n" +
+                "Quick supply update on Chai. The new wholesale price is $24.50 per unit. " + 
+                "This week's delivery brought our stock up to 75 units, and the next restock shipment is scheduled for November 15, 2026. " +
+                "All other offer details remain the same. \n\n" +
+                "Thanks,\n" +
+                "Morgan";
+
+            string NewProductSourceText { get; set; } =
+                "Hi team,\n\n" +
+                "We're launching a brand-new beverage item: Sencha Green Tea Reserve. " +
+                "The initial wholesale price is $27.75 per unit. " +
+                "The first shipment brought in 60 units and the next planned restock date is January 10, 2027. " +
+                "We will evaluate sales numbers in the middle of 2027 and may discontinue this offer based on performance. \n\n" +
+                "Thanks,\n" +
+                "Morgan";
+
+            protected override async Task OnInitializedAsync() {
+                Categories = (await NwindDataService.GetCategoriesAsync()).ToList();
+                var restockDate = DateTime.Today.AddMonths(1);
+                Products = (await NwindDataService.GetProductsAsync())
+                    .Select(p => new ProductItem {
+                        ProductId = p.ProductId,
+                        ProductName = p.ProductName,
+                        CategoryId = p.CategoryId,
+                        UnitPrice = p.UnitPrice,
+                        UnitsInStock = p.UnitsInStock,
+                        Discontinued = p.Discontinued,
+                        RestockDate = p.ProductName == "Chai" ? null : restockDate
+                    })
+                    .ToList();
+                SmartPasteItemDescriptions = new Dictionary<string, string> {
+                    { nameof(ProductItem.ProductName), "The product's name." },
+                    { "Category", $"The product category. One of: {string.Join(", ", Categories.Select(c => c.CategoryName))}." },
+                    { nameof(ProductItem.UnitPrice), "The product's unit price, a decimal number." },
+                    { nameof(ProductItem.UnitsInStock), "The number of units currently in stock, an integer." },
+                    { nameof(ProductItem.RestockDate), "The date the product should be restocked." },
+                    { nameof(ProductItem.Discontinued), "Whether the product is discontinued, true or false." }
+                };
+            }
+
+            async Task OnEditModeChanged(GridEditMode newMode) {
+                if(CurrentEditMode == newMode)
+                    return;
+                if(Grid.IsEditing())
+                    await Grid.CancelEditAsync();
+
+                Grid.BeginUpdate();
+                CurrentEditMode = newMode;
+                Grid.EndUpdate();
+            }
+
+            async Task OnCopyToClipboardClick() {
+                var text = ActiveSourceTextTabIndex == 1 ? NewProductSourceText : ChaiUpdateSourceText;
+                try {
+                    await JS.InvokeVoidAsync("navigator.clipboard.writeText", text);
+                }
+                catch(Exception) {
+                    ToastService.ShowToast(new ToastOptions {
+                        Title = "Copy to Clipboard",
+                        Text = "Clipboard access unavailable.",
+                        RenderStyle = ToastRenderStyle.Danger
+                    });
+                    return;
+                }
+
+                copyResetCts?.Cancel();
+                var cts = new CancellationTokenSource();
+                copyResetCts = cts;
+
+                IsCopied = true;
+                StateHasChanged();
+                try {
+                    await Task.Delay(TimeSpan.FromSeconds(2), cts.Token);
+                    IsCopied = false;
+                }
+                catch(TaskCanceledException) {
+                }
+            }
+
+            void OnActiveTabIndexChanged(int index) {
+                ActiveSourceTextTabIndex = index;
+
+                if(IsCopied) {
+                    copyResetCts?.Cancel();
+                    IsCopied = false;
+                }
+            }
+
+            void OnSmartPasteCompleted(SmartPasteCompletedEventArgs args) {
+                string message = null;
+                if(args.IsError)
+                    message = $"Smart Paste failed: {args.ErrorMessage ?? "the pasted text could not be processed."}";
+                else if(args.Response is not { IsCompleted: true })
+                    message = $"Smart Paste did not complete: {args.Response?.Status}";
+
+                SmartPasteError = message;
+                if(message != null) {
+                    ToastService.ShowToast(new ToastOptions {
+                        Title = "Smart Paste",
+                        Text = message,
+                        RenderStyle = ToastRenderStyle.Danger
+                    });
+                }
+            }
+
+            void OnDataItemDeleting(GridDataItemDeletingEventArgs e) {
+                if(e.DataItem is ProductItem product)
+                    Products.Remove(product);
+            }
+
+            void OnEditModelSaving(GridEditModelSavingEventArgs e) {
+                if(e.IsNew)
+                    Products.Add((ProductItem)e.EditModel);
+                else
+                    e.CopyChangesToDataItem();
+            }
+
+            void OnCustomizeEditModel(GridCustomizeEditModelEventArgs e) {
+                if(e.IsNew) {
+                    var newProduct = (ProductItem)e.EditModel;
+                    newProduct.ProductId = Products.Any() ? Products.Max(p => p.ProductId) + 1 : 1;
+                }
+            }
+
+            public void Dispose() {
+                copyResetCts?.Cancel();
+            }
+
+            public class ProductItem {
+                public int ProductId { get; set; }
+                public string ProductName { get; set; } = string.Empty;
+                public int? CategoryId { get; set; }
+                public decimal? UnitPrice { get; set; }
+                public short? UnitsInStock { get; set; }
+                public DateTime? RestockDate { get; set; }
+                public bool Discontinued { get; set; }
+
+                public ProductItem Clone() => (ProductItem)MemberwiseClone();
+
+                public void CopyTo(ProductItem target) {
+                    target.ProductName = ProductName;
+                    target.CategoryId = CategoryId;
+                    target.UnitPrice = UnitPrice;
+                    target.UnitsInStock = UnitsInStock;
+                    target.RestockDate = RestockDate;
+                    target.Discontinued = Discontinued;
+                }
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

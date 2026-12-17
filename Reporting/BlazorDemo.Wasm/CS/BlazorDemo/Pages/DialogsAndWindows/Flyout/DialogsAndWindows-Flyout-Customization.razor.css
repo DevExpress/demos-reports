@@ -47,6 +47,17 @@
     }
 }
 
+.touch-hint {
+    display: none;
+}
+@media (hover: none) {
+    .hover-hint {
+        display: none;
+    }
+    .touch-hint {
+        display: block;
+    }
+}
 /*EndHide*/ 
 .custom-title {
     padding-bottom: 1.5rem;

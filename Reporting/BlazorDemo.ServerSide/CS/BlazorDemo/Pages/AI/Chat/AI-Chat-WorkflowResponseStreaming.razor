@@ -1,6 +1,9 @@
+@page "/AI/Chat/WorkflowResponseStreaming"
+
+@using BlazorDemo.Pages.AI.Chat.WorkflowResponseStreamingComponents
 @using DevExpress.AIIntegration.Blazor.Chat
 
-<DemoPageSectionComponent Id="AIChat-WorkflowResponseStreaming"
+<DemoPageSectionComponent Id="AIChat-AgentWorkflow-WorkflowResponseStreaming"
                           ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
         <div class="chat-demo-container">
@@ -9,7 +12,6 @@
                       ResponseContentFormat="ResponseContentFormat.Markdown"
                       ChatResponseProviderServiceKey="@ChatClientKeys.WorkflowResponseStreaming"
                       CssClass="demo-chat"
-                      IncludeFunctionCallInfo="true"
                       UseStreaming="true"
                       SizeMode="Params.SizeMode">
                 <EmptyMessageAreaTemplate>
@@ -17,13 +19,16 @@
                         <div class="demo-chat-ui-icon">&#x1F3AD;</div>
                         <div class="demo-chat-ui-title">Workflow Response Streaming</div>
                         <div>
-                            This demo implements the same Shakespearean Poet pipeline and uses a custom workflow
-                            provider implementation (WorkflowResponseProvider).
-                            This provider streams events in real time. Enter <strong>2 or 3 keywords</strong> to get
-                            started.
+                            This demo implements a two-step Shakespearean Poet pipeline
+                            and uses the DevExpress workflow response provider.
+                            The chat shows the output of each agent in real time. Enter <strong>2 or 3 keywords</strong>
+                            to get started.
                         </div>
                     </div>
                 </EmptyMessageAreaTemplate>
+                <MessageContentTemplate>
+                    <WorkflowResponseStreamingTemplate Message="@context"/>
+                </MessageContentTemplate>
                 <PromptSuggestions>
                     <DxAIChatPromptSuggestion Title="Moon, whisper, ocean"
                                               Text="Tranquil & Mystical"

@@ -1,10 +1,6 @@
-/*BeginHide*/::deep /*EndHide*/ .dxbl-grid {
-    height: 522px;
+.grid-container {
+    width: 100%;
 }
-/*BeginHide*/::deep /*EndHide*/ .btn-column-chooser {
-    width: 16px;
-    height: 16px;
-    -webkit-mask-image: url("images/icons/column-chooser.svg");
-    mask-image: url("images/icons/column-chooser.svg");
-    background-color: currentColor;
+/*BeginHide*/ ::deep /*EndHide*/ .dxbl-grid {
+    height: 522px;
 }

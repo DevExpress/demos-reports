@@ -11,6 +11,7 @@
     <script type="text/javascript" src="<%=Me.GetUrlWithVersionSuffix("~/Scripts/Theming/less.min.js")%>"></script>
     <script type="text/javascript" src="<%=Me.GetUrlWithVersionSuffix("~/Scripts/Theming/beautify-css.js")%>"></script>
     <script type="text/javascript" src="<%=Me.GetUrlWithVersionSuffix("~/Scripts/Theming/jszip.min.js")%>"></script>
+    <script type="text/javascript" src="<%=Me.GetUrlWithVersionSuffix("~/Scripts/Theming/styleTemplates.js")%>"></script>
     <script type="text/javascript" src="<%=Me.GetUrlWithVersionSuffix("~/Scripts/Theming/index.js")%>"></script>
     <link rel="stylesheet" type="text/css" href="<%=Me.GetUrlWithVersionSuffix("~/Content/RunDesignerButton.css")%>" />
     <link rel="stylesheet" type="text/css" href="<%=Me.GetUrlWithVersionSuffix("~/Content/ViewerSelector.css")%>" />

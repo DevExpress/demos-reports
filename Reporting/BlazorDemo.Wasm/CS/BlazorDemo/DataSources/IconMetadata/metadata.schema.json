@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Icon Metadata",
+  "description": "Metadata for DevExpress icon library – categories and search tags per componentSet (metaphor).",
+  "type": "object",
+  "required": ["icons"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "icons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["category", "tags"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category name — the icon-library/pages.json key of the Figma page the componentSet lives on (matches the Figma page name by convention; pages.json is the source of truth)."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Free-form search keywords (English, lowercase) parsed from the 'Tags:' line of the componentSet description in Figma; deduplicated and sorted."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

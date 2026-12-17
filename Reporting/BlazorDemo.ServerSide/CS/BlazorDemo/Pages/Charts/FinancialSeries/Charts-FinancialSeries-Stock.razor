@@ -4,12 +4,41 @@
     <DemoChildContent>
         @inject IFinancialSeriesDataProvider FinancialSeriesDataProvider
 
+        <DxToolbar CssClass="w-100 chart-toolbar" ItemRenderStyleMode="ToolbarRenderStyleMode.Plain">
+            <DxToolbarItem Alignment="ToolbarItemAlignment.Right"
+                           IconCssClass="chart-icon chart-icon-caret-left"
+                           Click="@PanLeft"
+                           Tooltip="Pan Left" />
+            <DxToolbarItem Alignment="ToolbarItemAlignment.Right"
+                           IconCssClass="chart-icon chart-icon-caret-right"
+                           Click="@PanRight"
+                           Tooltip="Pan Right" />
+            <DxToolbarItem BeginGroup="true"
+                           Alignment="ToolbarItemAlignment.Right"
+                           IconCssClass="chart-icon chart-icon-zoom-in"
+                           Click="@ZoomIn"
+                           Tooltip="Zoom In" />
+            <DxToolbarItem Alignment="ToolbarItemAlignment.Right"
+                           IconCssClass="chart-icon chart-icon-zoom-out"
+                           Click="@ZoomOut"
+                           Tooltip="Zoom Out" />
+            <DxToolbarItem Alignment="ToolbarItemAlignment.Right"
+                           IconCssClass="chart-icon chart-icon-arrow-reset"
+                           Click="@ResetZoom"
+                           Tooltip="Reset Zoom" />
+        </DxToolbar>
+
         <DxChart @ref="@chart"
+                 T="StockDataPoint"
                  Data="@stockData"
+                 VisualRangeChanged="@OnVisualRangeChanged"
                  Width="100%">
 
-            <DxChartLegend Position="RelativePosition.Outside" />
+            <DxChartLegend Position="RelativePosition.Outside" VerticalAlignment="VerticalEdge.Bottom" />
 
+            <DxChartZoomAndPanSettings ArgumentAxisZoomAndPanMode="ChartAxisZoomAndPanMode.Both" />
+            <DxChartScrollBarSettings ArgumentAxisScrollBarVisible="true"
+                                      ArgumentAxisScrollBarPosition="ChartScrollBarPosition.Top" />
             <DxChartStockSeries OpenField="(StockDataPoint sdp) => sdp.Open"
                                 HighField="sdp => sdp.High"
                                 LowField="sdp => sdp.Low"
@@ -23,7 +52,19 @@
                                                 0) )"
                                 Name="Eco Supreme" />
 
-            <DxChartArgumentAxis WorkdaysOnly="showWorkdays" TickInterval="ChartAxisInterval.Days(1)" />
+            <DxChartArgumentAxis TickInterval="ChartAxisInterval.Days(1)">
+                <DxChartAxisRange StartValue="startDate"
+                                  EndValue="endDate" />
+                <DxChartAxisLabel DisplayMode="ChartAxisLabelDisplayMode.Standard"
+                                  Overlap="ChartAxisLabelOverlap.Rotate"
+                                  RotationAngle="30"
+                                  Format="@(ChartElementFormat.FromLdmlString("MMM d"))" />
+            </DxChartArgumentAxis>
+
+            <DxChartValueAxis Alignment="ChartAxisAlignment.Far">
+                <DxChartAxisLabel Format="@(ChartElementFormat.FromLdmlString("#0"))" />
+            </DxChartValueAxis>
+
             <DxChartTooltip Enabled="true">
                 @context.GetFinancialPoint().Render((financialPoint) =>
                     @<div class="m-75">
@@ -40,21 +81,105 @@
 
     <OptionsContent>
         <OptionChartExportComponent ExportMethod="@ExportChart" />
-        <OptionCheckBox T="bool"
-                        @bind-Checked="showWorkdays"
-                        Label="Show Workdays Only" />
     </OptionsContent>
 
     @code {
+        const double PanStepFraction = 0.25;
+        const double ZoomFactor = 0.75;
+        const int MinVisibleSpanDays = 3;
+
         IEnumerable<StockDataPoint> stockData;
-        DxChartBase chart;
-        bool showWorkdays = true;
+        DxChart<StockDataPoint> chart;
+        DateTime endDate;
+        DateTime startDate;
+
+        DateTime dataMinDate;
+        DateTime dataMaxDate;
+        DateTime currentVisualStart;
+        DateTime currentVisualEnd;
+
+        long VisibleTicks => (currentVisualEnd - currentVisualStart).Ticks;
 
         async void ExportChart(ChartExportFormat format) {
             await chart?.ExportAsync("StockChart", format);
         }
         protected override async Task OnInitializedAsync() {
             stockData = await FinancialSeriesDataProvider.GenerateByDays();
+
+            var dataPoints = stockData as IList<StockDataPoint> ?? stockData.ToList();
+            dataMinDate = dataPoints.Min(d => d.DateTimeStamp);
+            dataMaxDate = dataPoints.Max(d => d.DateTimeStamp);
+
+            endDate = dataMaxDate;
+            startDate = dataMaxDate.AddDays(-14);
+
+            currentVisualStart = startDate;
+            currentVisualEnd = endDate;
+        }
+
+        void OnVisualRangeChanged(ChartVisualRangeChangedEventArgs args) {
+            if (args.IsArgumentAxis && args.CurrentRange is { Count: 2 }) {
+                currentVisualStart = (DateTime)args.CurrentRange[0];
+                currentVisualEnd = (DateTime)args.CurrentRange[1];
+            }
+        }
+
+        void ApplyVisualRange(DateTime newStart, DateTime newEnd) {
+            if (chart is null || currentVisualStart == default || currentVisualEnd == default)
+
+                return;
+            if (newStart < dataMinDate) {
+                newEnd = newEnd.AddTicks((dataMinDate - newStart).Ticks);
+                newStart = dataMinDate;
+            }
+            if (newEnd > dataMaxDate) {
+                newStart = newStart.AddTicks(-(newEnd - dataMaxDate).Ticks);
+                newEnd = dataMaxDate;
+            }
+            if (newStart < dataMinDate) newStart = dataMinDate;
+
+            var minTicks = TimeSpan.FromDays(MinVisibleSpanDays).Ticks;
+            if ((newEnd - newStart).Ticks < minTicks) {
+                var center = newStart.AddTicks((newEnd - newStart).Ticks / 2);
+                newStart = center.AddTicks(-minTicks / 2);
+                newEnd = center.AddTicks(minTicks / 2);
+                if (newStart < dataMinDate) newStart = dataMinDate;
+                if (newEnd > dataMaxDate) newEnd = dataMaxDate;
+            }
+
+            chart.SetArgumentAxisVisualRange([newStart, newEnd]);
+        }
+
+        void PanLeft() {
+            var shiftTicks = (long)(VisibleTicks * PanStepFraction);
+
+            ApplyVisualRange(currentVisualStart.AddTicks(-shiftTicks), currentVisualEnd.AddTicks(-shiftTicks));
+        }
+
+        void PanRight() {
+            var shiftTicks = (long)(VisibleTicks * PanStepFraction);
+
+            ApplyVisualRange(currentVisualStart.AddTicks(shiftTicks), currentVisualEnd.AddTicks(shiftTicks));
+        }
+
+        void ZoomIn() {
+            var visibleTicks = VisibleTicks;
+            var zoomedTicks = (long)(visibleTicks * ZoomFactor);
+
+            var center = currentVisualStart.AddTicks(visibleTicks / 2);
+            ApplyVisualRange(center.AddTicks(-zoomedTicks / 2), center.AddTicks(zoomedTicks / 2));
+        }
+
+        void ZoomOut() {
+            var visibleTicks = VisibleTicks;
+            var zoomedTicks = (long)(visibleTicks / ZoomFactor);
+
+            var center = currentVisualStart.AddTicks(visibleTicks / 2);
+            ApplyVisualRange(center.AddTicks(-zoomedTicks / 2), center.AddTicks(zoomedTicks / 2));
+        }
+
+        void ResetZoom() {
+            ApplyVisualRange(startDate, endDate);
         }
     }
 </DemoPageSectionComponent>

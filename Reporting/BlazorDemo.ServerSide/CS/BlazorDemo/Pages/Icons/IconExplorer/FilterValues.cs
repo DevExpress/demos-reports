@@ -7,15 +7,13 @@ namespace BlazorDemo.Pages.Icons.IconExplorer;
 public class FilterValues {
     public IconSet IconSet { get; set; } = IconSet.Auto;
     public HashSet<IconSize> IconSizes { get; } = new();
-    public HashSet<IconStyle> IconStyles { get; } = new();
-    public HashSet<IconColor> IconColors { get; } = new();
+    public HashSet<IconPalette> IconPalettes { get; } = new();
 
     public bool HasActiveFilters =>
-        IconSet != IconSet.Auto || IconSizes.Count > 0 || IconStyles.Count > 0 || IconColors.Count > 0;
+        IconSet != IconSet.Auto || IconSizes.Count > 0 || IconPalettes.Count > 0;
 
     public bool Matches(DemoIcon icon) =>
         (IconSet == IconSet.Auto || icon.Key.Set == IconSet) &&
-        (IconStyles.Count == 0 || IconStyles.Contains(icon.Key.Style)) &&
-        (IconColors.Count == 0 || IconColors.Contains(icon.Key.Color)) &&
+        (IconPalettes.Count == 0 || IconPalettes.Contains(icon.Key.Palette)) &&
         (IconSizes.Count == 0 || IconSizes.Contains(icon.Key.Size));
 }

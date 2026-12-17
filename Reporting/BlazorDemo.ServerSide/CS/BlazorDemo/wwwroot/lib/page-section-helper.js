@@ -59,15 +59,52 @@ var DemoPageSectionHelper = (function() {
         }
     }
 
-    function initExpandCodeButtons(element) {
-        var expandBtns = element.querySelectorAll('.more-code-btn');
-        for(var i = 0; i < expandBtns.length; i++) {
-            (function (btn) { btn.addEventListener("click", function () { expandCode(btn); }) })(expandBtns[i]);
+    const elementDataMap = new WeakMap();
+    function registerCollapsedCodePlugin() {
+        if(!window.hljs) return;
+        hljs.configure({ ignoreUnescapedHTML: true });
+        hljs.addPlugin({
+            'before:highlightElement': function(data) {
+                var collapsedRegions = Array.prototype.map.call(data.el.querySelectorAll('.more-code'), function (region) {
+                    var range = document.createRange();
+                    range.setStart(data.el, 0);
+                    range.setEndBefore(region);
+                    var offset = range.toString().length;
+                    region.remove();
+                    return { element: region, offset: offset };
+                });
+                elementDataMap.set(data.el, { collapsedRegions: collapsedRegions });
+            },
+            'after:highlightElement': function(data) {
+                var collapsedRegions = elementDataMap.get(data.el).collapsedRegions;
+                for(var i = collapsedRegions.length - 1; i >= 0; i--)
+                    insertAtTextOffset(data.el, collapsedRegions[i].element, collapsedRegions[i].offset);
+            }
+        });
+    }
+    function insertAtTextOffset(root, element, offset) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for(var node = walker.nextNode(); node; node = walker.nextNode()) {
+            if(offset <= node.nodeValue.length) {
+                node.parentNode.insertBefore(element, node.splitText(offset));
+                return;
+            }
+            offset -= node.nodeValue.length;
         }
+        root.appendChild(element);
     }
-    function expandCode(element) {
-        element.parentNode.outerHTML = element.nextSibling.innerHTML;
+
+    function initExpandCodeButtons(element) {
+        element.addEventListener("click", function (e) {
+            var btn = e.target.closest('.more-code-btn');
+            if(!btn) return;
+            var region = btn.parentNode;
+            region.replaceWith(region.textContent);
+            hljs.highlightElement(element);
+        });
     }
+
+    registerCollapsedCodePlugin();
 
     return {
         init: function (id, isCodeVisible) {

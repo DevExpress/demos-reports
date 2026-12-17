@@ -1,0 +1,70 @@
+﻿<DemoPageSectionComponent Id="Navigation-AppBar-Drawer" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="appbar-drawer-container">
+            <DxAppBar SizeMode="Params.SizeMode">
+                <DxAppBarHamburgerButton Click="HamburgerButtonClick"
+                                         aria-label="Navigation menu"
+                                         aria-pressed="@IsNavigationOpen.ToString().ToLower()"/>
+                <DxAppBarTitle>
+                    <div class="icon-logo" role="img" title="DevExpress logo"></div>
+                </DxAppBarTitle>
+                <DxAppBarItems>
+                    <DxAppBarItem CssClass="me-2">
+                        <Template>
+                            <DxSearchBox/>
+                        </Template>
+                    </DxAppBarItem>
+                    <DxAppBarItem IconUrl="@Icons.Alert.PaletteNeutral"
+                                  Tooltip="Notifications"
+                                  BeginGroup="true"
+                                  AdaptiveText="Notifications"/>
+                </DxAppBarItems>
+                <DxAppBarAvatar Initials="JH"
+                                Tooltip="John Heart">
+                    <DropDownContent>
+                        <div>
+                            <div class="d-flex align-items-center lh-1">
+                                <div class="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center me-3 appbar-image-container">
+                                    <span class="fs-2 fw-medium">JH</span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="mb-0 appbar-avatar-name">John Heart</div>
+                                    <p class="small mb-2 appbar-avatar-role">Sales Manager</p>
+                                    <p class="small mb-0 text-decoration-underline appbar-avatar-email">
+                                        @("John.Heart@sample.com".ToLower())
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </DropDownContent>
+                </DxAppBarAvatar>
+            </DxAppBar>
+            <DxDrawer CssClass="demo-drawer demo-drawer-overview-left"
+                      @bind-IsOpen="IsNavigationOpen"
+                      PanelWidth="200px"
+                      SizeMode="Params.SizeMode">
+                <BodyTemplate>
+                    <DxTreeView CssClass="demo-drawer-treeview"
+                                ShowExpandButtons="false">
+                        <Nodes>
+                            <DxTreeViewNode Text="Home" IconUrl="@Icons.Home.PaletteNeutral" />
+                            <DxTreeViewNode Text="Components" IconUrl="@Icons.CubeProduct.PaletteNeutral" />
+                            <DxTreeViewNode Text="Support" IconUrl="@Icons.SupportAgent.PaletteNeutral" />
+                        </Nodes>
+                    </DxTreeView>
+                </BodyTemplate>
+                <TargetContent>
+                    <p>The <a href="https://www.devexpress.com/blazor/" target="_blank">DevExpress Blazor UI component suite</a> ships with a comprehensive suite of Blazor components (including a DataGrid, Scheduler, Chart, Data Editors, Rich Text Editor, and Reporting). To learn more about the capabilities of our Blazor UI suite for your next great Blazor-based web app, select a component library from the list below. DevExpress Blazor UI components ship as part of the DevExpress ASP.NET, DXperience, and Universal Subscriptions.</p>
+                    <p>Should you have any questions about the products listed herein or are considering DevExpress UI components for an upcoming Blazor project, please email <a href="mailto:info@devexpress.com" tabindex="-1">info@devexpress.com</a>. We will be happy to follow-up.</p>
+                </TargetContent>
+            </DxDrawer>
+        </div>
+        @code {
+            bool IsNavigationOpen = false;
+
+            void HamburgerButtonClick() {
+                IsNavigationOpen = !IsNavigationOpen;
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

@@ -11,9 +11,6 @@ using BlazorDemo.Data;
 using BlazorDemo.DataProviders;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
-#if MAUI
-using Microsoft.AspNetCore.Components;
-#endif
 
 namespace BlazorDemo.Wasm.DataProviders.TransportInfrastructure {
     public sealed class RemoteDataProviderLoader {
@@ -64,9 +61,6 @@ namespace BlazorDemo.Wasm.DataProviders.TransportInfrastructure {
         readonly IServiceProvider _serviceProvider;
         readonly ConcurrentDictionary<Guid, IObservable<int>> _statesLookup;
         readonly ConcurrentDictionary<EntityId, EntityDataContainer> _entityDatasetLookup;
-#if MAUI
-        public NavigationManager NavigationManager { get; set; }
-#endif
 
         EntityLoadingState[] _metadataSnapshot;
         static readonly JsonSerializerOptions JSONOptions = new JsonSerializerOptions() {
@@ -216,13 +210,7 @@ namespace BlazorDemo.Wasm.DataProviders.TransportInfrastructure {
             return _entityDatasetLookup.GetOrAdd(id, CreateDataContainer);
         }
         EntityDataContainer CreateDataContainer(EntityId id) {
-#if MAUI
-            EntityDataContainer container = _serviceProvider.GetService<EntityDataContainer>();
-            container._navigationManager = NavigationManager;
-            return container;
-#else
             return _serviceProvider.GetService<EntityDataContainer>();
-#endif
         }
 #pragma warning restore DX0006
     }

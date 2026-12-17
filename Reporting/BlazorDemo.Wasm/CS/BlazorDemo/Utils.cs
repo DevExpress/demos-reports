@@ -115,6 +115,10 @@ namespace BlazorDemo {
         }
     }
 
+    public static class DemoFeatures {
+        public static bool ShowRightToLeftSwitcher { get; }
+    }
+
     public static class SplitTextHelper {
         public static string SplitPascalCaseString(string name) {
             string[] separateWordsByCapitalLetter = System.Text.RegularExpressions.Regex.Split(name, @"(?<!^)(?=[A-Z])");

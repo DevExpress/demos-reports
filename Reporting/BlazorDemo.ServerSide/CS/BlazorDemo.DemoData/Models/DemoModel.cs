@@ -21,6 +21,11 @@ namespace BlazorDemo.DemoData {
             return Create(isBlazorServer, jsonContent);
         }
 
+        public static DemoModel CreateNew() {
+            var jsonContent = DemoUtils.GetFileContent(typeof(DemoModel), "BlazorDemo.DemoData.demo-metadata-new.json");
+            return Create(true, jsonContent);
+        }
+
         public static DemoModel Create(bool isBlazorServer, string jsonContent) {
             var model = JsonSerializer.Deserialize<DemoModel>(jsonContent);
             model.IsBlazorServer = isBlazorServer;

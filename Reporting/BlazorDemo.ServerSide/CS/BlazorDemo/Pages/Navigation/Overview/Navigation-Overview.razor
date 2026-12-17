@@ -1,171 +1,235 @@
 ﻿@page "/Navigation"
+@using BlazorDemo.Pages.Layout.Drawer
 
 <DemoPageSectionComponent Id="Navigation-Overview">
-    <div class="overview-navigation card cw-880">
-        <div class="card-header p-0 demo-bg-transparent">
-            <DxMenu Orientation="Orientation.Horizontal"
-                    DropDownActionMode="MenuDropDownActionMode.Click"
-                    DisplayMode="MenuDisplayMode.Desktop"
-                    Title="DevExpress Logo"
-                    CollapseItemToIconMode="MenuCollapseItemToIconMode.All"
-                    CollapseItemsToHamburgerMenu="true"
-                    CssClass="w-100"
-                    ItemClick="@((args) => { if(args.ItemInfo.Name == "LogIn") PopupVisible = true; })">
-                <TitleTemplate>
-                    <div class="icon-logo" role="img" aria-label="@context"></div>
-                </TitleTemplate>
-
-                <Items>
-                    <DxMenuItem Text="Home" IconCssClass="menu-icon-home menu-icon">
-                        <Items>
-                            <DxMenuItem Text="News">
-                                <Items>
-                                    <DxMenuItem Text="Explore our newest features" />
-                                    <DxMenuItem Text="Website news" />
-                                </Items>
-                            </DxMenuItem>
-                            <DxMenuItem Text="Our Mission" />
-                            <DxMenuItem Text="Our Customers" />
-                        </Items>
-                    </DxMenuItem>
-                    <DxMenuItem Text="Components" IconCssClass="menu-icon-products menu-icon">
-                        <Items>
-                            <DxMenuItem Text="Blazor" />
-                            <DxMenuItem Text="ASP.NET MVC" />
-                            <DxMenuItem Text="ASP.NET Web Forms" />
-                            <DxMenuItem Text="ASP.NET Core" />
-                            <DxMenuItem Text="Blazor" />
-                            <DxMenuItem Text="Bootstrap Web Forms" />
-                        </Items>
-                    </DxMenuItem>
-                    <DxMenuItem Text="Support" IconCssClass="menu-icon-support menu-icon">
-                        <Items>
-                            <DxMenuItem Text="Getting Started" />
-                            <DxMenuItem Text="Documentation" />
-                            <DxMenuItem Text="Support Center" />
-                            <DxMenuItem Text="Code Examples" />
-                            <DxMenuItem Text="Blogs" />
-                        </Items>
-                    </DxMenuItem>
-                    <DxMenuItem CssClass="search-menu-item" Position="ItemPosition.End">
-                        <Template>
-                            <DxSearchBox CssClass="search" aria-label="Search" />
-                        </Template>
-                    </DxMenuItem>
-                    <DxMenuItem title="Log In" Text="Log In" CssClass="notoggle" IconCssClass="menu-icon-user-profile menu-icon" Name="LogIn" Position="ItemPosition.End">
-                    </DxMenuItem>
-                </Items>
-            </DxMenu>
-        </div>
-        <div class="card-body pt-0 d-flex flex-row">
-            <div class="pe-3 pt-4 min-w-180">
-                <div class="d-block ps-2 h5">Controls</div>
-                <DxTreeView>
-                    <Nodes>
-                        <DxTreeViewNode Text="Office Inspired" Expanded="true">
-                            <Nodes>
-                                <DxTreeViewNode Text="Grid View" Sel>
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="Spreadsheet">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="Rich Text Editor">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="Scheduler">
-                                </DxTreeViewNode>
-                            </Nodes>
-                        </DxTreeViewNode>
-                        <DxTreeViewNode Text="Analytics">
-                            <Nodes>
-                                <DxTreeViewNode Text="Charting">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="Gauges">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="PivotGrid">
-                                </DxTreeViewNode>
-                            </Nodes>
-                        </DxTreeViewNode>
-                        <DxTreeViewNode Text="Navigation">
-                            <Nodes>
-                                <DxTreeViewNode Text="Menu">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="Navigation Bar">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="Tab Control">
-                                </DxTreeViewNode>
-                                <DxTreeViewNode Text="TreeView">
-                                </DxTreeViewNode>
-                            </Nodes>
-                        </DxTreeViewNode>
-                    </Nodes>
-                </DxTreeView>
-            </div>
-            <div class="pt-4 ps-2 d-flex flex-column align-items-end justify-content-between flex-grow-1">
-                <div class="w-100">
-                    <div class="mb-3 h5">@Data[ActivePageIndex].Title</div>
-                    @{
-                        var descriptionParts = Data[ActivePageIndex].Description.Split("\n");
-                        @foreach(var descriptionPart in descriptionParts) {
-                            <p class="tm-8">@descriptionPart</p>
+    <div class="card border-1 cw-880">
+        <div class="d-flex flex-column">
+            <DxAppBar CssClass="rounded-top-1">
+                <DxAppBarHamburgerButton Attributes="DrawerUtils.GetToolbarButtonAttributes(TreeViewVisible)" Click="() => TreeViewVisible = !TreeViewVisible" />
+                <DxAppBarTitle Text="@(LargeScreenActive ? "DevExpress" : string.Empty)" IconCssClass="icon-logo" />
+                <DxAppBarSearchBox aria-label="Search in TreeView" MinWidth="85px" @bind-Text="SearchBoxText" BindValueMode="BindValueMode.OnInput" />
+                <DxAppBarItems>
+                    <DxAppBarItem AdaptiveText="Get Help" Tooltip="Get Help" IconUrl="@Icons.QuestionCircle.PaletteNeutral">
+                        <DxAppBarItem Text="Documentation" IconUrl="@Icons.BookOpen.PaletteNeutral" />
+                        <DxAppBarItem Text="DevExpress Demos" IconUrl="@Icons.PlayCircle.PaletteColored" />
+                        <DxAppBarItem Text="Submit a Support Ticket" IconUrl="@Icons.ChatPerson.PaletteColored" />
+                    </DxAppBarItem>
+                    <DxAppBarItem AdaptiveText="Settings" Tooltip="Settings" Click="() => SettingsPopupVisible = !SettingsPopupVisible" IconUrl="@Icons.SettingsGear.PaletteColored" />
+                    <DxAppBarItem AdaptiveText="Notifications" aria-pressed="@(NotificationsDialogVisible ? "true" : "false")" Tooltip="Notifications" CssClass="notifications-item" IconUrl="@Icons.AlertBadge.PaletteColored" Click="() => NotificationsDialogVisible = !NotificationsDialogVisible" />
+                </DxAppBarItems>
+                <DxAppBarAvatar ImageAltText="John Heart" Tooltip="John Heart" Initials="JH">
+                    <DropDownContent>
+                        <div>
+                            <div class="d-flex align-items-center lh-1">
+                                <div class="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center me-3 appbar-image-container">
+                                    <span class="fs-2 fw-medium">JH</span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="mb-0 appbar-avatar-name">John Heart</div>
+                                    <p class="small mb-2 appbar-avatar-role">Sales Manager</p>
+                                    <p class="small mb-0 text-decoration-underline appbar-avatar-email">
+                                        @("John.Heart@sample.com".ToLower())
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </DropDownContent>
+                </DxAppBarAvatar>
+            </DxAppBar>
+            <DxDrawer aria-label="DevExpress Components" CssClass="demo-drawer" Mode="DrawerMode" @bind-IsOpen="TreeViewVisible" PanelWidth="220px">
+                <BodyTemplate>
+                    <div class="d-flex flex-column w-100 ps-1 pt-3 overflow-hidden">
+                        <div class="d-block min-w-200 ps-2 h5">Controls</div>
+                        <DxTreeView Data="Data"
+                                    @ref="TreeView"
+                                    aria-label="Components"
+                                    FilterString="@SearchBoxText"
+                                    FilterMode="NavigationFilterMode.ParentBranch"
+                                    NodeExpandCollapseAction="TreeViewNodeExpandCollapseAction.NodeClick"
+                                    AllowSelectNodes="true"
+                                    SelectionChanged="OnSelectionChanged"
+                                    CssClass="w-100 min-w-200 demo-overview-tree">
+                            <DataMappings>
+                                <DxTreeViewDataMapping AllowSelection="HasParent"
+                                                       Text="Name"
+                                                       Key="Id"
+                                                       IconUrl="IconUrl"
+                                                       ParentKey="ParentId" />
+                            </DataMappings>
+                        </DxTreeView>
+                    </div>
+                </BodyTemplate>
+                <TargetContent>
+                    <div class="p-3 h-100 overflow-y-auto" tabindex="0">
+                        @if(SelectedComponent != null) {
+                            <div class="h4 mb-3">@SelectedComponent.Name</div>
+                            @foreach(var descriptionPart in SelectedComponent.Description.Split("\n")) {
+                                <p class="tm-8">@descriptionPart</p>
+                            }
+                            @if(SelectedComponent.FeatureList.Count > 0) {
+                                <div class="mb-3 h5">Key features and capabilities:</div>
+                                <ul>
+                                    @foreach(var feature in SelectedComponent.FeatureList) {
+                                        <li class="tm-8">@feature</li>
+                                    }
+                                </ul>
+                            }
                         }
-                    }
-                </div>
-                <div class="w-100 border-top pt-3 d-flex flex-column align-items-end">
-                    <DxPager PageCount="10" VisibleNumericButtonCount="5" @bind-ActivePageIndex="@ActivePageIndex">
-                    </DxPager>
-                </div>
-            </div>
+                    </div>
+                </TargetContent>
+            </DxDrawer>
         </div>
     </div>
 
-    <DxPopup Width="420px" HorizontalAlignment="HorizontalAlignment.Center" VerticalAlignment="VerticalAlignment.Center"
-             @bind-Visible="@PopupVisible">
-        <HeaderContentTemplate>
-            <h3>Login Form</h3>
-        </HeaderContentTemplate>
-        <BodyContentTemplate Context="PopupContext">
-            <EditForm Model="@UserData" OnValidSubmit="@HandleValidSubmit" Context="EditFormContext">
-                <DataAnnotationsValidator />
-                <DxFormLayout>
-                    <DxFormLayoutItem ColSpanMd="12">
-                        <DxTextBox @bind-Text="@UserData.Username" NullText="Username" ClearButtonDisplayMode="DataEditorClearButtonDisplayMode.Auto"/>
-                        <div class="text-danger"><ValidationMessage For="@(() => UserData.Username)" /></div>
-                    </DxFormLayoutItem>
-                    <DxFormLayoutItem ColSpanMd="12">
-                        <DxTextBox @bind-Text="@UserData.Password" NullText="Password" Password="true" ClearButtonDisplayMode="DataEditorClearButtonDisplayMode.Auto"/>
-                        <div class="text-danger"><ValidationMessage For="@(() => UserData.Password)" /></div>
-                    </DxFormLayoutItem>
-                    <DxFormLayoutItem ColSpanMd="12">
-                        <DxButton CssClass="w-100" Text="Login" RenderStyle="ButtonRenderStyle.Primary" SubmitFormOnClick="true"/>
-                    </DxFormLayoutItem>
-                </DxFormLayout>
-            </EditForm>
-        </BodyContentTemplate>
+    @{
+        RenderFragment accordion = @<text>
+            @if(NewNotificationsReceived) {
+                <DxAccordion aria-label="New notifications" CssClass="w-100" RootItemExpandButtonDisplayMode="AccordionExpandButtonDisplayMode.End">
+                    <Items>
+                        @foreach(var notificationIndex in Enumerable.Range(0, Notifications.Length)) {
+                            <DxAccordionItem Visible="!Notifications[notificationIndex].Dismissed"
+                                             IconUrl="@Notifications[notificationIndex].IconUrl"
+                                             Text="@Notifications[notificationIndex].Title">
+                                <ContentTemplate>
+                                    <div class="d-flex align-items-start px-2">
+                                        <p class="ps-5 pe-2">@Notifications[notificationIndex].Content</p>
+                                        <DxButton IconUrl="@Icons.Delete.PaletteNeutral"
+                                                  title="Dismiss"
+                                                  aria-label="Dismiss"
+                                                  RenderStyle="ButtonRenderStyle.Secondary"
+                                                  Click="() => Notifications[notificationIndex].Dismissed = true" />
+                                    </div>
+                                </ContentTemplate>
+                            </DxAccordionItem>
+                        }
+                    </Items>
+                </DxAccordion>
+            }
+            else {
+                <div class="p-3 h5 h-100 w-100 fw-semibold d-flex flex-grow-1 justify-content-center align-items-center">
+                    <div>You have no new notifications</div>
+                </div>
+                
+            }
+        </text>;
+    }
+
+    @if(LargeScreenActive) {
+        <DxFlyout Width="420px" PositionTarget=".notifications-item" Position="FlyoutPosition.BottomEnd" @bind-IsOpen="NotificationsDialogVisible" HeaderVisible="true" HeaderText="Notifications">
+            <BodyTemplate Context="ctx">@accordion</BodyTemplate>
+        </DxFlyout>
+    }
+    else {
+        <DxPopup MaxWidth="420px" HeaderText="Notifications" @bind-Visible="NotificationsDialogVisible">
+            <BodyTemplate Context="ctx">@accordion</BodyTemplate>
+        </DxPopup>
+    }
+
+    <DxPopup aria-label="Settings" MinWidth="300px" HeaderCssClass="py-2 px-3" ShowHeader="false" @bind-Visible="SettingsPopupVisible">
+        <BodyTemplate>
+            <div class="d-flex h-100">
+                <DxMenu CssClass="ps-1" Title="Settings" Orientation="Orientation.Vertical" ItemClick="(e) => SelectedSetting = e.ItemInfo.Text">
+                    <Items>
+                        <DxMenuItem Text="General" IconUrl="@Icons.SettingsGear.PaletteNeutral" />
+                        <DxMenuItem Text="Appearance" IconUrl="@Icons.ColorPalette.PaletteNeutral" />
+                        <DxMenuItem Text="Chats and channels" IconUrl="@Icons.Chat.PaletteColored" />
+                        <DxMenuItem Text="Notifications" IconUrl="@Icons.AlertBadge.PaletteColored" />
+                        <DxMenuItem Text="Accounts" IconUrl="@Icons.ContactCard.PaletteColored" />
+                        <DxMenuItem Text="Calls" IconUrl="@Icons.PhoneCall.PaletteNeutral" />
+                        <DxMenuItem Text="Devices" IconUrl="@Icons.PhoneDesktop.PaletteColored" />
+                        <DxMenuItem Text="Privacy" IconUrl="@Icons.Lock.PaletteColored" />
+                        <DxMenuItem Text="Accessibility" IconUrl="@Icons.Accessibility.PaletteColored" />
+                    </Items>
+                </DxMenu>
+                <div class="demo-target-content position-relative p-3 h5 h-100 w-100 fw-semibold d-flex flex-grow-1 justify-content-center align-items-center">
+                    <DxButton CssClass="position-absolute top-0 end-0 mt-1 me-1"
+                              IconUrl="@Icons.Close.PaletteNeutral"
+                              RenderStyle="ButtonRenderStyle.Link"
+                              aria-label="Close"
+                              title="Close"
+                              Click="() => SettingsPopupVisible = false" />
+                    <div>@SelectedSetting</div>
+                </div>
+            </div>
+        </BodyTemplate>
     </DxPopup>
 
-    @code {
-        public class NewsData {
-            public string Title { get; set; }
-            public string Description { get; set; }
-        }
-        public bool PopupVisible { get; set; }
-        public int ActivePageIndex { get; set; }
-        public int PageSize { get; set; } = 2;
-        public NewsData[] Data = new NewsData[] {
-            new NewsData() { Title="Vestibulum ut dignissim erat", Description="Nulla eget consequat nulla. Mauris feugiat nisi sem, feugiat ornare nisi bibendum ac. Fusce quis nisi ut massa iaculis maximus et et magna. Fusce at lacus interdum, tempus metus vel, bibendum nunc. Pellentesque vulputate sodales mi, vitae faucibus leo laoreet sit amet. Cras iaculis, purus vestibulum dignissim faucibus, nunc ex eleifend mauris, ut lacinia massa lorem eu sapien. Pellentesque porttitor vehicula ornare.\nEtiam sit amet elit nisi. Cras a pulvinar eros, at semper eros. Vivamus aliquam scelerisque velit, et sodales ex hendrerit ut. Pellentesque egestas enim suscipit erat facilisis, eu accumsan eros porta. Nam pretium arcu semper est euismod maximus. Cras quis lacus libero. Nunc rhoncus mauris ut pharetra lobortis. Nulla risus sapien, semper non vehicula ac, viverra in nisi posuere."},
-            new NewsData() { Title="Quisque quis dolor finibus", Description="Vivamus quis nulla sit amet neque ullamcorper fringilla. Donec feugiat elit nulla, et efficitur nulla hendrerit aliquam. Vestibulum dictum quam sit amet sagittis sodales. Integer sed risus odio. Nulla accumsan viverra lacus ut porta. Sed pulvinar dui in felis lacinia, vel ultricies metus rutrum. Ut diam lacus, accumsan lobortis feugiat id, consectetur ut tortor. Integer ultricies rhoncus dapibus. Morbi a mi vel neque laoreet fermentum quis a nibh. Nulla a ante sollicitudin, aliquam quam in, faucibus massa. Quisque egestas posuere felis, eu tincidunt tortor. Proin ullamcorper nulla vitae sem convallis bibendum.\nCurabitur sodales eleifend est, efficitur vestibulum ligula. Praesent viverra ultrices enim, sit amet pretium lorem eleifend sed. Proin nibh felis, lacinia ut eleifend vel, dictum id."},
-            new NewsData() { Title="Cras tincidunt mauris nisi", Description="Vivamus congue arcu et est euismod dignissim. Proin fermentum dui nulla, ac elementum felis convallis ut. Nulla ut dapibus orci. Nam blandit elit id malesuada tempor. Suspendisse potenti. Fusce pretium, tortor non feugiat aliquam, lacus purus feugiat magna, a imperdiet lorem lacus ultrices elit. Sed sodales lacinia tellus, laoreet faucibus justo efficitur in. Nam et commodo ligula. Maecenas cursus justo vel libero gravida, sed lacinia enim fringilla. Etiam euismod, dui vel iaculis lobortis, velit enim pretium lorem, eget ultricies augue lorem nec neque. Cras vel molestie felis, non laoreet ex. Duis enim nisi, eleifend non rhoncus eget, tincidunt ac velit. Phasellus id pulvinar est. Aliquam feugiat, ante eget scelerisque laoreet, tellus arcu finibus metus, vel porta purus nisi vel volutpat."},
-            new NewsData() { Title="Mauris et dolor ipsum", Description="Quisque malesuada magna sed massa faucibus, tempus mollis risus accumsan. Ut posuere velit sem, ut hendrerit tortor dignissim sed. Phasellus commodo, lectus vitae varius hendrerit, diam enim sagittis massa, ac eleifend tellus sapien vitae lorem. Phasellus euismod varius nisl. In hac habitasse platea dictumst. Aliquam aliquam velit odio, quis elementum quam dapibus nec. Quisque sed massa vitae nunc porttitor sagittis. Aenean nec nisl et nisl pharetra euismod at ut lacus. Cras porttitor ex eu lacinia scelerisque. Quisque facilisis maximus tempus. Pellentesque sem lorem, pulvinar sed commodo sed, lacinia sagittis dui. Phasellus vestibulum dolor eget consectetur placerat.\nQuisque tincidunt metus in scelerisque hendrerit. Ut bibendum nulla eget odio faucibus, id molestie lectus dignissim nullam."},
-            new NewsData() { Title="Nam vitae mi efficitur", Description="Sed semper eu velit auctor sodales. Aliquam mattis erat eu justo ullamcorper scelerisque. In ut ante vitae dolor hendrerit ultrices condimentum quis velit. Curabitur lobortis erat ligula, ac luctus dui blandit sit amet. Sed vestibulum aliquet nibh in ultrices. Nulla mattis varius est, vitae vehicula massa. Nam non tellus lobortis, ullamcorper quam vel, varius nisl. Cras iaculis tincidunt justo, et bibendum orci commodo sed. Integer nec cursus leo. Sed a tristique mi, vel dictum enim.\nProin odio sapien, posuere non diam ut, vehicula consequat mauris. Aliquam in ultricies orci. Ut ex magna, aliquam gravida tellus sed, interdum semper nibh. Suspendisse at placerat eros. Praesent gravida pharetra velit, vitae tincidunt metus gravida quis. Sed nisl nulla, placerat sit amet pretium sit amet amet."},
-            new NewsData() { Title="Ut vel finibus arcu", Description="Cras volutpat erat at sagittis bibendum. Ut vel mollis ipsum. Morbi sit amet viverra ante. Praesent vulputate nisi sed nunc mollis iaculis sit amet eu nibh. Sed vel mi sed ante interdum cursus sit amet et leo. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam fermentum, enim sed venenatis euismod, neque massa porttitor nisi, ut tincidunt nulla ante ut purus. Pellentesque sed luctus dui, vel consequat metus. Vivamus tristique fermentum nulla, vel finibus nisl egestas dictum.\nNunc vitae est diam. Nullam odio quam, pellentesque vitae velit ac, vehicula semper lorem. Nulla vitae imperdiet turpis. Donec consectetur, mauris ut luctus porttitor, nisl mi facilisis mauris, quis faucibus sem elit vitae libero. Aliquam dapibus lacus sed diam hendrerit volutpat."},
-            new NewsData() { Title="Suspendisse molestie dictum accumsan", Description="Sed nec tellus et nisi bibendum convallis ut at massa. Praesent maximus mi a fringilla tincidunt. Vivamus vestibulum egestas lectus at ultricies. Etiam in finibus ipsum. Suspendisse mauris sapien, feugiat eu nulla vel, dapibus commodo nisi. Cras laoreet, tellus rhoncus auctor hendrerit, lectus massa faucibus dolor, sed faucibus nisi lorem a nisi. Ut dictum dolor elit, laoreet gravida elit dignissim tristique. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.\nVivamus vestibulum iaculis pellentesque. Morbi auctor ultricies eros, eu laoreet lacus dapibus sit amet. Vivamus ultrices a augue posuere rhoncus. Suspendisse justo nisi, viverra in facilisis vel, laoreet nec lorem. Donec lacus nibh, pharetra fermentum ultricies sed, scelerisque ac libero metus."},
-            new NewsData() { Title="Cras sollicitudin condimentum orci", Description="Praesent iaculis ex ut odio consequat molestie non eget velit. In sodales nulla sit amet arcu tincidunt vulputate. Praesent sodales libero sit amet nisi dignissim consequat. Praesent massa urna, dapibus at efficitur non, dapibus ut eros. Quisque mattis neque vitae metus tristique efficitur. Donec vulputate sapien sit amet diam pretium, accumsan varius ex pretium. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Vivamus eu tellus at mi dictum iaculis. Quisque imperdiet tempor ante nec elementum. Ut nec interdum purus. Proin at leo malesuada, pharetra lectus ac, interdum dolor. Duis mollis lectus ante, sed molestie est fermentum in. Quisque cursus pharetra ex. Pellentesque ut felis elit. Vivamus vitae tristique nisl, eget porttitor sapien cras amet."},
-            new NewsData() { Title="Sed turpis sapien, semper", Description="Nulla sit amet felis fringilla, convallis ipsum in, rutrum purus. Donec non dui eu ante tempor dictum. Integer maximus feugiat odio euismod tincidunt. Sed porta elit libero, in rhoncus metus suscipit ac. Morbi ullamcorper neque risus, vulputate molestie velit elementum in. Cras ullamcorper elit ac vehicula porta. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In fringilla velit ac dictum convallis. Suspendisse feugiat ligula tincidunt ipsum aliquet, in congue erat accumsan. Sed ac lacus sit amet purus aliquet laoreet et vitae odio. Nam gravida elit eget arcu efficitur, in pharetra tellus dapibus. Nam ut laoreet mauris. Nullam tempus tempor leo, eget tincidunt est suscipit sed. Morbi varius, augue quis ornare imperdiet, tellus sapien ultricies metus, hendrerit scelerisque posuere."},
-            new NewsData() { Title="Morbi eu tincidunt magna", Description="Donec eu nibh fermentum, commodo magna dictum, rhoncus orci. Suspendisse convallis malesuada tortor eget luctus. Donec lobortis porta blandit. In venenatis massa id consectetur ornare. Mauris et sem sem. Etiam at urna id nulla ornare finibus. In imperdiet enim non neque congue, ac luctus diam lacinia. Mauris sagittis eget nisi nec viverra. Nullam viverra rutrum tellus sed pretium. Quisque consequat magna diam, in imperdiet tellus faucibus eget. Proin ultrices gravida justo, eu imperdiet tellus dapibus et. Quisque posuere lacus quis consequat rhoncus. In non sollicitudin ex. Quisque pharetra, tortor vitae malesuada pharetra, est enim facilisis mi, vitae aliquet erat velit ac erat. Aenean sagittis, risus nec eleifend mollis, metus sapien rhoncus diam, eget facilisis ipsum ligula eu volutpat."}
-        };
-        UserDataBase UserData { get; set; } = new UserDataBase();
+    <DxLayoutBreakpoint @bind-IsActive="LargeScreenActive" MinWidth="575" />
 
-        void HandleValidSubmit() {
-            PopupVisible = false;
+    @code {
+        bool? treeViewVisible;
+
+        DxTreeView TreeView { get; set; }
+        bool NewNotificationsReceived => Notifications.Any(n => !n.Dismissed);
+        bool LargeScreenActive { get; set; }
+        bool NotificationsDialogVisible { get; set; }
+        bool SettingsPopupVisible { get; set; }
+        string SearchBoxText { get; set; }
+        string SelectedSetting { get; set; } = "General";
+        bool TreeViewVisible {
+            get => treeViewVisible ?? LargeScreenActive;
+            set => treeViewVisible = value;
+        }
+        DrawerMode DrawerMode => LargeScreenActive ? DrawerMode.Shrink : DrawerMode.Overlap;
+        ComponentInfo SelectedComponent { get; set; }
+        Notification[] Notifications = [
+            new() { Title = "DevExpress Developer Survey", IconUrl = Icons.ClipboardEdit.PaletteColored, Content = "As always, we thank you for your continued support and for choosing DevExpress for your software development needs. We ask that you take a few minutes to submit your feedback to us. Your thoughts/comments will help us shape our future R&D efforts so they better align with your development objectives." },
+            new() { Title = "Enable Multi-Factor Authentication", IconUrl = Icons.Warning.PaletteColored, Content = "To protect access to your DevExpress.com, you should activate multi-factor authentication at your earliest convenience. You can enable email or app-based authentication (or both)." }
+        ];
+        ComponentInfo[] Data = new ComponentInfo[] {
+            new ComponentInfo() { Id = 1, Name = "Office Inspired", IconUrl = Icons.TableHeader.PaletteColored },
+            new ComponentInfo() { Id = 2, Name = "Analytics", IconUrl = Icons.DataPie.PaletteColored },
+            new ComponentInfo() { Id = 3, Name = "Navigation", IconUrl = Icons.PanelLeftFill.PaletteColored },
+            new ComponentInfo() { Id = 4, ParentId = 1, Name="Grid", Description="The DevExpress Blazor Grid is a performance optimized and responsive UI library designed to display, manage, and shape tabular data on-screen.", FeatureList = new List<string> { "Enterprise ready data processing engine", "Accessibility compliance", "Data sorting, grouping, and filtering support", "Data editing and input validation", "Configurable total and group summary support", "Single and multi row selection", "Master-detail visualization", "Integrated templates and CSS customization", } },
+            new ComponentInfo() { Id = 5, ParentId = 1, Name="PDF Viewer", Description="Our Blazor PDF Viewer adds native PDF viewing capabilities to your DevExpress-powered Blazor application. Users can navigate multipage documents, adjust zoom levels, print documents, and download PDF files without leaving the application.\nChoose between single-page and continuous multi-page previews, access the active page and page count programmatically, and customize the built-in toolbar with the CustomizeToolbar event.", },
+            new ComponentInfo() { Id = 6, ParentId = 1, Name="Rich Text Editor", Description="The DevExpress Rich Text Editor for Blazor is a Microsoft Word-inspired word processor designed to create, edit, format, and manage rich text documents within your next great DevExpress-powered Blazor app.", FeatureList = new List<string> { "Create, open, and save documents in DOCX, RTF, TXT, and HTML formats", "Apply character and paragraph formatting", "Insert and manage images and text boxes", "Zoom and print documents", "Switch between paginated and Simple View modes", "Create mail merge documents", "Check spelling" } },
+            new ComponentInfo() { Id = 7, ParentId = 1, Name="Scheduler", Description="The DevExpress Blazor Scheduler component allows you to display detailed snapshots of events/appointments within your DevExpress-powered web application across a single day, week, or month.", FeatureList = new List<string> { "Accessibility compliance", "Runtime and remote data support", "Multiple view types: Day, Week, Work Week, Month, and Timeline", "Drag & drop support", "One-time and recurring appointments", "Appointment management: create, edit, select, and delete operations", "Resource support", } },
+            new ComponentInfo() { Id = 8, ParentId = 1, Name="TreeList", Description="The DevExpress Blazor TreeList is a high-performance UI component that combines a Grid and TreeView, allowing you to display and manage hierarchical data with absolute ease.", FeatureList = new List<string> { "High performance data processing engine", "Accessibility compliance", "Data sorting and filtering support", "Data editing and input validation", "Configurable total and custom summaries", "Single and multi row selection", "Integrated templates and CSS customization", "Export to PDF, XLSX, XLS, and CSV formats", } },
+            new ComponentInfo() { Id = 9, ParentId = 2, Name="Charts", Description="DevExpress Blazor Chart components allow you to transform data to its most appropriate, concise, and readable visual representation. DevExpress Charts for Blazor ships with a variety of 2D chart types - from a Blazor Area/Bar Chart to Blazor Donut and Financial-related Charts.", FeatureList = new List<string> { "25 Chart types (series)", "Axes customization (range, ticks, rotation, position, scale breaks)", "Configurable data labels", "Descriptive elements (titles, legend, annotations, tooltips)", "Axis strips and error bars", "Pivot Grid integration", "Export as PDF or Image" } },
+            new ComponentInfo() { Id = 10, ParentId = 2, Name="Gauges", Description="The DevExpress Blazor BarGauge component allows you to display data as circular bars where each bar indicates a single value.", },
+            new ComponentInfo() { Id = 11, ParentId = 2, Name="Pivot Table", Description="The DevExpress Blazor Pivot Table UI component allows you to summarize information from an underlying data source and display results using an intuitive cross-tabulated UI metaphor.", FeatureList = new List<string> { "Built-in high-performance data engine", "Data sorting support", "Data filters", "DateTime, numeric, alphabetic, and custom group intervals", "Configurable totals and grand totals", "Field customization in the UI", "Built-in scroll bar and sticky Header/Row Value region", "Virtual scrolling support", } },
+            new ComponentInfo() { Id = 12, ParentId = 3, Name="Accordion", Description="Our Blazor Accordion component allows you to address a broad range of navigation related usage scenarios. You can create advanced hierarchical navigation menus with endless nesting of navigation elements.", FeatureList = new List<string> { "Data Binding", "Built-in Search Panel & Filtering", "Item Groups", "Multiple Expand/Collapse Modes", "Unlimited Number of Nesting Levels", "Custom Items and Group Content" } },
+            new ComponentInfo() { Id = 13, ParentId = 3, Name="App Bar", Description="The DevExpress Blazor AppBar offers a unified surface for application branding, primary navigation, and context-specific actions. Its flexible layout and responsive behaviors help you build modern application headers that adapt seamlessly across screen sizes.", FeatureList = new List<string> { "Built-in Hamburger Button", "Integrated Search Bar", "Nested Actions", "Responsive Adaptivity" } },
+            new ComponentInfo() { Id = 14, ParentId = 3, Name="Menu", Description="Our Blazor Menu component allows you to add an adaptive menu to your Blazor application. Menu items are stored in the Items collection. Each item is a DxMenuItem object that can display text, an icon, or both. Use the ItemsPosition and ItemsStretched properties to align items in the menu and stretch them.\nMenu items can help you organize navigation. Use the item's NavigateUrl and Target properties to specify the navigation location and where to open it (in the same or new tab).\nTo customize item content and appearance, use the Text, IconCssClass, and CssClass properties. You can also disable the component.\nThe Menu component also supports keyboard navigation. Press the Tab key or Shift+Tab to focus the menu and use Arrow keys to navigate through menu items.", },
+            new ComponentInfo() { Id = 15, ParentId = 3, Name="Ribbon", Description="The DevExpress Blazor Ribbon component leverages a tabbed toolbar UI metaphor to organize command items across different tabs. This component simplifies access to functions built to improve Ribbon organization and the overall user experience.", FeatureList = new List<string> { "Application Button", "Support for Multiple Built-in Editors", "Advanced Adaptivity", "Contextual Tabs" } },
+            new ComponentInfo() { Id = 16, ParentId = 3, Name="Tabs", Description="The DevExpress Tabs component for Blazor allows you to build tabbed interfaces. You can display tabbed pages (DxTabPage components) or tab headers only (DxTab components).", FeatureList = new List<string> { "ActiveTabIndex – Specifies the active tab's index.", "Click – Fires when a user clicks the tab. Handle this event to specify different click handlers for different items. To specify a common click handler for all tabs, use the TabClick event at the component's level.", "RenderMode – Specifies how the DxTabs component loads tab content.", "ScrollMode – Specifies how users navigate between tabs when they do not fit the container's width.", "TabIconCssClass – Specifies the tab icon's CSS class.", } },
+            new ComponentInfo() { Id = 17, ParentId = 3, Name="Toolbar", Description="The Toolbar component allows you to implement an adaptive button-based interface within your Blazor application. Toolbar buttons are stored in the Items collection, and each button is defined by a DxToolbarItem object (which can display an icon, text or both).", FeatureList = new List<string> { "Button / Check / Link Items", "Drop-Down Lists", "Radio Groups", "Toolbar Title", "Predefined Item Styles (Success, Warning, Danger, etc.)", "Adaptivity" } },
+            new ComponentInfo() { Id = 18, ParentId = 3, Name="TreeView", Description="The DevExpress TreeView for Blazor displays hierarchical data structures within a tree-like UI metaphor. The Blazor TreeView component can be used to simplify navigation within a web app or to display self-referenced information to end-users.", FeatureList = new List<string> { "Bind to Hierarchical Data", "Unbound Mode", "Load Nodes on Demand", "Text Search and Filtering", "Node Selection and Highlighting", "Check/Uncheck Nodes", "Master-Detail Support", } }
+        };
+
+        void OnSelectionChanged(TreeViewNodeEventArgs e) {
+            SelectedComponent = (ComponentInfo)e.NodeInfo?.DataItem;
+            HideTreeViewOnSmallScreens();
+        }
+
+        void HideTreeViewOnSmallScreens(){
+            if(treeViewVisible.HasValue && !LargeScreenActive)
+                TreeViewVisible = false;
+        }
+
+        protected override void OnAfterRender(bool firstRender) {
+            if(firstRender) {
+                ComponentInfo initiallySelectedNode = Data[3];
+                TreeView?.ExpandToNode(n => n.DataItem.Equals(initiallySelectedNode));
+                TreeView?.SelectNode(n => n.DataItem.Equals(initiallySelectedNode));
+            }
+        }
+
+        public class Notification {
+            public bool Dismissed { get; set; }
+            public string Title { get; set; }
+            public string Content { get; set; }
+            public string IconUrl { get; set; }
+        }
+
+        public class ComponentInfo {
+            public int Id { get; set; }
+            public int ParentId { get; set; }
+            public string Name { get; set; }
+            public string Description { get; set; }
+            public string IconUrl { get; set; }
+            public List<string> FeatureList { get; set; } = [];
+            public bool HasParent => ParentId > 0;
         }
     }
 </DemoPageSectionComponent>

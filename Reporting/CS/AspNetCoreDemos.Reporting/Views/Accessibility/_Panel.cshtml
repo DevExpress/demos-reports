@@ -32,9 +32,10 @@
 <script type="text/html" id="dxrd-right-panel-template-base-customized">
     <div class="dx-shadow dx-shadow-right dxd-border-secondary dxrd-tab-panel-wrapper" data-bind="styleunit: { width: width }, css: class, dxMutationObserver: keyboardHelper">
         <div class="dxrd-right-tabs dxd-side-panel-tabs-back-color dxd-back-contrast" data-bind="css: tabsElement.class">
+            <span id="dxrd-tab-item-no-description" class="dxrd-visually-hidden"></span>
             <!-- ko foreach: $data.tabs -->
-            <div role="button" class="dxrd-tab-item dx-accessibility-rightpanel-button dxd-side-panel-tab-back-color dxd-back-highlighted dx-accessibility-focus-border-accented" data-bind="dxAction: { action: function(s) { $data.click(); }}, css: css.class, attr: { title: text, 'aria-label': text, 'aria-expanded': active }, visible: visible">
-                <div class="dxrd-image-padding" data-bind="css: image.class, template: {name: image.templateName, if: !!ko.unwrap($data.image.templateName)}"> </div>
+            <div role="button" class="dxrd-tab-item dx-accessibility-rightpanel-button dxd-side-panel-tab-back-color dxd-back-highlighted dx-accessibility-focus-border-accented" data-bind="dxAction: { action: function(s) { $data.click(); }}, css: css.class, attr: { title: title, 'aria-label': text, 'aria-keyshortcuts': ariaKeyShortcuts || null, 'aria-describedby': 'dxrd-tab-item-no-description', 'aria-expanded': !collapsed && active ? 'true' : 'false' }, visible: visible">
+                <div class="dxrd-image-padding" data-bind="css: image.class, template: {name: image.templateName, if: !!$data.image.templateName}"> </div>
             </div>
             <!-- /ko -->
             <!-- ko with: $root.exploreFeaturesProperties.exploreFeaturesTab -->
@@ -59,9 +60,7 @@
                     <div data-bind="visible: $root.exploreFeaturesProperties.exploreFeatures" class="dxrd-right-panel-flex-item dxrd-interactive-demo-extention dxd-border-primary" style="border-left-width: 1px; border-left-style: solid;">
                         <div class="dxrd-properties-wrapper@(@Model.IsContrast == true ? " dxrd-interactive-demo-contrast" : "")">
                             <div class="dxrd-interactive-demo-extention-content dxd-text-primary dx-editors" data-bind="dxScrollView: { showScrollbar: 'onHover', useNative: false, scrollByThumb: true }">
-                                <div class="dxrd-interactive-demo-extention-close" data-bind="dxButton: { icon: 'close', onClick: function(e) {
-                                                $root.exploreFeaturesProperties.exploreFeatures(false);
-                                        }}"></div>
+                                <div class="dxrd-interactive-demo-extention-close" data-bind="dxButton: { icon: 'close', onClick: $root.exploreFeaturesProperties.closeExploreFeatures }"></div>
                                 <div class="dxrd-interactive-demo-extention-header-content">
                                     <div class="dxrd-interactive-demo-extention-header">Document Viewer Accessibility Demo</div>
                                     <div class="dxrd-interactive-demo-extention-description dxd-text-info">
@@ -108,10 +107,10 @@
                                             </div>
                                             <div class="dx-button-container">
                                                 <!-- ko foreach: $root.exploreFeaturesProperties.fonts -->
-                                                <div class="dx-font-button" data-bind="css: { 'dx-font-button-active': $root.exploreFeaturesProperties.zoom() === $data.size }">
+                                                <div class="dx-font-button" data-bind="css: { 'dx-font-button-active': $root.exploreFeaturesProperties.zoom === $data.size }">
                                                     <div data-bind="dxButton: { onClick: click, template: (_,elt) => document.getElementById('dx-infopanel-fontsize' + ($index() + 1)) },
                                                         style: { fontSize: 1 + $index()*0.25 + 'rem' },
-                                                        css: { 'dx-state-focused': $root.exploreFeaturesProperties.zoom() === $data.size }" style="width: 3.1rem;height: 3.1rem"></div>
+                                                        css: { 'dx-state-focused': $root.exploreFeaturesProperties.zoom === $data.size }" style="width: 3.1rem;height: 3.1rem"></div>
                                                     <div class="dx-text dxd-text-info" data-bind="text: $data.size"></div>
                                                 </div>
                                                 <!-- /ko -->
@@ -131,7 +130,7 @@
                                                     Apply a contrast theme with a limited color palette so that users can better perceive the information on the page.
                                                 </span>
                                             </div>
-                                            <div class="dxrd-interactive-demo-extention-list-item-description dxd-text-info"><span>Use High Contrast Theme </span><div style="float:right" data-bind="dxSwitch: { value: $root.exploreFeaturesProperties.isContrast }"></div></div>
+                                            <div class="dxrd-interactive-demo-extention-list-item-description dxd-text-info"><span>Use High Contrast Theme </span><div style="float:right" data-bind="dxSwitch: { value: $root.exploreFeaturesProperties.isContrast, onValueChanged: $root.exploreFeaturesProperties.contrastChanged }"></div></div>
                                         </div>
                                     </div>
                                     <div class="dxrd-interactive-demo-extention-list-item dxd-back-primary2 dxd-border-secondary">

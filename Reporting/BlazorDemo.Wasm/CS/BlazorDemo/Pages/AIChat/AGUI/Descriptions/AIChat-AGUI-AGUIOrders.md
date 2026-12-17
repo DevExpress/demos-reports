@@ -1,0 +1,3 @@
+﻿This demo uses the [AG-UI protocol](https://docs.ag-ui.com/introduction) to connect an external agent server to the DevExpress [Blazor AI Chat](https://docs.devexpress.com/Blazor/DevExpress.AIIntegration.Blazor.Chat.DxAIChat) component. At each human-in-the-loop interruption, the agent pauses until the user reviews and approves the proposed change(s).
+
+Try it: You can use natural language to browse/review orders within the DevExpress [Data Grid](https://docs.devexpress.com/Blazor/403143/components/grid). Confirm deletion requests using a tool-approval prompt.

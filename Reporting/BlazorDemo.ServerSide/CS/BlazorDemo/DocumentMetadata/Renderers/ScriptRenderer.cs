@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
@@ -16,6 +17,7 @@ namespace DevExpress.Blazor.DocumentMetadata {
             return  new Renderer(RendererFlag.Script | RendererFlag.UniqueByName, url, null, optionalFlags);
         }
 
+        [SuppressMessage("Usage", "ASP0006:Do not use non-literal sequence numbers", Justification = "")]
         public int ScriptRender(RenderTreeBuilder renderTreeBuilder, int seq, NavigationManager navigationManager) {
             bool
                 async = _optionalAttributes >> 2 == 1,

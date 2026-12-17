@@ -1,0 +1,189 @@
+﻿<DemoPageSectionComponent Id="Navigation-SideBar-TwoLevelNavigation" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <DxLayoutBreakpoint DeviceSize="DeviceSize.XSmall" IsActive="isXSmallScreen" IsActiveChanged="OnXSmallScreenChanged" />
+        <div class="card rounded-3 d-flex flex-row overflow-hidden w-100 ch-480">
+            <DxSideBar @ref="sideBar"
+                       aria-label="Sections SideBar"
+                       SizeMode="Params.SizeMode"
+                       SelectionChanged="OnSideBarSelectionChanged">
+                <DxSideBarItem Text="@(IsDrawerOpen ? "Close Drawer" : "Open Drawer")"
+                               IconUrl="@Icons.MenuHamburger.PaletteNeutral"
+                               AllowSelection="false"
+                               Click="ToggleDrawer" />
+                @foreach(var navSection in Sections) {
+                    <DxSideBarItem Text="@navSection.Text" IconUrl="@navSection.IconUrl" />
+                }
+            </DxSideBar>
+            <DxDrawer @bind-IsOpen="IsDrawerOpen"
+                      Mode="Mode"
+                      PanelWidth="240px"
+                      SizeMode="Params.SizeMode"
+                      CssClass="sidebar-demo-drawer flex-fill h-100">
+                <BodyTemplate>
+                    @if(CurrentSection != null) {
+                        <div class="demo-sidebar-target-content w-100 h-100 overflow-x-hidden overflow-y-auto">
+                            <div class="h5 px-3 pt-3 pb-3 mb-0 text-nowrap">@CurrentSection.Text</div>
+                            <DxTreeView Data="@Items.Where(it => it.SectionId == CurrentSection.Id)"
+                                        SizeMode="Params.SizeMode"
+                                        CssClass="w-100 sidebar-demo-drawer-treeview"
+                                        AllowSelectNodes="true"
+                                        aria-label="@CurrentSection.Text"
+                                        SelectionChanged="OnTreeViewSelectionChanged">
+                                <DataMappings>
+                                    <DxTreeViewDataMapping Text="Text"
+                                                           Key="Id"
+                                                           ParentKey="ParentId"
+                                                           Expanded="Expanded"
+                                                           Selected="Selected"
+                                                           AllowSelection="AllowSelection" />
+                                </DataMappings>
+                            </DxTreeView>
+                        </div>
+                    }
+                </BodyTemplate>
+                <TargetContent>
+                    @if(CurrentSection != null && CurrentPage != null) {
+                        <div class="demo-sidebar-target-content overflow-auto h-100 p-3 d-flex flex-column">
+                            <div class="h5 mb-3">@CurrentSection.Text / @CurrentGroup.Text / @CurrentPage.Text</div>
+                            <div class="m-auto h5 fw-semibold">@CurrentPage.Text</div>
+                        </div>
+                    }
+                </TargetContent>
+            </DxDrawer>
+        </div>
+        @code {
+            bool isDrawerOpen;
+            bool isXSmallScreen;
+            bool isSelectionInitialized;
+            DxSideBar sideBar;
+            List<Section> Sections = [
+                new() { Id = 1, Text = "Sales", IconUrl = Icons.UsdStarburst.PaletteNeutral },
+                new() { Id = 2, Text = "Customers", IconUrl = Icons.UserGroup.PaletteNeutral },
+                new() { Id = 3, Text = "Products", IconUrl = Icons.CubeProduct.PaletteNeutral },
+                new() { Id = 4, Text = "Reports", IconUrl = Icons.DocumentData.PaletteNeutral },
+            ];
+            List<NavItem> Items = [
+                new() { Id = 1, SectionId = 1, Text = "Orders", ParentId = 0 },
+                new() { Id = 2, SectionId = 1, Text = "Shipped", ParentId = 1, Selected = true },
+                new() { Id = 3, SectionId = 1, Text = "Pending", ParentId = 1 },
+                new() { Id = 4, SectionId = 1, Text = "Invoices", ParentId = 0 },
+                new() { Id = 5, SectionId = 1, Text = "Unpaid", ParentId = 4 },
+                new() { Id = 6, SectionId = 1, Text = "Paid", ParentId = 4 },
+                new() { Id = 7, SectionId = 2, Text = "Titles", ParentId = 0 },
+                new() { Id = 8, SectionId = 2, Text = "Accounting Manager", ParentId = 7 },
+                new() { Id = 9, SectionId = 2, Text = "Marketing Manager", ParentId = 7 },
+                new() { Id = 10, SectionId = 2, Text = "Order Administrator", ParentId = 7 },
+                new() { Id = 11, SectionId = 2, Text = "Owner", ParentId = 7 },
+                new() { Id = 12, SectionId = 2, Text = "Sales Agent", ParentId = 7 },
+                new() { Id = 13, SectionId = 2, Text = "Sales Associate", ParentId = 7 },
+                new() { Id = 14, SectionId = 2, Text = "Sales Manager", ParentId = 7 },
+                new() { Id = 15, SectionId = 2, Text = "Sales Representative", ParentId = 7 },
+                new() { Id = 16, SectionId = 3, Text = "In Stock", ParentId = 0 },
+                new() { Id = 17, SectionId = 3, Text = "Chai", ParentId = 16 },
+                new() { Id = 18, SectionId = 3, Text = "Chang", ParentId = 16 },
+                new() { Id = 19, SectionId = 3, Text = "Aniseed Syrup", ParentId = 16 },
+                new() { Id = 20, SectionId = 3, Text = "Low Stock", ParentId = 0 },
+                new() { Id = 21, SectionId = 3, Text = "Queso Cabrales", ParentId = 20 },
+                new() { Id = 22, SectionId = 3, Text = "Sir Rodney's Scones", ParentId = 20 },
+                new() { Id = 23, SectionId = 3, Text = "Nord-Ost Matjeshering", ParentId = 20 },
+                new() { Id = 24, SectionId = 3, Text = "Discontinued", ParentId = 0 },
+                new() { Id = 25, SectionId = 3, Text = "Mishi Kobe Niku", ParentId = 24 },
+                new() { Id = 26, SectionId = 3, Text = "Alice Mutton", ParentId = 24 },
+                new() { Id = 27, SectionId = 3, Text = "Guaraná Fantástica", ParentId = 24 },
+                new() { Id = 28, SectionId = 4, Text = "Sales Reports", ParentId = 0 },
+                new() { Id = 29, SectionId = 4, Text = "By Region", ParentId = 28 },
+                new() { Id = 30, SectionId = 4, Text = "By Product", ParentId = 28 },
+                new() { Id = 31, SectionId = 4, Text = "Revenue by Year", ParentId = 0 },
+                new() { Id = 32, SectionId = 4, Text = "2023: $440,624", ParentId = 31 },
+                new() { Id = 33, SectionId = 4, Text = "2022: $617,085", ParentId = 31 },
+                new() { Id = 34, SectionId = 4, Text = "2021: $208,084", ParentId = 31 },
+            ];
+            NavItem currentPage;
+
+            DrawerMode Mode => isXSmallScreen ? DrawerMode.Overlap : DrawerMode.Shrink;
+
+            bool IsDrawerOpen {
+                get => isDrawerOpen;
+                set {
+                    if(isDrawerOpen != value)
+                        isDrawerOpen = value;
+                }
+            }
+
+            Section CurrentSection { get; set; }
+            NavItem CurrentPage {
+                get => currentPage;
+                set {
+                    if(currentPage != value) {
+                        currentPage?.Selected = false;
+                        currentPage = value;
+                        currentPage?.Selected = true;
+                    }
+                }
+            }
+            NavItem CurrentGroup => CurrentPage != null ? Items.First(g => g.Id == CurrentPage.ParentId) : null;
+
+            protected override void OnInitialized() {
+                CurrentSection = Sections[0];
+                CurrentPage = Items[1];
+            }
+
+            protected override void OnAfterRender(bool firstRender) {
+                if(!isSelectionInitialized && CurrentSection != null) {
+                    sideBar.SelectItem(item => item.Text == CurrentSection.Text);
+                    isSelectionInitialized = true;
+                    OpenDrawer(true);
+                }
+            }
+
+            void ToggleDrawer() {
+                IsDrawerOpen = !IsDrawerOpen;
+            }
+
+            void OnXSmallScreenChanged(bool isActive) {
+                isXSmallScreen = isActive;
+                IsDrawerOpen = !isXSmallScreen;
+            }
+
+            void OpenDrawer(bool forceRender = false) {
+                if(!isXSmallScreen) {
+                    IsDrawerOpen = true;
+                    if(forceRender)
+                        StateHasChanged();
+                }
+            }
+
+            void OnSideBarSelectionChanged(SideBarSelectionChangedEventArgs e) {
+                var section = Sections.FirstOrDefault(s => s.Text == e.SelectedItem?.Text);
+                if(section == null || section == CurrentSection)
+                    return;
+                CurrentSection = section;
+                CurrentPage = Items.First(it => it.SectionId == section.Id && it.ParentId != 0);
+            }
+
+            void OnTreeViewSelectionChanged(TreeViewNodeEventArgs e) {
+                if(e.NodeInfo?.DataItem is NavItem page && page.AllowSelection) {
+                    CurrentPage = page;
+                    if(isXSmallScreen)
+                        IsDrawerOpen = false;
+                }
+            }
+
+            class Section {
+                public int Id { get; set; }
+                public string Text { get; set; }
+                public string IconUrl { get; set; }
+            }
+
+            class NavItem {
+                public int Id { get; set; }
+                public int ParentId { get; set; }
+                public int SectionId { get; set; }
+                public string Text { get; set; }
+                public bool Expanded { get; set; } = true;
+                public bool Selected { get; set; }
+                public bool AllowSelection => ParentId > 0;
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

@@ -20,7 +20,6 @@ Namespace DevExpress.Web.Demos
             DevExpress.XtraReports.Web.Extensions.ReportStorageWebExtension.RegisterExtensionGlobal(DemoReportStorageExtension.ReportStorageExtension)
             Utils.EnsureRequestValidationMode()
             AddHandler DevExpress.Web.ASPxWebControl.CallbackError, AddressOf CallbackError
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(AddressOf LogException)
             DevExpress.XtraReports.Web.WebDocumentViewer.DefaultWebDocumentViewerContainer.UseFileDocumentStorage(Server.MapPath("~/App_Data/WebDocumentViewerCache"))
             DevExpress.XtraReports.Web.WebDocumentViewer.DefaultWebDocumentViewerContainer.RegisterSingleton(Of DevExpress.XtraReports.Web.WebDocumentViewer.IWebDocumentViewerReportResolver, DemoReportResolver)()
             DevExpress.XtraReports.Web.WebDocumentViewer.DefaultWebDocumentViewerContainer.RegisterSingleton(Of DevExpress.XtraReports.Web.WebDocumentViewer.ICachedReportSourceWebResolver, DemoReportResolver)()
@@ -46,10 +45,6 @@ Namespace DevExpress.Web.Demos
         Private Sub CallbackError(ByVal sender As Object, ByVal e As EventArgs)
             ' Logging exceptions occur on callback events of DevExpress ASP.NET controls.
             ' To learn more, see https://supportcenter.devexpress.com/ticket/details/e2398/
-        End Sub
-
-        Private Sub LogException(ByVal exception As Exception, ByVal message As String)
-            DevExpress.Utils.About.UAlgo.Default.DoEventException(exception)
         End Sub
 
         Private Sub Application_PreRequestHandlerExecute(ByVal sender As Object, ByVal e As EventArgs)

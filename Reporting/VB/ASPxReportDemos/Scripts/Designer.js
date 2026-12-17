@@ -12,7 +12,7 @@
         setTimeout(function() {
             viewer && viewer.Close && viewer.Close();
         }, 1);
-        if (!suppressCloseConfirmation && reportDesigner.GetDesignerModel().isDirty()) {
+        if (!suppressCloseConfirmation && reportDesigner.GetDesignerModel().isDirty) {
             return 'You have unsaved changes on the page';
         }
     });

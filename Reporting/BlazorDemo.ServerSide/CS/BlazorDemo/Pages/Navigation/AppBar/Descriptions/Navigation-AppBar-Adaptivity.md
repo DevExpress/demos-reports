@@ -1,0 +1,1 @@
+The Blazor AppBar includes built-in responsive behaviors. Use the [AdaptiveText](https://docs.devexpress.com/Blazor/DevExpress.Blazor.DxAppBarItem.AdaptiveText) property to specify alternative text for an AppBar item when it appears in the overflow menu (to optimize item presentation across different screen sizes).

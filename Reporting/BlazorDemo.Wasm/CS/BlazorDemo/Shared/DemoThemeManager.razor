@@ -1,7 +1,7 @@
 @* @using BlazorDemo.DemoThemes *@
+@* Initializes the theme state of the interactive session. The theme <link>s are rendered statically by DemoThemeLinks
+   (an interactive component would re-create them when the circuit starts). Do not port this change to BlazorDemoNew. *@
 @inject DemoThemeService Themes
-
-@DxResourceManager.RegisterTheme(Themes.ActiveTheme.ApplyStoredState(Themes.ThemeState))
 
 @code {
     [Parameter] public string InitialThemeName { get; set; }

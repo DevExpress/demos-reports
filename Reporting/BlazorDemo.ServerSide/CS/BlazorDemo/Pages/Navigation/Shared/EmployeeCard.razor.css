@@ -1,6 +1,11 @@
 .e-main {
     line-height: 1;
 }
+
+.e-info { 
+    margin-inline-start: 1rem;
+}
+
 .e-name {
     --color-opacity: 1;
     margin-bottom: 0.25rem;
@@ -40,6 +45,11 @@
         background-color: CanvasText;
     }
 }
+
+.e-custom-margin-start {
+    margin-inline-start: 0.5rem;
+}
+
 /*BeginHide*/::deep /*EndHide*/.e-details {
     width: 100%;
 }

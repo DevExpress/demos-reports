@@ -21,7 +21,6 @@
         </DxFilterBuilder>
 
         @code {
-            const string CustomGroupName = "Custom Functions";
             bool _showCustomFunctions = true;
 
             CriteriaOperator FilterCriteria { get; set; }
@@ -58,9 +57,9 @@
                 }
 
                 if(_showCustomFunctions) {
-                    obj.Operators.Add(new FilterBuilderOperatorItem(IsSalesDiscountFunction.FunctionName) { GroupName = CustomGroupName });
-                    obj.Operators.Add(new FilterBuilderOperatorItem(DoesNotBeginWithFunction.FunctionName) { GroupName = CustomGroupName });
-                    obj.Operators.Add(new FilterBuilderOperatorItem(IsWeekendFunction.FunctionName) { GroupName = CustomGroupName });
+                    obj.Operators.Add(new FilterBuilderOperatorItem(IsSalesDiscountFunction.FunctionName));
+                    obj.Operators.Add(new FilterBuilderOperatorItem(DoesNotBeginWithFunction.FunctionName));
+                    obj.Operators.Add(new FilterBuilderOperatorItem(IsWeekendFunction.FunctionName));
                 }
 
                 obj.ShowGroups = ShowOperatorGroups;

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Azure.AI.OpenAI;
 using BlazorDemo.Services;
 using DevExpress.AIIntegration;
 using DevExpress.AIIntegration.Reporting.Common.Models;
@@ -125,6 +124,8 @@ namespace BlazorDemo.ServerSide {
                         .AddPromptToExpressionConverter()
                         .AddLocalization()
                         .AddTestDataSource()
+                        .AddReportDesignTroubleshooter()
+                        .AddReportModificationAssistant()
                         .AddSummarization(configure => configure.SetSummarizationMode(SummarizationMode.Abstractive))
                         .AddTranslation(translationCfg => {
                             translationCfg

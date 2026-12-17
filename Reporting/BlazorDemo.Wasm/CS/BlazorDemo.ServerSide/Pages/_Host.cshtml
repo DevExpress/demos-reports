@@ -1,12 +1,9 @@
 ﻿@page "/"
-@using System.Text.Json
 @using BlazorDemo.Services
 @using DevExpress.Blazor
-@using Microsoft.AspNetCore.Components
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @namespace BlazorDemo.ServerSide.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@inject BlazorDemo.Services.DemoThemeService Themes
+@inject DemoThemeService Themes
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 @inject ICspNonceService NonceProvider
 
@@ -16,6 +13,7 @@
 #else
     var renderMode = RenderMode.ServerPrerendered;
 #endif
+    var isRtl = bool.TryParse(HttpContextAccessor.HttpContext.Request.Cookies["dx-isRtl"], out var isRtlValue) && isRtlValue;
     var storedThemeName = HttpContextAccessor.HttpContext.Request.Cookies[DemoThemeService.ThemeCookieKey];
     var storedThemeState = HttpContextAccessor.HttpContext.Request.Cookies[DemoThemeService.ThemeStateCookieKey];
 
@@ -25,7 +23,7 @@
     Themes.SetThemeState(themeState);
 }
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="@Themes.ActiveTheme.BootstrapThemeMode">
+<html lang="en" dir="@(isRtl ? "rtl" : "ltr")" data-bs-theme="@Themes.ActiveTheme.BootstrapThemeMode">
 <head>
     <meta data-dxmetadatamanager />
     <meta charset="utf-8" />
@@ -81,7 +79,11 @@
 
     <environment include="ServerSide">
         <link rel="stylesheet" href="BlazorDemo.ServerSide.styles.css" asp-append-version="true">
+        @* The theme <link>s are static: an interactive component would re-create them when the circuit starts (see DemoThemeLinks).
+           Not needed in BlazorDemoNew: its App.razor renders the theme in the static <head> already. *@
+        <component type="typeof(BlazorDemo.Shared.DemoThemeLinks)" render-mode="Static" param-InitialThemeName="@storedThemeName" param-InitialThemeState="@themeState" />
         <component type="typeof(BlazorDemo.Shared.DemoThemeManager)" render-mode="@renderMode" param-InitialThemeName="@storedThemeName" param-InitialThemeState="@themeState" />
+        <component type="typeof(BlazorDemo.Shared.DemoRtlManager)" render-mode="@renderMode" param-InitialRtl="@isRtl" />
         <component type="typeof(ReportingSessionInitializer)" render-mode="@renderMode" param-SessionId="@DemoReportStorageWebExtension.ReadSessionId(HttpContextAccessor.HttpContext)" />
 
         <script src="@DxResourceManager.PreloadScriptPath" type="text/javascript"></script>
@@ -89,7 +91,9 @@
     </environment>
     <environment include="Wasm.AspNetCoreHosted">
         <link rel="stylesheet" href="BlazorDemo.Wasm.Server.styles.css" asp-append-version="true">
+        <component type="typeof(BlazorDemo.Shared.DemoThemeLinks)" render-mode="Static" param-InitialThemeName="@storedThemeName" param-InitialThemeState="@themeState" />
         <component type="typeof(BlazorDemo.Shared.DemoThemeManager)" render-mode="WebAssemblyPrerendered" param-InitialThemeName="@storedThemeName" param-InitialThemeState="@themeState" />
+        <component type="typeof(BlazorDemo.Shared.DemoRtlManager)" render-mode="WebAssemblyPrerendered" param-InitialRtl="@isRtl" />
 
         <script src="@DxResourceManager.PreloadScriptPath" type="text/javascript"></script>
         <script src="_framework/blazor.webassembly.js" defer></script>

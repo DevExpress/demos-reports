@@ -1,9 +1,9 @@
 ﻿/**
-* DevExpress Analytics (css\dx-analytics.material.orange.light.css)
-* Version:  26.1.7
-* Build date: Dec 1, 2026
+* DevExpress Analytics (css/dx-analytics.material.orange.light.css)
+* Version:  26.2.3
+* Build date: Dec 15, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
-* License: https://www.devexpress.com/Support/EULAs/universal.xml
+* License: https://www.devexpress.com/Support/EULAs/
 */
 .dxrd-error-page {
   font-family: roboto, -apple-system, blinkmacsystemfont, "avenir next", avenir, "segoe ui", "helvetica neue", "adwaita sans", cantarell, ubuntu, noto, helvetica, arial, sans-serif;
@@ -63,7 +63,8 @@
   outline-width: 2px;
 }
 .dx-designer-viewport .dxrd-right-tabs .dx-accessibility-focus-border-accented:focus {
-  outline-offset: -2px;
+  outline-offset: -4px;
+  outline-color: #FFFFFF;
 }
 .dx-designer-viewport .propertygrid-editor-description:focus {
   outline-color: #ff5722;
@@ -110,8 +111,10 @@
 .dx-designer-viewport .dxd-back-contrast .dxd-icon-fill {
   fill: #FFFFFF;
 }
+.dx-designer-viewport .dxd-back-contrast .dxd-back-highlighted:hover .dxd-icon-fill {
+  fill: #FFFFFF;
+}
 .dx-designer-viewport .dxd-state-active .dxd-icon-fill,
-.dx-designer-viewport .dxd-back-contrast .dxd-back-highlighted:hover .dxd-icon-fill,
 .dx-designer-viewport .dx-menu-item:not(.dx-menu-item-expanded).dx-state-focused .dxd-icon-fill {
   fill: #FFFFFF;
 }
@@ -200,6 +203,9 @@
 }
 .dx-designer-viewport .dxd-scrollbar-color ::-webkit-scrollbar-thumb {
   background-color: #AAAAAA;
+}
+.dx-designer-viewport .dxd-scrollbar-color .dx-chat-textarea .dx-texteditor-input {
+  scrollbar-color: #AAAAAA #ededed;
 }
 .dx-designer-viewport .dxrd-scripts-editor.ace_editor,
 .dx-designer-viewport .dx-sql_editor.ace_editor,
@@ -788,13 +794,13 @@
 .dx-designer-viewport .dx-editors .dx-editors .dx-fieldset .dx-field .dxrd-textalignment-editor {
   margin-top: 2px;
 }
-.dx-designer-viewport .dx-editors .dx-fieldset .dx-field .dxrd-bordereditor,
-.dx-designer-viewport .dx-editors .dx-editors .dx-fieldset .dx-field .dxrd-bordereditor {
+.dx-designer-viewport .dx-editors .dx-fieldset .dx-field .dxrd-border-editor,
+.dx-designer-viewport .dx-editors .dx-editors .dx-fieldset .dx-field .dxrd-border-editor {
   display: flex;
   margin-top: 5px;
 }
-.dx-designer-viewport .dx-editors .dx-fieldset .dx-field .dxrd-bordereditor .dxrd-bordereditor-content,
-.dx-designer-viewport .dx-editors .dx-editors .dx-fieldset .dx-field .dxrd-bordereditor .dxrd-bordereditor-content {
+.dx-designer-viewport .dx-editors .dx-fieldset .dx-field .dxrd-border-editor .dxrd-border-editor-content,
+.dx-designer-viewport .dx-editors .dx-editors .dx-fieldset .dx-field .dxrd-border-editor .dxrd-border-editor-content {
   display: flex;
 }
 .dx-designer-viewport .dx-editors .dx-field-value:not(.dx-widget) > .dx-checkbox {

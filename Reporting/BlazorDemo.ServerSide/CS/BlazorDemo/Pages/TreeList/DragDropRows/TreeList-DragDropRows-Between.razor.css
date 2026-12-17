@@ -5,7 +5,7 @@
     height: 480px;
 }
 /*BeginHide*/ ::deep /*EndHide*/ dxbl-grid {
-    margin-left: 20px;
+    margin-inline-start: 20px;
 }
 
 @media (max-width: 768px) {
@@ -14,7 +14,7 @@
     }
 
     /*BeginHide*/ ::deep /*EndHide*/ dxbl-grid {
-        margin-left: 0;
+        margin-inline-start: 0;
         margin-top: 20px;
     }
 }

@@ -28,6 +28,7 @@ public static class AGUIExtensions {
         ) => {
             var jsonSerializerOptions = jsonOptions.Value.SerializerOptions;
             var ctx = input.ToChatRequestContext(jsonSerializerOptions);
+            httpContext.Session.SetString("ConversationId", input.ThreadId);
 
             var chatClient = httpContext.RequestServices.GetRequiredKeyedService<IChatClient>(serviceKey);
             var updates = chatClient.GetStreamingResponseAsync(ctx.Messages, ctx.ChatOptions, cancellationToken);

@@ -1,7 +1,13 @@
 ﻿<DemoPageSectionComponent Id="Layout-FormLayout-Vertical"
                           ShowSizeMode="true">
+    <OptionsContent>
+        <OptionComboBox Label="Caption Position:"
+                        Data="@Enum.GetNames(typeof(CaptionPosition))"
+                        Value="@(CurrentCaptionPosition.ToString())"
+                        ValueChanged="@((string selectedItem) => { CurrentCaptionPosition = Enum.Parse<CaptionPosition>(selectedItem); })"/>
+    </OptionsContent>
     <ChildContentWithParameters Context="Params">
-        <DxFormLayout CaptionPosition="CaptionPosition.Vertical" SizeMode="Params.SizeMode" CssClass="w-100">
+        <DxFormLayout CaptionPosition="@CurrentCaptionPosition" SizeMode="Params.SizeMode" CssClass="w-100">
             <DxFormLayoutItem Caption="Location:" ColSpanLg="4" ColSpanMd="12">
                 <DxTextBox @bind-Text="@Location" />
             </DxFormLayoutItem>
@@ -22,6 +28,7 @@
     </ChildContentWithParameters>
 
     @code {
+        CaptionPosition CurrentCaptionPosition { get; set; } = CaptionPosition.Vertical;
         string Location { get; set; } = "London";
         DateTime CheckIn { get; set; } = DateTime.Now;
         DateTime CheckOut { get; set; } = DateTime.Now;

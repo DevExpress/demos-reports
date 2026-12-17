@@ -3,16 +3,6 @@
 <DemoPageSectionComponent Id="TreeList-Editing-EditForms" ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
         @inject IEmployeeTaskDataProvider EmployeeTaskDataProvider
-        @inject ICspNonceService NonceProvider
-
-        <style nonce="@NonceProvider.Nonce">
-            @@media (min-width: 899.98px) {
-                .pw-800 {
-                    max-width: 800px !important;
-                    width: 800px !important;
-                }
-            }
-        </style>
 
         <div class="tree-list-container">
             <DxTreeList @ref="TreeList"
@@ -25,7 +15,6 @@
                     CustomizeEditModel="TreeList_CustomizeEditModel"
                     EditModelSaving="TreeList_EditModelSaving"
                     DataItemDeleting="TreeList_DataItemDeleting"
-                    PopupEditFormCssClass="pw-800"
                     EditMode="@CurrentEditMode"
                     ColumnResizeMode="TreeListColumnResizeMode.NextColumn"
                     TextWrapEnabled="false"
@@ -63,7 +52,7 @@
                     </DxTreeListDataColumn>
                 </Columns>
                 <EditFormTemplate Context="EditFormContext">
-                    <DxFormLayout CssClass="w-100">
+                    <DxFormLayout CssClass="w-100" CaptionPosition="CaptionPosition.Vertical">
                         <DxFormLayoutItem Caption="Task:" ColSpanMd="12">
                             @EditFormContext.GetEditor("Name")
                         </DxFormLayoutItem>
@@ -86,9 +75,7 @@
                         <Items>
                             <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
                                 <Template Context="toolbar_item_context">
-                                    <div class="d-flex flex-row align-items-center h-100">
-                                        <DxCheckBox Checked="UsePopupEditForm" CheckedChanged="new Func<bool, Task>(UsePopupEditForm_CheckedChanged)">Use Popup Edit Form</DxCheckBox>
-                                    </div>
+                                    <DxCheckBox Checked="UsePopupEditForm" CheckedChanged="new Func<bool, Task>(UsePopupEditForm_CheckedChanged)">Use Popup Edit Form</DxCheckBox>
                                 </Template>
                             </DxToolbarItem>
                         </Items>

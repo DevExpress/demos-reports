@@ -1,0 +1,12 @@
+﻿.appbar-drawer-container {
+    width: 100%;
+    max-width: 1150px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+}
+
+.demo-drawer-treeview {
+    width: 200px;
+}

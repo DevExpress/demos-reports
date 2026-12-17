@@ -1,21 +1,24 @@
-﻿@using BlazorDemo.Services;
-@using DevExpress.AIIntegration.Blazor.Chat
-@using System.Text.Json;
-@using System.IO;
+﻿@page "/AI/Chat/ToolCalling"
 
-<DemoPageSectionComponent Id="AIChat-ToolCalling"
+@using BlazorDemo.Services;
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
+
+<DemoPageSectionComponent Id="AIChat-AgenticUI-ToolCalling"
                           ShowSizeMode="true">
     <OptionsContent>
         <OptionCheckBox Label="Use Streaming" @bind-Checked="UseStreaming" />
-        <OptionCheckBox Label="Include Function Call Details" @bind-Checked="IncludeFunctionCallInfo" />
+        <OptionCheckBox Label="Display Tool Call Details" @bind-Checked="DisplayToolCallDetails" />
     </OptionsContent>
     <ChildContentWithParameters Context="Params">
         <div class="chat-demo-container">
             <DxAIChat HeaderText="AI Assistant"
                       ShowHeader="true"
                       ChatResponseProviderServiceKey="@ChatClientKeys.FunctionCalling"
-                      CssClass="demo-chat" IncludeFunctionCallInfo="IncludeFunctionCallInfo"
+                      CssClass="demo-chat" VisibleContentType="@visibleContentType"
                       UseStreaming="UseStreaming"
+                      ResponseContentFormat="ResponseContentFormat.Markdown"
                       SizeMode="Params.SizeMode">
                 <EmptyMessageAreaTemplate>
                     <div class="demo-chat-ui-description">
@@ -36,11 +39,25 @@
                                               PromptMessage="Run a test that triggers an error."
                                               SendOnClick="true" />
                 </PromptSuggestions>
+                <MessageContentTemplate>
+                    <div>@(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))</div>
+                </MessageContentTemplate>
             </DxAIChat>
         </div>
         @code {
-            bool UseStreaming { get; set; } = false;
-            bool IncludeFunctionCallInfo { get; set; } = true;
+            AIChatVisibleContentTypes visibleContentType = AIChatVisibleContentTypes.All;
+
+            bool UseStreaming { get; set; }
+
+            bool DisplayToolCallDetails {
+                get => visibleContentType.HasFlag(AIChatVisibleContentTypes.FunctionCallInfo);
+                set {
+                    if (value)
+                        visibleContentType |= AIChatVisibleContentTypes.FunctionCallInfo;
+                    else
+                        visibleContentType &= ~AIChatVisibleContentTypes.FunctionCallInfo;
+                }
+            }
         }
     </ChildContentWithParameters>
 </DemoPageSectionComponent>

@@ -13,8 +13,15 @@
                 <DxGridDataColumn FieldName="BirthDate" Width="10%" MinWidth="80" />
                 <DxGridDataColumn FieldName="HireDate" Width="10%" MinWidth="80" />
                 <DxGridDataColumn FieldName="EmployeeId" AllowSort="false" Width="90px" MinWidth="100" TextAlignment="GridTextAlignment.Center">
-                    <CellDisplayTemplate><button class="btn btn-link grid-btn-link" @onclick="() => ShowDetails((int)context.Value)">More Info</button></CellDisplayTemplate>
-                    <HeaderCaptionTemplate><span title="Click a link below to show more information about an employee">Details</span></HeaderCaptionTemplate>
+                    <CellDisplayTemplate>
+                        <DxButton Text="More Info"
+                                  RenderStyle="ButtonRenderStyle.Link"
+                                  Click="@(() => ShowDetails((int)context.Value))"
+                                  CssClass="grid-btn-link" />
+                    </CellDisplayTemplate>
+                    <HeaderCaptionTemplate>
+                        <span title="Click a link below to show more information about an employee">Details</span>
+                    </HeaderCaptionTemplate>
                 </DxGridDataColumn>
             </Columns>
         </DxGrid>

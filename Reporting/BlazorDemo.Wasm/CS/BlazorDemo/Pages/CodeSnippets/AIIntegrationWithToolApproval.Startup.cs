@@ -7,16 +7,17 @@ public class Startup {
         // ...
         services.AddScoped<ToolApprovalAIFunctions>();
 
-        #pragma warning disable OPENAI001
-        IChatClient asChatClient = new Azure.AI.OpenAI.AzureOpenAIClient(new Uri(azureOpenAIEndpoint),
-            new System.ClientModel.ApiKeyCredential(azureOpenAIKey))
-            .GetResponsesClient().AsIChatClient(deployment);
-        #pragma warning restore OPENAI001
+        var azureOpenAIV1Endpoint = new Uri($"{azureOpenAIEndpoint.TrimEnd('/')}/openai/v1");
+        var azureOpenAIClient = new OpenAI.OpenAIClient(
+            new System.ClientModel.ApiKeyCredential(azureOpenAIKey),
+            new OpenAI.OpenAIClientOptions() { Endpoint = azureOpenAIV1Endpoint }
+        );
 
         services.AddKeyedScoped<IChatResponseProvider>(ChatClientKeys.ToolApproval, (provider, key) => {
-            var baseClient = provider.GetService<IChatClient>();
             var toolApprovalFunctions = provider.GetRequiredService<ToolApprovalAIFunctions>();
-            return baseClient
+            #pragma warning disable OPENAI001 // Responses API is experimental
+            return azureOpenAIClient.GetResponsesClient()
+                .AsIChatClient(deployment)
                 .AsBuilder()
                 .ConfigureOptions(x => {
                     x.Tools = [
@@ -24,9 +25,14 @@ public class Startup {
                         toolApprovalFunctions.SendBulkEmailTool,
                         toolApprovalFunctions.ArchiveOrdersTool
                     ];
+                    x.Reasoning = new() {
+                        Effort = ReasoningEffort.Medium,
+                        Output = ReasoningOutput.Full,
+                    };
                 })
                 .UseFunctionInvocation()
                 .Build().AsIChatResponseProvider();
+            #pragma warning restore OPENAI001
         });
 
         services.AddDevExpressAI();

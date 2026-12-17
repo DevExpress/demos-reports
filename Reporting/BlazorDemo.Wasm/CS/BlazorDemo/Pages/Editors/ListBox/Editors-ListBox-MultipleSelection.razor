@@ -1,4 +1,8 @@
-﻿<DemoPageSectionComponent Id="Editors-ListBox-MultipleSelection" ShowSizeMode="true">
+﻿@*BeginHide*@
+@using BlazorDemo.Pages.Editors.ListBox.HelperComponents
+@*EndHide*@
+
+<DemoPageSectionComponent Id="Editors-ListBox-MultipleSelection" ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
         @inject NwindDataService NwindDataService
 
@@ -9,24 +13,16 @@
                        ShowCheckboxes="@ShowCheckboxes"
                        ShowSelectAllCheckbox="@ShowSelectAllCheckbox"
                        SizeMode="Params.SizeMode"
-                       CssClass="w-auto mt-1 me-1 flex-grow-1 chi-220 flex-basis-240"
+                       CssClass="mt-1 me-1 flex-grow-1 chi-220 flex-basis-240"
                        @bind-Values="@Values"
                        aria-label="Employees">
             </DxListBox>
-            <div class="demo-part card mt-1 me-1 flex-grow-1 max-h-220 flex-basis-240">
-                <div class="demo-part-header card-header bg-transparent text-body border-bottom-0">
-                    Selected Items:
-                </div>
-                <div class="demo-part-body card-body p-0 pb-2 overflow-auto">
-                    <ul class="list-group list-group-flush bg-transparent border-0">
-                        @foreach(var item in Values) {
-                            <li class="list-group-item bg-transparent text-body py-1 border-0">
-                                @item.Text
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </div>
+            <SelectedItemsListBox TItem="Employee"
+                                  Data="@Values"
+                                  Caption="Selected Items:"
+                                  TextFieldName="@nameof(Employee.Text)"
+                                  SizeMode="Params.SizeMode"
+                                  AriaLabel="Selected Items" />
         </div>
     </ChildContentWithParameters>
 

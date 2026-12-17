@@ -1,0 +1,170 @@
+﻿@using System.Text.Json
+@using AGUI.Abstractions
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.Blazor.Internal
+@using Microsoft.Extensions.AI
+
+@if(Process is not null) {
+    @if(ShowApprovalCard) {
+        var purchaseOrder = GetVisiblePurchaseOrder();
+
+        if(!approvalResponded) {
+            <OrderCard CssClass="dx-hitl-card dx-hitl-approval-card"
+                       Title="Review purchase order details"
+                       PurchaseOrder="@purchaseOrder"
+                       Approved="@approved">
+
+                @if(string.IsNullOrWhiteSpace(approvalMessage)) {
+                    <div class="dx-hitl-actions d-flex justify-content-end p-3">
+                        <div class="d-flex gap-1">
+                            <DxButton Text="Approve"
+                                      RenderStyle="ButtonRenderStyle.Primary"
+                                      Click="() => RespondAsync(true)"
+                                      Enabled="@(!approvalResponded && purchaseOrder.Total <= HITLOrderRepository.Budget)"/>
+                            <DxButton Text="Reject"
+                                      RenderStyle="ButtonRenderStyle.Secondary"
+                                      Click="() => RespondAsync(false)"
+                                      Enabled="!approvalResponded"/>
+                        </div>
+                    </div>
+                }
+            </OrderCard>
+        } else {
+            <div class="dx-hitl-footer">
+                <div class="@ResultMessageCssClass(approved)">
+                    <DxImage CssClass="dx-hitl-result-message-icon"
+                             IconUrl="@(approved == false ? Icons.CloseCircle.PaletteNeutral : Icons.CheckmarkCircle.PaletteNeutral)"/>
+                    <div class="dx-hitl-message-text">
+                        @approvalMessage
+                    </div>
+                </div>
+            </div>
+        }
+    } else if(IssuedPurchaseOrder is not null) {
+        <OrderCard CssClass="dx-hitl-card dx-hitl-result-card w-100 overflow-hidden"
+                   Title="@IssuedOrderTitle"
+                   Approved="@(!HasFailed)"
+                   PurchaseOrder="@IssuedPurchaseOrder"/>
+    }
+}
+
+@if(GetText() is { Length: > 0 } text) {
+    <div class="dx-hitl-message-text">@(new MarkupString(MarkdownRenderHelper.ToHtml(text)))</div>
+}
+
+@code {
+    [CascadingParameter] public IAIChat Chat { get; set; } = default!;
+    [Parameter] public BlazorChatMessage Message { get; set; } = default!;
+    [Parameter] public ISet<string>? RejectedRequestIds { get; set; }
+
+    bool approvalResponded;
+    string? approvalMessage;
+    bool? approved;
+    PurchaseOrderProcess? process;
+    PurchaseOrder? issuedPurchaseOrder;
+    PurchaseOrderApprovalRequest? approval;
+    InterruptRequestContent? interruptRequest;
+
+    string IssuedOrderTitle => HasFailed ? "Purchase order rejected" : "Purchase order issued";
+
+    readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+
+    protected override void OnParametersSet() {
+        process = ReadLatestProcess();
+        issuedPurchaseOrder = ReadIssuedPurchaseOrder();
+        interruptRequest = Message.Contents.OfType<InterruptRequestContent>().FirstOrDefault();
+        approval = ReadApprovalRequest(interruptRequest);
+
+        if(!approvalResponded && ShowApprovalCard && RejectedRequestIds?.Contains(ApprovalRequest!.RequestId) == true)
+            SetResponse(false);
+    }
+
+    void SetResponse(bool isApproved) {
+        approvalResponded = true;
+        approved = isApproved;
+        approvalMessage = $"Purchase order {(isApproved ? "approved" : "rejected")}";
+    }
+
+    bool IsResponseDelivered(string requestId) =>
+        Chat.SaveMessages().Any(message => message.Contents.OfType<InterruptResponseContent>().Any(content => content.RequestId == requestId));
+
+    PurchaseOrderProcess? Process => process;
+    PurchaseOrder? IssuedPurchaseOrder => issuedPurchaseOrder;
+    PurchaseOrderApprovalRequest? Approval => approval;
+
+    bool HasFailed => Process?.Status == PurchaseOrderProcessStatus.Failed;
+
+    InterruptRequestContent? ApprovalRequest => interruptRequest;
+
+    bool ShowApprovalCard => ApprovalRequest is not null &&
+        Approval?.PurchaseOrder is not null &&
+        Process?.Status == PurchaseOrderProcessStatus.AwaitingApproval;
+
+    bool CanRespondToApproval => ShowApprovalCard && !approvalResponded;
+
+    async Task RespondAsync(bool isApproved) {
+        if(approvalResponded || !CanRespondToApproval || ApprovalRequest is null || Approval is null)
+            return;
+
+        var purchaseOrder = GetVisiblePurchaseOrder();
+        ApprovalDecision decision = new(
+        isApproved ? "approve" : "reject",
+        Approval.PurchaseProcessId,
+        purchaseOrder);
+
+        SetResponse(isApproved);
+        await Chat.SendMessageAsync([
+            new InterruptResponseContent(ApprovalRequest.RequestId) {
+                Payload = JsonSerializer.SerializeToElement(decision, JsonOptions)
+            }
+        ]);
+
+        if(!IsResponseDelivered(ApprovalRequest.RequestId)) {
+            approvalResponded = false;
+            approved = null;
+            approvalMessage = null;
+        }
+    }
+
+    PurchaseOrder GetVisiblePurchaseOrder() {
+        var purchaseOrder = Approval!.PurchaseOrder;
+        if(purchaseOrder.Lines.Count == 0)
+            return purchaseOrder;
+
+        return purchaseOrder with { Lines = purchaseOrder.Lines };
+    }
+
+    PurchaseOrderProcess? ReadLatestProcess() =>
+        Message.Contents
+               .OfType<OrderProcessContent>()
+               .Select(content => content.Process)
+               .LastOrDefault();
+
+    PurchaseOrder? ReadIssuedPurchaseOrder() =>
+        Message.Contents
+               .OfType<IssuedOrderContent>()
+               .Select(content => content.PurchaseOrder)
+               .LastOrDefault();
+
+    PurchaseOrderApprovalRequest? ReadApprovalRequest(InterruptRequestContent? request) {
+        if(request?.Metadata is not { ValueKind: JsonValueKind.Object } metadata)
+            return null;
+
+        try {
+            return metadata.Deserialize<PurchaseOrderApprovalRequest>(JsonOptions);
+        } catch(JsonException) {
+            return null;
+        }
+    }
+
+    string GetText() => string.Concat(Message.Contents
+                                             .OfType<TextContent>()
+                                             .Select(content => content.Text)
+                                             .Where(text => !string.IsNullOrEmpty(text)));
+
+    string ResultMessageCssClass(bool? approved) {
+        var cssClass = "dx-hitl-result-message d-flex align-items-center gap-2 p-2 w-100";
+        return $"{cssClass} {(approved == false ? "dx-hitl-rejected" : "")}";
+    }
+}

@@ -7,61 +7,59 @@
                       ApplicationTabItemClick="OnApplicationTabItemClick">
                 <DxRibbonApplicationTab Text="File">
                     <DxRibbonApplicationTabItem Text="New"
-                                                IconUrl="@Icon.DocumentBlank" />
+                                                IconUrl="@Icons.DocumentBlank" />
                     <DxRibbonApplicationTabItem Text="Open"
-                                                IconUrl="@Icon.FolderOpen" />
+                                                IconUrl="@Icons.FolderOpen" />
                     <DxRibbonApplicationTabItem Text="Save as"
-                                                IconUrl="@Icon.Save">
+                                                IconUrl="@Icons.Save">
                         <DxRibbonApplicationTabItem Text="Plain Text" />
                         <DxRibbonApplicationTabItem Text="Word Document" />
                         <DxRibbonApplicationTabItem Text="PDF" />
                     </DxRibbonApplicationTabItem>
                     <DxRibbonApplicationTabItem Text="Share"
-                                                IconUrl="@Icon.Share" />
+                                                IconUrl="@Icons.Share" />
                     <DxRibbonApplicationTabItem Text="Print"
-                                                IconUrl="@Icon.Printer" />
+                                                IconUrl="@Icons.Printer" />
                 </DxRibbonApplicationTab>
                 <DxRibbonTab Text="Home">
                     <DxRibbonGroup Text="Mail">
                         <DxRibbonItem Text="New Mail"
-                                      IconUrl="@Icon.Mail"
+                                      IconUrl="@Icons.Mail.PaletteNeutral"
                                       SplitDropDownButton="true"
                                       IsPrimary="true"
                                       Tooltip="New Mail">
                             <DxRibbonItem Text="New Mail"
-                                          IconUrl="@Icon.Mail"
+                                          IconUrl="@Icons.Mail"
                                           Tooltip="New Mail"/>
                             <DxRibbonItem Text="New Meeting"
-                                          IconUrl="@Icon.CalendarToday"
+                                          IconUrl="@Icons.CalendarToday"
                                           Tooltip="New Meeting"/>
                         </DxRibbonItem>
                         <DxRibbonItem Text="Delete"
-                                      IconUrl="@Icon.Delete"
+                                      IconUrl="@Icons.Delete"
                                       Tooltip="Delete"/>
                         <DxRibbonItem Text="Archive"
-                                      IconUrl="@Icon.Archive"
+                                      IconUrl="@Icons.Archive.PaletteNeutral"
                                       IconCssClass="icon-color-green"
                                       Tooltip="Archive"/>
                         <DxRibbonItem Text="Sweep"
-                                      IconUrl="@Icon.ClearHistory"
+                                      IconUrl="@Icons.ClearHistory"
                                       Tooltip="Sweep"/>
                         <DxRibbonItem Text="Move to"
-                                      IconUrl="@Icon.FolderArrowRight"
+                                      IconUrl="@Icons.FolderArrowRight.PaletteNeutral"
                                       IconCssClass="icon-color-blue"
                                       Tooltip="Move to"/>
                     </DxRibbonGroup>
                     <DxRibbonGroup Text="Tags">
                         <DxRibbonItem Text="Chat"
-                                      IconUrl="@Icon.ChatPerson"
-                                      IconCssClass="icon-color-green"
+                                      IconUrl="@Icons.ChatPerson"
                                       Tooltip="Chat">
                             <DxRibbonItem Text="Chat with all participants"
-                                          IconUrl="@Icon.ChatPerson"
-                                          IconCssClass="icon-color-green"
+                                          IconUrl="@Icons.ChatPerson"
                                           Tooltip="Chat with all participants"/>
                         </DxRibbonItem>
                         <DxRibbonItem Text="Categorize"
-                                      IconUrl="@Icon.Tag"
+                                      IconUrl="@Icons.Tag"
                                       Tooltip="Categorize">
                             <DxRibbonItem Text="New category"
                                           Tooltip="New category"/>
@@ -69,7 +67,7 @@
                                           Tooltip="Manage categories"/>
                         </DxRibbonItem>
                         <DxRibbonItem Text="Flag/Unflag"
-                                      IconUrl="@Icon.Flag"
+                                      IconUrl="@Icons.Flag"
                                       SplitDropDownButton="true"
                                       Tooltip="Flag/Unflag">
                             <DxRibbonItem Text="Today"
@@ -86,36 +84,36 @@
                                           Tooltip="Custom"/>
                         </DxRibbonItem>
                         <DxRibbonItem Text="Snooze"
-                                      IconUrl="@Icon.Clock"
+                                      IconUrl="@Icons.Clock"
                                       Tooltip="Snooze"/>
                     </DxRibbonGroup>
                     <DxRibbonGroup Text="Print">
                         <DxRibbonItem Text="Print"
-                                      IconUrl="@Icon.Printer"
+                                      IconUrl="@Icons.Printer"
                                       Tooltip="Print"/>
                     </DxRibbonGroup>
                 </DxRibbonTab>
                 <DxRibbonTab Text="Edit">
                     <DxRibbonGroup>
                         <DxRibbonItem Text="Undo"
-                                      IconUrl="@Icon.ArrowUndo"
+                                      IconUrl="@Icons.ArrowUndo"
                                       Tooltip="Undo" />
                         <DxRibbonItem Text="Redo"
-                                      IconUrl="@Icon.ArrowRedo"
+                                      IconUrl="@Icons.ArrowRedo"
                                       Tooltip="Redo" />
                         <DxRibbonItem Text="Paste"
-                                      IconUrl="@Icon.Clipboard"
+                                      IconUrl="@Icons.Clipboard"
                                       SplitDropDownButton="true"
                                       Tooltip="Paste">
                             <DxRibbonItem Text="Copy"
-                                          IconUrl="@Icon.Copy"
+                                          IconUrl="@Icons.Copy"
                                           Tooltip="Copy" />
                             <DxRibbonItem Text="Cut"
-                                          IconUrl="@Icon.Cut"
+                                          IconUrl="@Icons.Cut"
                                           Tooltip="Cut" />
                         </DxRibbonItem>
                         <DxRibbonItem Text="Paint format"
-                                      IconUrl="@Icon.PaintBrush"
+                                      IconUrl="@Icons.PaintBrush"
                                       Tooltip="Paint format" />
                     </DxRibbonGroup>
                     <DxRibbonGroup>
@@ -131,15 +129,15 @@
                     <DxRibbonGroup>
                         <DxRibbonToggleItem Text="Bold"
                                             @bind-Checked="BoldActive"
-                                            IconUrl="@Icon.TextFontBold"
+                                            IconUrl="@Icons.TextFontBold"
                                             Tooltip="Bold" />
                         <DxRibbonToggleItem Text="Italic"
                                             @bind-Checked="ItalicActive"
-                                            IconUrl="@Icon.TextFontItalic"
+                                            IconUrl="@Icons.TextFontItalic"
                                             Tooltip="Italic" />
                         <DxRibbonToggleItem Text="Underline"
                                             @bind-Checked="UnderlineActive"
-                                            IconUrl="@Icon.TextFontUnderline"
+                                            IconUrl="@Icons.TextFontUnderline"
                                             Tooltip="Underline" />
                         <DxRibbonColorPaletteItem Text="Font Color"
                                                   @bind-Value="color"
@@ -163,7 +161,7 @@
                     </DxRibbonGroup>
                     <DxRibbonGroup>
                         <DxRibbonItem Text="Bullets"
-                                      IconUrl="@Icon.ListBullet"
+                                      IconUrl="@Icons.ListBullet"
                                       SplitDropDownButton="true"
                                       Tooltip="Bullets">
                             <DxRibbonItem Text="Numbering"
@@ -173,15 +171,15 @@
                         </DxRibbonItem>
                         <DxRibbonToggleGroup>
                             <DxRibbonToggleItem Text="Align Left"
-                                                IconUrl="@Icon.TextAlignLeft"
+                                                IconUrl="@Icons.TextAlignLeft"
                                                 Tooltip="Align Left">
                             </DxRibbonToggleItem>
                             <DxRibbonToggleItem Text="Align Center"
-                                                IconUrl="@Icon.TextAlignCenter"
+                                                IconUrl="@Icons.TextAlignCenter"
                                                 Tooltip="Align Center">
                             </DxRibbonToggleItem>
                             <DxRibbonToggleItem Text="Align Right"
-                                                IconUrl="@Icon.TextAlignRight"
+                                                IconUrl="@Icons.TextAlignRight"
                                                 Tooltip="Align Right">
                             </DxRibbonToggleItem>
                         </DxRibbonToggleGroup>
@@ -193,7 +191,7 @@
                     </DxRibbonGroup>
                     <DxRibbonGroup>
                         <DxRibbonItem Text="Search"
-                                      IconUrl="@Icon.Search"
+                                      IconUrl="@Icons.Search"
                                       SplitDropDownButton="true"
                                       Tooltip="Search">
                             <DxRibbonItem Text="Replace"
@@ -204,7 +202,7 @@
                     </DxRibbonGroup>
                     <DxRibbonGroup>
                         <DxRibbonItem Text="Dictate"
-                                      IconUrl="@Icon.Microphone"
+                                      IconUrl="@Icons.Microphone"
                                       SplitDropDownButton="true"
                                       Tooltip="Dictate">
                             <DxRibbonItem Text="Transcribe"
@@ -217,10 +215,10 @@
                 <DxRibbonTab Text="Insert" Contextual="true">
                     <DxRibbonGroup>
                         <DxRibbonItem Text="Page Break"
-                                      IconUrl="@Icon.DocumentPageBreak"
+                                      IconUrl="@Icons.DocumentPageBreak"
                                       Tooltip="Page Break" />
                         <DxRibbonItem Text="Table"
-                                      IconUrl="@Icon.Table"
+                                      IconUrl="@Icons.Table"
                                       SplitDropDownButton="true"
                                       Tooltip="Table">
                             <DxRibbonItem Text="Insert Table..."
@@ -229,7 +227,7 @@
                                           Tooltip="Draw Table" />
                         </DxRibbonItem>
                         <DxRibbonItem Text="Picture"
-                                      IconUrl="@Icon.Image"
+                                      IconUrl="@Icons.Image"
                                       SplitDropDownButton="true"
                                       Tooltip="Picture">
                             <DxRibbonItem Text="This Device..."
@@ -240,15 +238,15 @@
                                           Tooltip="Online Pictures..." />
                         </DxRibbonItem>
                         <DxRibbonItem Text="Link"
-                                      IconUrl="@Icon.Link"
+                                      IconUrl="@Icons.Link"
                                       Tooltip="Link">
                         </DxRibbonItem>
                         <DxRibbonItem Text="Bookmark"
-                                      IconUrl="@Icon.Bookmark"
+                                      IconUrl="@Icons.Bookmark"
                                       Tooltip="Bookmark">
                         </DxRibbonItem>
                         <DxRibbonItem Text="Page Numbers"
-                                      IconUrl="@Icon.DocumentPageNumber"
+                                      IconUrl="@Icons.DocumentPageNumber"
                                       SplitDropDownButton="true"
                                       Tooltip="Page Numbers">
                             <DxRibbonItem Text="Format Page Numbers..."
@@ -257,7 +255,7 @@
                                           Tooltip="Remove Page Numbers..." />
                         </DxRibbonItem>
                         <DxRibbonItem Text="Symbol"
-                                      IconUrl="@Icon.PiEquation"
+                                      IconUrl="@Icons.PiEquation"
                                       Tooltip="Symbol">
                         </DxRibbonItem>
                     </DxRibbonGroup>

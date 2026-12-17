@@ -11,8 +11,7 @@
 
         <DataProviderAccessAreaContainer DataProvider="RentInfoDataProvider">
         <div class="grid-container">
-            <DxGrid @ref="Grid"
-                    Data="Data"
+            <DxGrid Data="Data"
                     KeyFieldName="Oid"
                     ShowGroupPanel="true"
                     AutoExpandAllGroupRows="true"
@@ -49,9 +48,9 @@
                 </GroupSummary>
                 <ToolbarTemplate>
                     <DxToolbar>
-                        <DxToolbarItem Text="Export to XLSX" Click="ExportXlsx_Click"  BeginGroup="true" />
-                        <DxToolbarItem Text="Export to CSV" Click="ExportCsv_Click"  BeginGroup="true" />
-                        <DxToolbarItem Text="Export to PDF" Click="ExportPdf_Click" BeginGroup="true" />
+                        <DxGridExportToXlsxToolbarItem FileName="ExportResult" ExportOptions="XlExportOptions" BeginGroup="true" />
+                        <DxGridExportToCsvToolbarItem FileName="ExportResult" ExportOptions="CsvExportOptions" BeginGroup="true" />
+                        <DxGridExportToPdfToolbarItem FileName="ExportResult" ExportOptions="PdfExportOptions" BeginGroup="true" />
                         <DxToolbarItem Context="itemCtx" Alignment="ToolbarItemAlignment.Right" BeginGroup="true">
                             <Template>
                                 <DxCheckBox @bind-Checked="ExportSelectedRowsOnly">Export Selected Rows Only</DxCheckBox>
@@ -69,8 +68,18 @@
         RentInfoDataService RentInfoDataService { get; set; }
 
         bool ExportSelectedRowsOnly { get; set; }
-        IGrid Grid { get; set; }
         object Data { get; set; }
+
+        GridXlExportOptions XlExportOptions => new GridXlExportOptions() {
+            ExportSelectedRowsOnly = ExportSelectedRowsOnly
+        };
+        GridCsvExportOptions CsvExportOptions => new GridCsvExportOptions() {
+            ExportSelectedRowsOnly = ExportSelectedRowsOnly
+        };
+        GridPdfExportOptions PdfExportOptions => new GridPdfExportOptions() {
+            ExportSelectedRowsOnly = ExportSelectedRowsOnly,
+            CustomizePageFooter = args => args.Text = "Page {0} of {1}",
+        };
 
         protected override void OnInitialized() {
             // Refer to https://docs.microsoft.com/dotnet/api/microsoft.aspnetcore.components.owningcomponentbase
@@ -86,23 +95,6 @@
             };
 
             Data = dataSource;
-        }
-
-        async Task ExportXlsx_Click() {
-            await Grid.ExportToXlsxAsync("ExportResult", new GridXlExportOptions() {
-                ExportSelectedRowsOnly = ExportSelectedRowsOnly
-            });
-        }
-        async Task ExportCsv_Click() {
-            await Grid.ExportToCsvAsync("ExportResult", new GridCsvExportOptions() {
-                ExportSelectedRowsOnly = ExportSelectedRowsOnly
-            });
-        }
-        async Task ExportPdf_Click() {
-            await Grid.ExportToPdfAsync("ExportResult", new GridPdfExportOptions() {
-                ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                CustomizePageFooter = args => args.Text = "Page {0} of {1}",
-            });
         }
     }
 </DemoPageSectionComponent>

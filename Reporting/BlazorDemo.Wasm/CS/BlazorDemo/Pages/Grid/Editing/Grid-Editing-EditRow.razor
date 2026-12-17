@@ -16,7 +16,9 @@
                 ColumnResizeMode="GridColumnResizeMode.NextColumn"
                 TextWrapEnabled="false"
                 SizeMode="Params.SizeMode"
-                HighlightRowOnHover="true">
+                HighlightRowOnHover="true"
+                FocusedRowEnabled="true"
+                RowDoubleClick="OnRowDoubleClick">
             <Columns>
                 <DxGridCommandColumn Width="110px" />
                 <DxGridDataColumn FieldName="FirstName" MinWidth="80" />
@@ -35,6 +37,10 @@
 
         protected override async Task OnInitializedAsync() {
             DataSource = await NwindDataService.GetEmployeesEditableAsync();
+        }
+        async Task OnRowDoubleClick(GridRowClickEventArgs e) {
+            if(e.Column is IGridDataColumn column)
+                await Grid.StartEditRowAsync(e.VisibleIndex, column.FieldName);
         }
         void Grid_CustomizeEditModel(GridCustomizeEditModelEventArgs e) {
             if(e.IsNew) {

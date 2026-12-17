@@ -1,0 +1,63 @@
+﻿@using BlazorDemo
+<DemoPageSectionComponent Id="Navigation-AppBar-Overview">
+    <ChildContentWithParameters Context="Params">
+        <div class="appbar-container">
+            <DxAppBar SizeMode="@CurrentSizeMode"
+                      CssClass="appbar-overview">
+                <DxAppBarTitle Text="Admin"
+                               IconUrl="@Icons.Grid.PaletteNeutral"
+                               CssClass="appbar-title-overview"/>
+                <DxAppBarSearchBox MinWidth="100px"
+                                   aria-label="Search"/>
+                <DxAppBarItems>
+                    <DxAppBarItem Text="@CurrentSizeMode.ToString()"
+                                  IconUrl="@Icons.FontSize.PaletteNeutral"
+                                  Tooltip="Size mode">
+                        <DxAppBarItem Text="Small" Click="SizeItemClick"/>
+                        <DxAppBarItem Text="Medium" Click="SizeItemClick"/>
+                        <DxAppBarItem Text="Large" Click="SizeItemClick"/>
+                    </DxAppBarItem>
+                    <DxAppBarItem AdaptiveText="Settings"
+                                  IconUrl="@Icons.SettingsGear.PaletteNeutral"
+                                  BeginGroup="true"
+                                  Tooltip="Settings"/>
+                    <DxAppBarItem Tooltip="Notifications"
+                                  IconUrl="@Icons.Alert.PaletteNeutral"
+                                  AdaptiveText="Notifications"
+                                  Enabled="false"
+                                  aria-label="Notifications"/>
+                </DxAppBarItems>
+                <DxAppBarAvatar ImageUrl="@(StaticAssetUtils.GetEmployeeImagePath(10))"
+                                ImageAltText="Anne Dodsworth"
+                                Tooltip="Anne Dodsworth">
+                    <DropDownContent>
+                        <div>
+                            <div class="d-flex align-items-center lh-1">
+                                <div class="flex-shrink-0">
+                                    <img class="rounded-circle object-fit-cover me-3 appbar-image-container" src=@(StaticAssetUtils.GetEmployeeImagePath(10)) alt="Anne Dodsworth"/>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="mb-0 appbar-avatar-name">Anne Dodsworth</div>
+                                    <p class="small mb-2 appbar-avatar-role">Admin</p>
+                                    <a class="small mb-0 appbar-avatar-email" href="mailto:anne.dodsworth@sample.com">
+                                        @("Anne.Dodsworth@sample.com".ToLower())
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </DropDownContent>
+                </DxAppBarAvatar>
+            </DxAppBar>
+        </div>
+        @code {
+            SizeMode CurrentSizeMode = SizeMode.Medium;
+            void SizeItemClick(AppBarItemClickEventArgs args) {
+                string sizeMode = args.ItemInfo.Text;
+                if(Enum.TryParse(sizeMode, out SizeMode parsedSizeMode)) {
+                    CurrentSizeMode = parsedSizeMode;
+                }
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>
+

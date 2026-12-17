@@ -1,4 +1,4 @@
-<div class="alert dxbl-alert alert-primary" role="alert">Note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions.
+<div class="alert dxbl-alert alert-primary" role="alert">Important note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions.
 <br />When connected to your own AI model/service without rate limits, DevExpress AI-powered Extensions will perform seamlessly, without artificial delays.</div>
 
 This demo incorporates the following AI-powered functionality into the DevExpress Report Designer:
@@ -26,5 +26,18 @@ This demo incorporates the following AI-powered functionality into the DevExpres
     Our [Filter Editor](https://docs.devexpress.com/XtraReports/113888/web-reporting/end-user-report-designer-for-web/interface-elements/filter-editor) and [Expression Editor](https://docs.devexpress.com/XtraReports/114059/web-reporting/end-user-report-designer-for-web/interface-elements/expression-editor) include a **Prompt-to-Expression** field. Enter a natural-language prompt, then click **Send** to generate an expression.
 
     [Documentation](https://docs.devexpress.com/XtraReports/405465/ai-powered-functionality/web-reporting/prompt-to-expression-in-web-report-designer)
+
+- **AI-powered Report Modification**
+
+    The **AI Assistant** tab allows you to modify your report through natural language queries. You can also ask the assistant how to use designer features and obtain answers based on DevExpress documentation.
+
+    [Documentation](https://docs.devexpress.com/XtraReports/406123/ai-powered-functionality/web-reporting/modify-reports-in-web-report-designer?v=26.2)
+
+- **AI-powered Report Design Analysis**
+
+    Our [Report Design Analyzer](https://docs.devexpress.com/XtraReports/403385/web-reporting/end-user-report-designer-for-web/interface-elements/report-design-analyzer) and the AI menu button both include a **Fix Issues with AI** command. Review proposed changes and suggestions in the dialog and select changes you wish to apply.
+
+    [Documentation](https://docs.devexpress.com/XtraReports/406275/ai-powered-functionality/web-reporting/fix-design-issues-with-ai-web-report-designer?v=26.2)
+
 
 Note: DevExpress AI-powered Extensions follow the "bring your own key" principle. DevExpress does not offer a REST API and does not ship any built-in LLMs/SLMs. You need an active Azure/Open AI subscription to obtain the REST API endpoint, key, and model deployment name. These variables must be specified at application startup to register AI clients and enable DevExpress AI-powered Extensions in your application.

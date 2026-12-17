@@ -64,26 +64,8 @@
                             </DxComboBox>
                         </CellEditTemplate>
                     </DxGridDataColumn>
-                    <DxGridCommandColumn Width="30px" NewButtonVisible="false">
+                    <DxGridCommandColumn Width="30px" NewButtonVisible="false" EditButtonVisible="false" SaveButtonVisible="false">
                         <HeaderTemplate><span class="dxbl-visually-hidden">Delete</span></HeaderTemplate>
-                        <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-delete"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          CssClass="grid-delete-btn"
-                                          aria-label="Delete"
-                                          Click="@(() => Grid.ShowRowDeleteConfirmation(context.VisibleIndex))"/>
-                            </div>
-                        </CellDisplayTemplate>
-                        <CellEditTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton Enabled="false"
-                                          CssClass="grid-disabled-button"
-                                          IconCssClass="grid-icon grid-icon-delete"
-                                          aria-label="Delete"
-                                          RenderStyle="ButtonRenderStyle.Link"/>
-                            </div>
-                        </CellEditTemplate>
                     </DxGridCommandColumn>
                 </Columns>
                 <ToolbarTemplate>

@@ -11,13 +11,13 @@
                 <DxRibbonTab Text="Home">
                     <DxRibbonGroup Text="Font" IconCssClass="rb-icon rb-icon-font">
                         <DxRibbonComboBoxItem Data="Fonts"
-                                              Text="Fonts"
+                                              AdaptiveText="Fonts"
                                               @bind-Value="CurrentFont"
                                               TextFieldName="@nameof(FontInfo.Name)"
                                               Width="7.5rem"
                                               aria-label="Fonts"/>
                         <DxRibbonComboBoxItem Data="FontSizes"
-                                              Text="Font Size"
+                                              AdaptiveText="Font Size"
                                               @bind-Value="CurrentFontSize"
                                               TextFieldName="@nameof(FontSizeInfo.Size)"
                                               Width="4rem"
@@ -105,7 +105,7 @@
                     </DxRibbonGroup>
                     <DxRibbonGroup Text="Paragraph" IconCssClass="rb-icon rb-icon-search">
                         <DxRibbonComboBoxItem Data="FontStyles"
-                                              Text="Font Style"
+                                              AdaptiveText="Font Style"
                                               @bind-Value="FontStyle"
                                               Width="7.5rem"
                                               aria-label="Font styles"/>

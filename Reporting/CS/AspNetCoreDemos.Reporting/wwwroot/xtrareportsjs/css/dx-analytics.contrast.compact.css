@@ -1,9 +1,9 @@
 ﻿/**
-* DevExpress Analytics (css\dx-analytics.contrast.compact.css)
-* Version:  26.1.7
-* Build date: Dec 1, 2026
+* DevExpress Analytics (css/dx-analytics.contrast.compact.css)
+* Version:  26.2.3
+* Build date: Dec 15, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
-* License: https://www.devexpress.com/Support/EULAs/universal.xml
+* License: https://www.devexpress.com/Support/EULAs/
 */
 .dx-designer-viewport {
   /* Borders -------------------------*/
@@ -38,7 +38,8 @@
   outline-width: 2px;
 }
 .dx-designer-viewport .dxrd-right-tabs .dx-accessibility-focus-border-accented:focus {
-  outline-offset: -2px;
+  outline-offset: -4px;
+  outline-color: #FFFFFF;
 }
 .dx-designer-viewport .propertygrid-editor-description:focus {
   outline-color: #3806FF;
@@ -83,12 +84,14 @@
   fill: #FFFFFF;
 }
 .dx-designer-viewport .dxd-back-contrast .dxd-icon-fill {
+  fill: #FFFFFF;
+}
+.dx-designer-viewport .dxd-back-contrast .dxd-back-highlighted:hover .dxd-icon-fill {
   fill: #000000;
 }
 .dx-designer-viewport .dxd-state-active .dxd-icon-fill,
-.dx-designer-viewport .dxd-back-contrast .dxd-back-highlighted:hover .dxd-icon-fill,
 .dx-designer-viewport .dx-menu-item:not(.dx-menu-item-expanded).dx-state-focused .dxd-icon-fill {
-  fill: #000000;
+  fill: #FFFFFF;
 }
 .dx-designer-viewport .dxd-text-primary {
   color: #FFFFFF;
@@ -175,6 +178,9 @@
 }
 .dx-designer-viewport .dxd-scrollbar-color ::-webkit-scrollbar-thumb {
   background-color: #000000;
+}
+.dx-designer-viewport .dxd-scrollbar-color .dx-chat-textarea .dx-texteditor-input {
+  scrollbar-color: #000000 #FFFFFF;
 }
 .dx-designer-viewport .dxrd-scripts-editor.ace_editor,
 .dx-designer-viewport .dx-sql_editor.ace_editor,
@@ -278,6 +284,30 @@
   stroke: #3806FF;
 }
 /* Wizard -------------------------*/
+.dx-designer-viewport .dxrd-preview .dxrd-toolbar.dxd-border-accented {
+  border-color: #FFFFFF;
+}
+.dx-designer-viewport .dxrd-preview .dxrd-toolbar .dx-accessibility-focus-border-accented:focus,
+.dx-designer-viewport .dxrd-preview .dxrd-toolbar .dx-accessibility-focus-border-accented > .dx-menu.dx-state-focused {
+  outline-color: #FFFFFF;
+}
+.dx-designer-viewport .dxrd-preview .dxrd-toolbar .dxd-icon-highlighted:hover .dxd-icon-fill {
+  fill: #FFFFFF;
+}
+.dx-designer-viewport .dxrd-preview .dxrd-right-tabs .dxrd-tab-item .dxd-icon-fill {
+  fill: #000000;
+}
+.dx-designer-viewport .dxrd-preview .dxrd-right-tabs .dxrd-tab-item:focus {
+  outline-color: #000000;
+}
+.dx-designer-viewport .dxrd-preview .dxrd-right-tabs .dxrd-tab-item:not(.dxd-state-no-hover):hover .dxd-icon-fill,
+.dx-designer-viewport .dxrd-preview .dxrd-right-tabs .dxrd-tab-item.dxd-state-active .dxd-icon-fill {
+  fill: #FFFFFF;
+}
+.dx-designer-viewport .dxrd-preview .dxrd-right-tabs .dxrd-tab-item:not(.dxd-state-no-hover):hover:focus,
+.dx-designer-viewport .dxrd-preview .dxrd-right-tabs .dxrd-tab-item.dxd-state-active:focus {
+  outline-color: #FFFFFF;
+}
 .dx-designer-viewport .dxd-back-secondary {
   background-color: #CF00D7;
 }

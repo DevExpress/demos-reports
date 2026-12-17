@@ -5,4 +5,6 @@ public static class AIChatResourcesEndpoints {
     public const string ImageResourceEndpoint = "chat/get-image-resource-contents";
     public const string DocsResourceEndpoint = "chat/get-docs-resource-contents";
     public const string WeatherAgentEndpoint = "chat/weather-agent";
+    public const string OrdersAgentEndpoint = "chat/orders-agent";
+    public const string HITLAgentEndpoint = "chat/hitl-agent";
 }

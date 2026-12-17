@@ -1,0 +1,35 @@
+@inject IOrderDataProvider OrderDataProvider
+
+<DxGrid Data="Orders" CssClass="demo-sidebar-grid minw-0" aria-label="Orders" ShowAllRows="true" GridlinesVisible="Gridlines.Horizontal | Gridlines.Outside">
+    <Columns>
+        <DxGridDataColumn FieldName="OrderID" Caption="Order" MinWidth="60" TextAlignment="GridTextAlignment.Left" DisplayFormat="#{0}" />
+        <DxGridDataColumn FieldName="CustomerName" Caption="Customer" MinWidth="80" />
+        <DxGridDataColumn FieldName="OrderDate" Caption="Date" DisplayFormat="d" MinWidth="100" />
+        <DxGridDataColumn FieldName="TotalAmount" Caption="Total" CaptionAlignment="GridTextAlignment.Right" DisplayFormat="C2" MinWidth="80" />
+        <DxGridDataColumn FieldName="Status" MinWidth="80">
+            <CellDisplayTemplate>
+                <span class="@GetOrderBadgeCssClass(context.DisplayText)">@context.DisplayText</span>
+            </CellDisplayTemplate>
+        </DxGridDataColumn>
+    </Columns>
+</DxGrid>
+
+@code {
+    IEnumerable<OrderData> Orders;
+
+    protected override void OnInitialized() {
+        Orders = OrderDataProvider.GetData(15);
+    }
+
+    static string GetOrderBadgeCssClass(string status) {
+        var cssClass = "demo-order-badge text-center text-nowrap";
+        var statusCssClass = status switch {
+            "Shipped" or "Delivered" => "demo-order-delivered",
+            "Processing" => "demo-order-processing",
+            "Cancelled" => "demo-order-cancelled",
+            "On Hold" => "demo-order-on-hold",
+            _ => "demo-order-pending"
+        };
+        return $"{cssClass} {statusCssClass}";
+    }
+}

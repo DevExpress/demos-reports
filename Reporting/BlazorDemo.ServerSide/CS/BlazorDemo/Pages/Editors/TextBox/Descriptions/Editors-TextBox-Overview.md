@@ -1,3 +1,5 @@
-The [Text Box](https://docs.devexpress.com/Blazor/DevExpress.Blazor.DxTextBox) is a UI component that enables a user to enter and edit a single line of text.
+The DevExpress Blazor [Text Box](https://docs.devexpress.com/Blazor/DevExpress.Blazor.DxTextBox) can be used to enter and edit a single line of text.
 
-The Text Box component supports different size modes. To specify the component's size in code, use the [SizeMode](https://docs.devexpress.com/Blazor/DevExpress.Blazor.Base.DxEditorComponentBase.SizeMode) property. To apply different size modes, use the drop-down list in the demo card's header.
+Our Text Box supports multiple size modes. Use the [SizeMode](https://docs.devexpress.com/Blazor/DevExpress.Blazor.Base.DxEditorComponentBase.SizeMode) property to specify component size in code.
+
+**Try it**: Use the drop-down list in the demo card header to switch between available size modes (**Small**, **Medium**, or **Large**).

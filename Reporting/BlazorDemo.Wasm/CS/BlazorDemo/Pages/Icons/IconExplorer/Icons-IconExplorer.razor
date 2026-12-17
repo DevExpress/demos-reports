@@ -28,7 +28,7 @@
                                 @foreach(DemoIcon icon in iconGroup.Icons) {
                                     <button class="@icon.IconPreviewCssClass" @onclick="_ => ShowIconsDetails(icon)">
                                         <div class="icon-wrapper">
-                                            <DxImage Source="@ImageSource.Create(icon.Uri, null)"/>
+                                            <DxImage IconUrl="@icon.Uri" />
                                         </div>
                                         <div class="icon-size">@icon.Size</div>
                                     </button>

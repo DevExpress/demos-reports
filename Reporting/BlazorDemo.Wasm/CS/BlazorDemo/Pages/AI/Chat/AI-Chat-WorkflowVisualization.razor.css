@@ -1,0 +1,796 @@
+.workflow-demo-container {
+    --wfv-text: var(--dxds-color-content, var(--bs-body-color, #161616));
+    --wfv-text-subtle: var(--dxds-color-content-subtle, var(--bs-secondary-color, #444444));
+    --wfv-text-subtler: var(--dxds-color-content-subtler, var(--bs-secondary-color, #656565));
+    --wfv-text-gray: var(--dxds-color-content-gray, var(--bs-secondary-color, #676767));
+    --wfv-primary: var(--dxds-color-content-primary, var(--bs-primary, #015fab));
+    --wfv-success: var(--dxds-color-content-success, var(--bs-success, #107c10));
+    --wfv-warning: var(--dxds-color-content-warning, var(--bs-warning, #ad4100));
+    --wfv-danger: var(--dxds-color-content-danger, var(--bs-danger, #c50f1f));
+    --wfv-border: var(--dxds-color-border, var(--bs-border-color, #cbcbcb));
+    --wfv-border-subtle: var(--dxds-color-border-subtle, var(--bs-border-color-translucent, #e1e1e1));
+    --wfv-border-primary: var(--dxds-color-border-primary-shared, var(--bs-primary, #0f6cbd));
+    --wfv-border-contrast: var(--dxds-color-border-contrast, var(--bs-primary, #0f6cbd));
+    --wfv-border-background-primary: var(--dxds-color-bg-primary, var(--bs-primary-bg-subtle));
+    --wfv-bg: var(--dxds-color-bg, var(--bs-body-bg, #ffffff));
+    --wfv-bg-high: var(--dxds-color-bg-high, rgba(128, 128, 128, 0.12));
+    --wfv-purple: var(--dxds-color-content-purple, #7650ab);
+    --wfv-purple-bg: var(--dxds-color-bg-purple-subtler, rgba(118, 80, 171, 0.1));
+    --wfv-purple-border: var(--dxds-color-border-purple-subtle, rgba(118, 80, 171, 0.35));
+    --wfv-blue: var(--dxds-color-content-blue, var(--bs-primary, #0c69b7));
+    --wfv-blue-bg: var(--dxds-color-bg-blue-subtler, rgba(var(--bs-primary-rgb, 12, 105, 183), 0.1));
+    --wfv-blue-border: var(--dxds-color-border-blue-subtle, rgba(var(--bs-primary-rgb, 12, 105, 183), 0.35));
+    --wfv-gray-bg: var(--dxds-color-bg-gray-subtler, rgba(128, 128, 128, 0.15));
+    --wfv-gray-border: var(--dxds-color-border-gray-subtle, rgba(128, 128, 128, 0.4));
+    --wfv-success-bg: var(--dxds-color-bg-success-subtler, rgba(var(--bs-success-rgb, 16, 124, 16), 0.1));
+    --wfv-success-border: var(--dxds-color-border-success-subtle, rgba(var(--bs-success-rgb, 16, 124, 16), 0.35));
+    --wfv-danger-bg: var(--dxds-color-bg-danger-subtler, rgba(var(--bs-danger-rgb, 197, 15, 31), 0.1));
+    --wfv-danger-border: var(--dxds-color-border-danger-subtle, rgba(var(--bs-danger-rgb, 197, 15, 31), 0.35));
+    --wfv-warning-bg: var(--dxds-color-bg-warning-subtler, rgba(var(--bs-warning-rgb, 173, 65, 0), 0.1));
+    --wfv-green: var(--dxds-color-content-green, var(--bs-success, #006d02));
+    --wfv-green-bg: var(--dxds-color-bg-green-subtler, rgba(var(--bs-success-rgb, 16, 124, 16), 0.1));
+    --wfv-green-border: var(--dxds-color-border-green-subtle, rgba(var(--bs-success-rgb, 16, 124, 16), 0.35));
+    --wfv-font-size: var(--dxds-font-size-base-md, 14px);
+    --wfv-line-height: var(--dxds-line-height-base-md, 20px);
+    --wfv-font-size-sm: var(--dxds-font-size-caption-md, 12px);
+    --wfv-line-height-sm: var(--dxds-line-height-caption-md, 16px);
+    --wfv-font-weight-strong: var(--dxds-font-weight-base-strong, 600);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    width: 100%;
+    height: 640px;
+    border: 1px solid var(--wfv-border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.workflow-demo-grid {
+    min-width: 0;
+    min-height: 0;
+    border-inline-end: 1px solid var(--wfv-border-subtle);
+}
+
+@media (max-width: 1100px) {
+    .workflow-demo-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 360px 640px;
+        height: auto;
+    }
+
+    .workflow-demo-grid {
+        border-inline-end: none;
+        border-bottom: 1px solid var(--wfv-border-subtle);
+    }
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.demo-chat {
+    width: 100%;
+    height: 640px;
+    min-width: 0;
+}
+
+/* The request grid. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid {
+    height: 100%;
+    border: none;
+    border-radius: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: var(--wfv-font-size);
+    line-height: var(--wfv-line-height);
+    white-space: nowrap;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-workflow .wfv-link {
+    margin-inline-start: 0;
+}
+
+::deep /*EndHide*/.wfv-grid-workflow .wfv-link:disabled {
+    color: var(--wfv-text-subtler);
+    cursor: default;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.ordered {
+    color: var(--wfv-success);
+    background-color: var(--wfv-success-bg);
+    border-color: var(--wfv-success-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.approved {
+    color: var(--wfv-success);
+    background-color: var(--wfv-success-bg);
+    border-color: var(--wfv-success-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.rejected {
+    color: var(--wfv-danger);
+    background-color: var(--wfv-danger-bg);
+    border-color: var(--wfv-danger-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.in-progress {
+    color: var(--wfv-blue);
+    background-color: var(--wfv-blue-bg);
+    border-color: var(--wfv-blue-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.waiting {
+    color: var(--wfv-blue);
+    background-color: var(--wfv-blue-bg);
+    border-color: var(--wfv-blue-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.changes {
+    color: var(--wfv-blue);
+    background-color: var(--wfv-blue-bg);
+    border-color: var(--wfv-blue-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-status.cancelled {
+    color: var(--wfv-text-gray);
+    background-color: var(--wfv-gray-bg);
+    border-color: var(--wfv-gray-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-workflow {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 8px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-grid-workflow .wfv-status {
+    padding-inline: 0;
+    white-space: wrap;
+    text-align: start;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-row-current > td {
+    background-color: var(--wfv-blue-bg);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-row-approved > td {
+    animation: wfv-flash-approved 2.5s ease-out;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-row-rejected > td {
+    animation: wfv-flash-rejected 2.5s ease-out;
+}
+
+@keyframes wfv-flash-approved {
+    from {
+        background-color: var(--wfv-success-bg);
+    }
+}
+
+@keyframes wfv-flash-rejected {
+    from {
+        background-color: var(--wfv-danger-bg);
+    }
+}
+
+
+/* The workflow visualization in the chat. The colors come from the theme (the --dxds-* variables). */
+/*BeginHide*/
+::deep /*EndHide*/.wfv {
+    color: var(--wfv-text);
+    font-size: var(--wfv-font-size);
+    line-height: var(--wfv-line-height);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-block {
+    min-width: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-plain-text {
+    white-space: pre-wrap;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-body-result {
+    padding-top: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 16px;
+    color: var(--wfv-text-subtler);
+    font-size: var(--wfv-font-size-sm);
+    line-height: var(--wfv-line-height-sm);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-divider::before,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--wfv-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 16px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-title {
+    font-size: var(--dxds-font-size-title-sm, 16px);
+    font-weight: var(--dxds-font-weight-title-default, 600);
+    line-height: var(--dxds-line-height-title-sm, 24px);
+}
+
+/* The status of a run: a dot and a text in the status color. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 6px;
+    color: var(--wfv-text-gray);
+    font-size: var(--wfv-font-size);
+    line-height: var(--wfv-line-height);
+    white-space: nowrap;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-status.running,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-status.muted,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-status.approval {
+    color: var(--wfv-text-gray);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-status.input {
+    color: var(--wfv-primary);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-status.paused {
+    color: var(--wfv-warning);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-status.done {
+    color: var(--wfv-success);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-status.failed {
+    color: var(--wfv-danger);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-error {
+    margin-bottom: 8px;
+    color: var(--wfv-danger);
+}
+
+/* A step: the indicator and the line on the left, the title, the texts and the card on the right. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step {
+    display: flex;
+    gap: 4px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 1px;
+    padding: 1px 4px 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-wait-indicator {
+    margin: 2px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-rail-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--wfv-border);
+    border-radius: 50%;
+    margin: 2px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step.input .wfv-rail-indicator {
+    border-color: var(--wfv-primary);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step.input .wfv-rail-indicator::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    transform: scale(.685);
+    border-radius: 50%;
+    background-color: var(--wfv-primary);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step.skipped .wfv-rail-indicator {
+    border-style: dashed;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-line {
+    flex: 1 1 0;
+    width: 1px;
+    min-height: 8px;
+    border-radius: 8px;
+    background-color: var(--wfv-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-body {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 16px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step-title {
+    font-weight: var(--wfv-font-weight-strong);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step.upcoming .wfv-step-title,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-step.skipped .wfv-step-title {
+    color: var(--wfv-text-subtler);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-text {
+    margin-top: 6px;
+    color: var(--wfv-text-subtle);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-step.upcoming .wfv-text,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-step.skipped .wfv-text {
+    color: var(--wfv-text-subtler);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-tag,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: var(--wfv-font-size-sm);
+    font-weight: normal;
+    line-height: var(--wfv-line-height-sm);
+    white-space: nowrap;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-tag.agent {
+    color: var(--wfv-purple);
+    background-color: var(--wfv-purple-bg);
+    border-color: var(--wfv-purple-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-tag.human {
+    color: var(--wfv-blue);
+    background-color: var(--wfv-blue-bg);
+    border-color: var(--wfv-blue-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-tag.code,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-badge.skipped {
+    color: var(--wfv-text-gray);
+    background-color: var(--wfv-gray-bg);
+    border-color: var(--wfv-gray-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-badge.input {
+    color: var(--wfv-blue);
+    background-color: var(--wfv-blue-bg);
+    border-color: var(--wfv-blue-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-badge.paused {
+    color: var(--wfv-warning);
+    background-color: var(--wfv-warning-bg);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-badge.failed {
+    color: var(--wfv-danger);
+    background-color: var(--wfv-danger-bg);
+    border-color: var(--wfv-danger-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-badge.success,
+    /*BeginHide*/
+::deep /*EndHide*/.wfv-badge.recommended {
+    color: var(--wfv-green);
+    background-color: var(--wfv-green-bg);
+    border-color: var(--wfv-green-border);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-check {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: var(--wfv-font-size);
+    line-height: var(--wfv-line-height);
+    color: var(--wfv-text-subtle);
+    margin-top: 4px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-check:nth-child(2) {
+    margin-top: 6px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-sub {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: var(--wfv-font-size);
+    line-height: var(--wfv-line-height);
+    margin-top: 4px;
+    color: var(--wfv-text-subtle);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-sub-name {
+    font-weight: 600;
+    min-width: 84px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--wfv-border-subtle);
+    border-radius: 8px;
+    background-color: var(--wfv-bg);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-block > .wfv-card {
+    margin-top: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-card-title {
+    font-size: var(--dxds-font-size-title-xs, 14px);
+    font-weight: var(--dxds-font-weight-title-default, 600);
+    line-height: var(--dxds-line-height-title-xs, 20px);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-card-title.approval {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-quote {
+    background: var(--wfv-bg-high);
+    border-radius: 8px;
+    padding: 8px;
+    margin: 0 0 8px;
+    color: var(--wfv-text-subtle);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-total {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    color: var(--wfv-text-subtle);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-total strong {
+    color: var(--wfv-text);
+    font-size: var(--dxds-font-size-title-md, 20px);
+    font-weight: var(--dxds-font-weight-title-default, 600);
+    line-height: var(--dxds-line-height-title-md, 28px);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-form-error {
+    color: var(--wfv-danger);
+}
+
+/* The supplier offers. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* The supplier offers. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--wfv-border);
+    border-radius: 8px;
+    background-color: var(--wfv-bg);
+    color: var(--wfv-text);
+    width: 100%;
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer.selected {
+    border-color: var(--wfv-border-primary);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer.disabled {
+    cursor: default;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer-radio {
+    flex-shrink: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: var(--wfv-font-weight-strong);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer-detail {
+    color: var(--wfv-text-subtle);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer-late {
+    color: var(--wfv-warning);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-offer-price {
+    flex-shrink: 0;
+    font-size: var(--dxds-font-size-base-lg, 16px);
+    font-weight: var(--wfv-font-weight-strong);
+    line-height: var(--dxds-line-height-base-lg, 24px);
+    white-space: nowrap;
+}
+
+/* The manager's card. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-demo {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: var(--wfv-bg-high);
+    color: var(--wfv-text-subtler);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-demo strong {
+    color: var(--wfv-text-subtler);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-demo .aichat-icon.paused {
+    background-color: var(--wfv-text-subtler);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-demo .wfv-link {
+    margin-inline-start: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-chip {
+    display: flex;
+    align-self: stretch;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: var(--wfv-bg-high);
+    font-size: var(--wfv-font-size);
+    line-height: var(--wfv-line-height);
+    color: var(--wfv-text-subtler);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--wfv-primary);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-link:disabled {
+    color: var(--wfv-text-subtler);
+    cursor: default;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-fields {
+    display: grid;
+    grid-template-columns: 109px 1fr;
+    gap: 8px 12px;
+    margin: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-fields dt {
+    color: var(--wfv-text-subtle);
+    font-weight: normal;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-fields dd {
+    margin: 0;
+}
+
+/* The empty chat: the requests that wait for the manager look like the prompt suggestions of the chat below them. */
+/*BeginHide*/
+::deep /*EndHide*/.wfv-start {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--dxds-spacing-120, 12px);
+    margin-bottom: var(--dxds-spacing-120, 12px);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-suggestion {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--dxds-spacing-40, 4px);
+    max-width: 220px;
+    padding: var(--dxds-spacing-150, 15px);
+    border-radius: var(--dxds-border-radius-160, 12px);
+    font: inherit;
+    text-align: start;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-reset {
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-suggestion-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--wfv-text);
+    font-size: var(--wfv-font-size);
+    font-weight: var(--wfv-font-weight-strong);
+    line-height: var(--wfv-line-height);
+}
+
+/*BeginHide*/
+::deep /*EndHide*/.wfv-suggestion-text {
+    color: var(--wfv-text-subtle);
+    font-size: var(--wfv-font-size-sm);
+    line-height: var(--wfv-line-height-sm);
+}

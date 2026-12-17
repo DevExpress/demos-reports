@@ -5,12 +5,12 @@
     <ChildContentWithParameters Context="Params">
         @inject NwindDataService NwindDataService
         <div class="grid-container">
-            <DxGrid @ref="Grid" Data="Data" ShowGroupPanel="true" AutoExpandAllGroupRows="true"
+            <DxGrid Data="Data" ShowGroupPanel="true" AutoExpandAllGroupRows="true"
                 ColumnResizeMode="GridColumnResizeMode.NextColumn" TextWrapEnabled="false" SizeMode="Params.SizeMode"
                 VirtualScrollingEnabled="true">
                 <ToolbarTemplate>
                     <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Contained" SizeMode="Params.SizeMode">
-                        <DxToolbarItem Text="Column Chooser" Click="ColumnChooserItem_Click" IconCssClass="grid-toolbar-column-chooser" />
+                        <DxGridColumnChooserToolbarItem />
                     </DxToolbar>
                 </ToolbarTemplate>
                 <Columns>
@@ -36,7 +36,6 @@
 
     @code {
         object Data { get; set; }
-        IGrid Grid { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
@@ -54,10 +53,6 @@
                     Quantity = i.Quantity
                 };
             });
-        }
-
-        void ColumnChooserItem_Click(ToolbarItemClickEventArgs e) {
-            Grid.ShowColumnChooser();
         }
     }
 </DemoPageSectionComponent>

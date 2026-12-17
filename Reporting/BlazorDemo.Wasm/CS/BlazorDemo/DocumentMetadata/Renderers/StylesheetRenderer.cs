@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 
@@ -12,6 +13,7 @@ namespace DevExpress.Blazor.DocumentMetadata
             return  new Renderer(RendererFlag.Stylesheet | RendererFlag.UniqueByName, url, id);
         }
 
+        [SuppressMessage("Usage", "ASP0006:Do not use non-literal sequence numbers", Justification = "")]
         public int StylesheetRender(RenderTreeBuilder renderTreeBuilder, int seq, NavigationManager navigationManager) {
             renderTreeBuilder.OpenElement(seq + 0, "link");
             renderTreeBuilder.AddAttribute(seq + 1, "href", navigationManager.ResolveUrl(_mainAttributeValue));

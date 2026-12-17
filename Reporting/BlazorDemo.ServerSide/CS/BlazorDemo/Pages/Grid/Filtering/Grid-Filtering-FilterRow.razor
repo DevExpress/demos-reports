@@ -9,13 +9,17 @@
         <div class="grid-container">
             <DxGrid Data="GridData"
                     ShowFilterRow="true"
+                    FilterRowOperatorSelectorDisplayMode="@(ShowFilterRowOperatorSelectors ? GridFilterRowOperatorSelectorDisplayMode.Always : GridFilterRowOperatorSelectorDisplayMode.Never)"
+                    FilterRowBindValueMode="@(UseIncrementalSearch ? BindValueMode.OnDelayedInput : BindValueMode.OnLostFocus )"
+                    FilterRowInputDelay="300"
                     ColumnResizeMode="GridColumnResizeMode.NextColumn"
                     TextWrapEnabled="false"
                     SizeMode="Params.SizeMode"
                     PageSize="20">
                 <Columns>
-                    <DxGridDataColumn FieldName="OrderId" Caption="Order ID" DisplayFormat="d" SortIndex="0" MinWidth="110" Width="10%" />
-                    <DxGridDataColumn FieldName="OrderDate" DisplayFormat="d" MinWidth="135" Width="10%" />
+                    <DxGridDataColumn FieldName="OrderId" Caption="Order ID" DisplayFormat="d" SortIndex="0" MinWidth="110" Width="10%"
+                                      FilterRowOperatorSelectorDisplayMode="GridFilterRowOperatorSelectorDisplayMode.Never" />
+                    <DxGridDataColumn FieldName="OrderDate" DisplayFormat="d" MinWidth="160" Width="160px" />
                     <DxGridDataColumn FieldName="ProductName" FilterRowValue='"Queso"' FilterRowOperatorType="GridFilterRowOperatorType.Contains" MinWidth="100" />
                     <DxGridDataColumn FieldName="UnitPrice" DisplayFormat="c2" MinWidth="135" Width="10%">
                         <FilterRowCellTemplate>
@@ -28,15 +32,32 @@
                     <DxGridDataColumn FieldName="CustomerId" Caption="Customer" MinWidth="120">
                         <EditSettings>
                             <DxComboBoxSettings Data="Customers" ValueFieldName="CustomerId" TextFieldName="DisplayText"
-                                SearchMode="@ListSearchMode.AutoSearch"
-                                SearchFilterCondition="@ListSearchFilterCondition.Contains" />
+                                                SearchMode="@ListSearchMode.AutoSearch"
+                                                SearchFilterCondition="@ListSearchFilterCondition.Contains" />
                         </EditSettings>
                     </DxGridDataColumn>
-                    <DxGridDataColumn FieldName="Shipped" UnboundType="GridUnboundColumnType.Boolean" UnboundExpression="[ShippedDate] <> Null" Width="5%" MinWidth="95" />
+                    <DxGridDataColumn FieldName="Shipped" UnboundDataType="typeof(bool)" UnboundExpression="[ShippedDate] <> Null" Width="5%" MinWidth="95"
+                                      FilterRowOperatorSelectorDisplayMode="GridFilterRowOperatorSelectorDisplayMode.Never" />
                     <DxGridCommandColumn Width="70px" NewButtonVisible="false" EditButtonVisible="false" DeleteButtonVisible="false">
                         <HeaderTemplate><span class="dxbl-visually-hidden">Actions</span></HeaderTemplate>
                     </DxGridCommandColumn>
                 </Columns>
+                <ToolbarTemplate>
+                    <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain" SizeMode="Params.SizeMode">
+                        <Items>
+                            <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
+                                <Template Context="toolbar_item_context">
+                                    <DxCheckBox class="ps-1" @bind-Checked="UseIncrementalSearch">Incremental Search</DxCheckBox>
+                                </Template>
+                            </DxToolbarItem>
+                            <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
+                                <Template Context="toolbar_item_context">
+                                    <DxCheckBox class="ps-1" @bind-Checked="@ShowFilterRowOperatorSelectors">Filter Row Operator Selectors</DxCheckBox>
+                                </Template>
+                            </DxToolbarItem>
+                        </Items>
+                    </DxToolbar>
+                </ToolbarTemplate>
             </DxGrid>
         </div>
 
@@ -48,6 +69,10 @@
             };
 
             object GridData { get; set; }
+
+            bool UseIncrementalSearch { get; set; } = true;
+
+            bool ShowFilterRowOperatorSelectors { get; set; } = true;
 
             IReadOnlyList<CustomerInfo> Customers { get; set; }
 

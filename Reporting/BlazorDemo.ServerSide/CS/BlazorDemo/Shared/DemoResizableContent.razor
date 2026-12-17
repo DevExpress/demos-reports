@@ -1,5 +1,8 @@
-﻿<div class="demo-resizable-container">
-    <div class="card demo-resizable-card min-w-@(MinWidth)" id="@id">
+﻿@implements IAsyncDisposable
+@inject IJSRuntime JSRuntime
+
+<div class="demo-resizable-container">
+    <div class="card demo-resizable-card min-w-@(MinWidth) @(Vertical ? $"demo-resizable-vertical ch-{Height} min-h-{MinHeight} max-h-{MaxHeight}" : null)" id="@id">
         <div class="demo-resizable-content">
             @ChildContent
         </div>
@@ -8,16 +11,44 @@
         </div>
     </div>
 </div>
-<DemoScriptLoader @ref=@demoResizer Src="_content/BlazorDemo/lib/demo-resizer.js" />
 
 @code{
     readonly string id = Guid.NewGuid().ToString();
-    DemoScriptLoader demoResizer;
+    IJSObjectReference module;
+    bool isDisposed;
 
     [Parameter] public RenderFragment ChildContent { get; set; }
     [Parameter] public int MinWidth { get; set; } = 260;
+    [Parameter] public bool Vertical { get; set; }
+    [Parameter] public int MinHeight { get; set; } = 100;
+    [Parameter] public int Height { get; set; }
+    [Parameter] public int MaxHeight { get; set; }
+
     protected override async Task OnAfterRenderAsync(bool firstRender) {
-        await demoResizer.InvokeVoidAsync("initResizeHandler", id);
+        if(firstRender && !isDisposed) {
+            var importedModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import",
+                "./_content/BlazorDemo/lib/demo-resizer.js");
+            if(isDisposed)
+                await importedModule.DisposeAsync();
+            else {
+                module = importedModule;
+                await module.InvokeVoidAsync("initResizeHandler", id);
+            }
+        }
     }
 
+    public async ValueTask DisposeAsync() {
+        isDisposed = true;
+        if(module != null) {
+            try {
+                await module.InvokeVoidAsync("disposeResizeHandlers", id);
+                await module.DisposeAsync();
+            }
+            catch(JSDisconnectedException) {
+            }
+            finally {
+                module = null;
+            }
+        }
+    }
 }

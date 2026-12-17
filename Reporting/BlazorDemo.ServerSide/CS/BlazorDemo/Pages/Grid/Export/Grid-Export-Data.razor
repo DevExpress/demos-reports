@@ -8,8 +8,7 @@
         @inject NwindDataService NwindDataService
 
         <div class="grid-container">
-            <DxGrid @ref="Grid"
-                    Data="@Data"
+            <DxGrid Data="@Data"
                     ShowSearchBox="true"
                     SearchText="Manager"
                     ShowGroupPanel="true"
@@ -27,7 +26,7 @@
                     <DxGridDataColumn FieldName="ContactTitle" Width="15%" />
                     <DxGridDataColumn FieldName="CompanyName" Width="20%" />
                     <DxGridDataColumn FieldName="Country" Width="15%" GroupIndex="0" />
-                    <DxGridDataColumn FieldName="FullAddress" UnboundType="GridUnboundColumnType.String" UnboundExpression="[City] + ' - ' + [PostalCode] + ' - ' + [Address]" />
+                    <DxGridDataColumn FieldName="FullAddress" UnboundDataType="typeof(string)" UnboundExpression="[City] + ' - ' + [PostalCode] + ' - ' + [Address]" />
                 </Columns>
                 <TotalSummary>
                     <DxGridSummaryItem FieldName="ContactName" SummaryType="GridSummaryItemType.Count" />
@@ -37,10 +36,10 @@
                 </GroupSummary>
                 <ToolbarTemplate>
                     <DxToolbar>
-                        <DxToolbarItem Text="Export to XLSX" Click="ExportXlsx_Click" BeginGroup="true" />
-                        <DxToolbarItem Text="Export to XLS" Click="ExportXls_Click" BeginGroup="true" />
-                        <DxToolbarItem Text="Export to CSV" Click="ExportCsv_Click" BeginGroup="true" />
-                        <DxToolbarItem Text="Export to PDF" Click="ExportPdf_Click" BeginGroup="true" />
+                        <DxGridExportToXlsxToolbarItem FileName="ExportResult" ExportOptions="XlExportOptions" BeginGroup="true" />
+                        <DxGridExportToXlsToolbarItem FileName="ExportResult" ExportOptions="XlExportOptions" BeginGroup="true" />
+                        <DxGridExportToCsvToolbarItem FileName="ExportResult" ExportOptions="CsvExportOptions" BeginGroup="true" />
+                        <DxGridExportToPdfToolbarItem FileName="ExportResult" ExportOptions="PdfExportOptions" BeginGroup="true" />
                         <DxToolbarItem Context="itemCtx" Alignment="ToolbarItemAlignment.Right" BeginGroup="true">
                             <Template>
                                 <DxCheckBox @bind-Checked="@ExportSelectedRowsOnly">Export Selected Rows Only</DxCheckBox>
@@ -53,38 +52,25 @@
 
         @code {
             IEnumerable<object> Data { get; set; }
-            IGrid Grid { get; set; }
             bool ExportSelectedRowsOnly { get; set; }
+
+            GridXlExportOptions XlExportOptions => new GridXlExportOptions() {
+                ExportSelectedRowsOnly = ExportSelectedRowsOnly,
+                SelectedRowsExportMode = GridSelectedRowsExportMode.KeepGrouping,
+                CustomizeCell = OnCustomizeXlCell
+            };
+            GridCsvExportOptions CsvExportOptions => new GridCsvExportOptions() {
+                ExportSelectedRowsOnly = ExportSelectedRowsOnly
+            };
+            GridPdfExportOptions PdfExportOptions => new GridPdfExportOptions() {
+                ExportSelectedRowsOnly = ExportSelectedRowsOnly,
+                SelectedRowsExportMode = GridSelectedRowsExportMode.KeepGrouping,
+                CustomizeCell = OnCustomizePdfCell,
+                CustomizePageFooter = args => args.Text = "Page {0} of {1}",
+            };
 
             protected override async Task OnInitializedAsync() {
                 Data = await NwindDataService.GetCustomersAsync();
-            }
-            async Task ExportXlsx_Click() {
-                await Grid.ExportToXlsxAsync("ExportResult", new GridXlExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                    SelectedRowsExportMode = GridSelectedRowsExportMode.KeepGrouping,
-                    CustomizeCell = OnCustomizeXlCell
-                });
-            }
-            async Task ExportXls_Click() {
-                await Grid.ExportToXlsAsync("ExportResult", new GridXlExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                    SelectedRowsExportMode = GridSelectedRowsExportMode.KeepGrouping,
-                    CustomizeCell = OnCustomizeXlCell
-                });
-            }
-            async Task ExportCsv_Click() {
-                await Grid.ExportToCsvAsync("ExportResult", new GridCsvExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly
-                });
-            }
-            async Task ExportPdf_Click() {
-                await Grid.ExportToPdfAsync("ExportResult", new GridPdfExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                    SelectedRowsExportMode = GridSelectedRowsExportMode.KeepGrouping,
-                    CustomizeCell = OnCustomizePdfCell,
-                    CustomizePageFooter = args => args.Text = "Page {0} of {1}",
-                });
             }
             void OnCustomizeXlCell (GridExportCustomizeCellEventArgs args) {
                 if(args.ColumnFieldName == "ContactName" && args.AreaType == SheetAreaType.DataArea)

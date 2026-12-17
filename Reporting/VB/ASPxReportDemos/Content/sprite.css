@@ -15,10 +15,6 @@ img.icon,
   background-repeat: no-repeat;
 }
 
-.no-svg .icon:before {
-  background-image: url("sprite.png?v=8ffd2e072d390567b0871aa0ea0bc03fa8c853ade151144e7b4f75f70ff2d101");
-}
-
 img.icon.angle-down,
 .icon.angle-down.dx-acc-s,
 .icon.angle-down:not(.dx-acc-s):before {

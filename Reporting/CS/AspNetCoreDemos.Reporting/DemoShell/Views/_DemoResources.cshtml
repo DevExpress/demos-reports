@@ -14,14 +14,27 @@
 }
 
 <link rel="stylesheet" href="~/bundle.min.css" asp-append-version="true">
-<link rel="stylesheet" href="~/css/dx.@(DemoUtils.GetCurrentTheme(Context)).css" asp-append-version="true">
+<link rel="stylesheet" href="~/css/dx.@(DemoUtils.GetCurrentThemeStylesheet(Context)).css" asp-append-version="true">
+
+@{
+    var currentAccent = DemoUtils.GetCurrentAccent(Context);
+    var customAccentColor = DemoUtils.GetCustomAccentColor(Context);
+}
+
+@if(currentAccent != null && currentAccent != DemoUtils.CustomAccent) {
+<link rel="stylesheet" href="~/css/accents/@(currentAccent).css" asp-append-version="true">
+}
+
+@if(customAccentColor != null) {
+<style>:root { --dx-accent-color: @customAccentColor; }</style>
+}
 
 @if(!String.IsNullOrEmpty(DemoUtils.PRODUCT_CSS_BUNDLE_NAME)) {
 <link rel="stylesheet" href="~/bundle-@(DemoUtils.PRODUCT_CSS_BUNDLE_NAME).min.css" asp-append-version="true">
 }
 
 @if(!String.IsNullOrEmpty(DemoUtils.PRODUCT_THEME_CSS_TEMPLATE)) {
-<link rel="stylesheet" href="@String.Format(DemoUtils.PRODUCT_THEME_CSS_TEMPLATE, DemoUtils.GetCurrentTheme(Context))" asp-append-version="true">
+<link rel="stylesheet" href="@String.Format(DemoUtils.PRODUCT_THEME_CSS_TEMPLATE, DemoUtils.GetCurrentThemeStylesheet(Context))" asp-append-version="true">
 }
 
 @if(!DemoUtils.IsNavigationEnabled(Context) && ContentExists(DEMO_TEMPLATE_URL)) {

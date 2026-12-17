@@ -1,4 +1,6 @@
-﻿@using DevExpress.AIIntegration.Blazor.Chat
+﻿@page "/AI/Chat/FileAttachments"
+
+@using DevExpress.AIIntegration.Blazor.Chat
 @using System.Text.Json;
 @using System.Reflection;
 @using System.IO;
@@ -47,8 +49,8 @@ ShowSizeMode="true">
                     </div>
                 </MessageContentTemplate>
             </DxAIChat>
-            <div class="chat-demo-alert" role="alert">
-                AI services used in this demo are powered by GPT-4o-mini. This service currently supports image files only. The demo cannot process other file types (such as PDFs, text documents, or spreadsheets). To unlock support for additional file formats, connect the application to a compatible AI model or service.
+            <div class="chat-demo-alert" role="note">
+                Supported file types, including images, PDFs, text documents, and spreadsheets, depend on the LLM model used. The AI Chat can analyze an attached file only if its file type is supported by the selected model. To support additional file types, connect the application to a compatible AI model or service.
             </div>
         </div>
         @code {

@@ -17,7 +17,7 @@ Interactive DevExpress demos with source code for supported platforms:
 
 ## Prerequisites 
 
-Refer to the following DevExpress Reports help topic for information on system requirements (v26.1): [Prerequisites](https://docs.devexpress.com/XtraReports/400127/product-information/devexpress-reporting-prerequisites). 
+Refer to the following DevExpress Reports help topic for information on system requirements (v26.2): [Prerequisites](https://docs.devexpress.com/XtraReports/400127/product-information/devexpress-reporting-prerequisites). 
 
 Demo projects targeting .NET Framework 4.6.2+ require installation via the DevExpress Unified Installer on a local machine.
 

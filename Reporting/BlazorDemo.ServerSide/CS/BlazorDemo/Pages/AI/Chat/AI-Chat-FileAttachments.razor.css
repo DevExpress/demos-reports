@@ -34,9 +34,9 @@
     display: flex;
     overflow: hidden;
     border-radius: 8px;
-    border: 1px solid var(--dxds-color-border-neutral-default-rest, var(--bs-border-color));
-    background-color: var(--dxds-color-surface-neutral-default-inverted-rest, var(--bs-body-bg));
-    color: var(--dxds-color-content-neutral-default-rest, var(--bs-body-color));
+    border: 1px solid var(--dxds-color-border-subtle, var(--bs-border-color));
+    background-color: var(--dxds-color-bg, var(--bs-body-bg));
+    color: var(--dxds-color-content, var(--bs-body-color));
 }
 /*BeginHide*/ ::deep /*EndHide*/.demo-chat .custom-preview {
     width: 80px;
@@ -57,7 +57,7 @@
 /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-file-icon-container {
     padding: 6px;
     border-radius: 4px;
-    background: var(--dxds-color-content-neutral-default-inverted-rest, var(--bs-gray-100));
+    background: var(--dxds-color-bg-higher, var(--bs-gray-100));
     width: 32px;
     height: 32px;
     flex-shrink: 0;
@@ -65,12 +65,12 @@
     align-items: center;
 }
 .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-file-icon-container {
-    background: var(--dxds-color-content-neutral-default-inverted-rest, var(--bs-gray-700));
+    background: var(--dxds-color-bg-higher, var(--bs-gray-700));
 }
 /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-file-icon {
     width: 1.25rem;
     height: 1.25rem;
-    background-color: var(--dxds-color-content-neutral-subdued-rest, var(--bs-body-color));
+    background-color: var(--dxds-color-content-subtle, var(--bs-body-color));
     -webkit-mask-image: url("images/icons/file.svg");
     mask-image: url("images/icons/file.svg");
     -webkit-mask-repeat: no-repeat;

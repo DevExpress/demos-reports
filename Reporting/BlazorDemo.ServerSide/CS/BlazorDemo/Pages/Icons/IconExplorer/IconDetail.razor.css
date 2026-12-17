@@ -1,5 +1,5 @@
 ::deep .icon-detail-layout {
-    --dxbl-fl-caption-color: var(--dxds-color-content-neutral-default-rest, var(--bs-body-color));
+    --dxbl-fl-caption-color: var(--dxds-color-content, var(--bs-body-color));
     --dxbl-fl-caption-font-weight: var(--dxds-font-weight-caption-strong, 500);
 }
 

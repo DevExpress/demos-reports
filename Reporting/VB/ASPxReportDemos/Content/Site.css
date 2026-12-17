@@ -882,7 +882,7 @@ a {
   outline: none;
 }
 .menu-button:hover {
-  background-color: rgb(248.7142857143, 156, 74.2857142857);
+  background-color: rgb(97.5350140056%, 61.1764705882%, 29.1316526611%);
 }
 .menu-button:focus {
   border-width: 0;
@@ -936,7 +936,7 @@ a {
   margin-left: 6px;
 }
 .right-button:hover {
-  background-color: rgb(248.7142857143, 156, 74.2857142857);
+  background-color: rgb(97.5350140056%, 61.1764705882%, 29.1316526611%);
 }
 .right-button:not(.right-button-toggle-themes-panel) {
   display: none;
@@ -1381,7 +1381,7 @@ html:not(.dxTouchUI) .dxpnlControl.navigation-panel .nav-control .nav-tree-view 
   text-align: center;
 }
 .dxpnlControl.navigation-panel .footer .footer-button:hover {
-  background-color: rgb(248.7142857143, 156, 74.2857142857);
+  background-color: rgb(97.5350140056%, 61.1764705882%, 29.1316526611%);
 }
 @media (min-width: 365px) {
   .dxpnlControl.navigation-panel .footer .footer-button {

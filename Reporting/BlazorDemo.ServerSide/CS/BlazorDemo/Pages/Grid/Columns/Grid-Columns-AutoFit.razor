@@ -12,6 +12,7 @@
                     SizeMode="Params.SizeMode"
                     TextWrapEnabled="false"
                     HighlightRowOnHover="true"
+                    FocusedRowEnabled="true"
                     ShowAllRows="true"
                     EditMode="GridEditMode.EditRow">
                 <Columns>
@@ -32,7 +33,7 @@
                     <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Contained" SizeMode="Params.SizeMode">
                         <Items>
                             <DxToolbarItem Alignment="ToolbarItemAlignment.Left" Text="Auto Fit Columns" Click="Grid_FitWidths" RenderStyle="ButtonRenderStyle.Secondary" />
-                            <DxToolbarItem Alignment="ToolbarItemAlignment.Right" Text="Column Chooser" RenderStyle="ButtonRenderStyle.Secondary" IconCssClass="grid-icon-column-chooser" Click="ColumnChooserButton_Click" />
+                            <DxGridColumnChooserToolbarItem Alignment="ToolbarItemAlignment.Right" RenderStyle="ButtonRenderStyle.Secondary" />
                         </Items>
                     </DxToolbar>
                 </ToolbarTemplate>
@@ -47,10 +48,6 @@
 
         void Grid_FitWidths() {
             Grid.AutoFitColumnWidths();
-        }
-
-        void ColumnChooserButton_Click() {
-            Grid.ShowColumnChooser();
         }
 
         protected override async Task OnInitializedAsync() {

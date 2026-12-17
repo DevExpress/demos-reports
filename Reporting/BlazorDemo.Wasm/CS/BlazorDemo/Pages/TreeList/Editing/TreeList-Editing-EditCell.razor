@@ -52,42 +52,7 @@
                         <DxSpinEditSettings MinValue="0" MaxValue="100" InputCssClass="dxbl-align-right" />
                     </EditSettings>
                 </DxTreeListDataColumn>
-                <DxTreeListCommandColumn Width="90px">
-                    <HeaderTemplate>
-                        <DxButton IconCssClass="grid-icon grid-icon-add"
-                                  RenderStyle="ButtonRenderStyle.Link"
-                                  aria-label="Add"
-                                  Click="@(() => TreeList.StartEditNewRowAsync())" />
-                    </HeaderTemplate>
-                    <CellDisplayTemplate>
-                        <div class="grid-cell-align-center">
-                            <DxButton IconCssClass="grid-icon grid-icon-add"
-                                      RenderStyle="ButtonRenderStyle.Link"
-                                      CssClass="grid-new-btn"
-                                      aria-label="New"
-                                      Click="@(() => TreeList.StartEditNewRowAsync(context.VisibleIndex))"/>
-                            <DxButton IconCssClass="grid-icon grid-icon-delete"
-                                      RenderStyle="ButtonRenderStyle.Link"
-                                      CssClass="grid-delete-btn"
-                                      aria-label="Delete"
-                                      Click="@(() => TreeList.ShowRowDeleteConfirmation(context.VisibleIndex))"/>
-                        </div>
-                    </CellDisplayTemplate>
-                    <CellEditTemplate>
-                        <div class="grid-cell-align-center">
-                            <DxButton Enabled="false"
-                                      CssClass="grid-new-btn grid-disabled-button"
-                                      IconCssClass="grid-icon grid-icon-add"
-                                      aria-label="New"
-                                      RenderStyle="ButtonRenderStyle.Link"/>
-                            <DxButton Enabled="false"
-                                      CssClass="grid-delete-btn grid-disabled-button"
-                                      IconCssClass="grid-icon grid-icon-delete"
-                                      aria-label="Delete"
-                                      RenderStyle="ButtonRenderStyle.Link"/>
-                        </div>
-                    </CellEditTemplate>
-                </DxTreeListCommandColumn>
+                <DxTreeListCommandColumn Width="90px" EditButtonVisible="false" SaveButtonVisible="false" />
             </Columns>
             <ToolbarTemplate>
                 <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain" SizeMode="Params.SizeMode">
@@ -106,16 +71,12 @@
                         </DxToolbarItem>
                         <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
                             <Template Context="toolbar_item_context">
-                                <div class="ms-2 me-2">
-                                    <DxCheckBox @bind-Checked="EnableEditOnKeyPress">Edit on Key Press</DxCheckBox>
-                                </div>
+                                <DxCheckBox @bind-Checked="EnableEditOnKeyPress">Edit on Key Press</DxCheckBox>
                             </Template>
                         </DxToolbarItem>
                         <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
                             <Template Context="toolbar_item_context">
-                                <div class="ms-2 me-2">
-                                    <DxCheckBox @bind-Checked="EditNextCellOnEnter">Edit Next Cell on Enter</DxCheckBox>
-                                </div>
+                                <DxCheckBox @bind-Checked="EditNextCellOnEnter">Edit Next Cell on Enter</DxCheckBox>
                             </Template>
                         </DxToolbarItem>
                     </Items>

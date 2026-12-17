@@ -1,0 +1,12 @@
+.grid-smart-paste-demo {
+    width: 100%;
+    min-width: 0;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/ .smart-paste-grid {
+    height: 600px;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/ .copy-button {
+    min-width: 170px;
+}

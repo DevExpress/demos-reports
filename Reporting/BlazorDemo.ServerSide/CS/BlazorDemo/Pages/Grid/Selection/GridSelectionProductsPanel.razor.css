@@ -1,0 +1,33 @@
+.products-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 280px;
+    padding-inline-start: 16px;
+}
+
+.products-caption {
+    padding-bottom: 8px;
+    font-weight: 600;
+    /* trim the half-leading and the ascender gap so the cap height starts at the grid's top border */
+    line-height: 1;
+    margin-top: calc(-1 * (1em - 1cap) / 2);
+}
+
+/*BeginHide*/::deep /*EndHide*/ .products-listbox {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+/*BeginHide*/::deep /*EndHide*/ .products-listbox li:hover {
+    background-color: transparent !important;
+    cursor: default !important;
+}
+
+@media (max-width: 768px) {
+    .products-panel {
+        margin-top: 20px;
+        flex: 0 0 auto;
+        width: 100%;
+        padding-inline-start: 0;
+    }
+}

@@ -16,7 +16,7 @@
     height: 1rem;
     width: 1rem;
     padding: 0.125rem 0;
-    margin-right: 0.5rem;
+    margin-inline-end: 0.5rem;
     border-radius: 50%;
     text-align: center;
     font-size: 0.75rem;
@@ -24,7 +24,7 @@
 }
 
 .fp-badge-primary {
-    background-color: var(--dxds-primary-80, var(--bs-primary));
+    background-color: var(--dxds-primary-90, var(--bs-primary));
     color: var(--bs-white);
 }
 
@@ -50,7 +50,7 @@
 }
 
 .fp-command-ctr {
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 /*EndCollapse*/

@@ -1,0 +1,92 @@
+﻿@page "/TreeList/LayoutStyles"
+
+<DemoPageSectionComponent Id="TreeList-LayoutStyles" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @inject ISalesByRegionDataProvider SalesByRegionDataProvider
+
+        <DxTreeList Data="@Data"
+                    GridlinesVisible="@GetGridlines()"
+                    AlternatingRowStyleEnabled="@AlternatingRowStyleEnabled"
+                    KeyFieldName="ID"
+                    ParentKeyFieldName="RegionID"
+                    ShowAllRows="true"
+                    ColumnResizeMode="TreeListColumnResizeMode.NextColumn"
+                    TextWrapEnabled="false"
+                    ContextMenus="TreeListContextMenus.Header"
+                    SizeMode="Params.SizeMode"
+                    ShowFilterRow="true"
+                    RowMinHeight="(int)RowMinHeight"
+                    CssClass="max-h-480">
+            <ToolbarTemplate>
+                <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain" SizeMode="Params.SizeMode">
+                    <Items>
+                        <DxToolbarItem Tooltip="Gridlines">
+                            <Template Context="toolbar_item_context">
+                                <div class="d-flex flex-row align-items-center ms-1 me-1">
+                                    <label for="gridlines-dropdown" class="me-2">Gridlines:</label>
+                                    <DxDropDownBox Value="VisibleGridlines"
+                                                   QueryDisplayText="@(_ => GetGridlines().ToString())"
+                                                   DropDownWidthMode="DropDownWidthMode.EditorWidth"
+                                                   InputId="gridlines-dropdown">
+                                        <DropDownBodyTemplate Context="dropdown_context">
+                                            <DxListBox Data="GridlinesItems"
+                                                       @bind-Values="VisibleGridlines"
+                                                       SelectionMode="ListBoxSelectionMode.Multiple"
+                                                       ShowCheckboxes="true"
+                                                       CssClass="w-100 h-auto border-0" />
+                                        </DropDownBodyTemplate>
+                                    </DxDropDownBox>
+                                </div>
+                            </Template>
+                        </DxToolbarItem>
+                        <DxToolbarItem BeginGroup="true" Tooltip="Row minimal height">
+                            <Template Context="toolbar_item_context">
+                                <div class="d-flex flex-row align-items-center ms-1 me-1">
+                                    <div id="row-min-height-label" class="me-2">Row Minimum Height:</div>
+                                    <DxComboBox @bind-Value="RowMinHeight"
+                                                Data="RowMinHeights"
+                                                aria-labelledby="row-min-height-label" />
+                                </div>
+                            </Template>
+                        </DxToolbarItem>
+                        <DxToolbarItem BeginGroup="true" Tooltip="Alternating row style">
+                            <Template Context="toolbar_item_context">
+                                <DxCheckBox class="ps-1" @bind-Checked="AlternatingRowStyleEnabled">Enable Alternating Row Style</DxCheckBox>
+                            </Template>
+                        </DxToolbarItem>
+                    </Items>
+                </DxToolbar>
+            </ToolbarTemplate>
+            <Columns>
+                <DxTreeListDataColumn FieldName="Region" />
+                <DxTreeListDataColumn FieldName="MarchSales" DisplayFormat="c0" />
+                <DxTreeListDataColumn FieldName="SeptemberSales" DisplayFormat="c0" />
+                <DxTreeListDataColumn FieldName="MarchChange" DisplayFormat="p2" />
+                <DxTreeListDataColumn FieldName="SeptemberChange" DisplayFormat="p2" />
+                <DxTreeListDataColumn FieldName="MarketShare" DisplayFormat="p0" />
+            </Columns>
+        </DxTreeList>
+
+        @code {
+            object Data { get; set; }
+            bool AlternatingRowStyleEnabled { get; set; } = true;
+
+            RowHeight RowMinHeight { get; set; } = RowHeight.Normal;
+            RowHeight[] RowMinHeights = Enum.GetValues<RowHeight>();
+
+            TreeListGridlines[] GridlinesItems = { TreeListGridlines.Horizontal, TreeListGridlines.Vertical, TreeListGridlines.Outside };
+            IEnumerable<TreeListGridlines> VisibleGridlines { get; set; } = new[] { TreeListGridlines.Horizontal, TreeListGridlines.Vertical, TreeListGridlines.Outside };
+            TreeListGridlines GetGridlines() => VisibleGridlines.Aggregate(TreeListGridlines.None, (result, gridlines) => result | gridlines);
+
+            protected override void OnInitialized() {
+                Data = SalesByRegionDataProvider.GenerateData();
+            }
+
+            enum RowHeight {
+                Compact = 24,
+                Normal = 30,
+                Spacious = 36
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

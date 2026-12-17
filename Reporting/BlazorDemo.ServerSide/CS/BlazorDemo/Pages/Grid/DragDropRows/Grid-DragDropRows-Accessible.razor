@@ -8,6 +8,7 @@
         <div class="grid-container">
             <DxGrid @ref="@InStockGrid"
                     Data="InStockProducts"
+                    CssClass="demo-grid"
                     AllowSort="false"
                     AllowSelectRowByClick="true"
                     AllowDragRows="true"
@@ -21,39 +22,37 @@
                     <DxGridDataColumn FieldName="ProductName" MinWidth="50" />
                     <DxGridDataColumn FieldName="UnitPrice" Width="100px" DisplayFormat="c2" />
                     <DxGridCommandColumn Width="50px" NewButtonVisible="false">
-                        <HeaderTemplate><span class="dxbl-visually-hidden">Move up</span></HeaderTemplate>
+                        <HeaderTemplate><span class="visually-hidden">Move Up</span></HeaderTemplate>
                         <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-reorder-up"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Move up"
-                                          @onclick:stopPropagation="true"
-                                          Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, false))" />
-                            </div>
+                            <DxButton IconUrl="@Icons.ChevronUp.PaletteNeutral"
+                                      RenderStyle="ButtonRenderStyle.Link"
+                                      aria-label="Press to Move"
+                                      @onclick:stopPropagation="true"
+                                      CssClass="p-0 m-auto d-flex"
+                                      Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, false))" />
                         </CellDisplayTemplate>
                     </DxGridCommandColumn>
                     <DxGridCommandColumn Width="50px" NewButtonVisible="false">
-                        <HeaderTemplate><span class="dxbl-visually-hidden">Move down</span></HeaderTemplate>
+                        <HeaderTemplate><span class="visually-hidden">Move Down</span></HeaderTemplate>
                         <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-reorder-down"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Move down"
-                                          @onclick:stopPropagation="true"
-                                          Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, true))" />
-                            </div>
+                            <DxButton IconUrl="@Icons.ChevronDown.PaletteNeutral"
+                                      RenderStyle="ButtonRenderStyle.Link"
+                                      aria-label="Press to Move"
+                                      @onclick:stopPropagation="true"
+                                      CssClass="p-0 m-auto d-flex"
+                                      Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, true))" />
                         </CellDisplayTemplate>
                     </DxGridCommandColumn>
                     <DxGridCommandColumn Width="50px" NewButtonVisible="false">
-                        <HeaderTemplate><span class="dxbl-visually-hidden">Move to Right Grid</span></HeaderTemplate>
+                        <HeaderTemplate><span class="visually-hidden">Move to Right Grid</span></HeaderTemplate>
                         <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-move-right"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Move to Right Grid"
-                                          @onclick:stopPropagation="true"
-                                          Click="@(() => Grid_MoveRow(context.Grid, context.DataItem))" />
-                            </div>
+                            <DxButton IconCssClass="grid-icon-move-right"
+                                      IconUrl="@Icons.ChevronRight.PaletteNeutral"
+                                      RenderStyle="ButtonRenderStyle.Link"
+                                      aria-label="Press to Move"
+                                      @onclick:stopPropagation="true"
+                                      CssClass="p-0 m-auto d-flex"
+                                      Click="@(() => Grid_MoveRow(context.Grid, context.DataItem))" />
                         </CellDisplayTemplate>
                     </DxGridCommandColumn>
                 </Columns>
@@ -61,6 +60,7 @@
 
             <DxGrid @ref="@OutOfStockGrid"
                     Data="DiscontinuedProducts"
+                    CssClass="demo-grid"
                     AllowSort="false"
                     AllowSelectRowByClick="true"
                     AllowDragRows="true"
@@ -74,39 +74,37 @@
                     <DxGridDataColumn FieldName="ProductName" MinWidth="50" />
                     <DxGridDataColumn FieldName="UnitPrice" Width="100px" DisplayFormat="c2" />
                     <DxGridCommandColumn Width="50px" NewButtonVisible="false">
-                        <HeaderTemplate><span class="dxbl-visually-hidden">Move up</span></HeaderTemplate>
+                        <HeaderTemplate><span class="visually-hidden">Move Up</span></HeaderTemplate>
                         <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-reorder-up"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Move up"
-                                          @onclick:stopPropagation="true"
-                                          Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, false))" />
-                            </div>
+                            <DxButton IconUrl="@Icons.ChevronUp.PaletteNeutral"
+                                      RenderStyle="ButtonRenderStyle.Link"
+                                      aria-label="Press to Move"
+                                      @onclick:stopPropagation="true"
+                                      CssClass="p-0 m-auto d-flex"
+                                      Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, false))" />
                         </CellDisplayTemplate>
                     </DxGridCommandColumn>
                     <DxGridCommandColumn Width="50px" NewButtonVisible="false">
-                        <HeaderTemplate><span class="dxbl-visually-hidden">Move down</span></HeaderTemplate>
+                        <HeaderTemplate><span class="visually-hidden">Move Down</span></HeaderTemplate>
                         <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-reorder-down"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Move down"
-                                          @onclick:stopPropagation="true"
-                                          Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, true))" />
-                            </div>
+                            <DxButton IconUrl="@Icons.ChevronDown.PaletteNeutral"
+                                      RenderStyle="ButtonRenderStyle.Link"
+                                      aria-label="Press to Move"
+                                      @onclick:stopPropagation="true"
+                                      CssClass="p-0 m-auto d-flex"
+                                      Click="@(() => Grid_ReorderRow(context.Grid, context.DataItem, true))" />
                         </CellDisplayTemplate>
                     </DxGridCommandColumn>
                     <DxGridCommandColumn Width="50px" NewButtonVisible="false">
-                        <HeaderTemplate><span class="dxbl-visually-hidden">Move to Left Grid</span></HeaderTemplate>
+                        <HeaderTemplate><span class="visually-hidden">Move to Left Grid</span></HeaderTemplate>
                         <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-move-left"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Move to Right Grid"
-                                          @onclick:stopPropagation="true"
-                                          Click="@(() => Grid_MoveRow(context.Grid, context.DataItem))" />
-                            </div>
+                            <DxButton IconCssClass="grid-icon-move-left"
+                                      IconUrl="@Icons.ChevronLeft.PaletteNeutral"
+                                      RenderStyle="ButtonRenderStyle.Link"
+                                      aria-label="Press to Move"
+                                      @onclick:stopPropagation="true"
+                                      CssClass="p-0 m-auto d-flex"
+                                      Click="@(() => Grid_MoveRow(context.Grid, context.DataItem))" />
                         </CellDisplayTemplate>
                     </DxGridCommandColumn>
                 </Columns>

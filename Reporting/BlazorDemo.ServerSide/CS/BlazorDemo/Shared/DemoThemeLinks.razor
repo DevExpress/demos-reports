@@ -1,0 +1,25 @@
+@* Renders the theme <link>s. Must be rendered with render-mode="Static" (see _Host.cshtml).
+   An interactive (prerendered) component re-creates its markup when the circuit starts. The re-inserted <link>s leave the page
+   without a theme until the browser applies them again, which is not immediate when the cached stylesheet has to be revalidated
+   (Cache-Control: no-cache, an expired cache entry, or the visual tests that run the server under RunAsDate). Components that
+   initialize in that window read empty theme CSS variables and render without theme colors: circular ProgressBar, Charts, BarGauge.
+   Theme switching replaces these <link>s on the client (IThemeChangeService, data-dx-theme attribute) and does not need this component.
+   Do not port to BlazorDemoNew: its App.razor renders DxResourceManager.RegisterTheme in the static <head> already. *@
+@inject DemoThemeService Themes
+
+@DxResourceManager.RegisterTheme(Themes.ActiveTheme.ApplyStoredState(Themes.ThemeState))
+
+@code {
+    [Parameter] public string InitialThemeName { get; set; }
+    [Parameter] public ThemeState InitialThemeState { get; set; }
+
+    protected override void OnInitialized() {
+        base.OnInitialized();
+
+        if(Themes.ActiveTheme == null)
+            Themes.SetActiveThemeByName(InitialThemeName);
+
+        if(Themes.ThemeState == null)
+            Themes.SetThemeState(InitialThemeState);
+    }
+}

@@ -1,0 +1,83 @@
+﻿@page "/AI/Chat/AGUIOrders"
+
+@using BlazorDemo.Agents.Orders
+@using BlazorDemo.Pages.AI.Chat.AGUIOrdersComponents
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.Blazor.Internal
+@using Microsoft.Extensions.AI
+
+<DemoPageSectionComponent Id="AIChat-AGUI-AGUIOrders"
+                          ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="chat-demo-container">
+            <DxAIChat ShowHeader="true"
+                      HeaderText="AG-UI Orders Agent"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.AGUIOrders"
+                      CssClass="demo-chat"
+                      @ref="chat"
+                      ResponseReceived="OnResponseReceived"
+                      ResponseContentFormat="ResponseContentFormat.PlainText"
+                      SizeMode="Params.SizeMode"
+                      UseStreaming="false">
+                <EmptyMessageAreaTemplate>
+                    <div class="demo-chat-ui-description">
+                        <DxImage CssClass="demo-chat-ui-icon" IconUrl="@Icons.BoxIsometric.PaletteNeutral"/>
+                        <div class="demo-chat-ui-title">Ask about active orders</div>
+                    </div>
+                </EmptyMessageAreaTemplate>
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="List orders"
+                                              Text="Display all open orders"
+                                              PromptMessage="Show me the current orders"
+                                              SendOnClick="true"/>
+                    <DxAIChatPromptSuggestion Title="Order PO-246946"
+                                              Text="Open details for order PO-246946"
+                                              PromptMessage="Show details for order PO-246946"
+                                              SendOnClick="true"/>
+                </PromptSuggestions>
+                <MessageContentTemplate>
+                    <MessageContentTemplate Message="@context"
+                                            ShowOrderDetailsAsync="ShowOrderDetailsAsync"
+                                            DeleteOrderAsync="DeleteOrderAsync"/>
+                </MessageContentTemplate>
+            </DxAIChat>
+
+            @code {
+                DxAIChat chat;
+
+                void OnResponseReceived(ResponseReceivedEventArgs args) {
+                    foreach(var msg in args.Messages) {
+                        if(msg.Visible is null && IsVisibleDemoMessage(msg)) {
+                            msg.Visible = true;
+                        }
+                    }
+                }
+
+                bool IsVisibleDemoMessage(BlazorChatMessage message) {
+                    return message.Contents.Any(content => content is ToolApprovalRequestContent) || message.FunctionCalls.Any(IsOrderToolResult);
+                }
+
+                bool IsOrderToolResult(AIChatFunctionCall call) {
+                    return IsOrderToolName(call.Request?.Name) && call.Result?.Result is string result && IsJson(result);
+                }
+
+                bool IsOrderToolName(string? toolName) {
+                    return toolName is OrderAgentTools.GetOrdersToolName or OrderAgentTools.GetOrderDetailsToolName or OrderAgentTools.DeleteOrderToolName;
+                }
+
+                bool IsJson(string value) {
+                    value = value.TrimStart();
+                    return value.StartsWith('{') || value.StartsWith('[');
+                }
+
+                async Task ShowOrderDetailsAsync(string orderId) {
+                    await chat.SendMessageAsync($"Show details for order {orderId}");
+                }
+
+                async Task DeleteOrderAsync(OrderSummary order) {
+                    await chat.SendMessageAsync($"Delete order {order.OrderId}/{order.Customer}");
+                }
+            }
+        </div>
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

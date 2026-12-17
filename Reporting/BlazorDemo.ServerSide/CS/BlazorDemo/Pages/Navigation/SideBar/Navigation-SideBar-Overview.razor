@@ -1,0 +1,72 @@
+﻿<DemoPageSectionComponent Id="Navigation-SideBar-Overview" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="card rounded-3 d-flex flex-row overflow-hidden w-100 ch-520">
+            <DxSideBar @ref="sideBar"
+                       aria-label="Overview SideBar"
+                       SizeMode="Params.SizeMode"
+                       SelectionChanged="OnSelectionChanged">
+                <DxSideBarItem Text="Search"
+                               IconUrl="@Icons.Search.PaletteNeutral"
+                               Click="OnItemClick"
+                               AllowSelection="false" />
+                <DxSideBarItem Text="Dashboard"
+                               IconUrl="@Icons.Grid.PaletteNeutral"
+                               BeginGroup="true" />
+                <DxSideBarItem Text="Customers"
+                               IconUrl="@Icons.UserGroup.PaletteNeutral" />
+                <DxSideBarItem Text="Orders"
+                               IconUrl="@Icons.Cart.PaletteNeutral" />
+                <DxSideBarItem Text="Help"
+                               IconUrl="@Icons.QuestionCircle.PaletteNeutral"
+                               Alignment="SideBarItemAlignment.Bottom"
+                               AllowSelection="false"
+                               NavigateUrl="https://docs.devexpress.com/Blazor/"
+                               Target="_blank" />
+                <DxSideBarItem Text="Settings"
+                               IconUrl="@Icons.SettingsGear.PaletteNeutral"
+                               Alignment="SideBarItemAlignment.Bottom"
+                               Click="OnItemClick"
+                               AllowSelection="false" />
+            </DxSideBar>
+            <div tabindex="0" class="demo-sidebar-target-content d-flex flex-column flex-fill p-3 overflow-y-auto overflow-x-hidden">
+                <div class="h5 mb-3">@CurrentView</div>
+                @switch(CurrentView) {
+                    case "Dashboard":
+                        <DashboardView SizeMode="Params.SizeMode" />
+                        break;
+                    case "Customers":
+                        <CustomersView />
+                        break;
+                    case "Orders":
+                        <OrdersView />
+                        break;
+                }
+            </div>
+            <DxToastProvider MaxToastCount="2" />
+        </div>
+
+        @code {
+            [Inject] IToastNotificationService ToastService { get; set; }
+
+            DxSideBar sideBar;
+            string CurrentView = "Dashboard";
+
+            protected override void OnAfterRender(bool firstRender) {
+                if(firstRender)
+                    sideBar.SelectItem(item => item.Text == CurrentView);
+            }
+
+            void OnSelectionChanged(SideBarSelectionChangedEventArgs e) {
+                if(e.SelectedItem != null)
+                    CurrentView = e.SelectedItem.Text;
+            }
+
+            void OnItemClick(SideBarItemClickEventArgs e) {
+                ToastService.ShowToast(new ToastOptions() {
+                    IconUrl = e.ItemInfo.IconUrl,
+                    Title = $"{e.ItemInfo.Text} Clicked",
+                });
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

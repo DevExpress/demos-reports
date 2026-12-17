@@ -21,7 +21,7 @@
         if(e.Field.groupID()) {
             reportPreview.editingFieldsProvider().forEach(function(item) {
                 if(item.id() === e.Field.id() && item !== e.Field) {
-                    item.readOnly(e.Field.editValue() !== DevExpress.Reporting.Viewer.Editing.CheckState.Checked);
+                    item.readOnly = e.Field.editValue !== DevExpress.Reporting.Viewer.Editing.CheckState.Checked;
                 }
             });
         }

@@ -5,33 +5,56 @@
     flex-direction: column;
 }
 
-/*BeginHide*/ ::deep /*EndHide*/ .dxbl-grid {
+/*BeginHide*/ ::deep /*EndHide*/.demo-drawer {
+    border-color: var(--dxds-color-border, var(--bs-border-color));
+    border-style: solid;
+    border-radius: var(--dxds-border-radius-80, 0.5rem);
+    border-width: var(--dxds-border-width-10, 0.0625rem);
     height: 580px;
 }
 
-/*BeginHide*/::deep /*EndHide*/ .demo-chat {
+/*BeginHide*/ ::deep /*EndHide*/.demo-drawer .dxbl-drawer-content,
+/*BeginHide*/ ::deep /*EndHide*/.demo-drawer .dxbl-drawer-body:has(.demo-chat) {
+    padding: 0;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.chat-demo-grid {
+    height: 100%;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.chat-demo-grid-toolbar-container {
+    height: 2rem;
     width: 100%;
-    height: 580px;
-    border: 0.0625rem solid var(--dxds-color-border-neutral-default-rest, var(--bs-card-border-color));
-    border-radius: var(--dxds-border-radius-40, 0.25rem);
 }
 
-/*BeginHide*/
-main:not(.theme-fluent-dark):not(.theme-fluent-light) .chat-demo-container ::deep .demo-chat {
-    border-color: var(--dxds-color-border-neutral-default-rest, var(--bs-gray-400));
-}
-.chat-demo-container ::deep .dxbl-drawer-panel {
-    background: transparent;
-    border-color: transparent;
-}
-/*EndHide*/
-
-/*BeginHide*/::deep /*EndHide*/ .demo-chat .dxbl-chatui .dxbl-chatui-messages .dxbl-chatui-prompt-suggestions .dxbl-chatui-prompt-suggestion {
-    min-width: min(var(--dxbl-chatui-suggestion-item-min-width, var(--dx-chatui-suggestion-item-min-width)), 100%);
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
 }
 
-/*BeginHide*/ ::deep /*EndHide*/ .demo-chat .demo-chat-ui-description {
-    font-weight: bold;
-    font-size: 20px;
-    text-align: center;
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat-toolbar-container {
+    width: 100%;
+    padding: var(--dxds-spacing-120, 0.75rem) var(--dxds-spacing-160, 1rem);
+    flex-shrink: 0;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    min-width: 200px;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat-toolbar-title-item {
+    color: currentColor !important;
+    font-weight: 600;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat-toolbar-title-item * {
+    opacity: 1 !important;
 }

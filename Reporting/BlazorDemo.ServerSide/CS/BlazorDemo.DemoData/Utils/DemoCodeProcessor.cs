@@ -23,11 +23,30 @@ namespace BlazorDemo.DemoData {
         static readonly Regex GuidAttributeRegEx = new Regex("\\[Guid\\(\"[0-9A-F]{8}[-]?(?:[0-9A-F]{4}[-]?){3}[0-9A-F]{12}\"\\)\\]");
         public static readonly Regex CollapseRegex = new Regex(@"(?:@\*|\/\*)BeginCollapse(?:\*@|\*\/)(?<Code>.*?)(?:@\*|\/\*)EndCollapse(?:\*@|\*\/)", options);
         public static readonly Regex HideRegex = new Regex(@"(?:@\*|\/\*)BeginHide(?:\*@|\*\/).*?(?:@\*|\/\*)EndHide(?:\*@|\*\/)", options);
+        public static readonly Regex HideRegexNew = new Regex(@"(?:@\*|\/\*)BeginHide(?:\*@|\*\/)(?:[ \t]*(?<Always>(?:@\*|\/\*)Always(?:\*@|\*\/)))?(?<Code>.*?)(?:@\*|\/\*)EndHide(?:\*@|\*\/)", options);
         static readonly Regex DemoPageSectionCollapsedCodeRegex = new Regex("<%--(?<CollapsedCode>.*?)--%>", options);
         static readonly string[] NewLineSignatures = new string[] { "namespace", "@code", "public class Startup" };
 
+
         public static string ProcessCode(string code) {
             code = GetDemoCode(code);
+            code = ReplaceCommonParameters(code);
+            code = ReplaceRandomWrapper(code);
+            code = ReplaceIDataProvider(code);
+            code = ReplaceGuidAttribute(code);
+            code = string.Join("", SplitAndReplaceCode(code, DemoPageSectionCollapsedCodeRegex,
+                                                       match => match.Groups["CollapsedCode"]?.Value ?? "",
+                                                       HttpUtility.HtmlEncode));
+            code = ProcessCodeLines(code, lines => RemoveWhitespaces(lines.Where(l => !string.IsNullOrWhiteSpace(l))));
+            code = ProcessNewLineSignatures(code);
+            return code;
+        }
+
+        // showHiddenCode: BeginHide regions are shown (a single line of code) or collapsed (several lines) instead of being removed;
+        // a region that starts with an Always comment (@*BeginHide*@@*Always*@, /*BeginHide*//*Always*/) is removed in both modes.
+        // The Always comment is inside the region, so an older processor removes such a region as an ordinary BeginHide one.
+        public static string ProcessCodeNew(string code, bool showHiddenCode = false) {
+            code = GetDemoCodeNew(code, showHiddenCode);
             code = ReplaceCommonParameters(code);
             code = ReplaceRandomWrapper(code);
             code = ReplaceIDataProvider(code);
@@ -44,6 +63,23 @@ namespace BlazorDemo.DemoData {
             foreach(var l in lines)
                 count = Math.Min(count, l.Length - l.TrimStart(' ').Length);
             return lines.Select(l => l.Substring(count));
+        }
+        static string GetDemoCodeNew(string code, bool showHiddenCode) {
+            var match = DemoPageSectionComponentRegex.Match(code);
+            code = match.Success ? match.Groups["Code"].Value : code;
+            foreach(var regex in DemoContainersToExtractCodeRegex) {
+                code = ReplaceCode(code, regex, m => m.Success ? m.Groups["Code"].Value : "");
+            }
+            code = ReplaceHideRegionNew(code, showHiddenCode);
+            code = ReplaceCollapseRegion(code);
+            code = ReplaceCode(code, DemoPageSectionComponentOptionsContentRegex);
+            var codeParts = SplitAndReplaceCode(code, DemoPageSectionComponentChildContentRegex,
+                match => match.Groups["Code"]?.Value ?? "");
+            codeParts = codeParts.SelectMany(p => SplitAndReplaceCode(p, DemoPageSectionComponentChildContentWithParametersRegex,
+                match => match.Groups["Code"]?.Value ?? ""));
+            codeParts = codeParts.SelectMany(p => SplitAndReplaceCode(p, DemoDataProviderAccessAreaRegex,
+                match => match.Groups["Code"]?.Value ?? ""));
+            return string.Join("\r\n", codeParts.Select(p => ProcessCodeLines(TrimCode(p), RemoveWhitespaces)));
         }
         static string GetDemoCode(string code) {
             var match = DemoPageSectionComponentRegex.Match(code);
@@ -103,11 +139,22 @@ namespace BlazorDemo.DemoData {
         static string ReplaceHideRegion(string code) {
             return ReplaceHideRegion(HideRegex, code);
         }
-        static string ReplaceCollapseRegion(string code) {
-            return ReplaceCollapseRegion(CollapseRegex, code);
+        static string ReplaceHideRegionNew(string code, bool showHiddenCode) {
+            return HideRegexNew.Replace(code, match => {
+                if(!showHiddenCode || match.Groups["Always"].Success)
+                    return "";
+                string hiddenCode = match.Groups["Code"].Value;
+                return IsMultiLine(hiddenCode) ? GetCollapseRegionHtml(hiddenCode) : hiddenCode;
+            });
         }
         static string ReplaceHideRegion(Regex regex, string code) {
             return regex.Replace(code, "");
+        }
+        static bool IsMultiLine(string code) {
+            return code.Split('\n').Count(l => !string.IsNullOrWhiteSpace(l)) > 1;
+        }
+        static string ReplaceCollapseRegion(string code) {
+            return ReplaceCollapseRegion(CollapseRegex, code);
         }
         static string ReplaceCollapseRegion(Regex regex, string code) {
             return regex.Replace(code, match => {

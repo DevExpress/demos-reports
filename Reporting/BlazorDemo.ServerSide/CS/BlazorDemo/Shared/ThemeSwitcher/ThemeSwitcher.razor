@@ -7,6 +7,8 @@
 @inject IThemeChangeService ThemeChangeService
 @inject ISafeJSRuntime JsRuntime
 @inject ICspNonceService NonceProvider
+@inject DemoRtlService DemoRtlService
+@inject NavigationManager NavigationManager
 
 @if(IsLoaded) {
     <style nonce="@NonceProvider.Nonce">
@@ -81,12 +83,46 @@
                 </ul>
             </div>
 
+        @if(DemoFeatures.ShowRightToLeftSwitcher) {
+            RenderFragment ltrButton = @<DxButtonGroupItem Enabled="RightToLeftEnabled"
+                                                           IconUrl="@Icons.TextAlignLeft"
+                                                           Id="@LtrItemId"
+                                                           Selected="!RightToLeftEnabled"
+                                                           Text="LTR"/>;
+            RenderFragment rtlButton = @<DxButtonGroupItem Enabled="!RightToLeftEnabled"
+                                                           IconUrl="@Icons.TextAlignRight"
+                                                           Id="@RtlItemId"
+                                                           Selected="RightToLeftEnabled"
+                                                           Text="RTL"/>;
+            <div class="themeswitcher-content">
+                <div class="themeswitcher-title">Direction</div>
+                <DxButtonGroup CssClass="themeswitcher-fluent-mode"
+                               Enabled="@Themes.ActiveTheme.IsFluent"
+                               RenderStyle="ButtonRenderStyle.Secondary"
+                               RenderStyleMode="ButtonRenderStyleMode.Contained"
+                               SelectionMode="ButtonGroupSelectionMode.Single"
+                               ItemClick="e => SwitchRtl(e.ItemInfo.Id == RtlItemId)">
+                    <Items>
+                        @if(RightToLeftEnabled) {
+                            @rtlButton
+                            @ltrButton
+                        } else {
+                            @ltrButton
+                            @rtlButton
+                        }
+                    </Items>
+                </DxButtonGroup>
+            </div>
+        }
+
         </DxScrollView>
     </div>
 }
 
 
 @code {
+    const string LtrItemId = "themeswitcher-ltr";
+    const string RtlItemId = "themeswitcher-rtl";
     IJSObjectReference _module;
 
     [Parameter] public bool Shown { get; set; }
@@ -94,6 +130,7 @@
 
     string StateCssClass => IsLoaded ? ((Shown ? "themeswitcher-container-shown" : "themeswitcher-container-hidden")) : "";
     bool IsLoaded { get; set; }
+    bool RightToLeftEnabled { get => DemoRtlService.RightToLeftEnabled; set => DemoRtlService.RightToLeftEnabled = value; }
     const string hexRegexStr = "#([0-9a-fA-F]{6})";
 
     async Task ThemeSwitcherItem_Click(DemoTheme demoTheme) {
@@ -121,7 +158,7 @@
     }
 
     async Task SwitchTheme(DemoTheme demoTheme) {
-        await _module.InvokeVoidAsync("ThemeController.switchBsThemeMode", demoTheme.BootstrapThemeMode, DotNetObjectReference.Create(this));
+        await _module.InvokeVoidAsync("ThemeController.switchBsThemeMode", demoTheme.BootstrapThemeMode);
 
         await ThemeChangeService.SetTheme(demoTheme.ApplyStoredState(Themes.ThemeState));
 
@@ -131,6 +168,17 @@
             Shown = false;
             await ShownChanged.InvokeAsync(false);
         }
+
+        if(!Themes.ActiveTheme.IsFluent)
+            await SwitchRtl(false);
+    }
+
+    async Task SwitchRtl(bool isRtl) {
+        if(RightToLeftEnabled == isRtl)
+            return;
+
+        await _module.InvokeVoidAsync("ThemeController.storeDir", isRtl ? "rtl" : "ltr");
+        NavigationManager.Refresh(true);
     }
 
     private string GetColorPickerText() {

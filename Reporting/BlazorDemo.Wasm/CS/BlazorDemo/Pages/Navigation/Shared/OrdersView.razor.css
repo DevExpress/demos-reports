@@ -1,0 +1,36 @@
+.demo-order-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 4px;
+    font-size: var(--dxds-font-size-caption-md, 12px);
+    line-height: var(--dxds-line-height-caption-md, 16px);
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--bs-emphasis-color, #0a0a0a);
+}
+
+.demo-order-delivered {
+    background-color: var(--dxds-color-bg-success-subtler, var(--bs-success-bg-subtle));
+    color: var(--dxds-color-content-success, var(--bs-emphasis-color));
+}
+
+.demo-order-pending {
+    background-color: var(--dxds-color-bg-warning-subtler, var(--bs-warning-bg-subtle));
+    color: var(--dxds-color-content-warning, var(--bs-emphasis-color));
+}
+
+.demo-order-processing {
+    background-color: var(--dxds-color-bg-primary-subtler, var(--bs-primary-bg-subtle));
+    color: var(--dxds-color-content-primary, var(--bs-emphasis-color));
+}
+
+.demo-order-cancelled {
+    background-color: var(--dxds-color-bg-danger-subtler, var(--bs-danger-bg-subtle));
+    color: var(--dxds-color-content-danger, var(--bs-emphasis-color));
+}
+
+.demo-order-on-hold {
+    background-color: var(--dxds-color-bg-higher, var(--bs-secondary-bg));
+    color: var(--dxds-color-content-subtle, var(--bs-emphasis-color));
+}

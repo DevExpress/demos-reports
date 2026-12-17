@@ -167,7 +167,7 @@ namespace AspNetCoreDemos.Reporting {
             if(!string.IsNullOrEmpty(deserializedModel.FromDemo)) {
                 Demo demo = demoMenuMeta.GetDemoByKey(demoMenuMeta.GetDemoKey("Demos", deserializedModel.FromDemo));
                 if(demo != null) {
-                    string redirectUrl = DemoUtils.KeepQueryString(Url.Action(demo.Action, demo.Controller), Request, null, "theme", "onlyview");
+                    string redirectUrl = DemoUtils.KeepQueryString(Url.Action(demo.Action, demo.Controller), Request, null, "theme", "accentColor", "onlyview");
                     safeModel.RedirectUrl = redirectUrl;
                 }
             }

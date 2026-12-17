@@ -1,8 +1,8 @@
-The DevExpress Blazor Grid is a performance optimized and responsive UI library designed to display, manage, and manipulate tabular data on-screen.
+The DevExpress Blazor Grid is a performance optimized and responsive UI library designed to display, manage, and shape tabular data on-screen.
 
 ## Key Features and Capabilities
 
-* High performance data processing engine
+* Enterprise-ready data processing engine
 * Accessibility compliance
 * Data sorting, grouping, and filtering support
 * Data editing and input validation
@@ -19,6 +19,6 @@ The DevExpress Blazor Grid is a performance optimized and responsive UI library 
 
 * [DevExpress Blazor Grid — Homepage](https://www.devexpress.com/blazor/data-grid/)
 * [DevExpress Blazor Grid — Documentation](https://docs.devexpress.com/Blazor/403143/components/grid)
-* [DevExpress Blazor Grid — YouTube Videos](https://www.youtube.com/watch?v=RVRJRUoCtyg&list=PL8h4jt35t1wiA7rjbbJQ0sYpsSghc7XYJ)
+* [DevExpress Blazor Grid — YouTube Videos](https://www.youtube.com/watch?v=ZOe026Cs5aw&list=PLdzTpWcW3_dI)
 * [DevExpress Blazor Grid — GitHub Examples](https://github.com/orgs/DevExpress-Examples/repositories?q=blazor+grid)
 * [DevExpress Blazor Blogs](https://community.devexpress.com/Tags/Blazor)

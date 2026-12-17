@@ -3,7 +3,8 @@
 <DemoPageSectionComponent Id="TreeList-Editing-EditRow" ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
         @inject IEmployeeTaskDataProvider EmployeeTaskDataProvider
-        <DxTreeList Data="DataSource"
+        <DxTreeList @ref="TreeList"
+                    Data="DataSource"
                     KeyFieldName="Id"
                     ParentKeyFieldName="ParentId"
                     HasChildrenFieldName="HasChildren"
@@ -16,7 +17,8 @@
                     EditModelSaving="TreeList_EditModelSaving"
                     DataItemDeleting="TreeList_DataItemDeleting"
                     CustomizeEditModel="TreeList_CustomizeEditModel"
-                    HighlightRowOnHover="true">
+                    HighlightRowOnHover="true"
+                    RowDoubleClick="OnRowDoubleClick">
             <Columns>
                 <DxTreeListCommandColumn Width="150px" />
                 <DxTreeListDataColumn FieldName="Name" Caption="Task"/>
@@ -50,6 +52,7 @@
 
     @code {
         IList<EmployeeTask> DataSource { get; set; }
+        ITreeList TreeList { get; set; }
         object[] Priorities { get; } = new[] {
             new { Text = "High", Value = 1 },
             new { Text = "Medium", Value = 0 },
@@ -58,6 +61,10 @@
 
         protected override void OnInitialized() {
             DataSource = EmployeeTaskDataProvider.GenerateData();
+        }
+        async Task OnRowDoubleClick(TreeListRowClickEventArgs e) {
+            if(e.Column is ITreeListDataColumn column)
+                await TreeList.StartEditRowAsync(e.VisibleIndex, column.FieldName);
         }
         void TreeList_CustomizeEditModel(TreeListCustomizeEditModelEventArgs e) {
             if(e.IsNew) {

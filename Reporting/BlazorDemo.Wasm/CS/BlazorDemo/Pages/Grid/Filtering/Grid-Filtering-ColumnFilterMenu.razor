@@ -26,7 +26,7 @@
                     <DxGridDataColumn FieldName="Quantity" Width="110px" />
                     <DxGridDataColumn FieldName="Discount" DisplayFormat="p0" Width="110px" />
                     <DxGridDataColumn FieldName="Total"
-                                      UnboundType="GridUnboundColumnType.Decimal"
+                                      UnboundDataType="typeof(decimal)"
                                       UnboundExpression="[UnitPrice] * [Quantity] * (1 - [Discount])"
                                       DisplayFormat="c2"
                                       Width="110px">
@@ -35,7 +35,7 @@
                         </FilterMenuTemplate>
                     </DxGridDataColumn>
                     <DxGridDataColumn FieldName="Shipped"
-                                      UnboundType="GridUnboundColumnType.Boolean"
+                                      UnboundDataType="typeof(bool)"
                                       UnboundExpression="[ShippedDate] <> Null"
                                       Width="100px" />
                 </Columns>

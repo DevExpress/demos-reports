@@ -11,8 +11,7 @@ public record DemoIconDataProvider(IIconMetadataProvider MetadataProvider) : IDe
         .Select(x => new DemoIcon(x))
         .OrderBy(i => i.Name)
         .ThenBy(i => i.Key.Set)
-        .ThenBy(i => i.Key.Style)
-        .ThenByDescending(i => i.Key.Color)
+        .ThenByDescending(i => i.Key.Palette)
         .ThenBy(i => i.Key.Size)
         .ToArray();
 

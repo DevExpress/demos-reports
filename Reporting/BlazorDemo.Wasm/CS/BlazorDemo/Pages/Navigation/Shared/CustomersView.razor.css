@@ -1,0 +1,11 @@
+.demo-avatar {
+    width: 2.125rem;
+    height: 2.125rem;
+    font-size: var(--dxds-font-size-base-md, 0.8125rem);
+    background-color: var(--dxds-color-bg-higher, var(--bs-gray-400));
+    color: var(--dxds-color-content-subtle, var(--bs-secondary-color));
+}
+
+html[data-bs-theme="dark"] .demo-avatar {
+    background-color: var(--bs-gray-800);
+}

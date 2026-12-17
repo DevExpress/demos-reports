@@ -1,0 +1,41 @@
+﻿@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Agents.Workflows
+@using DevExpress.AIIntegration.Blazor.Chat
+
+<div class="demo-chat-content">
+    @if(GetRun() is WorkflowRun run) {
+        @foreach(var response in GetAgentTexts(run)) {
+            <div style="font-weight: 600;">@response.Author Agent Response:</div>
+            @ToHtml(response.Text)
+        }
+
+        @if(run.Status == WorkflowStatus.Failed) {
+            <div>@run.Error</div>
+        }
+    } else {
+        @ToHtml(Message.Text)
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public BlazorChatMessage Message { get; set; } = default!;
+
+    WorkflowRun GetRun() {
+        var content = Message.Contents.OfType<WorkflowRunContent>().LastOrDefault();
+        return content?.Run;
+    }
+
+    static IEnumerable<WorkflowAgentResponse> GetAgentTexts(WorkflowRun run) {
+        foreach(var step in run.Steps) {
+            foreach(var executor in step.Executors) {
+                foreach(var response in executor.AgentResponses) {
+                    // A tool call of an agent is a message without text.
+                    if(!string.IsNullOrEmpty(response.Text))
+                        yield return response;
+                }
+            }
+        }
+    }
+
+    static MarkupString ToHtml(string markdown) => new MarkupString(MarkdownRenderHelper.ToHtml(markdown));
+}

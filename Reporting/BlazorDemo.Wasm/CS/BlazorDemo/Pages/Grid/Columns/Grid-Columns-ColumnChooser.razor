@@ -5,7 +5,7 @@
     <ChildContentWithParameters Context="Params">
         @inject NwindDataService NwindDataService
         <div class="grid-container">
-            <DxGrid @ref="Grid" Data="Data" SizeMode="Params.SizeMode"
+            <DxGrid Data="Data" SizeMode="Params.SizeMode"
                 ColumnResizeMode="GridColumnResizeMode.NextColumn" TextWrapEnabled="false"
                 PageSize="20">
                 <Columns>
@@ -19,7 +19,7 @@
                  <ToolbarTemplate>
                     <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Contained" SizeMode="Params.SizeMode">
                         <Items>
-                            <DxToolbarItem Alignment="ToolbarItemAlignment.Right" Text="Column Chooser" RenderStyle="ButtonRenderStyle.Secondary" IconCssClass="grid-icon-column-chooser" Click="ColumnChooserButton_Click" />
+                            <DxGridColumnChooserToolbarItem Alignment="ToolbarItemAlignment.Right" RenderStyle="ButtonRenderStyle.Secondary" />
                         </Items>
                     </DxToolbar>
                 </ToolbarTemplate>
@@ -28,15 +28,10 @@
     </ChildContentWithParameters>
 
     @code {
-        IGrid Grid { get; set; }
         object Data { get; set; }
 
         protected override async Task OnInitializedAsync() {
             Data = await NwindDataService.GetSuppliersAsync();
-        }
-
-        void ColumnChooserButton_Click() {
-            Grid.ShowColumnChooser();
         }
     }
 </DemoPageSectionComponent>

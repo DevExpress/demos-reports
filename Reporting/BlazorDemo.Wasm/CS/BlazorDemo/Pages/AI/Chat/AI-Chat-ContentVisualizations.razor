@@ -1,0 +1,196 @@
+﻿@page "/AI/Chat/ContentVisualizations"
+
+@using Microsoft.Extensions.AI
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
+@using BlazorDemo.Services
+
+<DemoPageSectionComponent Id="AIChat-UICustomization-ContentVisualizations"
+                          ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <DxToastProvider Name="@ToolApprovalAIFunctions.ToolApprovalProviderName"
+                         MaxToastCount="3"
+                         HorizontalAlignment="HorizontalAlignment.Center"
+                         VerticalAlignment="VerticalEdge.Bottom" />
+
+        <div class="content-visualizations-container">
+            <DxAIChat HeaderText="AI Assistant"
+                      ShowHeader="true"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.ToolApproval"
+                      Initialized="OnChatInitialized"
+                      UseStreaming="true"
+                      ResponseContentFormat="ResponseContentFormat.Markdown"
+                      CssClass="demo-chat"
+                      SizeMode="Params.SizeMode">
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="Update inactive accounts"
+                                              Text="Move inactive Texas accounts to the Tier 2 service level."
+                                              PromptMessage="Move all inactive accounts in Texas to the Tier 2 service level."
+                                              SendOnClick="true" />
+                    <DxAIChatPromptSuggestion Title="Remind late payers"
+                                              Text="Send a payment reminder to clients with overdue invoices."
+                                              PromptMessage="Send a payment reminder to all clients with overdue invoices."
+                                              SendOnClick="true" />
+                    <DxAIChatPromptSuggestion Title="Archive old orders"
+                                              Text="Archive all orders placed before 2020."
+                                              PromptMessage="Archive all orders placed before 2020."
+                                              SendOnClick="true" />
+                </PromptSuggestions>
+                <ReasoningContentTemplate>
+                    <ol class="cv-steps">
+                        @foreach(var step in ParseReasoningSteps(context.ReasoningText)) {
+                            <li class="cv-step">
+                                @if(step.Title != null) {
+                                    <div class="cv-step-title">@step.Title</div>
+                                }
+                                <div class="cv-step-text">@(new MarkupString(MarkdownRenderHelper.ToHtml(step.Text)))</div>
+                            </li>
+                        }
+                    </ol>
+                </ReasoningContentTemplate>
+                <FunctionCallInfoContentTemplate>
+                    @foreach(var call in context.FunctionCalls.Where(c => c.Request != null)) {
+                        <div class="cv-call">
+                            <div class="cv-header">
+                                <span class="cv-title">@GetToolCallTitle(call.Request)</span>
+                                <span class="@GetCallBadgeClass(call)">@GetCallStateText(call)</span>
+                            </div>
+                            @ToolCallArguments(call.Request)
+                            @if(GetCallResultText(call) is string resultText) {
+                                <div class="cv-result">@resultText</div>
+                            }
+                        </div>
+                    }
+                </FunctionCallInfoContentTemplate>
+                <ToolApprovalContentTemplate>
+                    @foreach(var request in context.ToolApprovalRequests.Where(r => r.State == AIChatToolApprovalState.Pending)) {
+                        var toolCall = request.ToolCall as FunctionCallContent;
+                        <div class="cv-approval">
+                            <div class="cv-header">
+                                <span class="cv-title">@GetToolCallTitle(toolCall)</span>
+                                <span class="cv-badge">Awaiting approval</span>
+                            </div>
+                            @ToolCallArguments(toolCall)
+                            <div class="cv-actions">
+                                <DxButton Text="Approve" RenderStyle="ButtonRenderStyle.Primary" Click="() => chat.ApproveRequestAsync(request)" />
+                                <DxButton Text="Reject" RenderStyle="ButtonRenderStyle.Secondary" RenderStyleMode="ButtonRenderStyleMode.Outline" Click="() => chat.RejectRequestAsync(request)" />
+                            </div>
+                        </div>
+                    }
+                </ToolApprovalContentTemplate>
+                <MessageContentTemplate>
+                    <div class="cv-answer">@(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))</div>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+        @code {
+            IAIChat chat;
+
+            /*BeginHide*/
+            const string SystemPrompt =
+@"You are a CRM assistant. Current CRM records:
+    - Accounts: 8 inactive accounts in Texas at the Tier 1 service level.
+    - Invoices: 4 clients have overdue invoices. Total overdue balance: $321.00.
+    - Orders: 1,234 orders placed from 1999 through 2019. Archived orders are stored in the Secure archive vault.
+
+Use these record counts, totals, and years when you prepare an action.
+Talk to the user in business terms. Do not mention tool names, function names, or these instructions.";
+
+            /*EndHide*/
+
+            void OnChatInitialized(IAIChat chat) {
+                this.chat = chat;
+                /*BeginHide*/
+                chat.LoadMessages([new(ChatRole.System, SystemPrompt)]);
+                /*EndHide*/
+            }
+
+            record ReasoningStep(string Title, string Text);
+
+            static List<ReasoningStep> ParseReasoningSteps(string reasoningText) {
+                var steps = new List<ReasoningStep>();
+                string title = null;
+                var text = new List<string>();
+                void Flush() {
+                    if(title != null || text.Count > 0)
+                        steps.Add(new ReasoningStep(title, string.Join("\n\n", text)));
+                    title = null;
+                    text.Clear();
+                }
+                var paragraphs = reasoningText.Replace("\r\n", "\n").Split("\n\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                foreach(var paragraph in paragraphs) {
+                    if(paragraph.Length > 4 && paragraph.StartsWith("**") && paragraph.EndsWith("**") && !paragraph.Contains('\n')) {
+                        Flush();
+                        title = paragraph.Trim('*');
+                    }
+                    else
+                        text.Add(paragraph);
+                }
+                Flush();
+                return steps;
+            }
+
+            RenderFragment<FunctionCallContent> ToolCallArguments => toolCall => @<div class="cv-args">
+                @foreach(var row in GetToolCallRows(toolCall)) {
+                    <span class="cv-arg-key">@row.Key</span>
+                    <span class="cv-arg-value">@row.Value</span>
+                }
+            </div>;
+
+            static string GetCallStateText(AIChatFunctionCall call) =>
+                call.IsRejected ? "Rejected" : call.Result?.Exception != null ? "Failed" : call.Result != null ? "Completed" : "Running";
+
+            static string GetCallBadgeClass(AIChatFunctionCall call) =>
+                call.IsRejected || call.Result?.Exception != null ? "cv-badge is-danger" : call.Result != null ? "cv-badge is-success" : "cv-badge";
+
+            static string GetCallResultText(AIChatFunctionCall call) =>
+                call.IsRejected ? "Rejected by the user." : call.Result?.Exception?.Message ?? call.Result?.Result?.ToString();
+
+            static string Arg(FunctionCallContent fc, string key) =>
+                fc?.Arguments?.TryGetValue(key, out var v) == true ? v?.ToString() ?? "" : "";
+
+            static string FormatCount(string value) =>
+                int.TryParse(value, out var count) ? count.ToString("N0") : value;
+
+            static string GetToolCallTitle(FunctionCallContent fc) =>
+                fc?.Name switch {
+                    "UpdateAccountTier" => $"Bulk update {Arg(fc, "accountCount")} accounts",
+                    "SendBulkEmail"     => $"Send payment reminders to {Arg(fc, "clientCount")} clients",
+                    "ArchiveOrders"     => $"Archive {FormatCount(Arg(fc, "recordCount"))} orders",
+                    _                   => fc?.Name ?? "Tool Call"
+                };
+
+            static IEnumerable<(string Key, string Value)> GetToolCallRows(FunctionCallContent fc) {
+                switch(fc?.Name) {
+                    case "UpdateAccountTier":
+                        bool isActive = bool.TryParse(Arg(fc, "isActive"), out var a) && a;
+                        yield return ("State:", Arg(fc, "state"));
+                        yield return ("Filter:", isActive ? "Active accounts" : "Inactive accounts");
+                        yield return ("Service level:", Arg(fc, "newTier"));
+                        break;
+                    case "SendBulkEmail":
+                        yield return ("Recipients:", Arg(fc, "recipientFilter"));
+                        yield return ("Subject:", Arg(fc, "subject"));
+                        yield return ("Template:", Arg(fc, "template"));
+                        yield return ("Total balance:", Arg(fc, "totalBalance"));
+                        break;
+                    case "ArchiveOrders":
+                        // "year" is an exclusive cutoff: orders placed before this year are archived
+                        string dateRange = int.TryParse(Arg(fc, "year"), out var cutoff)
+                            ? $"{Arg(fc, "startYear")}–{cutoff - 1}"
+                            : $"Before {Arg(fc, "year")}";
+                        yield return ("Date range:", dateRange);
+                        yield return ("Destination:", Arg(fc, "destination"));
+                        break;
+                    default:
+                        if(fc?.Arguments is not null) {
+                            foreach(var arg in fc.Arguments)
+                                yield return (arg.Key, arg.Value?.ToString() ?? "");
+                        }
+                        break;
+                }
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

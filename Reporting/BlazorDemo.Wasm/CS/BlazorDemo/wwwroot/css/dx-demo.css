@@ -357,7 +357,7 @@ body,
     width: 330px;
     overflow: hidden;
     padding-bottom: calc(3.5rem + 60px);
-    border-right: 1px solid #DBDBDB;
+    border-right: 1px solid var(--dxbl-demo-sidebar-border-color);
     z-index: 1029;
 }
 
@@ -506,7 +506,7 @@ body,
 }
 
 .theme-fluent-light .dxbl-treeview.sidebar-tree .item-new > .dxbl-treeview-item-content > .dxbl-treeview-item-container > .dxbl-badge {
-    background-color: var(--dxds-primary-80);
+    background-color: var(--dxds-primary-90);
 }
 
 
@@ -569,7 +569,7 @@ body,
     margin: 0;
     font-weight: normal;
     position: relative;
-    border-right: 1px solid #DBDBDB;
+    border-right: 1px solid var(--dxbl-demo-sidebar-border-color);
 }
 
 .search-editor::before {
@@ -716,7 +716,7 @@ body,
 
 /* Theme Switcher */
 .themeswitcher-container {
-    background-color: var(--dxds-color-surface-neutral-default-rest, var(--bs-body-bg));
+    background-color: var(--dxds-color-bg, var(--bs-body-bg));
     position: absolute;
     top: calc(3.5rem + 1px);
     right: 0;
@@ -814,7 +814,7 @@ body,
     left: 0;
     width: 3px;
     height: 100%;
-    background-color: var(--dxds-primary-80, var(--bs-primary));
+    background-color: var(--dxds-primary-90, var(--bs-primary));
 }
 .demo-page-nav .nav-pills .nav-link.active:after {
     content: "";
@@ -1086,8 +1086,16 @@ body,
     height: 360px;
 }
 
+.demo-page-section-component-area .ch-440 {
+    height: 440px;
+}
+
 .demo-page-section-component-area .ch-480 {
     height: 480px;
+}
+
+.demo-page-section-component-area .ch-520 {
+    height: 520px;
 }
 
 .demo-page-section-component-area .ch-720 {
@@ -1120,6 +1128,10 @@ body,
 
 .demo-page-section-component-area .max-h-525 {
     max-height: 525px;
+}
+
+.demo-page-section-component-area .max-h-600 {
+    max-height: 600px;
 }
 
 .demo-page-section-component-area .fs-75 {
@@ -1162,16 +1174,16 @@ body,
 .demo-page-section-component-area .options-container .option-component {
     display: flex;
     align-items: center;
-    margin-right: 0.75rem;
+    margin-inline-end: 0.75rem;
     margin-bottom: 0.35rem;
 }
 
 .demo-page-section-component-area .options-container .option-component.small-spacing {
-    margin-right: 0.375rem;
+    margin-inline-end: 0.375rem;
 }
 
 .demo-page-section-component-area .options-container .option-component:last-child {
-    margin-right: 0;
+    margin-inline-end: 0;
 }
 
 .demo-page-section-component-area .options-container .option-component .ow-100 {
@@ -1234,11 +1246,11 @@ body,
 }
 
 .demo-page-section-component-area .options-container .option-component.option-component-check > dxbl-check {
-    margin-right: var(--dxbl-demo-page-margin-right);
+    margin-inline-end: var(--dxbl-demo-page-margin-inline-end);
 }
 
 .demo-page-section-component-area .options-container .option-component.option-component-check > label {
-    margin-right: 0 !important;
+    margin-inline-end: 0 !important;
 }
 
 .demo-page-section-component-area .option-group {
@@ -1280,9 +1292,6 @@ body,
 }
 
 @media (max-width: 479.98px) {
-    .demo-page-section-component-area .options-container .option-component > dxbl-check {
-        width: 100% !important;
-    }
     .demo-page-section-component-area,
     .demo-page-section-component-area .component-container {
         min-height: 120px;
@@ -1304,12 +1313,12 @@ body,
 
     .demo-page-section-component-area .options-container .option-component {
         flex-direction: column;
-        margin-right: 0;
+        margin-inline-end: 0;
         margin-bottom: 0.6rem;
         width: 100%!important;
     }
     .demo-page-section-component-area .options-container .option-component.small-spacing {
-        margin-right: 0;
+        margin-inline-end: 0;
         margin-bottom: 0.4rem;
     }
     .demo-page-section-component-area .options-container .option-component.option-component-button,
@@ -1326,7 +1335,7 @@ body,
         display: none;
     }
     .demo-page-section-component-area .options-container  .option-component > label {
-        margin-right: 0!important;
+        margin-inline-end: 0!important;
         width: 100%;
     }
     .demo-page-section-component-area .options-container  .option-component > dxbl-spinedit,
@@ -1724,15 +1733,6 @@ body,
 
 /* Misc */
 
-.validation-errors {
-    padding-left: 0;
-    list-style-position: inside;
-}
-
-.validation-message {
-    color: red;
-}
-
 .online-only-warning {
     margin-top: 32px;
     margin-bottom: 40px;
@@ -1788,7 +1788,7 @@ body,
     width: 72px;
     height: 73px;
     display: block;
-    background-color: var(--dxds-primary-80, var(--bs-primary));
+    background-color: var(--dxds-primary-90, var(--bs-primary));
     margin: 0 auto;
 }
 
@@ -1910,8 +1910,17 @@ body,
 .min-w-200 {
     min-width: 200px;
 }
+.min-w-350 {
+    min-width: 350px;
+}
 .min-w-260 {
     min-width: 260px;
+}
+.min-h-100 {
+    min-height: 100px !important;
+}
+.min-h-200 {
+    min-height: 200px !important;
 }
 .min-h-190 {
     min-height: 190px !important;

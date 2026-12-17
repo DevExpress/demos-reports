@@ -1,8 +1,8 @@
 @media (min-width: 576px) {
     /*BeginHide*/::deep /*EndHide*/ .checked-nodes {
-        padding-left: 1rem;
-        margin-left: 2rem;
-        border-left: 1px solid #dee2e6;
+        padding-inline-start: 1rem;
+        margin-inline-start: 2rem;
+        border-inline-start: 1px solid #dee2e6;
     }
 }
 

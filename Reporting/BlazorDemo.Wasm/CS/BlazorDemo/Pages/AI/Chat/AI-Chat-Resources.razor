@@ -1,4 +1,6 @@
-﻿@using System.Threading
+﻿@page "/AI/Chat/Resources"
+
+@using System.Threading
 @using DevExpress.AIIntegration.Blazor.Chat
 @using Microsoft.Extensions.AI
 
@@ -12,6 +14,7 @@
     <ChildContentWithParameters Context="Params">
         <div class="chat-demo-container">
             <DxAIChat CssClass="demo-chat"
+                      Initialized="OnChatInitialized"
                       UseStreaming="UseStreaming"
                       SizeMode="Params.SizeMode"
                       FileUploadEnabled="true"
@@ -26,8 +29,7 @@
             bool UseStreaming { get; set; } = false;
             IEnumerable<AIChatResource> Resources { get; set; } = [];
 
-            protected override void OnInitialized() {
-                base.OnInitialized();
+            private void OnChatInitialized(IAIChat chat) {
                 var accessLog = new AIChatResource("access.txt", "Access Log", GetLogResource, "text/plain", "Web server access log for the past 24 hours.");
                 var dashboardImage = new AIChatResource("dashboard.jpg", "Dashboard (Screenshot)", GetImageResource, "image/jpeg", "Latest dashboard screenshot for real-time data analysis.");
                 var chatDocumentation = new AIChatResource("dxaichat.md", "AI Chat Documentation", GetDocsResource, "text/markdown", "Reference guide for AI Chat functionality and usage.");
@@ -37,6 +39,8 @@
                     dashboardImage,
                     chatDocumentation
                 };
+
+                _ = chat.AttachResourcesAsync(Resources.SkipLast(1).ToList());
             }
 
             async Task<IList<AIContent>> GetLogResource(AIChatResource resource, CancellationToken ct) {

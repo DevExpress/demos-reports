@@ -2451,15 +2451,15 @@
 }
 
 .dxre-icon-BordersAll:before {
-  content: "\e021";
-}
-
-.dxre-icon-BordersInside:before {
   content: "\e022";
 }
 
-.dxre-icon-BorderTop:before {
+.dxre-icon-BordersInside:before {
   content: "\e023";
+}
+
+.dxre-icon-BorderTop:before {
+  content: "\e021";
 }
 
 .dxre-icon-ChangeFontStyle:before {

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="17.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -39,12 +39,14 @@
     <PackageReference Include="System.Data.SQLite.EF6" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
     <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="Microsoft.Data.SqlClient" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="Azure.Identity" />
     <PackageReference Include="BouncyCastle.Cryptography" />
     <PackageReference Include="System.Security.AccessControl" />
     <PackageReference Include="Microsoft.VisualBasic" />
+    <PackageReference Include="Microsoft.Identity.Client" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp">
@@ -98,148 +100,148 @@
     <Reference Include="System.EnterpriseServices">
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.CodeParser.v26.1">
+    <Reference Include="DevExpress.CodeParser.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Data.v26.1">
+    <Reference Include="DevExpress.Data.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.DataAccess.v26.1">
+    <Reference Include="DevExpress.DataAccess.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Drawing.v26.1">
+    <Reference Include="DevExpress.Drawing.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Office.v26.1.Core">
+    <Reference Include="DevExpress.Office.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <ProjectReference Include="..\..\..\Components\CS\Web.DemoData\Web.DemoData.csproj">
+    <ProjectReference Include="..\..\CS\Web.DemoData\Web.DemoData.csproj">
       <Project>{B681C0F5-978D-45A0-A3B5-6D3860FD749D}</Project>
       <Name>Web.DemoData</Name>
     </ProjectReference>
-    <Reference Include="DevExpress.Web.DemoTheme.v26.1">
+    <Reference Include="DevExpress.Web.DemoTheme.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.v26.1">
+    <Reference Include="DevExpress.Web.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.Resources.v26.1">
+    <Reference Include="DevExpress.Web.Resources.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Web.ASPxThemes.v26.1">
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1">
+    <Reference Include="DevExpress.XtraReports.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1.Web">
+    <Reference Include="DevExpress.XtraReports.v26.2.Web">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraReports.v26.1.Web.WebForms">
+    <Reference Include="DevExpress.XtraReports.v26.2.Web.WebForms">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Charts.v26.1.Core">
+    <Reference Include="DevExpress.Charts.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraCharts.v26.1">
+    <Reference Include="DevExpress.XtraCharts.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.PivotGrid.v26.1.Core">
+    <Reference Include="DevExpress.PivotGrid.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Pdf.v26.1.Core">
+    <Reference Include="DevExpress.Pdf.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Printing.v26.1.Core">
+    <Reference Include="DevExpress.Printing.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Core">
+    <Reference Include="DevExpress.RichEdit.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.RichEdit.v26.1.Export">
+    <Reference Include="DevExpress.RichEdit.v26.2.Export">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.XtraGauges.v26.1.Core">
+    <Reference Include="DevExpress.XtraGauges.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Sparkline.v26.1.Core">
+    <Reference Include="DevExpress.Sparkline.v26.2.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.Xpo.v26.1">
+    <Reference Include="DevExpress.Xpo.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.DemoReports.v26.1">
+    <Reference Include="DevExpress.DemoReports.v26.2">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Bin\DevExpress.DemoReports.v26.1.dll</HintPath>
+      <HintPath>..\..\Bin\DevExpress.DemoReports.v26.2.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="DevExpress.DemoData.v26.1">
+    <Reference Include="DevExpress.DemoData.v26.2">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>
       </HintPath>
@@ -391,7 +393,6 @@
     <Content Include="Content\RunDesigner.png" />
     <Content Include="Content\RunDesignerButton.css" />
     <Content Include="Content\sprite.css" />
-    <Content Include="Content\sprite.png" />
     <Content Include="Content\sprite.svg" />
     <Content Include="Content\ThemeIcons\generic-carmine.svg" />
     <Content Include="Content\ThemeIcons\generic-contrast.svg" />
@@ -461,6 +462,7 @@
     <Content Include="Scripts\Theming\Less_themes\theme-builder-generic-light.less.js" />
     <Content Include="Scripts\Theming\Less_themes\theme-builder-generic-softblue.less.js" />
     <Content Include="Scripts\Theming\loadPanel.js" />
+    <Content Include="Scripts\Theming\styleTemplates.js" />
     <Content Include="Scripts\Theming\ThemingTemplates.html" />
     <Content Include="Scripts\Viewer.js" />
     <Content Include="UserControls\CodeViewer.ascx" />
@@ -1092,8 +1094,6 @@
           <IISUrl>http://localhost:61002/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>

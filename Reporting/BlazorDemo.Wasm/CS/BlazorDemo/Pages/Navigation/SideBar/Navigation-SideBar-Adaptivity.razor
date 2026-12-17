@@ -1,0 +1,65 @@
+﻿<DemoPageSectionComponent Id="Navigation-SideBar-Adaptivity" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <DemoResizableContent Vertical="true" Height="440" MinHeight="250" MaxHeight="600">
+            <div class="d-flex flex-row overflow-hidden w-100 h-100 rounded-top-1">
+            <DxSideBar @ref="sideBar"
+                       aria-label="Adaptive SideBar"
+                       SizeMode="Params.SizeMode"
+                       SelectionChanged="OnSelectionChanged">
+                <DxSideBarItem Text="Home"
+                               IconUrl="@Icons.Home.PaletteNeutral" />
+                <DxSideBarItem Text="Dashboard"
+                               IconUrl="@Icons.Grid.PaletteNeutral" />
+                <DxSideBarItem Text="Calendar"
+                               IconUrl="@Icons.Calendar.PaletteNeutral"
+                               AdaptivePriority="1" />
+                <DxSideBarItem Text="Customers"
+                               IconUrl="@Icons.UserGroup.PaletteNeutral"
+                               BeginGroup="true" />
+                <DxSideBarItem Text="Orders"
+                               IconUrl="@Icons.Cart.PaletteNeutral" />
+                <DxSideBarItem Text="Products"
+                               IconUrl="@Icons.CubeProduct.PaletteNeutral" />
+                <DxSideBarItem Text="Invoices"
+                               IconUrl="@Icons.Invoice.PaletteNeutral" />
+                <DxSideBarItem Text="Reports"
+                               IconUrl="@Icons.DocumentData.PaletteNeutral"
+                               BeginGroup="true" />
+                <DxSideBarItem Text="Analytics"
+                               IconUrl="@Icons.DataPie.PaletteNeutral"
+                               AdaptivePriority="1" />
+                <DxSideBarItem Text="Tasks"
+                               IconUrl="@Icons.CheckmarkCircle.PaletteNeutral" />
+                <DxSideBarItem Text="Messages"
+                               IconUrl="@Icons.Chat.PaletteNeutral" />
+                <DxSideBarItem Text="Help"
+                               IconUrl="@Icons.QuestionCircle.PaletteNeutral"
+                               Alignment="SideBarItemAlignment.Bottom"
+                               AllowSelection="false" />
+                <DxSideBarItem Text="Settings"
+                               IconUrl="@Icons.SettingsGear.PaletteNeutral"
+                               Alignment="SideBarItemAlignment.Bottom"
+                               AllowSelection="false" />
+            </DxSideBar>
+            <div class="demo-sidebar-target-content flex-fill d-flex flex-column align-items-center justify-content-center overflow-auto p-3">
+                <div class="h5 fw-semibold">@CurrentView</div>
+            </div>
+            </div>
+        </DemoResizableContent>
+        @code {
+            DxSideBar sideBar;
+            string CurrentView = "";
+
+            protected override void OnAfterRender(bool firstRender) {
+                if(firstRender)
+                    sideBar.SelectItem(item => item.Text == "Home");
+            }
+
+            void OnSelectionChanged(SideBarSelectionChangedEventArgs e) {
+                if(e.SelectedItem != null) {
+                    CurrentView = e.SelectedItem.Text;
+                }
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

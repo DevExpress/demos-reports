@@ -78,6 +78,7 @@
     List<DemoGroup> VisibleGroups { get; } = new();
     Dictionary<DemoGroup, List<TreeViewDataItem>> TreeViewItems { get; } = new();
 
+#pragma warning disable BL0007
     [Parameter]
     public DemoSearchResult SearchResult {
         get { return _searchResult; }
@@ -88,6 +89,7 @@
             }
         }
     }
+#pragma warning restore BL0007
 
     protected override void OnInitialized() {
         NavigationManager.LocationChanged += OnLocationChanged;

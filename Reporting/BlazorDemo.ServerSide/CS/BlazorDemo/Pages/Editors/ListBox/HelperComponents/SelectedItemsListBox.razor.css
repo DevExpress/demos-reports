@@ -1,0 +1,18 @@
+.selected-items-caption {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding-bottom: .25rem;
+    padding-left: .5rem;
+    border-bottom: 0;
+    background-color: var(--dxds-color-bg, var(--bs-card-bg));
+}
+
+::deep .selected-items-listbox {
+    border: 0;
+    height: auto;
+}
+
+::deep .selected-items-listbox li {
+    background-color: var(--dxds-color-bg, var(--bs-card-bg));
+}
+

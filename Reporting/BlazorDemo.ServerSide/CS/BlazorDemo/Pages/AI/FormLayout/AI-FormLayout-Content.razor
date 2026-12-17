@@ -1,4 +1,4 @@
-<DemoPageSectionComponent Id="@Id" ShowSizeMode="true">
+﻿<DemoPageSectionComponent Id="@Id" ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
         @using DevExpress.AIIntegration.Blazor.Layout
         <div>
@@ -8,7 +8,7 @@
                            Orientation="IsSmallScreen ? Orientation.Vertical : Orientation.Horizontal"
                            ItemSpacing="12px">
                 <Items>
-                    <DxStackLayoutItem Length="@(IsSmallScreen ? "1fr" : "3fr")">
+                    <DxStackLayoutItem Length="@(IsSmallScreen ? "auto" : "3fr")">
                         <Template>
                             <div class="d-flex flex-column">
                                 <div class="fw-bold mb-3">Billing Information:</div>
@@ -86,7 +86,7 @@
                             </div>
                         </Template>
                     </DxStackLayoutItem>
-                    <DxStackLayoutItem Length="2fr">
+                    <DxStackLayoutItem Length="@(IsSmallScreen ? "auto" : "2fr")">
                         <Template>
                             <div class="d-flex flex-column">
                                 <div class="fw-bold mb-3">Source Text:</div>

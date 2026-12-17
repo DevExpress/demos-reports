@@ -22,9 +22,9 @@
     <dx:ASPxWebDocumentViewer runat="server" ID="webDocumentViewer" ClientInstanceName="webDocumentViewer" EnableViewState="False" ClientSideEvents-Init="initWebDocumentViewer" />
 
     <script type="text/html" id="param-order-id">
-        <div data-bind="dxNumberBox: { value: value, showSpinButtons: true, min: 10248, max: 11077 }"></div>
+        <div data-bind="dxNumberBox: getOptions({ value: value, showSpinButtons: true, min: 10248, max: 11077 })"></div>
     </script>
     <script type="text/html" id="param-rows-count">
-        <div data-bind="dxNumberBox: { value: value, showSpinButtons: true, min: 1, max: 13 }"></div>
+        <div data-bind="dxNumberBox: getOptions({ value: value, showSpinButtons: true, min: 1, max: 13 })"></div>
     </script>
 </asp:Content>

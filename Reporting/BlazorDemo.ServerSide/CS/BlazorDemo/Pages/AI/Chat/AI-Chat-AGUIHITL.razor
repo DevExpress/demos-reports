@@ -1,0 +1,71 @@
+﻿@page "/AI/Chat/AGUIHITL"
+
+@using AGUI.Abstractions
+@using BlazorDemo.Pages.AI.Chat.AGUIHITLComponents
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.Blazor.Internal
+@using Microsoft.Extensions.AI
+
+<DemoPageSectionComponent Id="AIChat-AGUI-AGUIHITL"
+                          ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="chat-demo-container">
+            <DxAIChat ShowHeader="true"
+                      HeaderText="AG-UI Human-in-the-Loop"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.AGUIHITL"
+                      CssClass="demo-chat"
+                      ResponseContentFormat="ResponseContentFormat.PlainText"
+                      SizeMode="Params.SizeMode"
+                      MessageSending="OnMessageSending"
+                      ResponseReceived="OnResponseReceived"
+                      UseStreaming="false">
+                <EmptyMessageAreaTemplate>
+                    <div class="demo-chat-ui-description">
+                        <DxImage CssClass="demo-chat-ui-icon" IconUrl="@Icons.DocumentPageText.PaletteNeutral"/>
+                        <div class="demo-chat-ui-title">Prepare a purchase order</div>
+                    </div>
+                </EmptyMessageAreaTemplate>
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="Draft PO"
+                                              Text="Prepare the purchase order from the selected requisition"
+                                              PromptMessage="Raise a purchase order for 40 monitors (model DesktopLED 21) from Contoso Office Supplies. Ship the order to the LA office."
+                                              SendOnClick="true"/>
+                </PromptSuggestions>
+                <MessageContentTemplate>
+                    <MessageTemplate Message="@context" RejectedRequestIds="rejectedRequestIds" />
+                </MessageContentTemplate>
+            </DxAIChat>
+            <div class="chat-demo-alert" role="note">
+                The predefined purchase order ignores any modifications you may have specified in the query. The demo only illustrates how you can approve or deny a workflow step.
+            </div>
+
+            @code {
+                readonly HashSet<string> rejectedRequestIds = new();
+
+                void OnMessageSending(MessageSendingEventArgs args) {
+                    foreach(var request in args.Chat.SaveMessages().SelectMany(message => message.Contents.OfType<InterruptRequestContent>()))
+                        rejectedRequestIds.Add(request.RequestId);
+                }
+
+                void OnResponseReceived(ResponseReceivedEventArgs args) {
+                    foreach(var message in args.Messages) {
+                        if(message.Visible is null && IsVisibleDemoMessage(message))
+                            message.Visible = true;
+                    }
+                }
+
+                bool IsVisibleDemoMessage(BlazorChatMessage message) {
+                    return message.Contents.Any(content => content is TextContent
+                        || content is InterruptRequestContent
+                        || content is IssuedOrderContent
+                        || IsPurchaseOrderProcessContent(content, out _));
+                }
+
+                bool IsPurchaseOrderProcessContent(AIContent content, out PurchaseOrderProcess? process) {
+                    process = (content as OrderProcessContent)?.Process;
+                    return process is not null;
+                }
+            }
+        </div>
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

@@ -1,0 +1,138 @@
+@using BlazorDemo.Agents.WorkflowVisualization
+@implements IDisposable
+
+@* The ERP system's purchase requests. The Workflow Status column shows the state of each request's run and opens a request that waits for an answer. *@
+<DxGrid Data="@rows" KeyFieldName="@nameof(PurchaseRequestRecord.Id)" CssClass="wfv-grid" SizeMode="@SizeMode"
+        ShowAllRows="true" CustomizeElement="OnCustomizeElement" GridlinesVisible="Gridlines.Horizontal | Gridlines.Outside">
+    <Columns>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.Id)" Caption="Request ID" Width="88px"/>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.Item)" MinWidth="104"/>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.Quantity)" Caption="Qty" Width="40px"/>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.Total)" Caption="Total ($)" DisplayFormat="$#,##0" Width="68px"/>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.RequestedBy)" Caption="Requested by" Width="108px"/>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.Date)" DisplayFormat="MM/dd/yyyy" Width="88px"/>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.Status)" Caption="Status" Width="120px">
+            <CellDisplayTemplate>
+                @{ var status = GetDisplayStatus((string)context.Value); }
+                <span class="wfv-grid-status @GetStatusCss(status)">@status</span>
+            </CellDisplayTemplate>
+        </DxGridDataColumn>
+        <DxGridDataColumn FieldName="@nameof(PurchaseRequestRecord.LiveState)" Caption="Workflow" AllowSort="false" MinWidth="120">
+            <CellDisplayTemplate>
+                @{
+                    var record = (PurchaseRequestRecord)context.DataItem;
+                    var text = GetWorkflowState(record, out var css, out var link);
+                }
+                <span class="wfv-grid-workflow">
+                    @if(link != null) {
+                        <button type="button" class="wfv-link wfv-status @css" disabled="@State.Store.IsResponding" @onclick="() => State.OpenRequest(record.Id)">@text</button>
+                    } else {
+                        <span class="wfv-status @css">@text</span>
+                    }
+                </span>
+            </CellDisplayTemplate>
+        </DxGridDataColumn>
+    </Columns>
+</DxGrid>
+
+@code {
+    // How long a row flashes after the manager's reply arrives.
+    static readonly TimeSpan HighlightDuration = TimeSpan.FromSeconds(2.5);
+
+    readonly Dictionary<string, DateTime> highlights = new Dictionary<string, DateTime>();
+    readonly Dictionary<string, bool?> lastReplies = new Dictionary<string, bool?>();
+    IReadOnlyList<PurchaseRequestRecord> rows;
+
+    [Parameter, EditorRequired] public WorkflowVisualizationContext State { get; set; }
+    [Parameter] public SizeMode? SizeMode { get; set; }
+
+    protected override void OnInitialized() {
+        RefreshRequests();
+        State.Changed += OnContextChanged;
+    }
+
+    public void Dispose() {
+        State.Changed -= OnContextChanged;
+    }
+
+    void OnContextChanged(object sender, EventArgs e) {
+        InvokeAsync(() => {
+            RefreshRequests();
+            StateHasChanged();
+        });
+    }
+
+    void RefreshRequests() {
+        rows = State.Store.GetRequests();
+        foreach(var record in rows) {
+            // A row flashes when the manager's reply arrives.
+            if(lastReplies.TryGetValue(record.Id, out var lastReply) && lastReply == null && record.Approved != null)
+                highlights[record.Id] = DateTime.UtcNow + HighlightDuration;
+            lastReplies[record.Id] = record.Approved;
+        }
+    }
+
+    void OnCustomizeElement(GridCustomizeElementEventArgs e) {
+        if(e.ElementType != GridElementType.DataRow || e.Grid.GetDataItem(e.VisibleIndex) is not PurchaseRequestRecord record)
+            return;
+        if(record.Id == State.CurrentRequestId)
+            e.CssClass = "wfv-row-current";
+        if(highlights.TryGetValue(record.Id, out var until) && until > DateTime.UtcNow)
+            e.CssClass += record.Approved == true ? " wfv-row-approved" : " wfv-row-rejected";
+    }
+
+    // The state of the request's run, and the link that opens the request.
+    string GetWorkflowState(PurchaseRequestRecord record, out string css, out string link) {
+        var openLink = record.CanOpen && record.Id != State.CurrentRequestId ? "Open" : null;
+        link = null;
+        css = "";
+        if(record.LiveState == WorkflowLiveState.Running) {
+            css = "running";
+            return "Running...";
+        }
+        if(record.LiveState == WorkflowLiveState.WaitingForInput) {
+            link = openLink;
+            css = "input";
+            return "Waiting for your input";
+        }
+        if(record.IsWaitingForManager && record.Approved == null) {
+            link = openLink;
+            css = "approval";
+            return $"Approval pending · Response expected in {PurchaseFormat.Countdown(record.ReplyDueUtc.Value - DateTime.UtcNow)}";
+        }
+        if(record.HasManagerReply) {
+            link = record.CanOpen && record.Id != State.CurrentRequestId ? "Resume" : null;
+            css = "input";
+            return "Response received";
+        }
+        if(record.Status is PurchaseRequestStatus.Ordered or PurchaseRequestStatus.Rejected) {
+            css = "done";
+            return "Completed";
+        }
+
+        return "—";
+    }
+
+    static string GetDisplayStatus(string status) {
+        return status switch {
+            PurchaseRequestStatus.Ordered => status,
+            PurchaseRequestStatus.Approved => status,
+            PurchaseRequestStatus.Rejected => status,
+            PurchaseRequestStatus.Cancelled => status,
+            _ => PurchaseRequestStatus.InProgress,
+        };
+    }
+
+    static string GetStatusCss(string status) {
+        return status switch {
+            PurchaseRequestStatus.Ordered => "ordered",
+            PurchaseRequestStatus.Approved => "approved",
+            PurchaseRequestStatus.Rejected => "rejected",
+            PurchaseRequestStatus.InProgress => "in-progress",
+            PurchaseRequestStatus.WaitingForApproval => "waiting",
+            PurchaseRequestStatus.NeedsChanges => "changes",
+            PurchaseRequestStatus.Cancelled => "cancelled",
+            _ => "draft",
+        };
+    }
+}

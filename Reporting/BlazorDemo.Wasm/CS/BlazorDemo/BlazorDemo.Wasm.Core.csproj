@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <DxExtendStartupHost>False</DxExtendStartupHost>
     <Configurations>Debug;Release;VisualTests</Configurations>
     <EnableDefaultItems>False</EnableDefaultItems>
@@ -12,6 +12,7 @@
     <RootNamespace>BlazorDemo</RootNamespace>
     <OutputType>Library</OutputType>
     <IntermediateOutputPath>obj.WASM</IntermediateOutputPath>
+    <NoWarn>$(NoWarn);CS8632;CS8669</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Markdig" />
@@ -23,23 +24,24 @@
     <ProjectReference Include="..\BlazorDemo.DemoData\BlazorDemo.DemoData.csproj" />
     <ProjectReference Include="..\BlazorDemo.Reporting.Core\BlazorDemo.Reporting.Core.csproj" />
     <PackageReference Include="System.Numerics.Tensors" />
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
 	  <PackageReference Include="Microsoft.Agents.AI.Workflows" />
-    <PackageReference Include="AGUI.Abstractions" />
-    <PackageReference Include="AGUI.Client" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="AGUI.Abstractions" />
+    <PackageReference Include="AGUI.Client" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls.WebAssembly" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Images.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.7" />
-	  
+    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls.WebAssembly" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Images.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Agents.Workflows" VersionOverride="26.2.3" />
+	  <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.2.3" />
+    
     
     
     
@@ -68,6 +70,15 @@
     
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Agents\AgentFactory.cs" />
+    <Compile Include="Agents\Order\OrderAgentTools.cs" />
+    <Compile Include="Agents\Order\OrderServerSideChatClient.cs" />
+    <Compile Include="Agents\Order\OrderClientSideChatClient.cs" />
+    <Compile Include="Agents\Order\OrderWorkflowMessages.cs" />
+    <Compile Include="Agents\Order\OrderWorkflowRunner.cs" />
+    <Compile Include="Agents\Shakespearean\ShakespeareanTools.cs" />
+    <Compile Include="Agents\Weather\WeatherAgentTools.cs" />
+    <Compile Include="Agents\WorkflowVisualization\*.cs" />
     <Compile Include="DataSources\Helpers\VehiclesData.cs" />
     <Compile Include="Pages\Charts\DrillDown\Charts-DrillDown.razor.cs" />
     <Compile Include="Pages\Editors\Common\Models\*.cs" />
@@ -84,11 +95,14 @@
     <Compile Include="Services\DemoThemes.cs" />
     <Compile Include="Services\GridAIFunctions.cs" />
     <Compile Include="Services\ChatClientKeys.cs" />
-    <Compile Include="Services\ToolApprovalRequestBatch.cs" />
-    <Compile Include="Agents\**\*.cs" />
+    <Compile Include="Services\IOrderRepository.cs" />
+    <Compile Include="Services\ConversationContext.cs" />
+    <Compile Include="Services\OrderProcessFactory.cs" />
+    <Compile Include="Services\HITLOrderRepository.cs" />
     <Compile Include="Services\ToolApprovalAIFunctions.cs" />
     <Compile Include="Services\WeatherService*.cs" />
     <Compile Include="Services\DemoThemeService.cs" />
+    <Compile Include="Services\DemoRtlService.cs" />
     <Compile Include="Services\IAIExceptionHandler.cs" />
     <Compile Include="Services\IBarGaugeTemperatureMeasurerService.cs" />
     <Compile Include="Services\CspNonceService.cs" />
@@ -246,14 +260,14 @@
   <ItemGroup>
     
     <Content Include="package.json" />
-    <Content Include="package-lock.json" />
-    <Content Include="..\..\Bin\npm\NpmUtils.ps1">
-      <Link>NpmUtils.ps1</Link>
-    </Content>
+    <Content Include="pnpm-lock.yaml" />
     <Content Update="wwwroot\lib\vendor\**\*.*">
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
-    <Content Include="DataSources\IconMetadata.json">
+    <Content Include="DataSources\IconMetadata\metadata.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="DataSources\IconMetadata\metadata.schema.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -272,6 +286,7 @@
   <Target Name="SourceCode" BeforeTargets="PreBuildEvent">
     <ItemGroup>
       <EmbeddedResource Include="Pages\**\*.*" Exclude="Pages\CodeSnippets\**\*.*" />
+      <EmbeddedResource Include="Agents\**\*.*" />
       <EmbeddedResource Include="Data\**\*.*" />
       <EmbeddedResource Include="DataProviders\**\*.*" />
       <EmbeddedResource Include="Services\**\*.*" />

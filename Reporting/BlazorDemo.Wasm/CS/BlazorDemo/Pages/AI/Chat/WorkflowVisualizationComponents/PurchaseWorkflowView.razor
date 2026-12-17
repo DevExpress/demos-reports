@@ -1,0 +1,137 @@
+@using BlazorDemo.Agents.WorkflowVisualization
+@using DevExpress.AIIntegration.Agents.Workflows
+@using DevExpress.AIIntegration.Blazor.Chat
+
+<div class="wfv wfv-block">
+    @if(IsRestored && State.RestoredSavedAt.HasValue) {
+        <div class="wfv-divider">Restored from checkpoint · saved today at @PurchaseFormat.Time(State.RestoredSavedAt.Value)</div>
+    }
+    <div class="wfv-head">
+        <span class="wfv-title">@PurchaseApprovalPresentation.GetTitle(Run)</span>
+        <span class="wfv-status @statusCss">@status</span>
+    </div>
+    @if(!string.IsNullOrEmpty(Run.Error)) {
+        <div class="wfv-error">@Run.Error</div>
+    }
+    @for(var i = 0; i < steps.Count; i++) {
+        var step = steps[i];
+        var hasLine = i < steps.Count - 1 || order != null;
+        <div class="wfv-step @GetStateCss(step.State)">
+            <div class="wfv-rail">
+                @switch(step.State) {
+                    case WorkflowStepState.Running:
+                        <DxWaitIndicator SizeMode="@SizeMode.Small" Visible="true" CssClass="wfv-wait-indicator"/>
+                        break;
+                    case WorkflowStepState.Paused:
+                    case WorkflowStepState.Done:
+                    case WorkflowStepState.Failed:
+                        <span class="dxbl-image aichat-icon @GetStateCss(step.State)"></span>
+                        break;
+                    case WorkflowStepState.Upcoming:
+                    case WorkflowStepState.Input:
+                    case WorkflowStepState.Skipped:
+                    default:
+                        <span class="dxbl-image wfv-rail-indicator"></span>
+                        break;
+                }
+                @if(hasLine) {
+                    <span class="wfv-line"></span>
+                }
+            </div>
+            <div class="wfv-body">
+                <div class="wfv-step-head">
+                    <span class="wfv-step-title">@step.Title</span>
+                    <span class="wfv-tag @GetKindCss(step.Kind)">@GetKindText(step.Kind)</span>
+                </div>
+                @if(!string.IsNullOrEmpty(step.Text)) {
+                    <div class="wfv-text">@step.Text</div>
+                }
+                @foreach(var line in step.Lines) {
+                    <div class="wfv-check">
+                        <span class="dxbl-image aichat-icon @GetLineCss(line.Kind)"></span><span>@line.Text</span>
+                    </div>
+                }
+                @foreach(var subStep in step.SubSteps) {
+                    <div class="wfv-sub">
+                        @if(subStep.IsDone) {
+                            <span class="dxbl-image aichat-icon ok"></span>
+                        } else {
+                            <DxWaitIndicator SizeMode="@SizeMode.Small" Visible="true" CssClass="wfv-wait-indicator"/>
+                        }
+                        <span class="wfv-sub-name">@subStep.Name</span>
+                        <span>@subStep.Text</span>
+                    </div>
+                }
+                @* The card of the request the step waits for: the request data tells which card. *@
+                @if(step.PendingRequest is WorkflowRequest request) {
+                    if(request.Data?.As<RequestForm>() is RequestForm form) {
+                        <RequestFormCard @key="request.Id" Request="@request" Form="@form" CanAnswer="@CanAnswer"/>
+                    } else if(request.Data?.As<SupplierChoiceRequest>() is SupplierChoiceRequest choice) {
+                        <SupplierChoiceCard @key="request.Id" Request="@request" Choice="@choice" CanAnswer="@CanAnswer"/>
+                    } else if(request.Data?.As<ManagerApprovalRequest>() != null) {
+                        <ManagerApprovalCard @key="request.Id" Request="@request" RequestId="@requestId" State="@State" CanAnswer="@CanAnswer"/>
+                    }
+                }
+            </div>
+        </div>
+    }
+    @if(order != null) {
+        <div class="wfv-step">
+            <div class="wfv-rail"></div>
+            <div class="wfv-body wfv-body-result">
+                <PurchaseOrderCard Purchase="@order" State="@State"/>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    IReadOnlyList<WorkflowDisplayStep> steps;
+    string requestId;
+    string status;
+    string statusCss;
+    PurchaseCase order;
+
+    [CascadingParameter] public IAIChat Chat { get; set; }
+    [Parameter, EditorRequired] public BlazorChatMessage Message { get; set; }
+    [Parameter, EditorRequired] public WorkflowRun Run { get; set; }
+    [Parameter, EditorRequired] public WorkflowVisualizationContext State { get; set; }
+
+    bool IsLatestRun => !Message.Typing && Chat != null && PurchaseChatHistory.GetLatestRun(Chat.SaveMessages())?.Id == Run.Id;
+    bool IsRestored => State.RestoredRequestId != null && State.RestoredRequestId == requestId && State.RestoredSavedAt != null;
+
+    // A run that waits for an answer accepts it only while it is the latest run in the chat and can continue.
+    bool CanAnswer => !Message.Typing && Run.Status == WorkflowStatus.WaitingForInput && IsLatestRun && Message.Contents.OfType<WorkflowRunContent>().LastOrDefault()?.CanContinue != false;
+
+    protected override void OnParametersSet() {
+        requestId = PurchaseApprovalWorkflow.GetRequestId(Run);
+        steps = PurchaseApprovalPresentation.GetSteps(Run, State.Store);
+        status = PurchaseApprovalPresentation.GetStatus(Run, State.Store.Find(requestId), out statusCss);
+        order = PurchaseApprovalPresentation.GetOrder(Run);
+    }
+
+    static string GetStateCss(WorkflowStepState state) => state.ToString().ToLowerInvariant();
+
+    static string GetKindCss(WorkflowStepKind kind) => kind.ToString().ToLowerInvariant();
+
+    static string GetKindText(WorkflowStepKind kind) => kind switch {
+        WorkflowStepKind.Agent => "AI agent",
+        WorkflowStepKind.Human => "Human",
+        _ => "Code",
+    };
+
+    static string GetBadgeCss(WorkflowDisplayStep step) {
+        return step.State switch {
+            WorkflowStepState.Input => "input",
+            WorkflowStepState.Paused => "paused",
+            WorkflowStepState.Failed => "failed",
+            _ => "skipped",
+        };
+    }
+
+    static string GetLineCss(WorkflowLineKind kind) => kind switch {
+        WorkflowLineKind.Ok => "ok",
+        WorkflowLineKind.Warning => "warning",
+        _ => "error",
+    };
+}

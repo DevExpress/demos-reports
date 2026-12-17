@@ -17,20 +17,25 @@ var DemoPageHelper = (function() {
         }
     }
 
+    var secondsPerDay = 24 * 60 * 60;
+    var cookieMaxAgeInSeconds = 365 * secondsPerDay;
+
     function getCookie(name) {
-        name = escape(name);
+        name = encodeURIComponent(name);
         var cookies = document.cookie.split(';');
         for(var i = 0; i < cookies.length; i++) {
             var cookie = cookies[i].trim();
             if(cookie.indexOf(name + '=') == 0)
-                return unescape(cookie.substring(name.length + 1, cookie.length));
+                return decodeURIComponent(cookie.substring(name.length + 1, cookie.length));
             else if(cookie.indexOf(name + ';') == 0 || cookie === name)
                 return '';
         }
         return null;
     }
     function setCookie(name, value, date, sameSite) {
-        document.cookie = escape(name) + '=' + escape(value.toString()) + '; expires=' + date.toGMTString() + '; path=/' + resolveCookieSameSite(sameSite);
+        // max-age does not depend on the client clock: visual tests mock Date (2018), and an "expires" computed from it is already in the past
+        var lifetime = date ? '; expires=' + date.toUTCString() : '; max-age=' + cookieMaxAgeInSeconds;
+        document.cookie = encodeURIComponent(name) + '=' + encodeURIComponent(value.toString()) + lifetime + '; path=/' + resolveCookieSameSite(sameSite);
     }
 	function resolveCookieSameSite(sameSite) { // https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#controlling_third-party_cookies_with_samesite
 		var cookieSameSitePossibleValues = ["none", "lax", "strict"];
@@ -48,10 +53,8 @@ var DemoPageHelper = (function() {
 	}
 
     function setTheme(cookieName, themeName, themeOptions) {
-        var date = new Date();
-        date.setFullYear(date.getFullYear() + 1);
-        setCookie(cookieName, themeName, date);
-        setCookie(`${cookieName}_Opts`, themeOptions, date);
+        setCookie(cookieName, themeName);
+        setCookie(`${cookieName}_Opts`, themeOptions);
     }
 
     function demoMatchesQuery(mediaQuery, dotNetHelper) {

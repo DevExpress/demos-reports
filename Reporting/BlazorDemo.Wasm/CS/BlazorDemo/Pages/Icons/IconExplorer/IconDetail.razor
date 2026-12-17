@@ -18,7 +18,7 @@
         <Items>
             <DxGridLayoutItem Area="icon" CssClass="@Icon.IconPreviewCssClass">
                 <Template>
-                    <DxImage Source="@ImageSource.Create(Icon.Uri, null)"/>
+                    <DxImage IconUrl="@Icon.Uri" />
                 </Template>
             </DxGridLayoutItem>
             <DxGridLayoutItem Area="details">
@@ -27,11 +27,8 @@
                         <DxFormLayoutItem Caption="Set:" ColSpanMd="12">
                             <span class="icon-detail">@Icon.Set</span>
                         </DxFormLayoutItem>
-                        <DxFormLayoutItem Caption="Style:" ColSpanMd="12">
-                            <span class="icon-detail">@Icon.Style</span>
-                        </DxFormLayoutItem>
-                        <DxFormLayoutItem Caption="Color:" ColSpanMd="12">
-                            <span class="icon-detail">@Icon.Color</span>
+                        <DxFormLayoutItem Caption="Palette:" ColSpanMd="12">
+                            <span class="icon-detail">@Icon.Palette</span>
                         </DxFormLayoutItem>
                         <DxFormLayoutItem Caption="Size:" ColSpanMd="12">
                             <span class="icon-detail">@Icon.Size</span>
@@ -68,8 +65,8 @@
     [Parameter]
     public DemoIcon Icon { get; set; }
 
-    IJSObjectReference? module;
-    DotNetObjectReference<IconDetail>? dotNetRef;
+    IJSObjectReference module;
+    DotNetObjectReference<IconDetail> dotNetRef;
 
     protected override async Task OnAfterRenderAsync(bool firstRender) {
         if(firstRender) {

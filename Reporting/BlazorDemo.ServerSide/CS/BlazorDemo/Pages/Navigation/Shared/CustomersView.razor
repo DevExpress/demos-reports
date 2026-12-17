@@ -1,0 +1,47 @@
+@inject NwindDataService NwindDataService
+
+<DxGrid Data="Customers"
+        aria-label="Customers"
+        ShowAllRows="true"
+        CssClass="demo-sidebar-grid minw-0"
+        GridlinesVisible="Gridlines.Horizontal | Gridlines.Outside"
+        AllowSort="false"
+        AllowColumnReorder="false">
+    <Columns>
+        <DxGridDataColumn FieldName="ContactName" Caption="Name" MinWidth="180">
+            <CellDisplayTemplate>
+                @{
+                    var customer = (Customer)context.DataItem;
+                }
+                <div class="d-flex align-items-center gap-2">
+                    <span aria-hidden="true" class="demo-avatar d-inline-flex align-items-center justify-content-center flex-shrink-0 rounded-circle fw-semibold">@GetCustomerInitials(customer)</span>
+                    <span>@(string.IsNullOrWhiteSpace(customer.ContactName) ? customer.CompanyName : customer.ContactName)</span>
+                </div>
+            </CellDisplayTemplate>
+        </DxGridDataColumn>
+        <DxGridDataColumn FieldName="CompanyName" Caption="Company" MinWidth="240" />
+        <DxGridDataColumn FieldName="Location" MinWidth="100">
+            <CellDisplayTemplate>
+                @{
+                    var customer = (Customer)context.DataItem;
+                }
+                <span>@customer.City, @customer.Country</span>
+            </CellDisplayTemplate>
+        </DxGridDataColumn>
+    </Columns>
+</DxGrid>
+
+@code {
+    IEnumerable<Customer> Customers = Array.Empty<Customer>();
+
+    protected override async Task OnInitializedAsync() {
+        Customers = (await NwindDataService.GetCustomersAsync()).Take(15);
+    }
+
+    static string GetCustomerInitials(Customer customer) {
+        var name = string.IsNullOrWhiteSpace(customer.ContactName) ? customer.CompanyName : customer.ContactName;
+        if(string.IsNullOrWhiteSpace(name))
+            return string.Empty;
+        return string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
+    }
+}

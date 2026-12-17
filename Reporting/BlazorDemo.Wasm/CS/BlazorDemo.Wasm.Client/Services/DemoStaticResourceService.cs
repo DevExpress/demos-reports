@@ -1,7 +1,7 @@
 using System;
 
 namespace BlazorDemo.Services {
-    public class DemoStaticResourceService : IDemoStaticResourceService {
+    internal class DemoStaticResourceService : IDemoStaticResourceService {
         public string GetUrlWithVersion(string url) {
             return url;
         }

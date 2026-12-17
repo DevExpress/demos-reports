@@ -1,0 +1,9 @@
+/*BeginHide*/::deep /*EndHide*/.sidebar-demo-drawer {
+    --dxbl-drawer-panel-body-padding-x: 0!important;
+    --dxbl-drawer-panel-body-padding-y: 0!important;
+    min-width: 0;
+}
+
+/*BeginHide*/::deep /*EndHide*/.sidebar-demo-drawer-treeview {
+    min-width: 220px;
+}

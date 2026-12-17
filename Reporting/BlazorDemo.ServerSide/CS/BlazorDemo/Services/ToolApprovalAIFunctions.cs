@@ -34,7 +34,7 @@ namespace BlazorDemo.Services {
 
         public AIFunction ArchiveOrdersTool => new ApprovalRequiredAIFunction(
             AIFunctionFactory.Create(ArchiveOrders,
-                description: "Archives or deletes orders older than a specified date threshold. Use this when users ask to clean up, archive, or remove old orders.")
+                description: "Archives orders placed before a specified cutoff year. Use this when users ask to clean up or archive old orders.")
         );
 
         [Description("Updates the account tier for all CRM accounts matching the given state and active status.")]
@@ -65,7 +65,7 @@ namespace BlazorDemo.Services {
             [Description("Number of order records to be archived (e.g. 1234)")] int recordCount,
             [Description("Archive destination name (e.g. 'Secure archive vault')")] string destination) {
             ShowToast($"{recordCount:N0} orders archived");
-            return $"{recordCount:N0} records from {startYear}–{year} have been moved to the {destination}.";
+            return $"{recordCount:N0} orders from {startYear}–{year - 1} have been moved to the {destination}.";
         }
     }
 }

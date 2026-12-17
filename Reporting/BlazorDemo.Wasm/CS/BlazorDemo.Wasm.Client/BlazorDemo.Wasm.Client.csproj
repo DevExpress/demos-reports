@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <EnableDefaultItems>False</EnableDefaultItems>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
@@ -9,13 +9,14 @@
     <WasmBuildNative>true</WasmBuildNative>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <NoWarn>$(NoWarn);WASM0001</NoWarn>
+  </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
     <PackageReference Include="System.Configuration.ConfigurationManager" />
-    <PackageReference Include="System.Net.Http.Json" />
-    <PackageReference Include="System.Private.Uri" />
     <PackageReference Include="System.Security.Permissions" />
     <PackageReference Include="DevExtreme.AspNet.Data" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
@@ -23,7 +24,6 @@
     <PackageReference Include="SkiaSharp.Views.Blazor" />
     <PackageReference Include="SkiaSharp.HarfBuzz" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" />
-    <NativeFileReference Include="$(HarfBuzzSharpStaticLibraryPath)\2.0.23\*.a" />
     <ProjectReference Include="..\BlazorDemo\BlazorDemo.Wasm.Core.csproj" />
   </ItemGroup>
   <!-- System.Private.Windows.Core (System.Drawing.Common) references System.Formats.Nrbf, which the browser-wasm runtime pack lacks.
@@ -32,9 +32,9 @@
     <PackageReference Include="System.Formats.Nrbf" />
   </ItemGroup>
 <ItemGroup>
-    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Pdf.SkiaRenderer" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Pdf.SkiaRenderer" VersionOverride="26.2.3" />
     
     
     
@@ -51,7 +51,10 @@
 	</EmbeddedResource>
   </ItemGroup>
   <ItemGroup Condition="'$(DXTrimming)'=='true'">
-    <TrimmableAssembly Include="DevExpress.Data.v26.1" />
+    <TrimmableAssembly Include="DevExpress.Data.v26.2" />
     <TrimmerRootDescriptor Include="TrimmerRootDescriptor.xml" />
   </ItemGroup>
+  <PropertyGroup Condition="'$(DXTrimming)'=='true'">
+    <WarningsAsErrors>$(WarningsAsErrors);IL2007</WarningsAsErrors>
+  </PropertyGroup>
 </Project>

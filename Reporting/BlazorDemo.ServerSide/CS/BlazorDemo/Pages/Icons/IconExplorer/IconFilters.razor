@@ -8,11 +8,8 @@
             <ItemTemplate Context="radioContext">@GetSetText(radioContext)</ItemTemplate>
         </DxRadioGroup>
     </DxFormLayoutItem>
-    <DxFormLayoutItem Caption="Style" ColSpanXs="12">
-        @RenderCheckboxGroup(styles, filterValues.IconStyles, OnToggle, GetEnumText)
-    </DxFormLayoutItem>
-    <DxFormLayoutItem Caption="Color" ColSpanXs="12">
-        @RenderCheckboxGroup(colors, filterValues.IconColors, OnToggle, GetEnumText)
+    <DxFormLayoutItem Caption="Palette" ColSpanXs="12">
+        @RenderCheckboxGroup(palettes, filterValues.IconPalettes, OnToggle, GetEnumText)
     </DxFormLayoutItem>
     <DxFormLayoutItem Caption="Size" ColSpanXs="12">
         @RenderCheckboxGroup(collapsed ? alwaysVisibleSizes : sizes, filterValues.IconSizes, OnToggle, DemoIcon.SizeToText)
@@ -47,8 +44,7 @@
     static string GetEnumText<T>(T value) where T : Enum => SplitTextHelper.SplitPascalCaseString(value.ToString());
 
     readonly IconSet[] sets = Enum.GetValues<IconSet>();
-    readonly IconStyle[] styles = Enum.GetValues<IconStyle>().Where(x => x != IconStyle.Auto).ToArray();
-    readonly IconColor[] colors = Enum.GetValues<IconColor>().Where(x => x != IconColor.Auto).Reverse().ToArray();
+    readonly IconPalette[] palettes = Enum.GetValues<IconPalette>().Where(x => x != IconPalette.Auto).Reverse().ToArray();
     readonly IconSize[] sizes = Enum.GetValues<IconSize>().Where(x => x != IconSize.Auto).ToArray();
     readonly IconSize[] alwaysVisibleSizes = [IconSize.Size16, IconSize.Size20, IconSize.Size24];
 

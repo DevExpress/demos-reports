@@ -30,32 +30,7 @@
                 <DxGridDataColumn FieldName="City" MinWidth="150" />
                 <DxGridDataColumn FieldName="BirthDate" Width="10%" MinWidth="80" />
                 <DxGridDataColumn FieldName="HireDate" Width="10%" MinWidth="80" />
-                <DxGridCommandColumn Width="30px">
-                    <HeaderTemplate>
-                        <DxButton IconCssClass="grid-icon grid-icon-add"
-                                  RenderStyle="ButtonRenderStyle.Link"
-                                  aria-label="Add"
-                                  Click="@(() => Grid.StartEditNewRowAsync())" />
-                    </HeaderTemplate>
-                    <CellDisplayTemplate>
-                        <div class="grid-cell-align-center">
-                            <DxButton IconCssClass="grid-icon grid-icon-delete"
-                                      CssClass="grid-delete-btn"
-                                      RenderStyle="ButtonRenderStyle.Link"
-                                      aria-label="Delete"
-                                      Click="@(() => Grid.ShowRowDeleteConfirmation(context.VisibleIndex))"/>
-                        </div>
-                    </CellDisplayTemplate>
-                    <CellEditTemplate>
-                        <div class="grid-cell-align-center">
-                            <DxButton Enabled="false"
-                                      CssClass="grid-disabled-button"
-                                      IconCssClass="grid-icon grid-icon-delete"
-                                      aria-label="Delete"
-                                      RenderStyle="ButtonRenderStyle.Link"/>
-                        </div>
-                    </CellEditTemplate>
-                </DxGridCommandColumn>
+                <DxGridCommandColumn Width="30px" EditButtonVisible="false" SaveButtonVisible="false" />
             </Columns>
             <ToolbarTemplate>
                 <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain" SizeMode="Params.SizeMode">
@@ -74,16 +49,12 @@
                         </DxToolbarItem>
                         <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
                             <Template Context="toolbar_item_context">
-                                <div class="ms-2 me-2">
-                                    <DxCheckBox @bind-Checked="EnableEditOnKeyPress">Edit on Key Press</DxCheckBox>
-                                </div>
+                                <DxCheckBox @bind-Checked="EnableEditOnKeyPress">Edit on Key Press</DxCheckBox>
                             </Template>
                         </DxToolbarItem>
                         <DxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Left">
                             <Template Context="toolbar_item_context">
-                                <div class="ms-2 me-2">
-                                    <DxCheckBox @bind-Checked="EditNextCellOnEnter">Edit Next Cell on Enter</DxCheckBox>
-                                </div>
+                                <DxCheckBox @bind-Checked="EditNextCellOnEnter">Edit Next Cell on Enter</DxCheckBox>
                             </Template>
                         </DxToolbarItem>
                     </Items>

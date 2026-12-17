@@ -1,0 +1,48 @@
+.demo-kpi {
+    min-width: 0;
+}
+
+.demo-kpi-content {
+    min-width: 0;
+    font-size: var(--dxds-font-size-base-md, 14px);
+}
+
+.demo-kpi-label {
+    color: var(--dxds-color-content-subtle, var(--bs-secondary-color));
+}
+
+.demo-kpi-value {
+    font-size: var(--dxds-font-size-title-lg, 24px);
+}
+
+.demo-kpi-change {
+    display: inline-flex;
+    align-items: flex-start;
+    flex-shrink: 0;
+    padding: 2px 4px;
+    font-size: var(--dxds-font-size-base-md, 14px);
+    line-height: 20px;
+}
+
+.demo-kpi /*BeginHide*/ ::deep /*EndHide*/.demo-kpi-glyph,
+.demo-kpi /*BeginHide*/ ::deep /*EndHide*/.demo-kpi-glyph svg {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    color: inherit;
+}
+
+.demo-kpi /*BeginHide*/ ::deep /*EndHide*/.demo-kpi-glyph svg,
+.demo-kpi /*BeginHide*/ ::deep /*EndHide*/.demo-kpi-glyph svg * {
+    fill: currentColor;
+}
+
+/*BeginHide*/::deep /*EndHide*/.demo-kpi-positive {
+    color: var(--dxds-color-content-success, var(--bs-success-text-emphasis));
+    background-color: var(--dxds-color-bg-success-subtler, var(--bs-success-bg-subtle));
+}
+
+/*BeginHide*/::deep /*EndHide*/.demo-kpi-negative {
+    color: var(--dxds-color-content-danger, var(--bs-danger-text-emphasis));
+    background-color: var(--dxds-color-bg-danger-subtler, var(--bs-danger-bg-subtle));
+}

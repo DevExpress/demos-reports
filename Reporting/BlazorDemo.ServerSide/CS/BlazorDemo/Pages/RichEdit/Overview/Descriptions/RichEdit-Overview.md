@@ -1,14 +1,14 @@
-The DevExpress [Rich Text Editor](https://www.devexpress.com/blazor/rich-text-editor/) for Blazor is a Microsoft Word-inspired rich text editor/word processor with comprehensive text formatting options.
+The DevExpress [Rich Text Editor](https://www.devexpress.com/blazor/rich-text-editor/) for Blazor is a Microsoft Word-inspired word processor designed to create, edit, format, and manage rich text documents within your next great DevExpress-powered Blazor app.
 
 ## Key Features and Capabilities
 
-* Create, open, and save documents in DOCX, RTF, TXT, and HTML formats
-* Change character and paragraph formatting
-* Work with floating objects (images and text boxes)
+* Create, open, and save DOCX, RTF, TXT, and HTML documents
+* Apply character and paragraph formatting
+* Insert and manage images and text boxes
 * Zoom and print documents
-* Switch to Simple View (hide pagination and layout control elements and use entire component area to display the document)
-* Mail merge
-* Spell check
+* Switch between paginated and Simple View modes
+* Create mail merge documents
+* Check spelling
 * Configurable toolbar/ribbon
 * Customizable context menu
 * AI-powered extensions

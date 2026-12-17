@@ -1,0 +1,14 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 15 6" xml:space="preserve">
+<style type="text/css">
+    .st0{fill-rule:evenodd;clip-rule:evenodd;fill:currentColor;opacity:0.5;}
+</style>
+<g clip-path="url(#clip0_285_906)">
+<rect y="6" width="2" height="15" rx="1" transform="rotate(-90 0 6)" class="st0" />
+<rect y="2" width="2" height="15" rx="1" transform="rotate(-90 0 2)" class="st0" />
+</g>
+<defs>
+<clipPath id="clip0_285_906">
+<rect width="6" height="15" transform="matrix(0 -1 1 0 0 6)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,13 +1,13 @@
-﻿(function() {
-    function disposeOnUnload(sender, arsg) {
-        $(window).on('beforeunload', function(e) {
-            var viewer = sender.GetPreviewModel();
-            setTimeout(function() {
-                viewer && viewer.Close && viewer.Close();
+"use strict";
+(() => {
+    function disposeOnUnload(sender) {
+        window.addEventListener('beforeunload', () => {
+            const viewer = sender.GetPreviewModel();
+            setTimeout(() => {
+                viewer?.Close?.();
             }, 1);
         });
     }
-
     function registerNationalityEditor(contentPath) {
         DevExpress.Reporting.Editing.EditingFieldExtensions.registerImageEditor({
             name: "Nationality",
@@ -37,15 +37,11 @@
             clearEnabled: false
         });
     }
-
-    function editingFieldsHighlightingEnable(s, e) {
-        e.reportPreview.editingFieldsHighlighted = true;
-    }
+    const editingFieldsHighlightingEnable = (sender, args) => {
+        args.reportPreview.editingFieldsHighlighted = true;
+    };
     window.disposeOnUnload = disposeOnUnload;
     window.registerNationalityEditor = registerNationalityEditor;
     window.registerDamageDiagramEditor = registerDamageDiagramEditor;
     window.editingFieldsHighlightingEnable = editingFieldsHighlightingEnable;
 })();
-
-
-

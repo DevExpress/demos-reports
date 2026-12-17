@@ -1,0 +1,124 @@
+@page "/AI/Chat/WorkflowVisualization"
+
+@using BlazorDemo.Agents.WorkflowVisualization
+@using BlazorDemo.Pages.AI.Chat.WorkflowVisualizationComponents
+@using DevExpress.AIIntegration.Agents.Workflows
+@using DevExpress.AIIntegration.Blazor.Chat
+@using System.Threading
+
+@implements IWorkflowVisualizationHost
+@implements IDisposable
+@inject PurchaseRequestStore Store
+
+<DemoPageSectionComponent Id="AIChat-AgentWorkflow-WorkflowVisualization" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="workflow-demo-container">
+            <div class="workflow-demo-grid">
+                <PurchaseRequestGrid State="@state" SizeMode="Params.SizeMode"/>
+            </div>
+            <DxAIChat @ref="chat"
+                      HeaderText="AI Assistant"
+                      ShowHeader="true"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.WorkflowVisualization"
+                      ResponseContentFormat="ResponseContentFormat.PlainText"
+                      UseStreaming="true"
+                      ResponseReceived="OnResponseReceived"
+                      CssClass="demo-chat"
+                      SizeMode="Params.SizeMode">
+                <EmptyMessageAreaTemplate>
+                    <PurchaseStartView State="@state"/>
+                </EmptyMessageAreaTemplate>
+                <MessageContentTemplate>
+                    <PurchaseMessageTemplate Message="@context" State="@state"/>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>
+
+@code {
+    readonly CancellationTokenSource timerCancellation = new CancellationTokenSource();
+    WorkflowVisualizationContext state;
+    DxAIChat chat;
+
+    protected override void OnInitialized() {
+        state = new WorkflowVisualizationContext(this, Store);
+        Store.Changed += OnStoreChanged;
+        _ = RunReplyTimerAsync(timerCancellation.Token);
+    }
+
+    public void Dispose() {
+        Store.Changed -= OnStoreChanged;
+        timerCancellation.Cancel();
+        timerCancellation.Dispose();
+    }
+
+    void OnStoreChanged(object sender, EventArgs e) => state.RaiseChanged();
+
+    // The simulated manager answers the requests whose reply is due. While a reply is pending, the countdowns update every second.
+    async Task RunReplyTimerAsync(CancellationToken cancellationToken) {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try {
+            while(await timer.WaitForNextTickAsync(cancellationToken)) {
+                if(!Store.DeliverDueReplies(DateTime.UtcNow) && Store.HasPendingReplies())
+                    state.RaiseChanged();
+            }
+        } catch(OperationCanceledException) { }
+    }
+
+    #region Commands of the grid and the chat templates
+    public Task SendRequest(string text) => chat.SendMessageAsync(text);
+
+    // The empty chat shows the start view, and the start view reports the cleared chat (OnChatCleared).
+    public void StartAnotherRequest() => chat.ClearMessages();
+
+    // Loads the request's chat history into the chat. The run snapshot in the history refers to the stored checkpoint,
+    // so the workflow continues from the step where it stopped. The restored run waits for its answer as before:
+    // the employee continues it with the card's button.
+    // A request cannot be opened while the chat gets a response: loading a history would stop the run in the middle of a step.
+    public void OpenRequest(string requestId) {
+        var record = Store.Find(requestId);
+        if(record is not { CanOpen: true } || Store.IsResponding)
+            return;
+        chat.LoadMessages(PurchaseChatHistory.Load(record.ChatHistory));
+        state.SetRestored(requestId, record.SavedAt);
+    }
+
+    // Returns the demo to its first start: the requests made before the demo, and no workflows.
+    // The link is on the start view, so the chat is empty already.
+    public void ResetDemoData() {
+        if(!Store.IsResponding)
+            Store.Reset();
+    }
+
+    public void OnChatCleared() => InvokeAsync(state.ClearRestored);
+    #endregion
+
+    // A request that waits for an answer keeps its chat history in its record, so it can be opened again later.
+    // PurchaseRunTracking removes the saved workflow when the run ends in another way.
+    async Task OnResponseReceived(ResponseReceivedEventArgs e) {
+        var messages = e.Chat.SaveMessages().ToList();
+        var run = PurchaseChatHistory.GetLatestRun(messages);
+        var requestId = run != null ? PurchaseApprovalWorkflow.GetRequestId(run) : null;
+        if(requestId == null)
+            return;
+        state.SetCurrentRequest(requestId);
+        switch(run.Status) {
+            case WorkflowStatus.WaitingForInput: {
+                var history = PurchaseChatHistory.Save(messages);
+                Store.Update(requestId, record => {
+                    record.ChatHistory = history;
+                    record.SavedAt = DateTime.Now;
+                });
+                break;
+            }
+            // A canceled request leaves the chat: the chat shows the sample requests again.
+            case WorkflowStatus.Completed when run.Steps.SelectMany(step => step.Executors).Any(executor => executor.Id == PurchaseApprovalWorkflow.CancelRequestId):
+                // The chat finishes the response first.
+                await Task.Yield();
+                chat.ClearMessages();
+                break;
+        }
+    }
+}
+

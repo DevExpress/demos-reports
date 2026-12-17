@@ -1,15 +1,14 @@
-using System;
-using System.Linq;
 using System.Text.RegularExpressions;
 
 namespace BlazorDemo.DemoData {
     public class DemoCodeFile {
         public string Title { get; set; }
         public string Path { get; set; }
-        public string ExtractRegex { get; set; }
-        public string[] ExtractRegexGroups { get; set; }
 
-        public string GetPreparedContent(string content) {
+        public string ExtractRegex { get; set; } // TODO: remove it after full migration to BlazorDemo.Components
+        public string[] ExtractRegexGroups { get; set; } // TODO: remove it after full migration to BlazorDemo.Components
+
+        public string GetPreparedContent(string content) { // TODO: remove it after full migration to BlazorDemo.Components
             if(!string.IsNullOrWhiteSpace(ExtractRegex) && !string.IsNullOrWhiteSpace(content)) {
                 var matches = new Regex(ExtractRegex)
                                     .Matches(content)
@@ -37,4 +36,3 @@ namespace BlazorDemo.DemoData {
         }
     }
 }
-

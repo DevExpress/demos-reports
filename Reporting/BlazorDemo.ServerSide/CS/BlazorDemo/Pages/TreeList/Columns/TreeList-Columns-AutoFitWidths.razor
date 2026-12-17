@@ -36,7 +36,7 @@
                 <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Contained">
                     <Items>
                         <DxToolbarItem Alignment="ToolbarItemAlignment.Left" Text="Auto Fit Columns" Click="TreeList_FitWidths" RenderStyle="ButtonRenderStyle.Secondary" />
-                        <DxToolbarItem Alignment="ToolbarItemAlignment.Right" Text="Column Chooser" RenderStyle="ButtonRenderStyle.Secondary" IconCssClass="treelist-icon-column-chooser" Click="ColumnChooserButton_Click" />
+                        <DxTreeListColumnChooserToolbarItem Alignment="ToolbarItemAlignment.Right" RenderStyle="ButtonRenderStyle.Secondary" />
                     </Items>
                 </DxToolbar>
             </ToolbarTemplate>
@@ -52,10 +52,6 @@
 
             void TreeList_FitWidths() {
                 TreeList.AutoFitColumnWidths();
-            }
-
-            void ColumnChooserButton_Click() {
-                TreeList.ShowColumnChooser();
             }
         }
     </ChildContentWithParameters>

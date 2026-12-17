@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using Markdig;
-using HtmlRenderer = Markdig.Renderers.HtmlRenderer;
+using Markdig.Renderers;
 
-namespace BlazorDemo.Pages.AI.Chat {
+namespace DevExpress.AI.Demos {
     public static class MarkdownRenderHelper {
         static readonly MarkdownPipeline MarkdownPipeline = new MarkdownPipelineBuilder()
             .DisableHtml()

@@ -25,13 +25,13 @@
      color: currentColor;
  }
 /*BeginHide*/::deep /*EndHide*/.dx-demo-radio-group > .dx-demo-radio.priority-normal {
-     color: var(--dxds-color-content-info-default-rest, var(--bs-info));
+     color: var(--dxds-color-content-info, var(--bs-info));
  }
 /*BeginHide*/::deep /*EndHide*/.dx-demo-radio-group > .dx-demo-radio.priority-urgent {
-     color: var(--dxds-color-content-warning-default-rest, var(--bs-warning));
+     color: var(--dxds-color-content-warning, var(--bs-warning));
  }
 /*BeginHide*/::deep /*EndHide*/.dx-demo-radio-group > .dx-demo-radio.priority-high {
-     color: var(--dxds-color-content-danger-default-rest, var(--bs-danger));
+     color: var(--dxds-color-content-danger, var(--bs-danger));
  }
 /*BeginHide*/::deep /*EndHide*/.dx-demo-radio-selected-value {
     max-width: 180px;

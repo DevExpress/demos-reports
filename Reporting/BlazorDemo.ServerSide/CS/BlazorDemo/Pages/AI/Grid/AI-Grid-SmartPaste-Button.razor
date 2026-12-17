@@ -1,0 +1,213 @@
+﻿@using DevExpress.AIIntegration.Blazor
+@inherits SmartPasteBase
+@inject IJSRuntime JS
+@inject IToastNotificationService ToastService
+
+<div id="@elementId" class="d-inline-flex align-items-center flex-shrink-0">
+    <DxButton IconUrl="@Icons.ClipboardPaste"
+              RenderStyleMode="@(ShowText ? ButtonRenderStyleMode.Contained : ButtonRenderStyleMode.Text)"
+              RenderStyle="@(ShowText ? ButtonRenderStyle.Secondary : ButtonRenderStyle.Link)"
+              CssClass="@(ShowText ? "" : "dxbl-grid-command-button")"
+              Text="@(ShowText ? "Smart Paste" : "")"
+              SizeMode="SizeMode"
+              Enabled="@(!IsProcessing)"
+              Click="OnSmartPasteClick"
+              title="Smart Paste"
+              aria-label="Smart Paste" />
+</div>
+
+@code {
+    [Parameter]
+    public AI_Grid_SmartPaste.ProductItem EditModel { get; set; }
+
+    [Parameter]
+    public bool ShowText { get; set; }
+
+    [Parameter]
+    public SizeMode? SizeMode { get; set; }
+
+    [Parameter]
+    public List<Category> Categories { get; set; } = new();
+
+    [Parameter]
+    public List<AI_Grid_SmartPaste.ProductItem> Products { get; set; } = new();
+
+    [Parameter]
+    public bool IsProcessing { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> IsProcessingChanged { get; set; }
+
+    [Parameter]
+    public string ErrorMessage { get; set; }
+
+    [Parameter]
+    public EventCallback<string> ErrorMessageChanged { get; set; }
+
+    readonly string elementId = $"grid-smart-paste-{Guid.NewGuid():N}";
+
+    async Task SetIsProcessing(bool value) {
+        IsProcessing = value;
+        await IsProcessingChanged.InvokeAsync(value);
+    }
+
+    async Task SetErrorMessage(string value) {
+        ErrorMessage = value;
+        await ErrorMessageChanged.InvokeAsync(value);
+    }
+
+    protected override object GetDataObject() => EditModel;
+    protected override string GetTargetElementId() => elementId;
+
+    protected override IEnumerable<SmartPasteFieldInfo> GetSmartPasteFieldInfos(object data) {
+        if(data is not AI_Grid_SmartPaste.ProductItem product)
+            yield break;
+
+        yield return new SmartPasteFieldInfo(nameof(product.ProductName), typeof(string), product.ProductName);
+        yield return new SmartPasteFieldInfo("Category", typeof(string), Categories.FirstOrDefault(c => c.CategoryId == product.CategoryId)?.CategoryName);
+        yield return new SmartPasteFieldInfo(nameof(product.UnitPrice), typeof(decimal), product.UnitPrice);
+        yield return new SmartPasteFieldInfo(nameof(product.UnitsInStock), typeof(int), product.UnitsInStock);
+        yield return new SmartPasteFieldInfo(nameof(product.RestockDate), typeof(DateTime), product.RestockDate);
+        yield return new SmartPasteFieldInfo(nameof(product.Discontinued), typeof(bool), product.Discontinued);
+    }
+
+    protected override bool SetFieldValue(object data, string fieldName, object value, out object convertedValue) {
+        var product = (AI_Grid_SmartPaste.ProductItem)data;
+        convertedValue = null;
+
+        switch(fieldName) {
+            case nameof(product.ProductName):
+                product.ProductName = value as string ?? Convert.ToString(value ?? string.Empty, CultureInfo.InvariantCulture) ?? string.Empty;
+                convertedValue = product.ProductName;
+                return true;
+
+            case "Category":
+                var categoryName = value as string;
+                if(string.IsNullOrWhiteSpace(categoryName))
+                    return false;
+                var match = Categories.FirstOrDefault(c => c.CategoryName.Contains(categoryName, StringComparison.OrdinalIgnoreCase));
+                if(match == null)
+                    return false;
+                product.CategoryId = match.CategoryId;
+                convertedValue = match.CategoryName;
+                return true;
+
+            case nameof(product.UnitPrice):
+                product.UnitPrice = ToDecimal(value, product.UnitPrice);
+                convertedValue = product.UnitPrice;
+                return true;
+
+            case nameof(product.UnitsInStock):
+                product.UnitsInStock = ToShort(value, product.UnitsInStock);
+                convertedValue = product.UnitsInStock;
+                return true;
+
+            case nameof(product.RestockDate):
+                product.RestockDate = ToDateTime(value, product.RestockDate);
+                convertedValue = product.RestockDate;
+                return true;
+
+            case nameof(product.Discontinued):
+                product.Discontinued = ToBool(value, product.Discontinued);
+                convertedValue = product.Discontinued;
+                return true;
+        }
+        return false;
+    }
+
+    async Task OnSmartPasteClick() {
+        if(EditModel == null || IsProcessing)
+            return;
+
+        string clipboardText;
+        try {
+            clipboardText = await JS.InvokeAsync<string>("navigator.clipboard.readText");
+        }
+        catch(Exception) {
+            await SetErrorMessage("Clipboard access unavailable.");
+            ShowFailureToast("Clipboard access unavailable.");
+            return;
+        }
+
+        if(string.IsNullOrWhiteSpace(clipboardText) || IsProcessing)
+            return;
+
+        IsProcessing = true;
+        var snapshot = EditModel.Clone();
+        try {
+            await IsProcessingChanged.InvokeAsync(true);
+            await SetErrorMessage(null);
+            await SmartPasteAsync(clipboardText);
+
+            if(IsDuplicateProductName(EditModel)) {
+                var duplicateName = EditModel.ProductName;
+                snapshot.CopyTo(EditModel);
+                var message = $"A product named \"{duplicateName}\" already exists. Smart Paste changes were discarded.";
+                await SetErrorMessage(message);
+                ShowFailureToast(message);
+            }
+        }
+        finally {
+            await SetIsProcessing(false);
+        }
+    }
+
+    bool IsDuplicateProductName(AI_Grid_SmartPaste.ProductItem product) =>
+        !string.IsNullOrWhiteSpace(product.ProductName) &&
+        Products.Any(p => p.ProductId != product.ProductId &&
+                          string.Equals(p.ProductName, product.ProductName, StringComparison.OrdinalIgnoreCase));
+
+    void ShowFailureToast(string message) {
+        ToastService.ShowToast(new ToastOptions {
+            Title = "Smart Paste",
+            Text = message,
+            RenderStyle = ToastRenderStyle.Danger
+        });
+    }
+
+    static decimal? ToDecimal(object value, decimal? fallback) {
+        switch(value) {
+            case decimal d:
+                return d;
+            case string s when !string.IsNullOrWhiteSpace(s):
+                const NumberStyles styles = NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite |
+                                            NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint |
+                                            NumberStyles.AllowCurrencySymbol;
+                if(decimal.TryParse(s, styles, CultureInfo.CurrentCulture, out var current))
+                    return current;
+                if(decimal.TryParse(s, styles, CultureInfo.InvariantCulture, out var invariant))
+                    return invariant;
+                return fallback;
+            case IConvertible c:
+                try { return Convert.ToDecimal(c, CultureInfo.InvariantCulture); }
+                catch { return fallback; }
+            default:
+                return fallback;
+        }
+    }
+
+    static short? ToShort(object value, short? fallback) {
+        if(value is short s) return s;
+        if(value is IConvertible c) {
+            try { return Convert.ToInt16(c, CultureInfo.InvariantCulture); }
+            catch { return fallback; }
+        }
+        return fallback;
+    }
+
+    static DateTime? ToDateTime(object value, DateTime? fallback) => value switch {
+        null => fallback,
+        DateTime dt => dt,
+        DateTimeOffset dto => dto.DateTime,
+        string s when DateTime.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var iso) => iso,
+        string s when DateTime.TryParse(s, CultureInfo.CurrentCulture, DateTimeStyles.None, out var parsed) => parsed,
+        _ => fallback
+    };
+
+    static bool ToBool(object value, bool fallback) => value switch {
+        null => fallback,
+        bool b => b,
+        string s when bool.TryParse(s, out var parsed) => parsed,
+        _ => fallback
+    };
+}

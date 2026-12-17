@@ -2,13 +2,13 @@
     display: block;
     width: 103px;
     height: 20px;
-    --demo-ai-label-bg: var(--dxds-color-surface-neutral-default-inverted-rest, #232323);
-    --demo-ai-label-text: var(--dxds-color-content-neutral-default-inverted-rest, white);
+    --demo-ai-label-bg: var(--dxds-color-bg-inverted, #232323);
+    --demo-ai-label-text: var(--dxds-color-content-inverted, white);
 }
 
 .theme-blazing-dark .demo-ai-label {
-    --demo-ai-label-bg: var(--dxds-color-surface-neutral-default-inverted-rest, white);
-    --demo-ai-label-text: var(--dxds-color-content-neutral-default-inverted-rest, #232323);
+    --demo-ai-label-bg: var(--dxds-color-bg-inverted, white);
+    --demo-ai-label-text: var(--dxds-color-content-inverted, #232323);
 }
 
 .demo-ai-label-bg {

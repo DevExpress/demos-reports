@@ -1,0 +1,108 @@
+﻿@page "/Grid/LayoutStyles"
+@layout DataProviderAccessArea<INwindDataProvider>
+
+<DemoPageSectionComponent Id="Grid-LayoutStyles" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @inject NwindDataService NwindDataService
+
+        <div class="grid-container">
+            <DxGrid Data="@Data"
+                    GridlinesVisible="@GetGridlines()"
+                    AlternatingRowStyleEnabled="@AlternatingRowStyleEnabled"
+                    ColumnResizeMode="GridColumnResizeMode.NextColumn"
+                    TextWrapEnabled="false"
+                    ShowGroupPanel="true"
+                    ContextMenus="@GridContextMenus.All"
+                    VirtualScrollingEnabled="true"
+                    ShowFilterRow="true"
+                    RowMinHeight="(int)RowMinHeight"
+                    SizeMode="Params.SizeMode">
+                <ToolbarTemplate>
+                    <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain" SizeMode="Params.SizeMode">
+                        <Items>
+                            <DxToolbarItem Tooltip="Gridlines">
+                                <Template Context="toolbar_item_context">
+                                    <div class="d-flex flex-row align-items-center ms-1 me-1">
+                                        <label for="gridlines-dropdown" class="me-2">Gridlines:</label>
+                                        <DxDropDownBox Value="VisibleGridlines"
+                                                       QueryDisplayText="@(_ => GetGridlines().ToString())"
+                                                       DropDownWidthMode="DropDownWidthMode.EditorWidth"
+                                                       InputId="gridlines-dropdown">
+                                            <DropDownBodyTemplate Context="dropdown_context">
+                                                <DxListBox Data="GridlinesItems"
+                                                           @bind-Values="VisibleGridlines"
+                                                           SelectionMode="ListBoxSelectionMode.Multiple"
+                                                           ShowCheckboxes="true"
+                                                           CssClass="w-100 h-auto border-0" />
+                                            </DropDownBodyTemplate>
+                                        </DxDropDownBox>
+                                    </div>
+                                </Template>
+                            </DxToolbarItem>
+                            <DxToolbarItem BeginGroup="true" Tooltip="Row minimal height">
+                                <Template Context="toolbar_item_context">
+                                    <div class="d-flex flex-row align-items-center ms-1 me-1">
+                                        <div id="row-min-height-label" class="me-2">Row Minimum Height:</div>
+                                        <DxComboBox @bind-Value="RowMinHeight"
+                                                    Data="RowMinHeights"
+                                                    aria-labelledby="row-min-height-label" />
+                                    </div>
+                                </Template>
+                            </DxToolbarItem>
+                            <DxToolbarItem BeginGroup="true" Tooltip="Alternating row style">
+                                <Template Context="toolbar_item_context">
+                                    <DxCheckBox class="ps-1" @bind-Checked="AlternatingRowStyleEnabled">Enable Alternating Row Style</DxCheckBox>
+                                </Template>
+                            </DxToolbarItem>
+                        </Items>
+                    </DxToolbar>
+                </ToolbarTemplate>
+                <Columns>
+                    <DxGridDataColumn FieldName="CompanyName" MinWidth="100" />
+                    <DxGridDataColumn FieldName="City" Width="10%" />
+                    <DxGridDataColumn FieldName="Region" Width="10%" />
+                    <DxGridDataColumn FieldName="Country" Width="10%" />
+                    <DxGridDataColumn FieldName="UnitPrice" DisplayFormat="c" Width="10%" />
+                    <DxGridDataColumn FieldName="Quantity" MinWidth="80" Width="10%" />
+                    <DxGridDataColumn FieldName="Total"
+                                      UnboundDataType="typeof(decimal)"
+                                      UnboundExpression="[UnitPrice] * [Quantity]"
+                                      DisplayFormat="c"
+                                      MinWidth="100"
+                                      Width="15%" />
+                </Columns>
+            </DxGrid>
+        </div>
+
+        @code {
+            object Data { get; set; }
+            bool AlternatingRowStyleEnabled { get; set; } = true;
+
+            RowHeight RowMinHeight { get; set; } = RowHeight.Normal;
+            RowHeight[] RowMinHeights = Enum.GetValues<RowHeight>();
+
+            Gridlines[] GridlinesItems = { Gridlines.Horizontal, Gridlines.Vertical, Gridlines.Outside };
+            IEnumerable<Gridlines> VisibleGridlines { get; set; } = new[] { Gridlines.Horizontal, Gridlines.Vertical, Gridlines.Outside };
+            Gridlines GetGridlines() => VisibleGridlines.Aggregate(Gridlines.None, (result, gridlines) => result | gridlines);
+
+            protected override async Task OnInitializedAsync() {
+                var invoices = await NwindDataService.GetInvoicesAsync();
+                var customers = await NwindDataService.GetCustomersAsync();
+                Data = invoices.OrderBy(i => i.OrderDate).Join(customers, i => i.CustomerId, c => c.CustomerId, (i, c) => new {
+                    CompanyName = c.CompanyName,
+                    City = i.City,
+                    Region = i.Region,
+                    Country = i.Country,
+                    UnitPrice = i.UnitPrice,
+                    Quantity = i.Quantity
+                });
+            }
+
+            enum RowHeight {
+                Compact = 24,
+                Normal = 30,
+                Spacious = 36
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

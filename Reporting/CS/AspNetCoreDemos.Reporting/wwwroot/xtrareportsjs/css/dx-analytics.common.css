@@ -1,9 +1,9 @@
 ﻿/**
-* DevExpress Analytics (css\dx-analytics.common.css)
-* Version:  26.1.7
-* Build date: Dec 1, 2026
+* DevExpress Analytics (css/dx-analytics.common.css)
+* Version:  26.2.3
+* Build date: Dec 15, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
-* License: https://www.devexpress.com/Support/EULAs/universal.xml
+* License: https://www.devexpress.com/Support/EULAs/
 */
 .dxrd-error-page {
   font-family: -apple-system, blinkmacsystemfont, 'avenir next', avenir, 'segoe ui', 'helvetica neue', 'adwaita sans', cantarell, ubuntu, roboto, noto, helvetica, arial, sans-serif;
@@ -175,7 +175,7 @@
 .dx-editors .dx-fieldset .dx-field .dx-field-value .dx-texteditor {
   margin-top: 0;
 }
-.dx-editors .dx-fieldset .dx-field .dx-field-value .dx-datebox-container > .dx-widget {
+.dx-editors .dx-fieldset .dx-field .dx-field-value .dx-datebox-container > .dx-widget:not(.no-margin-right) {
   margin-right: 0;
   margin-left: 0;
   min-width: 100%;
@@ -592,6 +592,19 @@
 .dx-overlay-wrapper .dx-menu-item-content {
   pointer-events: auto;
 }
+.dx-date-time-offset {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dx-date-time-offset .dx-date-time-offset-date {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dx-date-time-offset .dx-date-time-offset-utc {
+  flex: 0 0 96px;
+  min-width: 0;
+}
 .dx-sql_editor.ace_editor {
   font-size: 1em;
   height: 100%;
@@ -717,7 +730,7 @@
   min-width: 28px;
   display: inline-block;
   margin: 1px;
-  padding: 0;
+  padding: 0px;
   position: relative;
   z-index: 1;
   margin-left: -12px;
@@ -1810,13 +1823,13 @@
 .dxrd-svg-st075 {
   opacity: 0.75;
 }
-.dxrd-bordereditor {
+.dxrd-border-editor {
   width: 100%;
 }
-.dxrd-bordereditor .dxrd-bordereditor-content {
+.dxrd-border-editor .dxrd-border-editor-content {
   letter-spacing: -3px;
 }
-.dxrd-bordereditor .dxrd-bordereditor-content .dxrd-bordereditor-button {
+.dxrd-border-editor .dxrd-border-editor-content .dxrd-border-editor-button {
   width: 25px;
   height: 25px;
   display: inline-block;
@@ -1824,7 +1837,7 @@
   background-size: 12px 12px;
   position: relative;
 }
-.dxrd-bordereditor .dxrd-bordereditor-content .dxrd-bordereditor-button svg {
+.dxrd-border-editor .dxrd-border-editor-content .dxrd-border-editor-button svg {
   width: 12px;
   height: 12px;
   position: absolute;
@@ -1832,7 +1845,7 @@
   left: 50%;
   transform: translateX(-50%) translateY(-50%);
 }
-.dxrd-bordereditor .dxrd-bordereditor-content .dxrd-bordereditor-right-margin {
+.dxrd-border-editor .dxrd-border-editor-content .dxrd-border-editor-right-margin {
   margin-right: 20px;
 }
 .dxrd-textalignment-editor {
@@ -1868,6 +1881,14 @@
   text-overflow: ellipsis;
   -ms-text-overflow: ellipsis;
   -o-text-overflow: ellipsis;
+}
+.dxrd-visually-hidden {
+  text-indent: -9999px;
+  text-align: left;
+  overflow: hidden;
+  display: block;
+  z-index: -1;
+  height: 0;
 }
 .dxrd-ellipsis-button .dx-dropdowneditor-icon:before {
   content: "";
@@ -2570,6 +2591,9 @@
 .dx-designer .dx-texteditor:not(.dx-multiline):not(.dx-textarea) .dx-numberbox-spin-container {
   width: 24px;
   min-width: 24px;
+}
+.dx-designer .dx-chat-messagebox-textarea-container .dx-texteditor .dx-texteditor-input {
+  font-size: 14px;
 }
 .dx-designer .dx-texteditor .dx-texteditor-input {
   font-size: 11px;
@@ -3463,10 +3487,24 @@
   max-height: 200px;
   cursor: default;
 }
-.dx-designer-viewport .dxrd-ai-panel-loading-indicator {
-  display: inline-flex;
-  align-items: center;
+.dx-designer-viewport .dxrd-ai-panel-loading-wrapper-no-pane {
+  font-size: 24px;
+}
+.dx-designer-viewport .dxrd-ai-panel-loading-wrapper-no-pane .dx-loadpanel-content .dx-loadpanel-content-wrapper .dx-loadpanel-message {
+  display: block;
+}
+.dx-designer-viewport .dxrd-ai-panel-loading-wrapper .dx-loadpanel-content {
+  padding: 24px 32px;
+  border-radius: 4px;
+}
+.dx-designer-viewport .dxrd-ai-panel-loading-wrapper .dx-loadpanel-content .dx-loadpanel-content-wrapper {
+  display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.dx-designer-viewport .dxrd-ai-panel-loading-wrapper .dx-loadpanel-content .dx-loadpanel-content-wrapper .dx-loadpanel-message {
+  display: block;
 }
 .dx-designer-viewport .dxd-opacity-50 {
   opacity: 0.5;

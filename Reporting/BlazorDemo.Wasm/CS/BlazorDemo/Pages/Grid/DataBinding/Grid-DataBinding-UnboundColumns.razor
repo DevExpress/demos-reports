@@ -20,12 +20,12 @@
                     <DxGridDataColumn FieldName="UnitPrice" DisplayFormat="c" Width="10%" />
                     <DxGridDataColumn FieldName="Quantity" Width="10%" />
                     <DxGridDataColumn FieldName="FinalDiscount"
-                                      UnboundType="GridUnboundColumnType.Decimal"
+                                      UnboundDataType="typeof(decimal)"
                                       Caption="Discount"
                                       DisplayFormat="p0"
                                       Width="10%" />
                     <DxGridDataColumn FieldName="Total"
-                                      UnboundType="GridUnboundColumnType.Decimal"
+                                      UnboundDataType="typeof(decimal)"
                                       UnboundExpression="[UnitPrice] * [Quantity] * (1 - [FinalDiscount])"
                                       SortIndex="0"
                                       SortOrder="GridColumnSortOrder.Descending"

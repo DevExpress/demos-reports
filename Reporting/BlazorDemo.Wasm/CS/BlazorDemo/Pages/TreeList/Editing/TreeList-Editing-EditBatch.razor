@@ -19,6 +19,7 @@
                         ValidationEnabled="false"
                         EditMode="TreeListEditMode.EditCell"
                         EditModelSaving="TreeList_EditModelSaving"
+                        DataItemDeleting="TreeList_DataItemDeleting"
                         CustomizeElement="TreeList_CustomizeElement"
                         CustomizeEditModel="TreeList_CustomizeEditModel">
                 <Columns>
@@ -50,47 +51,12 @@
                             <DxSpinEditSettings MinValue="0" MaxValue="100" InputCssClass="dxbl-align-right" />
                         </EditSettings>
                     </DxTreeListDataColumn>
-                    <DxTreeListCommandColumn Width="90px">
-                        <HeaderTemplate>
-                            <DxButton IconCssClass="grid-icon grid-icon-add"
-                                      RenderStyle="ButtonRenderStyle.Link"
-                                      aria-label="New"
-                                      Click="@(() => TreeList.StartEditNewRowAsync())" />
-                        </HeaderTemplate>
-                        <CellDisplayTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton IconCssClass="grid-icon grid-icon-add"
-                                          CssClass="grid-new-btn"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="New"
-                                          Click="@(() => TreeList.StartEditNewRowAsync(context.VisibleIndex))"/>
-                                <DxButton IconCssClass="grid-icon grid-icon-delete"
-                                          CssClass="grid-delete-btn"
-                                          RenderStyle="ButtonRenderStyle.Link"
-                                          aria-label="Delete"
-                                          Click="@(() => DeleteDataItem(context.DataItem))"/>
-                            </div>
-                        </CellDisplayTemplate>
-                        <CellEditTemplate>
-                            <div class="grid-cell-align-center">
-                                <DxButton Enabled="false"
-                                          CssClass="grid-new-btn grid-disabled-button"
-                                          IconCssClass="grid-icon grid-icon-add"
-                                          aria-label="New"
-                                          RenderStyle="ButtonRenderStyle.Link"/>
-                                <DxButton Enabled="false"
-                                          CssClass="grid-delete-btn grid-disabled-button"
-                                          IconCssClass="grid-icon grid-icon-delete"
-                                          aria-label="Delete"
-                                          RenderStyle="ButtonRenderStyle.Link"/>
-                            </div>
-                        </CellEditTemplate>
-                    </DxTreeListCommandColumn>
+                    <DxTreeListCommandColumn Width="90px" EditButtonVisible="false" SaveButtonVisible="false" />
                 </Columns>
                 <ToolbarTemplate>
                     <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain">
-                        <DxToolbarItem Text="Submit" Click="Submit_Click" IconCssClass="treelist-toolbar-save" Enabled="BatchItemsEnabled"/>
-                        <DxToolbarItem Text="Revert" Click="Revert_Click" IconCssClass="treelist-toolbar-cancel" Enabled="BatchItemsEnabled"/>
+                        <DxToolbarItem Text="Submit" Click="Submit_Click" IconUrl="@Icons.Save.PaletteNeutral" Enabled="BatchItemsEnabled"/>
+                        <DxToolbarItem Text="Revert" Click="Revert_Click" IconUrl="@Icons.ArrowUndo.PaletteNeutral" Enabled="BatchItemsEnabled"/>
                     </DxToolbar>
                 </ToolbarTemplate>
             </DxTreeList>
@@ -171,8 +137,8 @@
                 }
             }
         }
-        void DeleteDataItem(object dataItem) {
-            var employeeTask = (EmployeeTask)dataItem;
+        void TreeList_DataItemDeleting(TreeListDataItemDeletingEventArgs e) {
+            var employeeTask = (EmployeeTask)e.DataItem;
             UnsavedChanges[employeeTask] = new(DataChangeType.Delete, new());
             DataSource.Remove(employeeTask);
             TreeList.Reload();

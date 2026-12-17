@@ -1,0 +1,12 @@
+﻿@inject DemoRtlService DemoRtlService
+
+@code {
+    [Parameter]
+    public bool InitialRtl { get; set; }
+
+    protected override void OnInitialized() {
+        base.OnInitialized();
+
+        DemoRtlService.RightToLeftEnabled = InitialRtl;
+    }
+}

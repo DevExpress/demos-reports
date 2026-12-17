@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
-using Azure.AI.OpenAI;
+using BlazorDemo.AspNetCoreHost.AGUI;
 using BlazorDemo.Configuration;
 using BlazorDemo.DataProviders;
 using BlazorDemo.DemoData;
@@ -11,7 +11,6 @@ using DevExpress.AIIntegration;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -38,6 +37,7 @@ namespace BlazorDemo.ServerSide {
 
             services.AddScoped<IAIExceptionHandler, AIExceptionHandler>();
             services.AddDevExpressAI();
+            services.AddAGUI();
             services.AddSingleton<IDemoVersion, DemoVersion>(x => {
                 string customVersion = Configuration.GetValue<string>("dxversion");
                 if(!string.IsNullOrEmpty(customVersion))

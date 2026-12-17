@@ -7,8 +7,7 @@
         @inject IJSRuntime JSRuntime
 
         @if (PreRendered) {
-            <DxTreeList @ref="TreeList"
-                        Data="TreeListData"
+            <DxTreeList Data="TreeListData"
                         ChildrenFieldName="Satellites"
                         ShowAllRows="true"
                         LayoutAutoLoading="TreeList_LayoutAutoLoading"
@@ -45,7 +44,7 @@
                         <Items>
                             <DxToolbarItem Text="Reload Page" Click="ReloadPageButton_ClickAsync" BeginGroup="true" />
                             <DxToolbarItem Text="Reset Layout" Click="ResetLayoutButton_ClickAsync" BeginGroup="true" />
-                            <DxToolbarItem Text="Show Column Chooser" Click="ShowColumnChooser_Click" BeginGroup="true" />
+                            <DxTreeListColumnChooserToolbarItem BeginGroup="true" />
                         </Items>
                     </DxToolbar>
                 </ToolbarTemplate>
@@ -58,7 +57,6 @@
             const string LocalStorageKey = "TreeList-LayoutPersistence-Data";
 
             bool PreRendered { get; set; }
-            ITreeList TreeList { get; set; }
             object TreeListData { get; set; }
 
             protected override void OnInitialized() {
@@ -118,10 +116,6 @@
             async Task ResetLayoutButton_ClickAsync() {
                 await RemoveLayoutFromLocalStorageAsync();
                 await JSRuntime.InvokeVoidAsync("location.reload");
-            }
-
-            void ShowColumnChooser_Click() {
-                TreeList.ShowColumnChooser();
             }
         }
     </ChildContentWithParameters>

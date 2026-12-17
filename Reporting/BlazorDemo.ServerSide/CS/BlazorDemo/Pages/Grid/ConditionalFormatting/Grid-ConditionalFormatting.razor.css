@@ -1,0 +1,18 @@
+/*BeginHide*/ ::deep /*EndHide*/.dxbl-grid {
+    height: 522px;
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.highlighted-item > td {
+    background-color: var(--dxds-color-bg-red-subtle, #faa1b5);
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.highlighted-item > td:first-child {
+    background-color: transparent;
+}
+/*BeginHide*/ ::deep /*EndHide*/.fw-800 {
+    font-weight: var(--dxds-font-weight-title-strong, 800);
+}
+/*BeginHide*/ .grid-container {
+    display: contents;
+}
+/*EndHide*/

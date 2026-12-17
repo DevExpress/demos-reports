@@ -1,0 +1,28 @@
+﻿@using DevExpress.Blazor.Internal
+<div class="demo-kpi card rounded-3 p-3 flex-row align-items-start">
+    <div class="demo-kpi-content flex-grow-1 text-break lh-base">
+        <div class="demo-kpi-label pb-1">@Label</div>
+        <div class="demo-kpi-value fw-semibold pb-2">@Value</div>
+        @if(Change is decimal change) {
+            <div class="d-flex align-items-center gap-2">
+                <div class="d-flex gap-1 rounded-1 fw-semibold align-items-center demo-kpi-change @(change >= 0 ? "demo-kpi-positive" : "demo-kpi-negative")">
+                    <DxImage IconCssClass="demo-kpi-glyph"
+                             IconUrl="@(change >= 0 ? Icons.ArrowTrendingUp.PaletteNeutral : Icons.ArrowTrendingDown.PaletteNeutral)" />
+                    <span>@Math.Abs(change).ToString("P1")</span>
+                </div>
+                <span class="text-body-secondary">vs. @PreviousValue</span>
+            </div>
+        }
+        else {
+            <div class="text-body-secondary">No prior-year baseline</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Label { get; set; }
+    [Parameter] public string Value { get; set; }
+    [Parameter] public string IconUrl { get; set; }
+    [Parameter] public decimal? Change { get; set; }
+    [Parameter] public int PreviousValue { get; set; }
+}

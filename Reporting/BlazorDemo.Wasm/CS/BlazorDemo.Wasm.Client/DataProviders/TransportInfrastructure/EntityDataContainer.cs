@@ -18,12 +18,7 @@ namespace BlazorDemo.Wasm.DataProviders.TransportInfrastructure {
                 DataObject = dataObject;
             }
         }
-#if MAUI
-        public
-#else
-        readonly
-#endif
-        NavigationManager _navigationManager;
+        readonly NavigationManager _navigationManager;
         readonly ReadOnlyCollectionBuilder<EntityWrapper<object>> _bufferBuilder;
         readonly TaskCompletionSource<ReadOnlyCollection<EntityWrapper<object>>> _tcs = new();
         readonly IList<EntityWrapper<object>> _offlineData = new List<EntityWrapper<object>>();

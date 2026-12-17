@@ -19,7 +19,7 @@
                     <DxGridDataColumn FieldName="UnitPrice" DisplayFormat="c" Width="10%" />
                     <DxGridDataColumn FieldName="Quantity" MinWidth="80" Width="10%" />
                     <DxGridDataColumn FieldName="Total"
-                                      UnboundType="GridUnboundColumnType.Decimal"
+                                      UnboundDataType="typeof(decimal)"
                                       UnboundExpression="[UnitPrice] * [Quantity]"
                                       DisplayFormat="c"
                                       MinWidth="100"

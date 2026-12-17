@@ -39,10 +39,10 @@
             </TotalSummary>
             <ToolbarTemplate>
                 <DxToolbar>
-                    <DxToolbarItem Text="Export to XLSX" Click="ExportXlsx_Click" BeginGroup="true" />
-                    <DxToolbarItem Text="Export to XLS" Click="ExportXls_Click" BeginGroup="true" />
-                    <DxToolbarItem Text="Export to CSV" Click="ExportCsv_Click" BeginGroup="true" />
-                    <DxToolbarItem Text="Export to PDF" Click="ExportPdf_Click" BeginGroup="true" />
+                    <DxTreeListExportToXlsxToolbarItem FileName="ExportResult" ExportOptions="XlExportOptions" BeginGroup="true" />
+                    <DxTreeListExportToXlsToolbarItem FileName="ExportResult" ExportOptions="XlExportOptions" BeginGroup="true" />
+                    <DxTreeListExportToCsvToolbarItem FileName="ExportResult" ExportOptions="CsvExportOptions" BeginGroup="true" />
+                    <DxTreeListExportToPdfToolbarItem FileName="ExportResult" ExportOptions="PdfExportOptions" BeginGroup="true" />
                     <DxToolbarItem Alignment="ToolbarItemAlignment.Right" BeginGroup="true">
                         <Template Context="_">
                             <DxCheckBox @bind-Checked="@ExportSelectedRowsOnly">Export Selected Rows Only</DxCheckBox>
@@ -57,6 +57,21 @@
             object TreeListData { get; set; }
             bool ExportSelectedRowsOnly { get; set; }
 
+            TreeListXlExportOptions XlExportOptions => new TreeListXlExportOptions() {
+                ExportSelectedRowsOnly = ExportSelectedRowsOnly,
+                SelectedRowsExportMode = TreeListSelectedRowsExportMode.KeepHierarchy,
+                CustomizeCell = OnCustomizeXlCell
+            };
+            TreeListCsvExportOptions CsvExportOptions => new TreeListCsvExportOptions() {
+                ExportSelectedRowsOnly = ExportSelectedRowsOnly
+            };
+            TreeListPdfExportOptions PdfExportOptions => new TreeListPdfExportOptions() {
+                ExportSelectedRowsOnly = ExportSelectedRowsOnly,
+                SelectedRowsExportMode = TreeListSelectedRowsExportMode.KeepHierarchy,
+                CustomizeCell = OnCustomizePdfCell,
+                CustomizePageFooter = args => args.Text = "Page {0} of {1}",
+            };
+
             protected override void OnInitialized() {
                 TreeListData = SpaceObjectDataProvider.GenerateData();
             }
@@ -68,33 +83,6 @@
                 }
             }
 
-            async Task ExportXlsx_Click() {
-                await TreeList.ExportToXlsxAsync("ExportResult", new TreeListXlExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                    SelectedRowsExportMode = TreeListSelectedRowsExportMode.KeepHierarchy,
-                    CustomizeCell = OnCustomizeXlCell
-                });
-            }
-            async Task ExportXls_Click() {
-                await TreeList.ExportToXlsAsync("ExportResult", new TreeListXlExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                    SelectedRowsExportMode = TreeListSelectedRowsExportMode.KeepHierarchy,
-                    CustomizeCell = OnCustomizeXlCell
-                });
-            }
-            async Task ExportCsv_Click() {
-                await TreeList.ExportToCsvAsync("ExportResult", new TreeListCsvExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly
-                });
-            }
-            async Task ExportPdf_Click() {
-                await TreeList.ExportToPdfAsync("ExportResult", new TreeListPdfExportOptions() {
-                    ExportSelectedRowsOnly = ExportSelectedRowsOnly,
-                    SelectedRowsExportMode = TreeListSelectedRowsExportMode.KeepHierarchy,
-                    CustomizeCell = OnCustomizePdfCell,
-                    CustomizePageFooter = args => args.Text = "Page {0} of {1}",
-                });
-            }
             void OnCustomizeXlCell(TreeListExportCustomizeCellEventArgs args) {
                 if(args.ColumnFieldName == "TypeOfObject" && args.AreaType == SheetAreaType.DataArea)
                     args.Formatting.Font = new XlCellFont() { Italic = true };

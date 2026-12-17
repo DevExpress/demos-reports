@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Razor;
 
@@ -16,6 +17,13 @@ namespace AspNetCoreDemos.DemoShell {
         public static bool DISPLAY_BREADCRUMB = true;
         public static string SUITE_NAME = "ASP.NET Core Controls";
 
+        const string AccentedThemePrefix = "fluent-next.";
+        const string AccentWithOwnStylesheet = "blue";
+        public const string CustomAccent = "custom";
+
+        static readonly Regex ThemeName = new Regex(@"\A[a-z0-9]+(?:[.-][a-z0-9]+)*\z", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        static readonly Regex CustomAccentColor = new Regex(@"\A[0-9a-f]{6}\z", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
         public static void SetLayout(IRazorPage page) {
             if(IsNavigationEnabled(page.ViewContext.HttpContext))
                 page.Layout = "~/DemoShell/Views/_LayoutNavigation.cshtml";
@@ -24,12 +32,45 @@ namespace AspNetCoreDemos.DemoShell {
         }
 
         public static string GetCurrentTheme(HttpContext http) {
-            var theme = http.Request.Query["theme"];
+            var theme = http.Request.Query["theme"].ToString();
 
-            if(!string.IsNullOrEmpty(theme) && !http.Items.ContainsKey("ignoreTheme"))
+            if(ThemeName.IsMatch(theme) && !http.Items.ContainsKey("ignoreTheme"))
                 return theme;
 
             return string.IsNullOrEmpty(DEFAULT_THEME) ? "light" : DEFAULT_THEME;
+        }
+
+        public static string GetCurrentAccent(HttpContext http) {
+            var theme = GetCurrentTheme(http);
+
+            if(!theme.StartsWith(AccentedThemePrefix, StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            var accent = theme.Substring(AccentedThemePrefix.Length).Split('.').First().ToLowerInvariant();
+
+            return string.Equals(accent, AccentWithOwnStylesheet, StringComparison.OrdinalIgnoreCase)
+                ? null
+                : accent;
+        }
+
+        public static string GetCurrentThemeStylesheet(HttpContext http) {
+            var theme = GetCurrentTheme(http);
+            var accent = GetCurrentAccent(http);
+
+            if(accent == null)
+                return theme.StartsWith(AccentedThemePrefix, StringComparison.OrdinalIgnoreCase) ? theme.ToLowerInvariant() : theme;
+
+            return AccentedThemePrefix
+                + AccentWithOwnStylesheet
+                + theme.Substring(AccentedThemePrefix.Length + accent.Length).ToLowerInvariant();
+        }
+
+        public static string GetCustomAccentColor(HttpContext http) {
+            if(!string.Equals(GetCurrentAccent(http), CustomAccent, StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            var color = http.Request.Query["accentColor"].ToString();
+            return CustomAccentColor.IsMatch(color ?? string.Empty) ? "#" + color.ToLowerInvariant() : null;
         }
 
         public static string GetCurrentDevice(HttpContext http) {

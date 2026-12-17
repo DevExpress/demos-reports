@@ -1,6 +1,6 @@
 using BlazorDemo.Services;
 using BlazorDemo.Agents;
-using BlazorDemo.Agents.WorkflowInfra;
+using DevExpress.AIIntegration.Agents.Workflows;
 using DevExpress.AIIntegration.Chat;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,10 +8,13 @@ using Microsoft.Extensions.DependencyInjection;
 public class Startup {
     public void ConfigureServices(IServiceCollection services) {
         // ...
-        #pragma warning disable OPENAI001
-        IChatClient asChatClient = new Azure.AI.OpenAI.AzureOpenAIClient(new Uri(azureOpenAIEndpoint),
-            new System.ClientModel.ApiKeyCredential(azureOpenAIKey))
-            .GetResponsesClient().AsIChatClient(deployment);
+        var azureOpenAIV1Endpoint = new Uri($"{azureOpenAIEndpoint.TrimEnd('/')}/openai/v1");
+        var azureOpenAIClient = new OpenAI.OpenAIClient(
+            new System.ClientModel.ApiKeyCredential(azureOpenAIKey),
+            new OpenAI.OpenAIClientOptions() { Endpoint = azureOpenAIV1Endpoint }
+        );
+        #pragma warning disable OPENAI001 // Responses API is experimental
+        IChatClient asChatClient = azureOpenAIClient.GetResponsesClient().AsIChatClient(deployment);
         #pragma warning restore OPENAI001
 
         services.AddKeyedScoped<IChatResponseProvider>(ChatClientKeys.WorkflowResponseStreaming, (provider, key) => {
@@ -21,9 +24,7 @@ public class Startup {
                 .Build();
             var agentFactory = new AgentFactory(agentWorkflowClient);
 
-            return new WorkflowResponseProvider<string>(
-                agentFactory.CreateShakespeareanPoetWorkflow(agentWorkflowClient),
-                GetLastUserText);
+            return agentFactory.CreateShakespeareanPoetWorkflow().AsWorkflowChatResponseProvider();
         });
 
         services.AddDevExpressAI();

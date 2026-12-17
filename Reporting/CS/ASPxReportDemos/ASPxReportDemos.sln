@@ -5,7 +5,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ASPxReportDemos", "ASPxRepo
 		{B681C0F5-978D-45A0-A3B5-6D3860FD749D} = {B681C0F5-978D-45A0-A3B5-6D3860FD749D}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web.DemoData", "..\..\..\Components\CS\Web.DemoData\Web.DemoData.csproj", "{B681C0F5-978D-45A0-A3B5-6D3860FD749D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web.DemoData", "..\..\CS\Web.DemoData\Web.DemoData.csproj", "{B681C0F5-978D-45A0-A3B5-6D3860FD749D}"
 	ProjectSection(ProjectDependencies) = postProject
 		{B681C0F5-978D-45A0-A3B5-6D3860FD749D} = {B681C0F5-978D-45A0-A3B5-6D3860FD749D}
 	EndProjectSection

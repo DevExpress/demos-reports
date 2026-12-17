@@ -3,6 +3,6 @@
 
 <script>
     addReportDesignerViewerToggleButton(
-        @Html.Raw(Json.Serialize(DemoUtils.KeepQueryString(Url.Action(Model, "Demos"), Context.Request, null, "theme", "onlyview")))
+        @Html.Raw(Json.Serialize(DemoUtils.KeepQueryString(Url.Action(Model, "Demos"), Context.Request, null, "theme", "accentColor", "onlyview")))
     );
 </script>

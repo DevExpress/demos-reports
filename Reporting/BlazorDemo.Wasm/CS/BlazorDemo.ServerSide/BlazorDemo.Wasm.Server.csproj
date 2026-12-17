@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <EnableDefaultItems>False</EnableDefaultItems>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
@@ -9,13 +9,14 @@
     <RollForward>Major</RollForward>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NoWarn>$(NoWarn);CS8632;CS8669</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" />
-    <PackageReference Include="Azure.Identity" />
-	  <PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="AGUI.Formatting" />
     <PackageReference Include="AGUI.Server" />
+    <PackageReference Include="OpenAI" />
+    <PackageReference Include="Azure.Identity" />
+	  <PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
@@ -23,23 +24,26 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
     <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="Microsoft.Identity.Client.NativeInterop" />
     <PackageReference Include="DevExtreme.AspNet.Data" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
     <ProjectReference Include="..\BlazorDemo.Reporting.Core\BlazorDemo.Reporting.Core.csproj" />
     <ProjectReference Include="..\BlazorDemo.Wasm.Client\BlazorDemo.Wasm.Client.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.PivotTable" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.2.3" />
     
     
     

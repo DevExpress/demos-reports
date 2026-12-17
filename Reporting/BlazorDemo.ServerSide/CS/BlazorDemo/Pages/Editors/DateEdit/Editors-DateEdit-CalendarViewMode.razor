@@ -1,6 +1,6 @@
 ﻿<DemoPageSectionComponent Id="Editors-DateEdit-CalendarViewMode" ShowSizeMode="true">
     <ChildContentWithParameters Context="Params">
-        <label for="deTimeSection" class="demo-text cw-320 mb-1">
+        <label for="deViewMode" class="demo-text cw-320 mb-1">
             Date
         </label>
         <DxDateEdit @bind-Date="@DateTimeValue"
@@ -8,7 +8,7 @@
                     Mask="@DateTimeMask.MonthAndYear"
                     SizeMode="Params.SizeMode"
                     CssClass="cw-320"
-                    InputId="deTimeSection" />
+                    InputId="deViewMode" />
         <p class="demo-text cw-320 mt-3">
             Selected date: <b>@DateTimeValue.ToString("MMMM yyyy")</b>
         </p>

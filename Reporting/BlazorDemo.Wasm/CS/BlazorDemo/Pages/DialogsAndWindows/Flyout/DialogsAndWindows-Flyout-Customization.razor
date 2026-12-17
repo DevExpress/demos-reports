@@ -1,7 +1,4 @@
-﻿@*BeginHide*@
-@using DevExpress.Blazor.Internal
-@*EndHide*@
-@inject NwindDataService NwindDataService
+﻿@inject NwindDataService NwindDataService
 
 <DemoPageSectionComponent Id="DialogsAndWindows-Flyout-Customization" ShowSizeMode="true">
     <OptionsContent>
@@ -9,8 +6,11 @@
     </OptionsContent>
     <ChildContentWithParameters Context="Params">
         @*BeginHide*@
-        <div>
-            <WarningMessage Text=@($"{(IsMobile ? "Tap" : "Hover")} a person's photo to display the Flyout component.")/>
+        <div class="hover-hint">
+            <WarningMessage Text="Hover a person's photo to display the Flyout component."/>
+        </div>
+        <div class="touch-hint">
+            <WarningMessage Text="Tap a person's photo to display the Flyout component."/>
         </div>
         @*EndHide*@
         <div class="cw-320" >
@@ -57,11 +57,6 @@
     </ChildContentWithParameters>
 
     @code {
-        /*BeginHide*/
-        [Inject]
-        IEnvironmentInfo EnvironmentInfo { get; set; }
-        bool IsMobile { get; set; }
-        /*EndHide*/
         IEnumerable<Employee> DataSource;
         bool IsOpen { get; set; } = false;
         private Employee CurrentEmployee { get; set; }
@@ -73,21 +68,6 @@
             await base.OnInitializedAsync();
         }
 
-        /*BeginHide*/
-        protected override async Task OnAfterRenderAsync(bool firstRender) {
-            if (firstRender) {
-                await EnvironmentInfo.InitializeRuntime();
-                SetDeviceInfo(await EnvironmentInfo.DeviceInfo);
-            }
-            await base.OnAfterRenderAsync(firstRender);
-        }
-        void SetDeviceInfo(DeviceInfo deviceInfo) {
-            if(IsMobile != deviceInfo.IsMobileDevice){
-                IsMobile = deviceInfo.IsMobileDevice;
-                InvokeAsync(StateHasChanged);
-            }
-        }
-        /*EndHide*/
         private void ShowFlyout(Employee employee) {
             CurrentEmployee = employee;
             IsOpen=true;

@@ -1,13 +1,16 @@
 ﻿<DemoPageSectionComponent Id="Editors-ComboBox-CellDisplayTemplate" ShowSizeMode="true">
 <ChildContentWithParameters Context="Params">
 @inject NwindDataService NwindDataService
+<label for="cbCellDisplayTemplate" class="demo-text cw-480 mb-1">
+    Product
+</label>
 <DxComboBox Data="@Products"
             @bind-Value="@SelectedProduct"
             TextFieldName="@nameof(Product.ProductName)"
             ListRenderMode="@ListRenderMode.Virtual"
             SizeMode="Params.SizeMode"
             CssClass="cw-480"
-            InputId="cbItemTemplate">
+            InputId="cbCellDisplayTemplate">
     <Columns>
         <DxListEditorColumn FieldName="@nameof(Product.ProductName)" Caption="Product" Width="30%">
             <CellDisplayTemplate>

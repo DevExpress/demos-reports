@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <EnableDefaultItems>False</EnableDefaultItems>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
@@ -10,6 +10,7 @@
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+    <NoWarn>$(NoWarn);CS8632;CS8669</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DefineConstants>$(DefineConstants)TRACE;SERVER_BLAZOR</DefineConstants>
@@ -21,26 +22,34 @@
     <DefineConstants>$(DefineConstants)TRACE;SERVER_BLAZOR</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
     <PackageReference Include="Azure.Identity" />
-	<PackageReference Include="Microsoft.Agents.AI.Workflows" />
+	  <PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="Microsoft.Identity.Client.NativeInterop" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.PdfViewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.Reporting.JSBasedControls" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Reporting.Demos" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Pdf.SkiaRenderer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor" VersionOverride="26.2.3" />
+    
     
     
     
@@ -68,8 +77,8 @@
     <Compile Include="Controllers\ReportingControllers.cs" />
     <Compile Include="Controllers\VehiclesController.cs" />
     <Compile Include="DataProviders\**\*.cs" />
-    <Compile Include="Controllers\EmployeeTaskController.cs" />
     <Compile Include="AGUI\**\*.cs" />
+    <Compile Include="Controllers\EmployeeTaskController.cs" />
     <Compile Include="HostingStartupBase.cs" />
     <Compile Include="Startup.Reporting.cs" />
     <Compile Include="Services\*.cs" />

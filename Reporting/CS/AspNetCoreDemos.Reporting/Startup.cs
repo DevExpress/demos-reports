@@ -56,10 +56,10 @@ namespace AspNetCoreDemos.Reporting {
             var azureOpenAIKey = Configuration.GetSection("AIIntegrationSettings")["Key"];
             var deploymentName = Configuration.GetSection("AIIntegrationSettings")["DeploymentName"];
 
-            var azureOpenAIClient = new Azure.AI.OpenAI.AzureOpenAIClient(
-                new Uri(azureOpenAIEndpoint),
+            var azureOpenAIClient = new OpenAI.OpenAIClient(
                 new System.ClientModel.ApiKeyCredential(azureOpenAIKey),
-                new Azure.AI.OpenAI.AzureOpenAIClientOptions() {
+                new OpenAI.OpenAIClientOptions() {
+                    Endpoint = new Uri($"{azureOpenAIEndpoint.TrimEnd('/')}/openai/v1"),
                     Transport = new PromoteHttpStatusErrorsPipelineTransport()
                 });
             IChatClient chatClient = azureOpenAIClient.GetChatClient(deploymentName).AsIChatClient();
@@ -80,7 +80,9 @@ namespace AspNetCoreDemos.Reporting {
                     .AddLocalization()
                     .AddPromptToExpressionConverter()
                     .AddPromptToReportConverter()
-                    .AddTestDataSource();
+                    .AddTestDataSource()
+                    .AddReportDesignTroubleshooter()
+                    .AddReportModificationAssistant();
                 });
             });
             services

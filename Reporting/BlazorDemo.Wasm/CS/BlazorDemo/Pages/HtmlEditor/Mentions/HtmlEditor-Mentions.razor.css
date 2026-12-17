@@ -13,7 +13,7 @@
     margin: 5px;
     padding: 10px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    background-color: var(--dxds-color-surface-neutral-default-rest, var(--bs-body-bg));
+    background-color: var(--dxds-color-bg, var(--bs-body-bg));
 }
 
 .name {
@@ -35,7 +35,7 @@
 }
 
 .mention {
-    color: var(--dxds-color-content-primary-default-rest, var(--bs-primary));
+    color: var(--dxds-color-content-primary, var(--bs-primary));
 }
 
 @media (max-width: 576px) {
